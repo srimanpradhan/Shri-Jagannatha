@@ -97,6 +97,90 @@
       transform: translateY(-2px);
     }
 
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #ffd700;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0;
+    }
+  
+    .lang-popup {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translate(-50%, 200vh);
+      width: calc(100% - 32px);
+      max-width: 360px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      border-radius: 16px 16px 0 0;
+      padding: 18px 20px;
+      transition: transform 0.35s ease;
+      z-index: 9999;
+    }
+  
+    .lang-popup.show {
+      transform: translate(-50%, 0);
+    }
+  
+    .popup-content {
+      text-align: center;
+    }
+  
+    .popup-content h3 {
+      margin: 0 0 12px;
+      color: #000;
+      font-size: 19px;
+    }
+  
+    .popup-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+  
+    .popup-options button {
+      background-color: #e9af00;
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 15.5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  
+    @media (max-width: 1056px) {
+      .lang-btn {
+        font-size: 16.5px;
+        padding: 6px 4px;
+      }
+    }
+  
+    @media (max-width: 560px) {
+      .lang-popup {
+        width: calc(100% - 24px);
+        max-width: 310px;
+        padding: 15px 16px;
+      }
+  
+      .popup-content h3 {
+        font-size: 17.5px;
+        margin-bottom: 10px;
+      }
+  
+      .popup-options button {
+        font-size: 14px;
+        padding: 8px 12px;
+      }
+    }
+
     #menu-toggle {
       display: none;
     }
@@ -425,6 +509,11 @@
         width: 24px;
         text-align: center;
       }
+
+      .lang-btn {
+        font-size: 16.5px;
+        padding: 6px 4px;
+      }
     }
 
     @media (max-width: 820px) {
@@ -459,6 +548,22 @@
       .right-section {
         top: 68px;
         max-height: calc(100dvh - 68px);
+      }
+
+      .lang-popup {
+        width: calc(100% - 24px);
+        max-width: 310px;
+        padding: 15px 16px;
+      }
+  
+      .popup-content h3 {
+        font-size: 17.5px;
+        margin-bottom: 10px;
+      }
+  
+      .popup-options button {
+        font-size: 14px;
+        padding: 8px 12px;
       }
 
       .notice-header {
@@ -520,9 +625,35 @@
       <li><a href="web16.html"><i class="fa fa-comments"></i><span>ଚାଟ୍ ବୋଟ୍</span></a></li>
       <li><a href="web23.html"><i class="fa fa-spa"></i><span>ସେବକ</span></a></li>
       <li><a href="web22.html"><i class="fa fa-dove"></i><span>ବେଶ</span></a></li>
-      <li><a href="#footer"><i class="fa fa-phone"></i><span>ସମ୍ପର୍କ କରନ୍ତୁ</span></a></li>
+      <li><a href = "#" id="lang-btn" class="lang-btn"><i class="fa fa-globe"></i><span>ଭାଷା</span></a></li>
     </ul>
   </nav>
+          
+      <div class="lang-popup" id="lang-popup">
+        <div class="popup-content">
+          <h3>🌺 ଭାଷା ବଦଳାନ୍ତୁ</h3>
+          <div class="popup-options">
+            <button type="button" onclick="location.href='web7.html'">हिंदी</button>
+            <button type="button" onclick="location.href='web6.html'">English</button>
+          </div>
+        </div>
+      </div>
+          
+      <script>
+        const langBtn = document.getElementById("lang-btn");
+        const popup = document.getElementById("lang-popup");
+      
+        langBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          popup.classList.toggle("show");
+        });
+      
+        window.addEventListener("click", function (e) {
+          if (!popup.contains(e.target) && !langBtn.contains(e.target)) {
+            popup.classList.remove("show");
+          }
+        });
+      </script>
 
   <!-- 2. Shrimandir Photo -->
   <section class="temple-banner">
