@@ -103,13 +103,29 @@
       color: #ffd700;
       font-size: 18px;
       font-weight: bold;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      text-shadow: 2px 2px 6px #000;
       cursor: pointer;
-      display: inline-flex;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 6px;
+      text-align: center;
+      line-height: 1.25;
       padding: 0;
+      gap: 0;
+      transition: color 0.3s ease, transform 0.2s ease;
     }
-  
+    
+    .lang-btn i {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+    
+    .lang-btn:hover {
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+    
     .lang-popup {
       position: fixed;
       left: 50%;
@@ -124,27 +140,27 @@
       transition: transform 0.35s ease;
       z-index: 9999;
     }
-  
+    
     .lang-popup.show {
       transform: translate(-50%, 0);
     }
-  
+    
     .popup-content {
       text-align: center;
     }
-  
+    
     .popup-content h3 {
       margin: 0 0 12px;
       color: #000;
       font-size: 19px;
     }
-  
+    
     .popup-options {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
-  
+    
     .popup-options button {
       background-color: #e9af00;
       color: #fff;
@@ -155,32 +171,7 @@
       font-weight: bold;
       cursor: pointer;
     }
-  
-    @media (max-width: 1056px) {
-      .lang-btn {
-        font-size: 16.5px;
-        padding: 6px 4px;
-      }
-    }
-  
-    @media (max-width: 560px) {
-      .lang-popup {
-        width: calc(100% - 24px);
-        max-width: 310px;
-        padding: 15px 16px;
-      }
-  
-      .popup-content h3 {
-        font-size: 17.5px;
-        margin-bottom: 10px;
-      }
-  
-      .popup-options button {
-        font-size: 14px;
-        padding: 8px 12px;
-      }
-    }
-
+    
     #menu-toggle {
       display: none;
     }
@@ -511,8 +502,17 @@
       }
 
       .lang-btn {
+        flex-direction: row;
+        gap: 12px;
         font-size: 16.5px;
         padding: 6px 4px;
+        text-align: left;
+      }
+    
+      .lang-btn i {
+        margin-bottom: 0;
+        width: 24px;
+        text-align: center;
       }
     }
 
@@ -555,17 +555,17 @@
         max-width: 310px;
         padding: 15px 16px;
       }
-  
+    
       .popup-content h3 {
         font-size: 17.5px;
         margin-bottom: 10px;
       }
-  
+    
       .popup-options button {
         font-size: 14px;
         padding: 8px 12px;
       }
-
+        
       .notice-header {
         font-size: 17.5px;
       }
