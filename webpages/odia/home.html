@@ -278,34 +278,9 @@
       font-weight: bold;
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 10px;
       border-bottom: 2px solid #d4af37;
       line-height: 1.3;
-    }
-
-    .notice-header-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .notice-reopen-btn {
-      background: rgba(255, 215, 0, 0.14);
-      border: 1px solid rgba(255, 215, 0, 0.65);
-      color: #ffd700;
-      border-radius: 6px;
-      padding: 4px 10px;
-      font-size: 13px;
-      font-weight: bold;
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .notice-reopen-btn:hover {
-      background: #ffd700;
-      color: #4b0000;
     }
 
     .notice-body {
@@ -427,197 +402,7 @@
     }
 
     /* =======================
-5. Notice Board Auto-Popup Modal
-    ======================= */
-    .notice-popup-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.68);
-      backdrop-filter: blur(3px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 2500;
-      opacity: 0;
-      transition: opacity 0.25s ease;
-    }
-
-    .notice-popup-backdrop.show {
-      display: flex;
-      opacity: 1;
-    }
-
-    .notice-popup-shell {
-      width: 100%;
-      max-width: 460px;
-      max-height: 90dvh;
-      background: #ffffff;
-      border-radius: 16px;
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transform: scale(0.95) translateY(10px);
-      transition: transform 0.25s ease;
-    }
-
-    .notice-popup-backdrop.show .notice-popup-shell {
-      transform: scale(1) translateY(0);
-    }
-
-    .notice-popup-top-bar {
-      padding: 14px 18px 10px;
-      text-align: center;
-      font-size: 21px;
-      font-weight: bold;
-      color: #181818;
-      background: #ffffff;
-      flex-shrink: 0;
-    }
-
-    .notice-popup-scroll {
-      padding: 6px 16px 14px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      flex: 1 1 auto;
-    }
-
-    .notice-popup-card {
-      position: relative;
-      background: linear-gradient(180deg, #f3ead3 0%, #efe3c4 100%);
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid rgba(154, 27, 62, 0.18);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-    }
-
-    .notice-popup-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: url("../../images/srimandir.jpg") center / cover no-repeat;
-      opacity: 0.11;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .notice-popup-inner {
-      position: relative;
-      z-index: 1;
-      padding: 18px 16px 0;
-      text-align: center;
-    }
-
-    .notice-emblem {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid #9a1b3e;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
-      display: block;
-      margin: 0 auto 6px;
-    }
-
-    .notice-admin-name {
-      font-size: 13.5px;
-      font-weight: bold;
-      color: #6f152d;
-      margin-bottom: 10px;
-    }
-
-    .notice-crimson-ribbon {
-      background: #9e1b3f;
-      color: #ffffff;
-      font-size: 20px;
-      font-weight: bold;
-      padding: 5px 14px;
-      border-radius: 4px;
-      display: inline-block;
-      min-width: 150px;
-      margin-bottom: 20px;
-      box-shadow: 0 2px 6px rgba(158, 27, 63, 0.25);
-    }
-
-    .notice-salutation {
-      font-size: 22px;
-      font-weight: bold;
-      color: #9e1b3f;
-      margin: 0 0 18px;
-      line-height: 1.4;
-    }
-
-    .notice-message-block {
-      font-size: 18.5px;
-      font-weight: bold;
-      color: #9e1b3f;
-      line-height: 1.55;
-      margin: 0 auto 18px;
-      max-width: 390px;
-    }
-
-    .notice-message-block p {
-      margin: 0 0 16px;
-    }
-
-    .notice-message-block p:last-child {
-      margin-bottom: 0;
-    }
-
-    .notice-color-stripes {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      margin-top: 22px;
-    }
-
-    .notice-color-stripes span {
-      height: 5px;
-      width: 100%;
-      display: block;
-    }
-
-    .notice-color-stripes .s1 { background: #1e88e5; }
-    .notice-color-stripes .s2 { background: #d32f2f; }
-    .notice-color-stripes .s3 { background: #fbc02d; }
-    .notice-color-stripes .s4 { background: #2e7d32; }
-
-    .notice-popup-footer {
-      padding: 12px 18px calc(16px + env(safe-area-inset-bottom));
-      background: #ffffff;
-      text-align: center;
-      flex-shrink: 0;
-    }
-
-    .notice-close-btn {
-      width: 100%;
-      max-width: 360px;
-      border: none;
-      border-radius: 14px;
-      padding: 12px 20px;
-      font-size: 20px;
-      font-style: italic;
-      font-weight: bold;
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      color: #ffffff;
-      background: linear-gradient(90deg, #f4a31e 0%, #ea5b6f 100%);
-      box-shadow: 0 6px 16px rgba(234, 91, 111, 0.35);
-      cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.2s ease;
-    }
-
-    .notice-close-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 20px rgba(234, 91, 111, 0.45);
-    }
-
-    .notice-close-btn:active {
-      transform: scale(0.98);
-    }
-
-    /* =======================
-6. Large 3 Grids Popup Modal
+5. Large 3 Grids Popup Modal
     ======================= */
     .card-popup-backdrop {
       position: fixed;
@@ -642,14 +427,14 @@
       width: 100%;
       max-width: 680px;
       max-height: 88dvh;
-      display: block;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
       background: linear-gradient(180deg, #fffdf9 0%, #fff4df 100%);
       border: 2.5px solid #d4af37;
       border-top: 6px solid #8B0000;
       border-radius: 14px;
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52);
+      overflow: hidden;
       transform: scale(0.95) translateY(12px);
       transition: transform 0.25s ease;
     }
@@ -671,6 +456,7 @@
       justify-content: space-between;
       gap: 12px;
       border-bottom: 2px solid #d4af37;
+      flex-shrink: 0;
     }
 
     .card-popup-title-wrap {
@@ -719,6 +505,9 @@
       padding: 20px 22px;
       text-align: left;
       color: #2b0909;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1 1 auto;
     }
 
     .card-popup-content {
@@ -809,6 +598,7 @@
       border-top: 1px solid rgba(212, 175, 55, 0.45);
       display: flex;
       justify-content: flex-end;
+      flex-shrink: 0;
     }
 
     .card-popup-btn {
@@ -833,7 +623,7 @@
     }
 
     /* =======================
-7. Footer
+6. Footer
     ======================= */
     .temple-footer {
       background: radial-gradient(circle, #6b0000, #380000);
@@ -874,7 +664,7 @@
     }
 
     /* =======================
-8. Floating Chat Icon
+7. Floating Chat Icon
     ======================= */
     #chatIcon {
       position: fixed;
@@ -1042,27 +832,6 @@
       .popup-options button {
         font-size: 14px;
         padding: 9px 12px;
-      }
-
-      .notice-popup-top-bar {
-        font-size: 19px;
-      }
-
-      .notice-crimson-ribbon {
-        font-size: 18px;
-      }
-
-      .notice-salutation {
-        font-size: 20px;
-      }
-
-      .notice-message-block {
-        font-size: 16.5px;
-      }
-
-      .notice-close-btn {
-        font-size: 18px;
-        padding: 11px 16px;
       }
 
       .card-popup-backdrop {
@@ -1238,11 +1007,8 @@
   <section class="notice-container">
     <div class="notice-board">
       <div class="notice-header">
-        <span class="notice-header-left">
-          <i class="fa-solid fa-shield-halved"></i>
-          <span>ସ୍ପଷ୍ଟୀକରଣ ଓ ସୂଚନା ଫଳକ</span>
-        </span>
-        <button type="button" class="notice-reopen-btn" id="reopenNoticePopup">ସୂଚନା ପପ୍-ଅପ୍</button>
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>ସ୍ପଷ୍ଟୀକରଣ</span>
       </div>
       <div class="notice-body">
         <ul>
@@ -1251,42 +1017,6 @@
       </div>
     </div>
   </section>
-
-  <!-- Auto-Popup Modal for Notice Board on Page Load -->
-  <div class="notice-popup-backdrop" id="noticeBoardPopup" role="dialog" aria-modal="true" aria-labelledby="noticePopupHeading">
-    <div class="notice-popup-shell">
-      <div class="notice-popup-top-bar" id="noticePopupHeading">ସୂଚନା</div>
-
-      <div class="notice-popup-scroll">
-        <div class="notice-popup-card">
-          <div class="notice-popup-inner">
-            <img src="jaga3.png" alt="ଶ୍ରୀଜଗନ୍ନାଥ ମନ୍ଦିର ପ୍ରଶାସନ" class="notice-emblem">
-            <div class="notice-admin-name">ଶ୍ରୀଜଗନ୍ନାଥ ମନ୍ଦିର ପ୍ରଶାସନ</div>
-
-            <div class="notice-crimson-ribbon">ସୂଚନା</div>
-
-            <div class="notice-salutation">ଜୟ ଶ୍ରୀଜଗନ୍ନାଥ ମହାପ୍ରଭୁ</div>
-
-            <div class="notice-message-block">
-              <p>ଆସନ୍ତା ତା୦୨.୧୨.୨୦୨୬ରିଖ, ବୁଧବାର ଆଶ୍ୱିନ କୃଷ୍ଣ ନବମୀ ତିଥିରେ ଶ୍ରୀବିଗ୍ରହମାନଙ୍କ ବନକଲାଗି ନୀତି ଅନୁଷ୍ଠିତ ହେବ ।</p>
-              <p>ଏଣୁ ଦ୍ୱିତୀୟ ଭୋଗମଣ୍ଡପ ଭୋଗ ଶେଷ ହେବାପରେ ଆପାତତଃ ସନ୍ଧ୍ୟା ଘ.୫.୦୦ ଟିକା ଠାରୁ ରାତ୍ର ଘ.୧୦.୦୦ ଟିକା ପର୍ଯ୍ୟନ୍ତ ସର୍ବସାଧାରଣ ଦର୍ଶନ ବନ୍ଦ ରହିବ ।</p>
-            </div>
-          </div>
-
-          <div class="notice-color-stripes" aria-hidden="true">
-            <span class="s1"></span>
-            <span class="s2"></span>
-            <span class="s3"></span>
-            <span class="s4"></span>
-          </div>
-        </div>
-      </div>
-
-      <div class="notice-popup-footer">
-        <button type="button" class="notice-close-btn" id="closeNoticePopupBtn">Close</button>
-      </div>
-    </div>
-  </div>
 
   <!-- 4. Easy-to-Go Sections -->
   <section class="sections-wrapper">
@@ -1392,43 +1122,6 @@
         if (menuToggle) menuToggle.checked = false;
       });
     });
-
-    /* Auto Popup for Notice Board on Page Load */
-    const noticeBoardPopup = document.getElementById("noticeBoardPopup");
-    const closeNoticePopupBtn = document.getElementById("closeNoticePopupBtn");
-    const reopenNoticePopupBtn = document.getElementById("reopenNoticePopup");
-
-    function openNoticeBoardPopup() {
-      if (!noticeBoardPopup) return;
-      noticeBoardPopup.classList.add("show");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeNoticeBoardPopup() {
-      if (!noticeBoardPopup) return;
-      noticeBoardPopup.classList.remove("show");
-      document.body.style.overflow = "";
-    }
-
-    window.addEventListener("DOMContentLoaded", function () {
-      openNoticeBoardPopup();
-    });
-
-    if (closeNoticePopupBtn) {
-      closeNoticePopupBtn.addEventListener("click", closeNoticeBoardPopup);
-    }
-
-    if (reopenNoticePopupBtn) {
-      reopenNoticePopupBtn.addEventListener("click", openNoticeBoardPopup);
-    }
-
-    if (noticeBoardPopup) {
-      noticeBoardPopup.addEventListener("click", function (e) {
-        if (e.target === noticeBoardPopup) {
-          closeNoticeBoardPopup();
-        }
-      });
-    }
 
     const popupData = {
       suchana: {
