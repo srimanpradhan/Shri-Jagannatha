@@ -170,6 +170,15 @@
       font-size: 15.5px;
       font-weight: bold;
       cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .popup-options button:hover,
+    .popup-options button:active,
+    .popup-options button:focus-visible {
+      background-color: #c79400;
+      transform: scale(0.98);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
     
     #menu-toggle {
@@ -633,8 +642,8 @@
         <div class="popup-content">
           <h3>🌺 ଭାଷା ବଦଳାନ୍ତୁ</h3>
           <div class="popup-options">
-            <button type="button" onclick="location.href='web7.html'">हिंदी</button>
-            <button type="button" onclick="location.href='web6.html'">English</button>
+            <button type="button" class="lang-option-btn" data-url="web7.html">हिंदी</button>
+            <button type="button" class="lang-option-btn" data-url="web6.html">English</button>
           </div>
         </div>
       </div>
@@ -653,6 +662,17 @@
             popup.classList.remove("show");
           }
         });
+
+        document.querySelectorAll(".lang-option-btn").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            const targetUrl = this.getAttribute("data-url");
+            this.classList.add("is-pressed");
+            setTimeout(() => {
+              window.location.href = targetUrl;
+            }, 140);
+          });
+        });
+        
       </script>
 
   <!-- 2. Shrimandir Photo -->
