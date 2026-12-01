@@ -524,11 +524,7 @@
     }
 
     .card-popup-content.photo-only {
-      background: transparent;
-      border: none;
-      border-radius: 0;
-      padding: 0;
-      box-shadow: none;
+      padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -537,9 +533,9 @@
     .card-popup-photo {
       display: block;
       width: 100%;
-      max-height: 62dvh;
+      max-height: 58dvh;
       object-fit: contain;
-      border-radius: 8px;
+      border-radius: 6px;
       margin: 0;
     }
 
@@ -885,6 +881,10 @@
         line-height: 1.62;
       }
 
+      .card-popup-content.photo-only {
+        padding: 8px 10px;
+      }
+
       .card-popup-content .popup-main-heading {
         font-size: 17px;
       }
@@ -1113,7 +1113,7 @@
   <script>
     /* ======================================================
        NOTICE PHOTO PATH:
-       Photo thile popup re kebal photo hin rahiba.
+       Photo thile popup re kebal photo rahiba (white box + left red border saha).
        Photo na milile ba "" rakhile baki content dekha jiba.
     ====================================================== */
     const NOTICE_BOARD_PHOTO = "../../images/notice.jpg";
