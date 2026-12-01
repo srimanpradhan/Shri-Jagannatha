@@ -523,15 +523,24 @@
       box-shadow: inset 0 1px 4px rgba(139, 0, 0, 0.05);
     }
 
+    .card-popup-content.photo-only {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      box-shadow: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .card-popup-photo {
       display: block;
       width: 100%;
-      max-height: 55dvh;
+      max-height: 62dvh;
       object-fit: contain;
       border-radius: 8px;
-      border: 1.5px solid #e5c47b;
-      margin-bottom: 14px;
-      background: #fff9f0;
+      margin: 0;
     }
 
     .card-popup-content p {
@@ -1104,8 +1113,8 @@
   <script>
     /* ======================================================
        NOTICE PHOTO PATH:
-       Notice photo add kariba pain ethi photo path rakha.
-       Photo na rakhile "" (khali) rakha.
+       Photo thile popup re kebal photo hin rahiba.
+       Photo na milile ba "" rakhile baki content dekha jiba.
     ====================================================== */
     const NOTICE_BOARD_PHOTO = "../../images/notice.jpg";
     let isNoticePhotoLoaded = false;
@@ -1142,23 +1151,28 @@
       });
     });
 
-    function getSuchanaHtml() {
-      const photoHtml = isNoticePhotoLoaded
-        ? `<img src="${NOTICE_BOARD_PHOTO.trim()}" alt="ସୂଚନା ଫଳକ ଫଟୋ" class="card-popup-photo">`
-        : "";
+    function getSuchanaContent() {
+      if (isNoticePhotoLoaded) {
+        return {
+          photoOnly: true,
+          html: `<img src="${NOTICE_BOARD_PHOTO.trim()}" alt="ସୂଚନା ଫଳକ ଫଟୋ" class="card-popup-photo">`
+        };
+      }
 
-      return `
-        ${photoHtml}
-        <p>ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ସ୍ୱତନ୍ତ୍ର ସାମୟିକ ଘୋଷଣା ବା ପରିବର୍ତ୍ତନ ଅପଡେଟ୍ ହୋଇନାହିଁ। ସାଧାରଣ ଦିନମାନଙ୍କରେ ଶ୍ରୀମନ୍ଦିରର ଦୈନିକ ନୀତିକାନ୍ତି ଓ ଦର୍ଶନ ବ୍ୟବସ୍ଥା ନିୟମିତ ଭାବେ ଚାଲିଥାଏ।</p>
-        <p>କୌଣସି ଜରୁରୀ, ପର୍ବପର୍ବାଣୀ ବା ସାମୟିକ ବନ୍ଦ ସମ୍ବନ୍ଧୀୟ ସୂଚନା ପାଇଁ ସର୍ବଦା ଶ୍ରୀମନ୍ଦିର ପ୍ରଶାସନର ଅଫିସିଆଲ୍ ସୂଚନା ଓ ୱେବସାଇଟ୍ (shreejagannatha.in) ଯାଞ୍ଚ କରନ୍ତୁ।</p>
-      `;
+      return {
+        photoOnly: false,
+        html: `
+          <p>ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ସ୍ୱତନ୍ତ୍ର ସାମୟିକ ଘୋଷଣା ବା ପରିବର୍ତ୍ତନ ଅପଡେଟ୍ ହୋଇନାହିଁ। ସାଧାରଣ ଦିନମାନଙ୍କରେ ଶ୍ରୀମନ୍ଦିରର ଦୈନିକ ନୀତିକାନ୍ତି ଓ ଦର୍ଶନ ବ୍ୟବସ୍ଥା ନିୟମିତ ଭାବେ ଚାଲିଥାଏ।</p>
+          <p>କୌଣସି ଜରୁରୀ, ପର୍ବପର୍ବାଣୀ ବା ସାମୟିକ ବନ୍ଦ ସମ୍ବନ୍ଧୀୟ ସୂଚନା ପାଇଁ ସର୍ବଦା ଶ୍ରୀମନ୍ଦିର ପ୍ରଶାସନର ଅଫିସିଆଲ୍ ସୂଚନା ଓ ୱେବସାଇଟ୍ (shreejagannatha.in) ଯାଞ୍ଚ କରନ୍ତୁ।</p>
+        `
+      };
     }
 
     const popupData = {
       suchana: {
         icon: "fa fa-bullhorn",
         title: "ସୂଚନା ଫଳକ",
-        getHtml: getSuchanaHtml
+        getContent: getSuchanaContent
       },
       dana: {
         icon: "fa fa-spa",
@@ -1211,7 +1225,16 @@
       if (!data) return;
       cardIcon.className = data.icon;
       cardTitle.textContent = data.title;
-      cardText.innerHTML = typeof data.getHtml === "function" ? data.getHtml() : data.text;
+
+      if (typeof data.getContent === "function") {
+        const res = data.getContent();
+        cardText.classList.toggle("photo-only", Boolean(res.photoOnly));
+        cardText.innerHTML = res.html;
+      } else {
+        cardText.classList.remove("photo-only");
+        cardText.innerHTML = data.text;
+      }
+
       cardBackdrop.classList.add("show");
       document.body.style.overflow = "hidden";
     }
