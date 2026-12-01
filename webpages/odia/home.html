@@ -523,6 +523,17 @@
       box-shadow: inset 0 1px 4px rgba(139, 0, 0, 0.05);
     }
 
+    .card-popup-photo {
+      display: block;
+      width: 100%;
+      max-height: 55dvh;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1.5px solid #e5c47b;
+      margin-bottom: 14px;
+      background: #fff9f0;
+    }
+
     .card-popup-content p {
       margin: 0 0 12px;
     }
@@ -1091,6 +1102,14 @@
   <a id="chatIcon" href="web16.html" title="ଚାଟ୍ ବୋଟ୍">💬</a>
 
   <script>
+    /* ======================================================
+       NOTICE PHOTO PATH:
+       Notice photo add kariba pain ethi photo path rakha.
+       Photo na rakhile "" (khali) rakha.
+    ====================================================== */
+    const NOTICE_BOARD_PHOTO = "../../images/notice.jpg";
+    let isNoticePhotoLoaded = false;
+
     const langBtn = document.getElementById("lang-btn");
     const popup = document.getElementById("lang-popup");
     const menuToggle = document.getElementById("menu-toggle");
@@ -1123,11 +1142,23 @@
       });
     });
 
+    function getSuchanaHtml() {
+      const photoHtml = isNoticePhotoLoaded
+        ? `<img src="${NOTICE_BOARD_PHOTO.trim()}" alt="ସୂଚନା ଫଳକ ଫଟୋ" class="card-popup-photo">`
+        : "";
+
+      return `
+        ${photoHtml}
+        <p>ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ସ୍ୱତନ୍ତ୍ର ସାମୟିକ ଘୋଷଣା ବା ପରିବର୍ତ୍ତନ ଅପଡେଟ୍ ହୋଇନାହିଁ। ସାଧାରଣ ଦିନମାନଙ୍କରେ ଶ୍ରୀମନ୍ଦିରର ଦୈନିକ ନୀତିକାନ୍ତି ଓ ଦର୍ଶନ ବ୍ୟବସ୍ଥା ନିୟମିତ ଭାବେ ଚାଲିଥାଏ।</p>
+        <p>କୌଣସି ଜରୁରୀ, ପର୍ବପର୍ବାଣୀ ବା ସାମୟିକ ବନ୍ଦ ସମ୍ବନ୍ଧୀୟ ସୂଚନା ପାଇଁ ସର୍ବଦା ଶ୍ରୀମନ୍ଦିର ପ୍ରଶାସନର ଅଫିସିଆଲ୍ ସୂଚନା ଓ ୱେବସାଇଟ୍ (shreejagannatha.in) ଯାଞ୍ଚ କରନ୍ତୁ।</p>
+      `;
+    }
+
     const popupData = {
       suchana: {
         icon: "fa fa-bullhorn",
         title: "ସୂଚନା ଫଳକ",
-        text: "<p>ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ସ୍ୱତନ୍ତ୍ର ସାମୟିକ ଘୋଷଣା ବା ପରିବର୍ତ୍ତନ ଅପଡେଟ୍ ହୋଇନାହିଁ। ସାଧାରଣ ଦିନମାନଙ୍କରେ ଶ୍ରୀମନ୍ଦିରର ଦୈନିକ ନୀତିକାନ୍ତି ଓ ଦର୍ଶନ ବ୍ୟବସ୍ଥା ନିୟମିତ ଭାବେ ଚାଲିଥାଏ।</p><p>କୌଣସି ଜରୁରୀ, ପର୍ବପର୍ବାଣୀ ବା ସାମୟିକ ବନ୍ଦ ସମ୍ବନ୍ଧୀୟ ସୂଚନା ପାଇଁ ସର୍ବଦା ଶ୍ରୀମନ୍ଦିର ପ୍ରଶାସନର ଅଫିସିଆଲ୍ ସୂଚନା ଓ ୱେବସାଇଟ୍ (shreejagannatha.in) ଯାଞ୍ଚ କରନ୍ତୁ।</p>"
+        getHtml: getSuchanaHtml
       },
       dana: {
         icon: "fa fa-spa",
@@ -1180,7 +1211,7 @@
       if (!data) return;
       cardIcon.className = data.icon;
       cardTitle.textContent = data.title;
-      cardText.innerHTML = data.text;
+      cardText.innerHTML = typeof data.getHtml === "function" ? data.getHtml() : data.text;
       cardBackdrop.classList.add("show");
       document.body.style.overflow = "hidden";
     }
@@ -1204,6 +1235,26 @@
       if (e.target === cardBackdrop) {
         closeCardPopup();
       }
+    });
+
+    window.addEventListener("DOMContentLoaded", function () {
+      const cleanPath = (NOTICE_BOARD_PHOTO || "").trim();
+      if (!cleanPath) {
+        isNoticePhotoLoaded = false;
+        openCardPopup("suchana");
+        return;
+      }
+
+      const probe = new Image();
+      probe.onload = function () {
+        isNoticePhotoLoaded = true;
+        openCardPopup("suchana");
+      };
+      probe.onerror = function () {
+        isNoticePhotoLoaded = false;
+        openCardPopup("suchana");
+      };
+      probe.src = cleanPath;
     });
   </script>
 </body>
