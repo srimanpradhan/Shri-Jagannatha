@@ -2,7 +2,7 @@
 <html lang="or">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>ଶ୍ରୀ ଜଗନ୍ନାଥ - ମୁଖ୍ୟ ପୃଷ୍ଠା</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
@@ -14,6 +14,8 @@
     html, body {
       margin: 0;
       padding: 0;
+      width: 100%;
+      max-width: 100vw;
       overflow-x: hidden;
       font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
       background-color: #fff9f0;
@@ -22,7 +24,7 @@
     }
 
     /* =======================
-1. Navbar (Same Maroon & Gold)
+1. Navbar (Maroon & Gold)
     ======================= */
     .golden-navbar {
       position: fixed;
@@ -38,6 +40,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
 
@@ -45,11 +48,13 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      min-width: 0;
     }
 
     .left-section .logo {
       width: 48px;
       height: 48px;
+      flex-shrink: 0;
       border: 3px solid gold;
       border-radius: 50%;
       box-shadow: 0 0 12px rgba(255, 215, 0, 0.7);
@@ -58,10 +63,13 @@
 
     .left-section .logo-text {
       color: #ffd700;
-      font-size: 26px;
+      font-size: clamp(20px, 2.4vw, 26px);
       font-weight: bold;
       text-shadow: 2px 2px 6px #000;
       line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .right-section {
@@ -70,7 +78,7 @@
       padding: 0;
       display: flex;
       align-items: center;
-      gap: 23px;
+      gap: 22px;
     }
 
     .right-section li a {
@@ -84,6 +92,7 @@
       text-align: center;
       text-shadow: 2px 2px 6px #000;
       line-height: 1.25;
+      white-space: nowrap;
       transition: color 0.3s ease, transform 0.2s ease;
     }
 
@@ -111,6 +120,7 @@
       align-items: center;
       text-align: center;
       line-height: 1.25;
+      white-space: nowrap;
       padding: 0;
       gap: 0;
       transition: color 0.3s ease, transform 0.2s ease;
@@ -133,10 +143,10 @@
       transform: translate(-50%, 200vh);
       width: calc(100% - 32px);
       max-width: 360px;
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.22);
       backdrop-filter: blur(12px);
       border-radius: 16px 16px 0 0;
-      padding: 18px 20px;
+      padding: 18px 20px calc(18px + env(safe-area-inset-bottom));
       transition: transform 0.35s ease;
       z-index: 9999;
     }
@@ -165,10 +175,11 @@
       background-color: #e9af00;
       color: #fff;
       border: none;
-      padding: 9px 14px;
+      padding: 10px 14px;
       border-radius: 8px;
       font-size: 15.5px;
       font-weight: bold;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
       cursor: pointer;
       transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
@@ -189,6 +200,7 @@
     .hamburger {
       display: none;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .hamburger svg {
@@ -234,7 +246,7 @@
     .temple-banner img {
       width: 100%;
       height: auto;
-      max-height: 480px;
+      max-height: clamp(220px, 44vw, 480px);
       object-fit: cover;
       object-position: center;
       display: block;
@@ -245,7 +257,8 @@
     ======================= */
     .notice-container {
       max-width: 1100px;
-      margin: 28px auto;
+      width: 100%;
+      margin: 26px auto;
       padding: 0 16px;
     }
 
@@ -260,7 +273,7 @@
     .notice-header {
       background: linear-gradient(90deg, #8B0000, #5a0000);
       color: #ffd700;
-      padding: 10px 18px;
+      padding: 11px 18px;
       font-size: 19px;
       font-weight: bold;
       display: flex;
@@ -273,8 +286,9 @@
     .notice-body {
       padding: 15px 20px;
       font-size: 15.5px;
-      line-height: 1.56;
+      line-height: 1.6;
       color: #3a0d0d;
+      overflow-wrap: break-word;
     }
 
     .notice-body ul {
@@ -294,6 +308,7 @@
       color: #8B0000;
       font-weight: bold;
       text-decoration: underline;
+      word-break: break-word;
     }
 
     /* =======================
@@ -301,17 +316,18 @@
     ======================= */
     .sections-wrapper {
       max-width: 1100px;
-      margin: 34px auto 50px;
+      width: 100%;
+      margin: 32px auto 48px;
       padding: 0 16px;
     }
 
     .section-heading {
       text-align: center;
       color: #7a0000;
-      font-size: 26px;
+      font-size: clamp(21px, 2.5vw, 26px);
       font-weight: bold;
       line-height: 1.3;
-      margin-bottom: 24px;
+      margin: 0 0 24px;
       position: relative;
     }
 
@@ -327,11 +343,12 @@
 
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
     }
 
     .info-card {
+      min-width: 0;
       background: #ffffff;
       border: 2px solid #e0c07a;
       border-top: 5px solid #8B0000;
@@ -341,6 +358,10 @@
       text-decoration: none;
       color: #2b0909;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
       transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
@@ -351,15 +372,16 @@
     }
 
     .info-card i {
-      font-size: 30px;
+      font-size: 28px;
       color: #8B0000;
       background: #fff3d6;
-      width: 62px;
-      height: 62px;
-      line-height: 62px;
+      width: 60px;
+      height: 60px;
+      line-height: 60px;
       border-radius: 50%;
       border: 2px solid #d4af37;
       margin-bottom: 14px;
+      flex-shrink: 0;
     }
 
     .info-card h3 {
@@ -367,14 +389,16 @@
       font-size: 19px;
       font-weight: bold;
       color: #6b0000;
-      line-height: 1.3;
+      line-height: 1.35;
+      overflow-wrap: break-word;
     }
 
     .info-card p {
       margin: 0;
       font-size: 13.5px;
       color: #555;
-      line-height: 1.48;
+      line-height: 1.5;
+      overflow-wrap: break-word;
     }
 
     /* =======================
@@ -430,6 +454,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       border-bottom: 2px solid #d4af37;
       flex-shrink: 0;
     }
@@ -438,11 +463,17 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
     .card-popup-title-wrap i {
       font-size: 19px;
       color: #ffd700;
+      flex-shrink: 0;
+    }
+
+    .card-popup-title-wrap span {
+      overflow-wrap: break-word;
     }
 
     .card-popup-close {
@@ -451,6 +482,7 @@
       border-radius: 50%;
       width: 32px;
       height: 32px;
+      flex-shrink: 0;
       color: #ffd700;
       font-size: 21px;
       line-height: 1;
@@ -487,6 +519,7 @@
       font-size: 16px;
       line-height: 1.68;
       color: #2b0909;
+      overflow-wrap: break-word;
       box-shadow: inset 0 1px 4px rgba(139, 0, 0, 0.05);
     }
 
@@ -535,7 +568,7 @@
       background: radial-gradient(circle, #6b0000, #380000);
       color: #fff3d6;
       border-top: 4px solid #d4af37;
-      padding: 26px 20px 22px;
+      padding: 26px 20px calc(22px + env(safe-area-inset-bottom));
       text-align: center;
     }
 
@@ -554,7 +587,8 @@
       border-top: 1px solid rgba(255, 215, 0, 0.3);
       font-size: 13.5px;
       color: #e6cfa3;
-      line-height: 1.5;
+      line-height: 1.55;
+      overflow-wrap: break-word;
     }
 
     .footer-disclaimer a {
@@ -573,33 +607,33 @@
     ======================= */
     #chatIcon {
       position: fixed;
-      bottom: 26px;
-      right: 26px;
-      width: 60px;
-      height: 60px;
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      right: 24px;
+      width: 58px;
+      height: 58px;
       display: flex;
       align-items: center;
       justify-content: center;
       background: linear-gradient(137deg, #ffd700, #8B0000);
       color: #ffffff;
-      font-size: 28px;
+      font-size: 27px;
       border: 2px solid #ffd700;
       border-radius: 50%;
       box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
       text-decoration: none;
       cursor: pointer;
       z-index: 900;
-      transition: transform 0.25s ease;
+      transition: transform 0.25s ease, opacity 0.25s ease;
       animation: pulse 2s infinite;
     }
 
     #chatIcon:hover {
-      transform: scale(1.1);
+      transform: scale(1.08);
     }
 
     @keyframes pulse {
       0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.55); }
-      70% { box-shadow: 0 0 0 15px rgba(255, 215, 0, 0); }
+      70% { box-shadow: 0 0 0 14px rgba(255, 215, 0, 0); }
       100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
     }
 
@@ -609,6 +643,8 @@
     @media (max-width: 1056px) {
       .hamburger {
         display: flex;
+        align-items: center;
+        justify-content: center;
       }
 
       .right-section {
@@ -621,13 +657,13 @@
         top: 76px;
         right: -100%;
         width: max-content;
-        min-width: 172px;
+        min-width: 185px;
         max-width: 82vw;
         max-height: calc(100dvh - 76px);
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
-        padding: 18px 20px 24px;
-        gap: 14px;
+        padding: 18px 20px calc(24px + env(safe-area-inset-bottom));
+        gap: 12px;
         border-radius: 0;
         border-bottom-left-radius: 18px;
         z-index: 999;
@@ -652,7 +688,7 @@
         flex-direction: row;
         gap: 12px;
         font-size: 16.5px;
-        padding: 6px 4px;
+        padding: 8px 6px;
         text-align: left;
       }
 
@@ -663,10 +699,11 @@
       }
 
       .lang-btn {
+        width: 100%;
         flex-direction: row;
         gap: 12px;
         font-size: 16.5px;
-        padding: 6px 4px;
+        padding: 8px 6px;
         text-align: left;
       }
 
@@ -679,14 +716,23 @@
 
     @media (max-width: 820px) {
       .cards-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .info-card {
+        padding: 18px 14px;
       }
     }
 
     @media (max-width: 560px) {
       .golden-navbar {
         height: 68px;
-        padding: 8px 16px;
+        padding: 8px 14px;
+      }
+
+      .left-section {
+        gap: 10px;
       }
 
       .left-section .logo {
@@ -695,7 +741,7 @@
       }
 
       .left-section .logo-text {
-        font-size: 22px;
+        font-size: 21px;
       }
 
       .temple-banner {
@@ -703,7 +749,7 @@
       }
 
       .temple-banner img {
-        max-height: 260px;
+        max-height: 240px;
       }
 
       .right-section {
@@ -714,7 +760,7 @@
       .lang-popup {
         width: calc(100% - 24px);
         max-width: 310px;
-        padding: 15px 16px;
+        padding: 15px 16px calc(15px + env(safe-area-inset-bottom));
       }
 
       .popup-content h3 {
@@ -724,7 +770,7 @@
 
       .popup-options button {
         font-size: 14px;
-        padding: 8px 12px;
+        padding: 9px 12px;
       }
 
       .card-popup-backdrop {
@@ -755,7 +801,7 @@
       .card-popup-content {
         padding: 13px 14px;
         font-size: 14.5px;
-        line-height: 1.6;
+        line-height: 1.62;
       }
 
       .card-popup-footer {
@@ -767,17 +813,37 @@
         padding: 8px 20px;
       }
 
+      .notice-container {
+        margin: 20px auto;
+        padding: 0 12px;
+      }
+
       .notice-header {
         font-size: 17.5px;
+        padding: 10px 14px;
       }
 
       .notice-body {
         font-size: 14px;
-        padding: 14px 16px;
+        padding: 13px 14px;
+      }
+
+      .sections-wrapper {
+        margin: 24px auto 40px;
+        padding: 0 12px;
       }
 
       .section-heading {
-        font-size: 22px;
+        font-size: 21px;
+        margin-bottom: 18px;
+      }
+
+      .info-card i {
+        width: 54px;
+        height: 54px;
+        line-height: 54px;
+        font-size: 24px;
+        margin-bottom: 12px;
       }
 
       .info-card h3 {
@@ -790,14 +856,31 @@
 
       .cards-grid {
         grid-template-columns: 1fr;
+        gap: 14px;
       }
 
       #chatIcon {
-        width: 52px;
-        height: 52px;
-        font-size: 24px;
-        bottom: 18px;
-        right: 18px;
+        width: 50px;
+        height: 50px;
+        font-size: 23px;
+        bottom: calc(16px + env(safe-area-inset-bottom));
+        right: 16px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .left-section .logo-text {
+        font-size: 18px;
+      }
+
+      .card-popup-header {
+        font-size: 16.5px;
+        padding: 11px 12px;
+      }
+
+      .card-popup-content {
+        font-size: 14px;
+        padding: 12px;
       }
     }
   </style>
@@ -935,6 +1018,7 @@
   <script>
     const langBtn = document.getElementById("lang-btn");
     const popup = document.getElementById("lang-popup");
+    const menuToggle = document.getElementById("menu-toggle");
 
     langBtn.addEventListener("click", function (e) {
       e.preventDefault();
@@ -958,6 +1042,12 @@
       });
     });
 
+    document.querySelectorAll(".right-section li a:not(#lang-btn)").forEach((link) => {
+      link.addEventListener("click", function () {
+        if (menuToggle) menuToggle.checked = false;
+      });
+    });
+
     const popupData = {
       suchana: {
         icon: "fa fa-bullhorn",
@@ -975,7 +1065,7 @@
         text: "<p>ଶ୍ରୀମନ୍ଦିର ଦର୍ଶନ ପାଇଁ ଆସୁଥିବା ଭକ୍ତମାନେ ମନ୍ଦିର ପରିସରର ପବିତ୍ରତା, ଶୃଙ୍ଖଳା ଓ ସୁରକ୍ଷା ନିୟମାବଳୀକୁ ସମ୍ମାନ ଜଣାଇବା ଉଚିତ। ମୋବାଇଲ୍, କ୍ୟାମେରା, ବଡ଼ ବ୍ୟାଗ୍ କିମ୍ବା ଅନ୍ୟ ନିଷିଦ୍ଧ ସାମଗ୍ରୀ ଭିତରକୁ ନ ନେବାକୁ ଧ୍ୟାନ ରଖନ୍ତୁ।</p><p>ଦର୍ଶନ ସମୟ, ପ୍ରବେଶ/ପ୍ରସ୍ଥାନ ଦ୍ୱାର ଓ ଯାତ୍ରୀ ସୁବିଧା ସମ୍ବନ୍ଧୀୟ ସଦ୍ୟତମ ନିୟମ ପାଇଁ ଅଫିସିଆଲ୍ ପୋର୍ଟାଲ୍ ଦେଖନ୍ତୁ।</p>"
       }
     };
-    
+
     const cardBackdrop = document.getElementById("cardPopupBackdrop");
     const cardIcon = document.getElementById("cardPopupIcon");
     const cardTitle = document.getElementById("cardPopupTitle");
@@ -990,10 +1080,12 @@
       cardTitle.textContent = data.title;
       cardText.innerHTML = data.text;
       cardBackdrop.classList.add("show");
+      document.body.style.overflow = "hidden";
     }
 
     function closeCardPopup() {
       cardBackdrop.classList.remove("show");
+      document.body.style.overflow = "";
     }
 
     document.querySelectorAll(".info-card[data-popup]").forEach((card) => {
