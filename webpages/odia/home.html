@@ -531,6 +531,58 @@
       margin-bottom: 0;
     }
 
+    .card-popup-content h4 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #7a0000;
+      border-bottom: 1.5px solid #e5c47b;
+      padding-bottom: 5px;
+    }
+
+    .card-popup-content h4:not(:first-child) {
+      margin-top: 18px;
+    }
+
+    .card-popup-content ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .card-popup-content li {
+      position: relative;
+      padding-left: 26px;
+      margin-bottom: 9px;
+      font-size: 15.5px;
+      line-height: 1.58;
+      color: #2b0909;
+    }
+
+    .card-popup-content li:last-child {
+      margin-bottom: 0;
+    }
+
+    .card-popup-content ul.do-list li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #1b7a2b;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    .card-popup-content ul.dont-list li::before {
+      content: "⊘";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #b81d13;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
     .card-popup-footer {
       padding: 12px 20px 16px;
       background: #fff4df;
@@ -804,6 +856,16 @@
         line-height: 1.62;
       }
 
+      .card-popup-content h4 {
+        font-size: 16.5px;
+      }
+
+      .card-popup-content li {
+        padding-left: 24px;
+        font-size: 14px;
+        line-height: 1.55;
+      }
+
       .card-popup-footer {
         padding: 10px 14px 14px;
       }
@@ -1061,8 +1123,33 @@
       },
       jatri: {
         icon: "fa fa-info-circle",
-        title: "ଯାତ୍ରୀ ସୂଚନା",
-        text: "<p>ଶ୍ରୀମନ୍ଦିର ଦର୍ଶନ ପାଇଁ ଆସୁଥିବା ଭକ୍ତମାନେ ମନ୍ଦିର ପରିସରର ପବିତ୍ରତା, ଶୃଙ୍ଖଳା ଓ ସୁରକ୍ଷା ନିୟମାବଳୀକୁ ସମ୍ମାନ ଜଣାଇବା ଉଚିତ। ମୋବାଇଲ୍, କ୍ୟାମେରା, ବଡ଼ ବ୍ୟାଗ୍ କିମ୍ବା ଅନ୍ୟ ନିଷିଦ୍ଧ ସାମଗ୍ରୀ ଭିତରକୁ ନ ନେବାକୁ ଧ୍ୟାନ ରଖନ୍ତୁ।</p><p>ଦର୍ଶନ ସମୟ, ପ୍ରବେଶ/ପ୍ରସ୍ଥାନ ଦ୍ୱାର ଓ ଯାତ୍ରୀ ସୁବିଧା ସମ୍ବନ୍ଧୀୟ ସଦ୍ୟତମ ନିୟମ ପାଇଁ ଅଫିସିଆଲ୍ ପୋର୍ଟାଲ୍ ଦେଖନ୍ତୁ।</p>"
+        title: "ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ ପୁରୀରେ କରିବା ଓ ନକରିବା କାମ",
+        text: `
+          <h4>କରନ୍ତୁ:</h4>
+          <ul class="do-list">
+            <li>ଶ୍ରୀମନ୍ଦିରରେ ଶାନ୍ତି ଓ ସୁବ୍ୟବସ୍ଥିତ ଦର୍ଶନ ପାଇଁ ଶୃଙ୍ଖଳାବଦ୍ଧ ଭାବେ ଧାଡ଼ିରେ ଆସନ୍ତୁ।</li>
+            <li>ଶ୍ରୀଜଗନ୍ନାଥ ମନ୍ଦିରରେ ପ୍ରାଚୀନ ରୀତି ଓ ପ୍ରଥାକୁ ସମ୍ମାନ ଦିଅନ୍ତୁ ଏବଂ ସହ-ତୀର୍ଥଯାତ୍ରୀ ଭକ୍ତ ମାନଙ୍କ ମଧ୍ୟରେ ଧାର୍ମିକ ଭାବନାକୁ ପ୍ରୋତ୍ସାହିତ କରନ୍ତୁ।</li>
+            <li>ମନ୍ଦିର ଭିତରେ ପୂର୍ଣ୍ଣ ନିରବତା ପାଳନ କରନ୍ତୁ।</li>
+            <li>ମନ୍ଦିର ପରିସରରେ ଥିବା ହୁଣ୍ଡି ଓ ଶାଖା କାର୍ଯ୍ୟାଳୟରେ ଆପଣଙ୍କର ଦାନ ଅର୍ପଣ କରନ୍ତୁ।</li>
+            <li>ଶ୍ରୀଜଗନ୍ନାଥ ମନ୍ଦିର ପରିସରକୁ ପରିଷ୍କାର ରଖନ୍ତୁ।</li>
+            <li>ସ୍ନାନ ଓ ଶୌଚ କରି ସଫା ପୋଷାକ ପିନ୍ଧି ମନ୍ଦିରରେ ପ୍ରବେଶ କରନ୍ତୁ।</li>
+            <li>ପକେଟମାର ଓ ମାଙ୍କଡ଼ମାନଙ୍କଠାରୁ ସତର୍କ ରୁହନ୍ତୁ।</li>
+          </ul>
+
+          <h4>କରନ୍ତୁ ନାହିଁ:</h4>
+          <ul class="dont-list">
+            <li>ଦେବତାଙ୍କ ଦର୍ଶନ ସମୟରେ ମଦ ବା ଅନ୍ୟ କୌଣସି ମାଦକ ଦ୍ରବ୍ୟ ସେବନ କରିବା ନିଷିଦ୍ଧ।</li>
+            <li>ମନ୍ଦିର ପରିସରକୁ ମାଂସାହାର କରି ଯିବା ନିଷିଦ୍ଧ।</li>
+            <li>ମନ୍ଦିର ପରିସରକୁ ରନ୍ଧା ଖାଦ୍ୟ ନେଇଯିବା ନିଷିଦ୍ଧ।</li>
+            <li>ମନ୍ଦିର ପରିସରରେ ଭିକ୍ଷାବୃତ୍ତି କରିବା ଅନୁଚିତ।</li>
+            <li>ମନ୍ଦିର ପରିସରରେ ଛେପ ପକାଇବା କିମ୍ବା ଅସଭ୍ୟ ଆଚରଣ କରିବା ନିଷିଦ୍ଧ।</li>
+            <li>ଜଳକୁ ନଷ୍ଟ କରନ୍ତୁ ନାହିଁ।</li>
+            <li>ମନ୍ଦିର ପରିସରରେ ଛେପ ପକାଇବା, ପରିସ୍ରା କରିବା ବା ଶୌଚ କରିବା ନିଷିଦ୍ଧ ଅଟେ।</li>
+            <li>ମନ୍ଦିର ପରିସର ଭିତରେ ଏବଂ ଚାରିପାଖରେ ଜୋତା ଓ ଚମଡ଼ା ଜିନିଷ ବ୍ୟବହାର ନିଷିଦ୍ଧ ଅଟେ।</li>
+            <li>ମନ୍ଦିର ପରିସରକୁ ଛତା, ମୋବାଇଲ୍ ଫୋନ୍, ଇଲେକ୍ଟ୍ରୋନିକ୍ ଉପକରଣ, ଚମଡ଼ା ଜିନିଷ ଇତ୍ୟାଦି ସାଙ୍ଗରେ ନେଇଯିବାକୁ ନିଷିଦ୍ଧ ଅଟେ।</li>
+            <li>ମନ୍ଦିର ପରିସର ମଧ୍ୟରେ ଟୋପି ପିନ୍ଧନ୍ତୁ ନାହିଁ।</li>
+          </ul>
+        `
       }
     };
 
