@@ -6,7 +6,7 @@
   <title>ଶ୍ରୀ ଜଗନ୍ନାଥ - ମୁଖ୍ୟ ପୃଷ୍ଠା</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
-- {
+    * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
@@ -402,110 +402,7 @@
     }
 
     /* =======================
-5. Notice Photo Popup Modal
-    ======================= */
-    .notice-photo-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 2500;
-      opacity: 0;
-      transition: opacity 0.22s ease;
-    }
-
-    .notice-photo-backdrop.show {
-      display: flex;
-      opacity: 1;
-    }
-
-    .notice-photo-box {
-      width: 100%;
-      max-width: 480px;
-      max-height: 90dvh;
-      background: #ffffff;
-      border-radius: 16px;
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.58);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transform: scale(0.95) translateY(10px);
-      transition: transform 0.22s ease;
-    }
-
-    .notice-photo-backdrop.show .notice-photo-box {
-      transform: scale(1) translateY(0);
-    }
-
-    .notice-photo-header {
-      padding: 13px 18px 10px;
-      text-align: center;
-      font-size: 21px;
-      font-weight: bold;
-      color: #181818;
-      background: #ffffff;
-      flex-shrink: 0;
-    }
-
-    .notice-photo-body {
-      padding: 6px 16px 12px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      flex: 1 1 auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .notice-photo-img {
-      width: 100%;
-      max-height: 68dvh;
-      height: auto;
-      object-fit: contain;
-      border-radius: 10px;
-      display: block;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-    }
-
-    .notice-photo-footer {
-      padding: 10px 18px calc(16px + env(safe-area-inset-bottom));
-      background: #ffffff;
-      text-align: center;
-      flex-shrink: 0;
-    }
-
-    .notice-photo-close {
-      width: 100%;
-      max-width: 360px;
-      border: none;
-      border-radius: 14px;
-      padding: 12px 20px;
-      font-size: 20px;
-      font-style: italic;
-      font-weight: bold;
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      color: #ffffff;
-      background: linear-gradient(90deg, #f4a31e 0%, #ea5b6f 100%);
-      box-shadow: 0 6px 16px rgba(234, 91, 111, 0.35);
-      cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.2s ease;
-    }
-
-    .notice-photo-close:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 20px rgba(234, 91, 111, 0.45);
-    }
-
-    .notice-photo-close:active {
-      transform: scale(0.98);
-    }
-
-    /* =======================
-6. Large 3 Grids Popup Modal
+5. Large 3 Grids Popup Modal
     ======================= */
     .card-popup-backdrop {
       position: fixed;
@@ -726,7 +623,7 @@
     }
 
     /* =======================
-7. Footer
+6. Footer
     ======================= */
     .temple-footer {
       background: radial-gradient(circle, #6b0000, #380000);
@@ -767,7 +664,7 @@
     }
 
     /* =======================
-8. Floating Chat Icon
+7. Floating Chat Icon
     ======================= */
     #chatIcon {
       position: fixed;
@@ -935,15 +832,6 @@
       .popup-options button {
         font-size: 14px;
         padding: 9px 12px;
-      }
-
-      .notice-photo-header {
-        font-size: 19px;
-      }
-
-      .notice-photo-close {
-        font-size: 18px;
-        padding: 11px 16px;
       }
 
       .card-popup-backdrop {
@@ -1172,19 +1060,6 @@
     </div>
   </section>
 
-  <!-- Notice Photo Popup Modal -->
-  <div class="notice-photo-backdrop" id="noticePhotoBackdrop" role="dialog" aria-modal="true" aria-labelledby="noticePhotoTitle">
-    <div class="notice-photo-box">
-      <div class="notice-photo-header" id="noticePhotoTitle">ସୂଚନା</div>
-      <div class="notice-photo-body">
-        <img id="noticePhotoImg" class="notice-photo-img" src="" alt="ସୂଚନା ଫଟୋ">
-      </div>
-      <div class="notice-photo-footer">
-        <button type="button" class="notice-photo-close" id="noticePhotoClose">Close</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Large Popup for Suchana Phalaka, Dana, and Jatri Suchana -->
   <div class="card-popup-backdrop" id="cardPopupBackdrop" role="dialog" aria-modal="true" aria-labelledby="cardPopupTitle">
     <div class="card-popup-box">
@@ -1216,16 +1091,6 @@
   <a id="chatIcon" href="web16.html" title="ଚାଟ୍ ବୋଟ୍">💬</a>
 
   <script>
-    /* ==========================================================
-       NOTICE PHOTO CONFIG:
-       Upload kora notice photo path ethi rakha.
-       Jadi kichhi photo rakhi nathiba, tahale "" (khali) rakha —
-       tebe page open hau hau direct website open haba, au notice
-       click kale text popup open haba.
-    ========================================================== */
-    const NOTICE_PHOTO_SRC = "../../images/notice.jpg";
-    let hasValidNoticePhoto = false;
-
     const langBtn = document.getElementById("lang-btn");
     const popup = document.getElementById("lang-popup");
     const menuToggle = document.getElementById("menu-toggle");
@@ -1257,58 +1122,6 @@
         if (menuToggle) menuToggle.checked = false;
       });
     });
-
-    /* Notice Photo Popup Logic */
-    const noticePhotoBackdrop = document.getElementById("noticePhotoBackdrop");
-    const noticePhotoImg = document.getElementById("noticePhotoImg");
-    const noticePhotoClose = document.getElementById("noticePhotoClose");
-
-    function openNoticePhotoPopup() {
-      if (!hasValidNoticePhoto || !noticePhotoBackdrop || !noticePhotoImg) return false;
-      noticePhotoImg.src = NOTICE_PHOTO_SRC.trim();
-      noticePhotoBackdrop.classList.add("show");
-      document.body.style.overflow = "hidden";
-      return true;
-    }
-
-    function closeNoticePhotoPopup() {
-      if (!noticePhotoBackdrop) return;
-      noticePhotoBackdrop.classList.remove("show");
-      document.body.style.overflow = "";
-    }
-
-    function checkNoticePhotoOnLoad() {
-      const cleanSrc = (NOTICE_PHOTO_SRC || "").trim();
-      if (!cleanSrc) {
-        hasValidNoticePhoto = false;
-        return;
-      }
-
-      const probe = new Image();
-      probe.onload = function () {
-        hasValidNoticePhoto = true;
-        openNoticePhotoPopup();
-      };
-      probe.onerror = function () {
-        hasValidNoticePhoto = false;
-        closeNoticePhotoPopup();
-      };
-      probe.src = cleanSrc;
-    }
-
-    window.addEventListener("DOMContentLoaded", checkNoticePhotoOnLoad);
-
-    if (noticePhotoClose) {
-      noticePhotoClose.addEventListener("click", closeNoticePhotoPopup);
-    }
-
-    if (noticePhotoBackdrop) {
-      noticePhotoBackdrop.addEventListener("click", function (e) {
-        if (e.target === noticePhotoBackdrop) {
-          closeNoticePhotoPopup();
-        }
-      });
-    }
 
     const popupData = {
       suchana: {
@@ -1380,11 +1193,7 @@
     document.querySelectorAll(".info-card[data-popup]").forEach((card) => {
       card.addEventListener("click", function (e) {
         e.preventDefault();
-        const key = this.getAttribute("data-popup");
-        if (key === "suchana" && openNoticePhotoPopup()) {
-          return;
-        }
-        openCardPopup(key);
+        openCardPopup(this.getAttribute("data-popup"));
       });
     });
 
