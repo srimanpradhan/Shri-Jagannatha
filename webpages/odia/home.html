@@ -358,7 +358,7 @@
     }
 
     /* =======================
-       4. Crisp App-Style Content (Bright, Clean & Clear)
+       4. Crisp App-Style Content (Bigger App Buttons + App Illustrations)
     ======================= */
     .app-content-wrapper {
       max-width: 1040px;
@@ -422,7 +422,7 @@
       background: transparent;
     }
 
-    /* Niti Slide Cards (Crisp White Cards with Clear Status) */
+    /* Niti Slide Cards */
     .niti-slide-card {
       flex: 0 0 calc(33.333% - 10px);
       min-width: 285px;
@@ -499,19 +499,20 @@
       font-weight: bold;
     }
 
-    /* Row 1: 4 Square Buttons in One Row (Mobile & Desktop) */
+    /* Row 1: Larger App-Style Square Buttons in One Row */
     .square-actions-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
+      gap: 14px;
     }
 
     .square-action-btn {
       min-width: 0;
+      min-height: 136px;
       background: var(--surface-white);
       border: 1px solid var(--border-hairline);
-      border-radius: 16px;
-      padding: 15px 8px;
+      border-radius: 18px;
+      padding: 18px 10px;
       text-align: center;
       text-decoration: none;
       color: var(--ink-primary);
@@ -520,7 +521,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 9px;
+      gap: 11px;
       cursor: pointer;
       font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
@@ -532,44 +533,46 @@
       box-shadow: var(--shadow-lift);
     }
 
-    .square-icon-box {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
-      background: var(--surface-gold-light);
-      border: 1px solid var(--border-gold-soft);
-      color: var(--maroon);
+    .square-art-box {
+      width: 64px;
+      height: 64px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
       flex-shrink: 0;
     }
 
+    .square-art-box svg {
+      width: 58px;
+      height: 58px;
+      display: block;
+    }
+
     .square-action-label {
-      font-size: 14.5px;
+      font-size: 15.5px;
       font-weight: bold;
       color: var(--ink-primary);
       line-height: 1.25;
       overflow-wrap: break-word;
     }
 
-    /* Row 2: Full-Width Rectangle + Row 3 & 4: 2x2 Grid */
+    /* Row 2: Bigger Full-Width Rectangle + Row 3 & 4: Bigger 2x2 Grid */
     .utility-rects-wrap {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
     .rect-card-full {
+      min-height: 92px;
       background: var(--surface-white);
       border: 1px solid var(--border-hairline);
-      border-radius: 16px;
-      padding: 16px 18px;
+      border-radius: 18px;
+      padding: 20px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
       text-decoration: none;
       color: var(--ink-primary);
       box-shadow: var(--shadow-soft);
@@ -585,19 +588,20 @@
     .rect-grid-two {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 14px;
     }
 
     .rect-card-half {
       min-width: 0;
+      min-height: 90px;
       background: var(--surface-white);
       border: 1px solid var(--border-hairline);
-      border-radius: 16px;
-      padding: 15px 16px;
+      border-radius: 18px;
+      padding: 18px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       text-decoration: none;
       color: var(--ink-primary);
       cursor: pointer;
@@ -618,8 +622,8 @@
     }
 
     .rect-title {
-      margin: 0 0 3px;
-      font-size: 16.5px;
+      margin: 0 0 4px;
+      font-size: 18px;
       font-weight: bold;
       color: var(--ink-primary);
       line-height: 1.3;
@@ -628,24 +632,25 @@
 
     .rect-sub {
       margin: 0;
-      font-size: 13px;
+      font-size: 14px;
       color: var(--ink-secondary);
       line-height: 1.35;
       overflow-wrap: break-word;
     }
 
-    .rect-icon-badge {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: var(--surface-gold-light);
-      border: 1px solid var(--border-gold-soft);
-      color: var(--maroon);
+    .rect-art-badge {
+      width: 56px;
+      height: 56px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 19px;
       flex-shrink: 0;
+    }
+
+    .rect-art-badge svg {
+      width: 52px;
+      height: 52px;
+      display: block;
     }
 
     /* Crisp White Section Container for Nearby Places & Devotee Essentials */
@@ -1335,7 +1340,7 @@
       .app-content-wrapper {
         margin: 20px auto 38px;
         padding: 0 12px;
-        gap: 22px;
+        gap: 24px;
       }
 
       .section-heading {
@@ -1347,60 +1352,69 @@
         min-width: 250px;
       }
 
-      /* 4 square buttons in 1 single row on mobile */
+      /* Bigger 4 square buttons in 1 single row on mobile */
       .square-actions-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 8px;
       }
 
       .square-action-btn {
-        padding: 11px 4px;
-        gap: 6px;
-        border-radius: 14px;
+        min-height: 112px;
+        padding: 13px 4px;
+        gap: 8px;
+        border-radius: 15px;
       }
 
-      .square-icon-box {
-        width: 42px;
-        height: 42px;
-        font-size: 18px;
-        border-radius: 11px;
+      .square-art-box {
+        width: 48px;
+        height: 48px;
+      }
+
+      .square-art-box svg {
+        width: 44px;
+        height: 44px;
       }
 
       .square-action-label {
-        font-size: 12px;
-        line-height: 1.2;
+        font-size: 12.5px;
+        line-height: 1.22;
       }
 
-      /* Bhakta Nibasa full-width + bottom 4 cards in 2x2 grid on mobile */
+      /* Bigger Bhakta Nibasa full-width + bottom 4 cards in 2x2 grid on mobile */
       .rect-card-full {
-        padding: 14px 14px;
-        border-radius: 14px;
+        min-height: 82px;
+        padding: 16px 15px;
+        border-radius: 16px;
       }
 
       .rect-grid-two {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 9px;
+        gap: 10px;
       }
 
       .rect-card-half {
-        padding: 12px 11px;
+        min-height: 80px;
+        padding: 14px 12px;
         gap: 8px;
-        border-radius: 14px;
+        border-radius: 16px;
       }
 
       .rect-title {
-        font-size: 14.5px;
+        font-size: 15.5px;
       }
 
       .rect-sub {
-        font-size: 11.5px;
+        font-size: 12.5px;
       }
 
-      .rect-icon-badge {
-        width: 36px;
-        height: 36px;
-        font-size: 16px;
-        border-radius: 10px;
+      .rect-art-badge {
+        width: 44px;
+        height: 44px;
+      }
+
+      .rect-art-badge svg {
+        width: 40px;
+        height: 40px;
       }
 
       .clean-surface-group {
@@ -1438,15 +1452,15 @@
       }
 
       .square-action-label {
-        font-size: 11px;
+        font-size: 11.5px;
       }
 
       .rect-title {
-        font-size: 13.5px;
+        font-size: 14px;
       }
 
       .rect-sub {
-        font-size: 11px;
+        font-size: 11.5px;
       }
 
       .card-popup-header {
@@ -1563,32 +1577,64 @@
       </div>
     </section>
 
-    <!-- Row 1: 4 Square Buttons in One Row -->
+    <!-- Row 1: 4 Bigger Square Buttons in One Row with App-Style Artwork -->
     <section class="section-block" aria-label="ମୁଖ୍ୟ ବିକଳ୍ପ">
       <div class="square-actions-grid">
         <a href="web5.html" class="square-action-btn">
-          <div class="square-icon-box"><i class="fa-solid fa-gopuram"></i></div>
+          <div class="square-art-box" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <circle cx="15" cy="24" r="5" fill="#C94A2B"/>
+              <path d="M8 46c0-5.5 3.5-9 7-9s7 3.5 7 9v6H8v-6z" fill="#A6341D"/>
+              <circle cx="49" cy="24" r="5" fill="#C94A2B"/>
+              <path d="M42 46c0-5.5 3.5-9 7-9s7 3.5 7 9v6H42v-6z" fill="#A6341D"/>
+              <circle cx="32" cy="18" r="6" fill="#E05A2B"/>
+              <path d="M22 46c0-6.5 4.5-10.5 10-10.5s10 4 10 10.5v8H22v-8z" fill="#B8381E"/>
+              <path d="M26 54l6-12 6 12H26z" fill="#F4A226"/>
+            </svg>
+          </div>
           <span class="square-action-label">ଦର୍ଶନ</span>
         </a>
 
         <a href="web5.html" class="square-action-btn">
-          <div class="square-icon-box"><i class="fa-solid fa-bowl-rice"></i></div>
+          <div class="square-art-box" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <circle cx="22" cy="25" r="7" fill="#D95D24"/>
+              <circle cx="42" cy="25" r="7" fill="#E57A2C"/>
+              <circle cx="32" cy="19" r="7.5" fill="#C84B1E"/>
+              <circle cx="32" cy="29" r="6.5" fill="#F29F38"/>
+              <path d="M12 34h40c0 12-8.5 20-20 20S12 46 12 34z" fill="#9E2A1C"/>
+              <path d="M16 37h32c-1.5 7.5-7.5 13-16 13s-14.5-5.5-16-13z" fill="#C94A2B"/>
+            </svg>
+          </div>
           <span class="square-action-label">ମହାପ୍ରସାଦ</span>
         </a>
 
         <a href="web22.html" class="square-action-btn">
-          <div class="square-icon-box"><i class="fa-solid fa-om"></i></div>
+          <div class="square-art-box" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <polygon points="32,5 38,13 48,10 49,20 59,24 54,33 59,42 49,46 48,56 38,53 32,61 26,53 16,56 15,46 5,42 10,33 5,24 15,20 16,10 26,13" fill="#F28C18"/>
+              <text x="32" y="40" text-anchor="middle" font-size="25" font-weight="bold" fill="#8E1D18">ॐ</text>
+            </svg>
+          </div>
           <span class="square-action-label">ପର୍ବପର୍ବାଣି</span>
         </a>
 
         <button type="button" class="square-action-btn" data-popup="jatri">
-          <div class="square-icon-box"><i class="fa-solid fa-circle-check"></i></div>
+          <div class="square-art-box" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <circle cx="23" cy="21" r="10.5" fill="none" stroke="#E0533C" stroke-width="3.5"/>
+              <path d="M18.5 21.5l3 3 6-6" fill="none" stroke="#1E9E4A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="23" y1="31.5" x2="23" y2="56" stroke="#D9A726" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="41" cy="42" r="10.5" fill="none" stroke="#D9A726" stroke-width="3.5"/>
+              <path d="M37.5 38.5l7 7M44.5 38.5l-7 7" stroke="#E0533C" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </div>
           <span class="square-action-label">ଯାତ୍ରୀ ସୂଚନା</span>
         </button>
       </div>
     </section>
 
-    <!-- Row 2: Full-Width Rectangle (Bhakta Nibasa) + Row 3 & 4: 2x2 Grid -->
+    <!-- Row 2: Bigger Full-Width Rectangle (Bhakta Nibasa) + Row 3 & 4: Bigger 2x2 Grid -->
     <section class="section-block" aria-label="ତୀର୍ଥଯାତ୍ରୀ ସୁବିଧା">
       <div class="utility-rects-wrap">
         <a href="https://stayatpurijagannatha.in/" target="_blank" rel="noopener noreferrer" class="rect-card-full">
@@ -1596,7 +1642,24 @@
             <h3 class="rect-title">ଭକ୍ତ ନିବାସ</h3>
             <p class="rect-sub">ତୀର୍ଥଯାତ୍ରୀମାନଙ୍କ ପାଇଁ ମନ୍ଦିର ପାଖରେ ରହିବା ସ୍ଥାନ</p>
           </div>
-          <div class="rect-icon-badge"><i class="fa-solid fa-hotel"></i></div>
+          <div class="rect-art-badge" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <rect x="8" y="14" width="26" height="40" rx="3" fill="#E8533A"/>
+              <rect x="34" y="24" width="22" height="30" rx="3" fill="#F5A623"/>
+              <g fill="#FFF9EC">
+                <rect x="13" y="20" width="5" height="5" rx="1"/>
+                <rect x="23" y="20" width="5" height="5" rx="1"/>
+                <rect x="13" y="29" width="5" height="5" rx="1"/>
+                <rect x="23" y="29" width="5" height="5" rx="1"/>
+                <rect x="13" y="38" width="5" height="5" rx="1"/>
+                <rect x="23" y="38" width="5" height="5" rx="1"/>
+                <rect x="39" y="30" width="4.5" height="4.5" rx="1"/>
+                <rect x="47" y="30" width="4.5" height="4.5" rx="1"/>
+                <rect x="39" y="39" width="4.5" height="4.5" rx="1"/>
+                <rect x="47" y="39" width="4.5" height="4.5" rx="1"/>
+              </g>
+            </svg>
+          </div>
         </a>
 
         <div class="rect-grid-two">
@@ -1605,7 +1668,12 @@
               <h3 class="rect-title">ପାର୍କିଂ</h3>
               <p class="rect-sub">୨, ୩, ୪ ଚକିଆ</p>
             </div>
-            <div class="rect-icon-badge"><i class="fa-solid fa-square-parking"></i></div>
+            <div class="rect-art-badge" aria-hidden="true">
+              <svg viewBox="0 0 64 64">
+                <circle cx="32" cy="32" r="22" fill="#E8533A"/>
+                <text x="32" y="41" text-anchor="middle" font-size="25" font-weight="bold" fill="#FFFFFF">P</text>
+              </svg>
+            </div>
           </button>
 
           <button type="button" class="rect-card-half" data-popup="suchana">
@@ -1613,7 +1681,16 @@
               <h3 class="rect-title">ଜୋତା ଷ୍ଟାଣ୍ଡ</h3>
               <p class="rect-sub">ନିଃଶୁଳ୍କ ସେବା</p>
             </div>
-            <div class="rect-icon-badge"><i class="fa-solid fa-shoe-prints"></i></div>
+            <div class="rect-art-badge" aria-hidden="true">
+              <svg viewBox="0 0 64 64">
+                <rect x="9" y="12" width="20" height="40" rx="2.5" fill="#F2B830" stroke="#C78A14" stroke-width="2"/>
+                <rect x="13" y="18" width="12" height="10" rx="1.5" fill="#FFFDF7"/>
+                <rect x="13" y="33" width="12" height="10" rx="1.5" fill="#FFFDF7"/>
+                <rect x="34" y="12" width="21" height="40" rx="2.5" fill="#F2B830" stroke="#C78A14" stroke-width="2"/>
+                <rect x="38" y="18" width="13" height="10" rx="1.5" fill="#FFFDF7"/>
+                <rect x="38" y="33" width="13" height="10" rx="1.5" fill="#FFFDF7"/>
+              </svg>
+            </div>
           </button>
 
           <button type="button" class="rect-card-half" data-popup="dana">
@@ -1621,7 +1698,13 @@
               <h3 class="rect-title">ଅନଲାଇନ୍ ଦାନ</h3>
               <p class="rect-sub">ଦାନ କରନ୍ତୁ</p>
             </div>
-            <div class="rect-icon-badge"><i class="fa-solid fa-hand-holding-heart"></i></div>
+            <div class="rect-art-badge" aria-hidden="true">
+              <svg viewBox="0 0 64 64">
+                <rect x="10" y="16" width="44" height="32" rx="5" fill="#F5A623"/>
+                <rect x="10" y="22" width="44" height="7" fill="#D95338"/>
+                <path d="M22 38h13m-5-5l5 5-5 5" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
           </button>
 
           <button type="button" class="rect-card-half" data-popup="dana">
@@ -1629,7 +1712,13 @@
               <h3 class="rect-title">ହୁଣ୍ଡି ସଂଗ୍ରହ</h3>
               <p class="rect-sub">ଏବେ ଦେଖନ୍ତୁ</p>
             </div>
-            <div class="rect-icon-badge"><i class="fa-solid fa-vault"></i></div>
+            <div class="rect-art-badge" aria-hidden="true">
+              <svg viewBox="0 0 64 64">
+                <rect x="11" y="25" width="42" height="24" rx="4" fill="#E8533A"/>
+                <path d="M15 25l5-10h24l5 10H15z" fill="#F5A623"/>
+                <rect x="24" y="19" width="16" height="3.5" rx="1.5" fill="#7A1515"/>
+              </svg>
+            </div>
           </button>
         </div>
       </div>
