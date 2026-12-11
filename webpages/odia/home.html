@@ -312,110 +312,305 @@
     }
 
     /* =======================
-4. Quick Sections Grid & App Content Boxes
+4. App-Style Sections (Maroon, Gold & Cream)
     ======================= */
-    .sections-wrapper {
+    .app-content-wrapper {
       max-width: 1100px;
       width: 100%;
-      margin: 32px auto 48px;
+      margin: 28px auto 48px;
       padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
     }
 
     .section-heading {
       text-align: center;
       color: #7a0000;
-      font-size: clamp(21px, 2.5vw, 26px);
+      font-size: clamp(21px, 2.5vw, 25px);
       font-weight: bold;
       line-height: 1.3;
-      margin: 0 0 24px;
+      margin: 0 0 18px;
       position: relative;
     }
 
     .section-heading::after {
       content: "";
       display: block;
-      width: 90px;
+      width: 84px;
       height: 3px;
       background: #d4af37;
       margin: 8px auto 0;
       border-radius: 2px;
     }
 
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
+    /* Horizontal Slide Track Helper */
+    .slide-track {
+      display: flex;
+      flex-direction: row;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 8px;
+      scrollbar-width: thin;
+      scrollbar-color: #8B0000 #fff4df;
     }
 
-    .info-card {
-      min-width: 0;
+    .slide-track::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .slide-track::-webkit-scrollbar-thumb {
+      background: #8B0000;
+      border-radius: 999px;
+    }
+
+    .slide-track::-webkit-scrollbar-track {
+      background: #fff4df;
+      border-radius: 999px;
+    }
+
+    /* Niti Slide Cards (Current Niti, Next Niti, Whole Niti) */
+    .niti-slide-card {
+      flex: 0 0 calc(33.333% - 10px);
+      min-width: 285px;
+      scroll-snap-align: start;
       background: #ffffff;
       border: 2px solid #e0c07a;
-      border-top: 5px solid #8B0000;
-      border-radius: 10px;
-      padding: 22px 18px;
+      border-left: 5px solid #8B0000;
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: 0 4px 12px rgba(139, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      text-decoration: none;
+      color: #2b0909;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .niti-slide-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(139, 0, 0, 0.14);
+    }
+
+    .niti-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .niti-stage-label {
+      font-size: 13px;
+      font-weight: bold;
+      color: #7a0000;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .niti-badge {
+      background: #8B0000;
+      color: #ffd700;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid #d4af37;
+      white-space: nowrap;
+    }
+
+    .niti-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: bold;
+      color: #4b0000;
+      line-height: 1.4;
+    }
+
+    .niti-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+      border-top: 1px dashed #e5c47b;
+      font-size: 13.5px;
+      color: #553010;
+    }
+
+    .niti-status-pill {
+      background: #fff3d6;
+      color: #5a0000;
+      border: 1px solid #d4af37;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 12.5px;
+      font-weight: bold;
+    }
+
+    /* 4 Square Buttons Row */
+    .square-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .square-action-btn {
+      background: #ffffff;
+      border: 2px solid #e0c07a;
+      border-top: 4px solid #8B0000;
+      border-radius: 12px;
+      padding: 16px 10px;
       text-align: center;
       text-decoration: none;
       color: #2b0909;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .info-card:hover {
-      transform: translateY(-4px);
+    .square-action-btn:hover {
+      transform: translateY(-3px);
       border-color: #8B0000;
-      box-shadow: 0 8px 20px rgba(139, 0, 0, 0.16);
+      box-shadow: 0 8px 18px rgba(139, 0, 0, 0.14);
     }
 
-    .info-card i {
-      font-size: 28px;
-      color: #8B0000;
+    .square-icon-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
       background: #fff3d6;
-      width: 60px;
-      height: 60px;
-      line-height: 60px;
-      border-radius: 50%;
-      border: 2px solid #d4af37;
-      margin-bottom: 14px;
+      border: 1.5px solid #d4af37;
+      color: #8B0000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
       flex-shrink: 0;
     }
 
-    .info-card h3 {
-      margin: 0 0 8px 0;
-      font-size: 19px;
+    .square-action-label {
+      font-size: 15.5px;
       font-weight: bold;
-      color: #6b0000;
-      line-height: 1.35;
-      overflow-wrap: break-word;
+      color: #5a0000;
+      line-height: 1.3;
     }
 
-    .info-card p {
+    /* Rectangle Utility Boxes (Bhakta Nibas full rectangle + 2-col rectangles) */
+    .utility-rects-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rect-card-full {
+      background: #ffffff;
+      border: 2px solid #e0c07a;
+      border-left: 5px solid #8B0000;
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-decoration: none;
+      color: #2b0909;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .rect-card-full:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 16px rgba(139, 0, 0, 0.12);
+    }
+
+    .rect-grid-two {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .rect-card-half {
+      background: #ffffff;
+      border: 2px solid #e0c07a;
+      border-left: 5px solid #8B0000;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-decoration: none;
+      color: #2b0909;
+      cursor: pointer;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      text-align: left;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .rect-card-half:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 16px rgba(139, 0, 0, 0.12);
+    }
+
+    .rect-text-col {
+      min-width: 0;
+    }
+
+    .rect-title {
+      margin: 0 0 3px;
+      font-size: 17px;
+      font-weight: bold;
+      color: #5a0000;
+      line-height: 1.3;
+    }
+
+    .rect-sub {
       margin: 0;
       font-size: 13.5px;
-      color: #555;
-      line-height: 1.5;
-      overflow-wrap: break-word;
+      color: #5c3b1e;
+      line-height: 1.4;
     }
 
-    /* App-style Nearby Sacred Places & Devotee Essentials */
-    .app-sub-block {
-      margin-top: 38px;
+    .rect-icon-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: #fff3d6;
+      border: 1.5px solid #d4af37;
+      color: #8B0000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    /* Nearby Sacred Places Block (Tabs + Horizontal Slide Images) */
+    .app-panel-box {
       background: #fff4df;
       border: 2px solid #e0c07a;
       border-top: 5px solid #8B0000;
       border-radius: 12px;
-      padding: 22px 18px;
+      padding: 20px 16px;
       box-shadow: 0 4px 14px rgba(139, 0, 0, 0.08);
     }
 
     .app-tab-bar {
       display: flex;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       background: #fff9f0;
       padding: 6px;
       border-radius: 10px;
@@ -442,13 +637,10 @@
       box-shadow: 0 3px 8px rgba(139, 0, 0, 0.22);
     }
 
-    .nearby-places-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .nearby-place-card {
+    .nearby-slide-card {
+      flex: 0 0 calc(45% - 8px);
+      min-width: 220px;
+      scroll-snap-align: start;
       background: #ffffff;
       border: 1.5px solid #e0c07a;
       border-radius: 10px;
@@ -458,15 +650,15 @@
       flex-direction: column;
     }
 
-    .nearby-place-card img {
+    .nearby-slide-card img {
       width: 100%;
-      height: 150px;
+      height: 155px;
       object-fit: cover;
       display: block;
       background: #fff3d6;
     }
 
-    .nearby-place-title {
+    .nearby-slide-title {
       padding: 10px 12px;
       text-align: center;
       font-size: 16px;
@@ -474,47 +666,93 @@
       color: #5a0000;
     }
 
-    .essentials-grid {
+    /* Bubble Buttons + Show More Toggle */
+    .bubble-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
+      gap: 16px 12px;
     }
 
-    .essential-box {
-      background: #ffffff;
-      border: 1.5px solid #e0c07a;
-      border-radius: 10px;
-      padding: 14px 10px;
-      text-align: center;
+    .bubble-item {
       display: flex;
       flex-direction: column;
       align-items: center;
+      text-align: center;
       gap: 8px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      padding: 6px 4px;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      transition: transform 0.2s ease;
     }
 
-    .essential-icon {
-      width: 48px;
-      height: 48px;
+    .bubble-item:hover {
+      transform: translateY(-2px);
+    }
+
+    .bubble-item.hidden-item {
+      display: none;
+    }
+
+    .bubble-circle {
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
-      background: #fff3d6;
-      border: 1.5px solid #d4af37;
+      background: #ffffff;
+      border: 2px solid #d4af37;
+      box-shadow: 0 4px 10px rgba(139, 0, 0, 0.1);
       color: #8B0000;
+      font-size: 24px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
     }
 
-    .essential-label {
-      font-size: 14.5px;
+    .bubble-label {
+      font-size: 14px;
       font-weight: bold;
       color: #3a0d0d;
       line-height: 1.35;
     }
 
+    .show-more-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    .show-more-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #8B0000;
+      color: #8B0000;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(139, 0, 0, 0.15);
+      transition: transform 0.25s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .show-more-btn:hover {
+      background: #8B0000;
+      color: #ffd700;
+    }
+
+    .show-more-btn.expanded i {
+      transform: rotate(180deg);
+    }
+
+    .show-more-btn i {
+      transition: transform 0.25s ease;
+    }
+
     /* =======================
-5. Large 3 Grids Popup Modal
+5. Large Popup Modal
     ======================= */
     .card-popup-backdrop {
       position: fixed;
@@ -904,14 +1142,12 @@
     }
 
     @media (max-width: 820px) {
-      .cards-grid,
-      .nearby-places-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
+      .niti-slide-card {
+        flex: 0 0 82%;
       }
 
-      .info-card {
-        padding: 18px 14px;
+      .square-actions-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
@@ -1036,41 +1272,38 @@
         padding: 13px 14px;
       }
 
-      .sections-wrapper {
-        margin: 24px auto 40px;
+      .app-content-wrapper {
+        margin: 22px auto 40px;
         padding: 0 12px;
+        gap: 24px;
       }
 
       .section-heading {
-        font-size: 21px;
-        margin-bottom: 18px;
+        font-size: 20px;
       }
 
-      .info-card i {
-        width: 54px;
-        height: 54px;
-        line-height: 54px;
-        font-size: 24px;
-        margin-bottom: 12px;
+      .niti-slide-card {
+        flex: 0 0 88%;
+        min-width: 250px;
       }
 
-      .info-card h3 {
-        font-size: 17.5px;
-      }
-
-      .info-card p {
-        font-size: 13px;
-      }
-
-      .cards-grid,
-      .nearby-places-grid {
+      .rect-grid-two {
         grid-template-columns: 1fr;
-        gap: 14px;
       }
 
-      .essentials-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
+      .nearby-slide-card {
+        flex: 0 0 62%;
+        min-width: 185px;
+      }
+
+      .bubble-circle {
+        width: 56px;
+        height: 56px;
+        font-size: 21px;
+      }
+
+      .bubble-label {
+        font-size: 13px;
       }
 
       #chatIcon {
@@ -1157,63 +1390,143 @@
     </div>
   </section>
 
-  <!-- 4. Easy-to-Go Sections & App Content Boxes -->
-  <section class="sections-wrapper">
-    <h2 class="section-heading">ପ୍ରମୁଖ ବିଭାଗ ସମୂହ</h2>
-    <div class="cards-grid">
-      <a href="javascript:void(0)" class="info-card" data-popup="suchana">
-        <i class="fa-solid fa-bullhorn"></i>
-        <h3>ସୂଚନା ଫଳକ</h3>
-        <p>ଶ୍ରୀମନ୍ଦିରର ସାମୟିକ ବନ୍ଦ ସୂଚନା, ନୂଆ ଘୋଷଣା ଓ ଅପଡେଟ୍ ଦେଖନ୍ତୁ।</p>
-      </a>
+  <!-- 4. App-Style Content Boxes -->
+  <main class="app-content-wrapper">
+    <!-- Horizontal Slide Niti Boxes: Current Niti, Next Niti, Whole Niti -->
+    <section aria-label="ନୀତି ବିବରଣୀ">
+      <h2 class="section-heading">ନୀତି</h2>
+      <div class="slide-track">
+        <a href="web13.html" class="niti-slide-card">
+          <div class="niti-top-row">
+            <span class="niti-stage-label">ବର୍ତ୍ତମାନ ନୀତି</span>
+            <span class="niti-badge">ଚାଲୁ</span>
+          </div>
+          <h3 class="niti-title">ଦୈନିକ ନୀତିକାନ୍ତି ବିବରଣୀ</h3>
+          <div class="niti-meta-row">
+            <span><i class="fa-regular fa-calendar"></i> 11 Dec 2026</span>
+            <span class="niti-status-pill">ନିତ୍ୟ ସେବା</span>
+          </div>
+        </a>
 
-      <a href="web13.html" class="info-card">
-        <i class="fa fa-om"></i>
-        <h3>ସମ୍ପୂର୍ଣ୍ଣ ତଥ୍ୟ</h3>
-        <p>ଶ୍ରୀମନ୍ଦିରର ଇତିହାସ, ସ୍ଥାପତ୍ୟ ଓ ପରମ୍ପରା ବିଷୟରେ ଜାଣନ୍ତୁ।</p>
-      </a>
+        <a href="web13.html" class="niti-slide-card">
+          <div class="niti-top-row">
+            <span class="niti-stage-label">ପରବର୍ତ୍ତୀ ନୀତି</span>
+            <span class="niti-badge">ଆଗାମୀ</span>
+          </div>
+          <h3 class="niti-title">ସନ୍ଧ୍ୟା ଧୂପ ପ୍ରସାଦ ବାହାରି ପାଣି ପଡ଼ିଲା</h3>
+          <div class="niti-meta-row">
+            <span><i class="fa-regular fa-calendar"></i> 11 Dec 2026</span>
+            <span class="niti-status-pill">ଆରମ୍ଭ ହୋଇନାହିଁ</span>
+          </div>
+        </a>
 
-      <a href="web22.html" class="info-card">
-        <i class="fa fa-dove"></i>
-        <h3>ନିତ୍ୟ ସେବା</h3>
-        <p>ଦ୍ୱାରଫିଟା ଠାରୁ ପହୁଡ଼ ପର୍ଯ୍ୟନ୍ତ ଶ୍ରୀମନ୍ଦିରର ଦୈନିକ ନୀତିକାନ୍ତିର ବିବରଣୀ ଦେଖନ୍ତୁ।</p>
-      </a>
+        <a href="web13.html" class="niti-slide-card">
+          <div class="niti-top-row">
+            <span class="niti-stage-label">ସମ୍ପୂର୍ଣ୍ଣ ନୀତି</span>
+            <span class="niti-badge">ସମ୍ପୂର୍ଣ୍ଣ</span>
+          </div>
+          <h3 class="niti-title">ଦ୍ୱାରଫିଟା ଠାରୁ ପହୁଡ଼ ପର୍ଯ୍ୟନ୍ତ ନୀତି</h3>
+          <div class="niti-meta-row">
+            <span><i class="fa-regular fa-calendar"></i> ଦୈନିକ</span>
+            <span class="niti-status-pill">ସବୁ ନୀତି ଦେଖନ୍ତୁ</span>
+          </div>
+        </a>
+      </div>
+    </section>
 
-      <a href="https://stayatpurijagannatha.in/" target="_blank" rel="noopener noreferrer" class="info-card">
-        <i class="fa-solid fa-hotel"></i>
-        <h3>ଗେଷ୍ଟ ହାଉସ୍ ଅନ୍‌ଲାଇନ୍ ବୁକିଂ</h3>
-        <p>ଶ୍ରୀକ୍ଷେତ୍ରରେ ରହଣି ଓ ଗେଷ୍ଟ ହାଉସ୍ ବୁକିଂ ପାଇଁ ଅଫିସିଆଲ୍ ପୋର୍ଟାଲ୍ ଖୋଲନ୍ତୁ।</p>
-      </a>
+    <!-- 4 Square Buttons: Darshana, Mahaprasada, Parbaparbani, Jatri Suchana -->
+    <section aria-label="ମୁଖ୍ୟ ବିକଳ୍ପ">
+      <div class="square-actions-grid">
+        <a href="web5.html" class="square-action-btn">
+          <div class="square-icon-box"><i class="fa-solid fa-gopuram"></i></div>
+          <span class="square-action-label">ଦର୍ଶନ</span>
+        </a>
 
-      <a href="javascript:void(0)" class="info-card" data-popup="dana">
-        <i class="fa fa-spa"></i>
-        <h3>ଦାନ ଓ ସମର୍ପଣ</h3>
-        <p>ଶ୍ରୀମନ୍ଦିରର ଦାନ ଓ ସମର୍ପଣ ବ୍ୟବସ୍ଥା ବିଷୟରେ ସାଧାରଣ ସୂଚନା ଦେଖନ୍ତୁ।</p>
-      </a>
+        <a href="web5.html" class="square-action-btn">
+          <div class="square-icon-box"><i class="fa-solid fa-bowl-rice"></i></div>
+          <span class="square-action-label">ମହାପ୍ରସାଦ</span>
+        </a>
 
-      <a href="javascript:void(0)" class="info-card" data-popup="jatri">
-        <i class="fa fa-info-circle"></i>
-        <h3>ଯାତ୍ରୀ ସୂଚନା</h3>
-        <p>ଶ୍ରୀମନ୍ଦିରର ଦର୍ଶନ ନିୟମାବଳୀ ଓ ମନ୍ଦିର ପରିସର ସମ୍ବନ୍ଧୀୟ ସାଧାରଣ ସୂଚନା ଦେଖନ୍ତୁ।</p>
-      </a>
-    </div>
+        <a href="web22.html" class="square-action-btn">
+          <div class="square-icon-box"><i class="fa-solid fa-om"></i></div>
+          <span class="square-action-label">ପର୍ବପର୍ବାଣି</span>
+        </a>
 
-    <!-- App-style Nearby Sacred Places Box -->
-    <div class="app-sub-block">
+        <button type="button" class="square-action-btn" data-popup="jatri">
+          <div class="square-icon-box"><i class="fa-solid fa-circle-check"></i></div>
+          <span class="square-action-label">ଯାତ୍ରୀ ସୂଚନା</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Rectangle Boxes: Bhakta Nibasa + Parking, Jota Stand, Online Dana, Hundi Sangraha -->
+    <section aria-label="ତୀର୍ଥଯାତ୍ରୀ ସୁବିଧା">
+      <div class="utility-rects-wrap">
+        <a href="https://stayatpurijagannatha.in/" target="_blank" rel="noopener noreferrer" class="rect-card-full">
+          <div class="rect-text-col">
+            <h3 class="rect-title">ଭକ୍ତ ନିବାସ</h3>
+            <p class="rect-sub">ତୀର୍ଥଯାତ୍ରୀମାନଙ୍କ ପାଇଁ ମନ୍ଦିର ପାଖରେ ରହିବା ସ୍ଥାନ ଓ ଗେଷ୍ଟ ହାଉସ୍ ସୂଚନା</p>
+          </div>
+          <div class="rect-icon-badge"><i class="fa-solid fa-hotel"></i></div>
+        </a>
+
+        <div class="rect-grid-two">
+          <button type="button" class="rect-card-half" data-popup="suchana">
+            <div class="rect-text-col">
+              <h3 class="rect-title">ପାର୍କିଂ</h3>
+              <p class="rect-sub">୨, ୩, ୪ ଚକିଆ ଯାନ ସୂଚନା</p>
+            </div>
+            <div class="rect-icon-badge"><i class="fa-solid fa-square-parking"></i></div>
+          </button>
+
+          <button type="button" class="rect-card-half" data-popup="suchana">
+            <div class="rect-text-col">
+              <h3 class="rect-title">ଜୋତା ଷ୍ଟାଣ୍ଡ</h3>
+              <p class="rect-sub">ନିଃଶୁଳ୍କ ସେବା</p>
+            </div>
+            <div class="rect-icon-badge"><i class="fa-solid fa-shoe-prints"></i></div>
+          </button>
+
+          <button type="button" class="rect-card-half" data-popup="dana">
+            <div class="rect-text-col">
+              <h3 class="rect-title">ଅନଲାଇନ୍ ଦାନ</h3>
+              <p class="rect-sub">ଦାନ ଓ ସମର୍ପଣ ସୂଚନା</p>
+            </div>
+            <div class="rect-icon-badge"><i class="fa-solid fa-hand-holding-heart"></i></div>
+          </button>
+
+          <button type="button" class="rect-card-half" data-popup="dana">
+            <div class="rect-text-col">
+              <h3 class="rect-title">ହୁଣ୍ଡି ସଂଗ୍ରହ</h3>
+              <p class="rect-sub">ଏବେ ଦେଖନ୍ତୁ</p>
+            </div>
+            <div class="rect-icon-badge"><i class="fa-solid fa-vault"></i></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nearby Sacred Places: Tabs + Horizontal Slide Images -->
+    <section class="app-panel-box" aria-label="ନିକଟସ୍ଥ ଧାର୍ମିକ ସ୍ଥଳ">
       <h2 class="section-heading">ନିକଟସ୍ଥ ଧାର୍ମିକ ସ୍ଥଳ</h2>
       <div class="app-tab-bar" role="tablist">
         <button type="button" class="app-tab-btn active" data-tab="temples">ମନ୍ଦିର</button>
         <button type="button" class="app-tab-btn" data-tab="rituals">ନୀତିକାନ୍ତି ସ୍ଥଳ</button>
       </div>
-      <div class="nearby-places-grid" id="nearbyPlacesGrid"></div>
-    </div>
+      <div class="slide-track" id="nearbySlideTrack"></div>
+    </section>
 
-    <!-- App-style Devotee Essentials Box -->
-    <div class="app-sub-block">
+    <!-- Devotee Essentials: Bubble Buttons + Show More -->
+    <section class="app-panel-box" aria-label="ଯାତ୍ରୀ ତଥା ଭକ୍ତମାନଙ୍କ ଆବଶ୍ୟକତା">
       <h2 class="section-heading">ଯାତ୍ରୀ ତଥା ଭକ୍ତମାନଙ୍କ ଆବଶ୍ୟକତା</h2>
-      <div class="essentials-grid" id="essentialsGrid"></div>
-    </div>
-  </section>
+      <div class="bubble-grid" id="essentialsBubbleGrid"></div>
+      <div class="show-more-wrap">
+        <button type="button" class="show-more-btn" id="showMoreEssentialsBtn" aria-expanded="false" aria-label="Show More">
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+      </div>
+    </section>
+  </main>
 
   <!-- Large Popup for Suchana Phalaka, Dana, and Jatri Suchana -->
   <div class="card-popup-backdrop" id="cardPopupBackdrop" role="dialog" aria-modal="true" aria-labelledby="cardPopupTitle">
@@ -1289,56 +1602,77 @@
     const nearbyData = {
       temples: [
         { name: "ମାଉସୀ ମା ମନ୍ଦିର", img: "../../images/mausi_maa.jpg" },
-        { name: "ଗୁଣ୍ଡିଚା ମନ୍ଦିର", img: "../../images/gundicha_mandir.jpg" }
+        { name: "ଗୁଣ୍ଡିଚା ମନ୍ଦିର", img: "../../images/gundicha_mandir.jpg" },
+        { name: "ଶ୍ରୀମନ୍ଦିର", img: "../../images/srimandir.jpg" }
       ],
       rituals: [
-        { name: "ଶ୍ରୀମନ୍ଦିର ପରିସର", img: "../../images/srimandir.jpg" }
+        { name: "ଶ୍ରୀମନ୍ଦିର ପରିସର", img: "../../images/srimandir.jpg" },
+        { name: "ଗୁଣ୍ଡିଚା ମନ୍ଦିର", img: "../../images/gundicha_mandir.jpg" }
       ]
     };
 
     const essentialsData = [
-      { label: "ବିଶେଷ ସକ୍ଷମ ବ୍ୟକ୍ତି", icon: "fa-solid fa-wheelchair" },
-      { label: "ଜରୁରୀକାଳୀନ ଯୋଗାଯୋଗ", icon: "fa-solid fa-phone" },
-      { label: "ଲାଇଫ୍ ଗାର୍ଡ୍‌ଙ୍କ ଯୋଗାଯୋଗ", icon: "fa-solid fa-life-ring" },
-      { label: "ହଜିବା ଓ ଖୋଜିବା କେନ୍ଦ୍ର", icon: "fa-solid fa-magnifying-glass" },
-      { label: "ପାନୀୟ ଜଳ", icon: "fa-solid fa-glass-water" },
-      { label: "ଶୌଚାଳୟ", icon: "fa-solid fa-restroom" },
-      { label: "ବେଳାଭୂମି", icon: "fa-solid fa-umbrella-beach" },
-      { label: "ଏଟିଏମ୍", icon: "fa-solid fa-money-check-dollar" },
-      { label: "ଯାତାୟତ ମାର୍ଗ", icon: "fa-solid fa-map" },
-      { label: "ପେଟ୍ରୋଲ୍ ପମ୍ପ", icon: "fa-solid fa-gas-pump" },
-      { label: "ବସ୍ ଷ୍ଟାଣ୍ଡ୍/ରେଳ ଷ୍ଟେସନ୍", icon: "fa-solid fa-train-tram" },
-      { label: "ଚାର୍ଜିଂ ଷ୍ଟେସନ୍", icon: "fa-solid fa-charging-station" }
+      { label: "ବିଶେଷ ସକ୍ଷମ ବ୍ୟକ୍ତି", icon: "fa-solid fa-wheelchair", popup: "jatri" },
+      { label: "ଜରୁରୀକାଳୀନ ଯୋଗାଯୋଗ", icon: "fa-solid fa-phone", popup: "suchana" },
+      { label: "ଲାଇଫ୍ ଗାର୍ଡ୍‌ଙ୍କ ଯୋଗାଯୋଗ", icon: "fa-solid fa-life-ring", popup: "suchana" },
+      { label: "ହଜିବା ଓ ଖୋଜିବା କେନ୍ଦ୍ର", icon: "fa-solid fa-magnifying-glass", popup: "suchana" },
+      { label: "ପାନୀୟ ଜଳ", icon: "fa-solid fa-glass-water", popup: "jatri" },
+      { label: "ଶୌଚାଳୟ", icon: "fa-solid fa-restroom", popup: "jatri" },
+      { label: "ବେଳାଭୂମି", icon: "fa-solid fa-umbrella-beach", popup: "suchana" },
+      { label: "ଏଟିଏମ୍", icon: "fa-solid fa-money-check-dollar", popup: "dana" },
+      { label: "ଯାତାୟତ ମାର୍ଗ", icon: "fa-solid fa-map", popup: "suchana" },
+      { label: "ପେଟ୍ରୋଲ୍ ପମ୍ପ", icon: "fa-solid fa-gas-pump", popup: "suchana" },
+      { label: "ବସ୍ ଷ୍ଟାଣ୍ଡ୍/ରେଳ ଷ୍ଟେସନ୍", icon: "fa-solid fa-train-tram", popup: "suchana" },
+      { label: "ଚାର୍ଜିଂ ଷ୍ଟେସନ୍", icon: "fa-solid fa-charging-station", popup: "suchana" }
     ];
 
-    const nearbyPlacesGrid = document.getElementById("nearbyPlacesGrid");
-    const essentialsGrid = document.getElementById("essentialsGrid");
+    const nearbySlideTrack = document.getElementById("nearbySlideTrack");
+    const essentialsBubbleGrid = document.getElementById("essentialsBubbleGrid");
+    const showMoreEssentialsBtn = document.getElementById("showMoreEssentialsBtn");
+    let isEssentialsExpanded = false;
 
-    function renderNearbyPlaces(tabKey) {
+    function renderNearbySlides(tabKey) {
       const items = nearbyData[tabKey] || nearbyData.temples;
-      nearbyPlacesGrid.innerHTML = items.map((item) => `
-        <div class="nearby-place-card">
+      nearbySlideTrack.innerHTML = items.map((item) => `
+        <div class="nearby-slide-card">
           <img src="${item.img}" alt="${item.name}" onerror="this.src='../../images/srimandir.jpg'">
-          <div class="nearby-place-title">${item.name}</div>
+          <div class="nearby-slide-title">${item.name}</div>
         </div>
       `).join("");
+      nearbySlideTrack.scrollLeft = 0;
     }
 
-    function renderEssentials() {
-      essentialsGrid.innerHTML = essentialsData.map((box) => `
-        <div class="essential-box">
-          <div class="essential-icon"><i class="${box.icon}"></i></div>
-          <div class="essential-label">${box.label}</div>
-        </div>
-      `).join("");
+    function renderEssentialsBubbles() {
+      essentialsBubbleGrid.innerHTML = essentialsData.map((box, index) => {
+        const extraClass = (!isEssentialsExpanded && index >= 9) ? " hidden-item" : "";
+        return `
+          <button type="button" class="bubble-item${extraClass}" data-popup="${box.popup}">
+            <span class="bubble-circle"><i class="${box.icon}"></i></span>
+            <span class="bubble-label">${box.label}</span>
+          </button>
+        `;
+      }).join("");
+
+      essentialsBubbleGrid.querySelectorAll(".bubble-item[data-popup]").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          openCardPopup(this.getAttribute("data-popup"));
+        });
+      });
     }
 
     document.querySelectorAll(".app-tab-btn").forEach((btn) => {
       btn.addEventListener("click", function () {
         document.querySelectorAll(".app-tab-btn").forEach((b) => b.classList.remove("active"));
         this.classList.add("active");
-        renderNearbyPlaces(this.getAttribute("data-tab"));
+        renderNearbySlides(this.getAttribute("data-tab"));
       });
+    });
+
+    showMoreEssentialsBtn.addEventListener("click", function () {
+      isEssentialsExpanded = !isEssentialsExpanded;
+      this.classList.toggle("expanded", isEssentialsExpanded);
+      this.setAttribute("aria-expanded", String(isEssentialsExpanded));
+      renderEssentialsBubbles();
     });
 
     function getSuchanaContent() {
@@ -1434,9 +1768,10 @@
       document.body.style.overflow = "";
     }
 
-    document.querySelectorAll(".info-card[data-popup]").forEach((card) => {
-      card.addEventListener("click", function (e) {
-        e.preventDefault();
+    document.querySelectorAll("[data-popup]").forEach((el) => {
+      if (el.classList.contains("bubble-item")) return;
+      el.addEventListener("click", function (e) {
+        if (this.tagName === "A") e.preventDefault();
         openCardPopup(this.getAttribute("data-popup"));
       });
     });
@@ -1451,8 +1786,8 @@
     });
 
     window.addEventListener("DOMContentLoaded", function () {
-      renderNearbyPlaces("temples");
-      renderEssentials();
+      renderNearbySlides("temples");
+      renderEssentialsBubbles();
 
       const cleanPath = (NOTICE_BOARD_PHOTO || "").trim();
       if (!cleanPath) {
