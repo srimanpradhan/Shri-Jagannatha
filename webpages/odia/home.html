@@ -321,7 +321,7 @@
       padding: 0 16px;
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 26px;
     }
 
     .section-heading {
@@ -452,19 +452,20 @@
       font-weight: bold;
     }
 
-    /* 4 Square Buttons Row */
+    /* Row 1: 4 Square Buttons in a Single Row (App Ditto) */
     .square-actions-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
+      gap: 12px;
     }
 
     .square-action-btn {
+      min-width: 0;
       background: #ffffff;
       border: 2px solid #e0c07a;
       border-top: 4px solid #8B0000;
       border-radius: 12px;
-      padding: 16px 10px;
+      padding: 14px 6px;
       text-align: center;
       text-decoration: none;
       color: #2b0909;
@@ -473,7 +474,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       cursor: pointer;
       font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
@@ -486,8 +487,8 @@
     }
 
     .square-icon-box {
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       border-radius: 12px;
       background: #fff3d6;
       border: 1.5px solid #d4af37;
@@ -495,18 +496,19 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
+      font-size: 23px;
       flex-shrink: 0;
     }
 
     .square-action-label {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: bold;
       color: #5a0000;
-      line-height: 1.3;
+      line-height: 1.25;
+      overflow-wrap: break-word;
     }
 
-    /* Rectangle Utility Boxes (Bhakta Nibas full rectangle + 2-col rectangles) */
+    /* Row 2: Full-Width Rectangle + Row 3 & 4: 2x2 Grid (App Ditto) */
     .utility-rects-wrap {
       display: flex;
       flex-direction: column;
@@ -541,6 +543,7 @@
     }
 
     .rect-card-half {
+      min-width: 0;
       background: #ffffff;
       border: 2px solid #e0c07a;
       border-left: 5px solid #8B0000;
@@ -549,7 +552,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       text-decoration: none;
       color: #2b0909;
       cursor: pointer;
@@ -574,13 +577,15 @@
       font-weight: bold;
       color: #5a0000;
       line-height: 1.3;
+      overflow-wrap: break-word;
     }
 
     .rect-sub {
       margin: 0;
       font-size: 13.5px;
       color: #5c3b1e;
-      line-height: 1.4;
+      line-height: 1.35;
+      overflow-wrap: break-word;
     }
 
     .rect-icon-badge {
@@ -1145,10 +1150,6 @@
       .niti-slide-card {
         flex: 0 0 82%;
       }
-
-      .square-actions-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
     }
 
     @media (max-width: 560px) {
@@ -1275,7 +1276,7 @@
       .app-content-wrapper {
         margin: 22px auto 40px;
         padding: 0 12px;
-        gap: 24px;
+        gap: 22px;
       }
 
       .section-heading {
@@ -1287,8 +1288,59 @@
         min-width: 250px;
       }
 
+      /* Keep 4 square buttons in 1 single row on mobile too */
+      .square-actions-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .square-action-btn {
+        padding: 10px 4px;
+        gap: 6px;
+        border-radius: 10px;
+      }
+
+      .square-icon-box {
+        width: 42px;
+        height: 42px;
+        font-size: 18px;
+        border-radius: 10px;
+      }
+
+      .square-action-label {
+        font-size: 12px;
+        line-height: 1.2;
+      }
+
+      /* Keep Bhakta Nibasa full-width & bottom 4 cards in 2x2 grid on mobile too */
+      .rect-card-full {
+        padding: 13px 14px;
+      }
+
       .rect-grid-two {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+      }
+
+      .rect-card-half {
+        padding: 11px 10px;
+        gap: 8px;
+        border-radius: 10px;
+      }
+
+      .rect-title {
+        font-size: 14.5px;
+      }
+
+      .rect-sub {
+        font-size: 11.5px;
+      }
+
+      .rect-icon-badge {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+        border-radius: 8px;
       }
 
       .nearby-slide-card {
@@ -1318,6 +1370,18 @@
     @media (max-width: 360px) {
       .left-section .logo-text {
         font-size: 18px;
+      }
+
+      .square-action-label {
+        font-size: 11px;
+      }
+
+      .rect-title {
+        font-size: 13.5px;
+      }
+
+      .rect-sub {
+        font-size: 11px;
       }
 
       .card-popup-header {
@@ -1434,7 +1498,7 @@
       </div>
     </section>
 
-    <!-- 4 Square Buttons: Darshana, Mahaprasada, Parbaparbani, Jatri Suchana -->
+    <!-- Row 1: 4 Square Buttons in One Row -->
     <section aria-label="ମୁଖ୍ୟ ବିକଳ୍ପ">
       <div class="square-actions-grid">
         <a href="web5.html" class="square-action-btn">
@@ -1459,13 +1523,13 @@
       </div>
     </section>
 
-    <!-- Rectangle Boxes: Bhakta Nibasa + Parking, Jota Stand, Online Dana, Hundi Sangraha -->
+    <!-- Row 2: Full-Width Rectangle (Bhakta Nibasa) + Row 3 & 4: 2x2 Grid -->
     <section aria-label="ତୀର୍ଥଯାତ୍ରୀ ସୁବିଧା">
       <div class="utility-rects-wrap">
         <a href="https://stayatpurijagannatha.in/" target="_blank" rel="noopener noreferrer" class="rect-card-full">
           <div class="rect-text-col">
             <h3 class="rect-title">ଭକ୍ତ ନିବାସ</h3>
-            <p class="rect-sub">ତୀର୍ଥଯାତ୍ରୀମାନଙ୍କ ପାଇଁ ମନ୍ଦିର ପାଖରେ ରହିବା ସ୍ଥାନ ଓ ଗେଷ୍ଟ ହାଉସ୍ ସୂଚନା</p>
+            <p class="rect-sub">ତୀର୍ଥଯାତ୍ରୀମାନଙ୍କ ପାଇଁ ମନ୍ଦିର ପାଖରେ ରହିବା ସ୍ଥାନ</p>
           </div>
           <div class="rect-icon-badge"><i class="fa-solid fa-hotel"></i></div>
         </a>
@@ -1474,7 +1538,7 @@
           <button type="button" class="rect-card-half" data-popup="suchana">
             <div class="rect-text-col">
               <h3 class="rect-title">ପାର୍କିଂ</h3>
-              <p class="rect-sub">୨, ୩, ୪ ଚକିଆ ଯାନ ସୂଚନା</p>
+              <p class="rect-sub">୨, ୩, ୪ ଚକିଆ</p>
             </div>
             <div class="rect-icon-badge"><i class="fa-solid fa-square-parking"></i></div>
           </button>
@@ -1490,7 +1554,7 @@
           <button type="button" class="rect-card-half" data-popup="dana">
             <div class="rect-text-col">
               <h3 class="rect-title">ଅନଲାଇନ୍ ଦାନ</h3>
-              <p class="rect-sub">ଦାନ ଓ ସମର୍ପଣ ସୂଚନା</p>
+              <p class="rect-sub">ଦାନ କରନ୍ତୁ</p>
             </div>
             <div class="rect-icon-badge"><i class="fa-solid fa-hand-holding-heart"></i></div>
           </button>
