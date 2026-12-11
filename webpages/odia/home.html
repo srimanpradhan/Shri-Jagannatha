@@ -6,6 +6,23 @@
   <title>ଶ୍ରୀଜଗନ୍ନାଥ - ମୁଖ୍ୟ ପୃଷ୍ଠା</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
+    :root {
+      --bg-ivory: #F7F6F2;
+      --surface-white: #FFFFFF;
+      --surface-warm: #FCFBF8;
+      --surface-gold-soft: #FDF7E7;
+      --border-soft: #E8E4DC;
+      --border-gold: #E3CFA1;
+      --maroon: #7A1C1C;
+      --maroon-dark: #4F0E0E;
+      --gold: #C5921E;
+      --gold-bright: #F4C430;
+      --text-main: #2C1A14;
+      --text-muted: #6A4E42;
+      --shadow-card: 0 2px 10px rgba(44, 26, 20, 0.05);
+      --shadow-hover: 0 8px 22px rgba(122, 28, 28, 0.11);
+    }
+
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -18,30 +35,29 @@
       max-width: 100vw;
       overflow-x: hidden;
       font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      background-color: #fff9f0;
-      color: #2b0909;
+      background-color: var(--bg-ivory);
+      color: var(--text-main);
       scroll-behavior: smooth;
     }
 
     /* =======================
-1. Navbar (Maroon & Gold)
+       1. Navbar (Clean Maroon & Gold)
     ======================= */
     .golden-navbar {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
-      height: 76px;
+      height: 74px;
       z-index: 1000;
-      background: radial-gradient(circle, #8B0000, #4b0000);
-      border-top: 4px solid gold;
-      border-bottom: 4px solid gold;
+      background: linear-gradient(90deg, var(--maroon-dark), var(--maroon));
+      border-bottom: 2px solid var(--gold);
       padding: 10px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 4px 16px rgba(44, 26, 20, 0.16);
     }
 
     .left-section {
@@ -52,20 +68,20 @@
     }
 
     .left-section .logo {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       flex-shrink: 0;
-      border: 3px solid gold;
+      border: 2px solid var(--gold-bright);
       border-radius: 50%;
-      box-shadow: 0 0 12px rgba(255, 215, 0, 0.7);
+      box-shadow: 0 0 10px rgba(244, 196, 48, 0.35);
       object-fit: cover;
     }
 
     .left-section .logo-text {
-      color: #ffd700;
-      font-size: clamp(20px, 2.4vw, 26px);
+      color: #FFF6D6;
+      font-size: clamp(20px, 2.3vw, 25px);
       font-weight: bold;
-      text-shadow: 2px 2px 6px #000;
+      letter-spacing: 0.2px;
       line-height: 1.2;
       white-space: nowrap;
       overflow: hidden;
@@ -78,42 +94,41 @@
       padding: 0;
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 20px;
     }
 
     .right-section li a {
-      color: #ffd700;
-      font-size: 18px;
+      color: #FFF6D6;
+      font-size: 16.5px;
       font-weight: bold;
       text-decoration: none;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      text-shadow: 2px 2px 6px #000;
       line-height: 1.25;
       white-space: nowrap;
-      transition: color 0.3s ease, transform 0.2s ease;
+      transition: color 0.25s ease, transform 0.2s ease;
     }
 
     .right-section li a i {
-      font-size: 20px;
+      font-size: 18px;
       margin-bottom: 4px;
+      color: var(--gold-bright);
     }
 
     .right-section li a:hover {
-      color: #ffffff;
+      color: #FFFFFF;
       transform: translateY(-2px);
     }
 
     .lang-btn {
       background: transparent;
       border: none;
-      color: #ffd700;
-      font-size: 18px;
+      color: #FFF6D6;
+      font-size: 16.5px;
       font-weight: bold;
       font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      text-shadow: 2px 2px 6px #000;
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -123,16 +138,17 @@
       white-space: nowrap;
       padding: 0;
       gap: 0;
-      transition: color 0.3s ease, transform 0.2s ease;
+      transition: color 0.25s ease, transform 0.2s ease;
     }
 
     .lang-btn i {
-      font-size: 20px;
+      font-size: 18px;
       margin-bottom: 4px;
+      color: var(--gold-bright);
     }
 
     .lang-btn:hover {
-      color: #ffffff;
+      color: #FFFFFF;
       transform: translateY(-2px);
     }
 
@@ -143,11 +159,13 @@
       transform: translate(-50%, 200vh);
       width: calc(100% - 32px);
       max-width: 360px;
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
-      border-radius: 16px 16px 0 0;
+      border: 1px solid var(--border-soft);
+      border-radius: 18px 18px 0 0;
+      box-shadow: 0 -8px 28px rgba(44, 26, 20, 0.16);
       padding: 18px 20px calc(18px + env(safe-area-inset-bottom));
-      transition: transform 0.35s ease;
+      transition: transform 0.3s ease;
       z-index: 9999;
     }
 
@@ -161,8 +179,8 @@
 
     .popup-content h3 {
       margin: 0 0 12px;
-      color: #000;
-      font-size: 19px;
+      color: var(--maroon);
+      font-size: 18.5px;
     }
 
     .popup-options {
@@ -172,11 +190,11 @@
     }
 
     .popup-options button {
-      background-color: #e9af00;
-      color: #fff;
-      border: none;
+      background-color: var(--maroon);
+      color: #FFF8E7;
+      border: 1px solid var(--gold);
       padding: 10px 14px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 15.5px;
       font-weight: bold;
       font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
@@ -188,9 +206,9 @@
     .popup-options button:active,
     .popup-options button:focus-visible,
     .popup-options button.is-pressed {
-      background-color: #c79400;
+      background-color: var(--maroon-dark);
       transform: scale(0.98);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 4px 12px rgba(44, 26, 20, 0.2);
     }
 
     #menu-toggle {
@@ -204,18 +222,18 @@
     }
 
     .hamburger svg {
-      height: 2.5em;
-      transition: transform 600ms cubic-bezier(0.4, 0, 0.2, 1);
+      height: 2.35em;
+      transition: transform 500ms cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .line {
       fill: none;
-      stroke: #ffd700;
+      stroke: #FFF6D6;
       stroke-linecap: round;
       stroke-linejoin: round;
       stroke-width: 3;
-      transition: stroke-dasharray 600ms cubic-bezier(0.4, 0, 0.2, 1),
-                  stroke-dashoffset 600ms cubic-bezier(0.4, 0, 0.2, 1);
+      transition: stroke-dasharray 500ms cubic-bezier(0.4, 0, 0.2, 1),
+                  stroke-dashoffset 500ms cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .line-top-bottom {
@@ -232,13 +250,13 @@
     }
 
     /* =======================
-2. Shrimandir Photo Banner
+       2. Shrimandir Photo Banner
     ======================= */
     .temple-banner {
-      margin-top: 76px;
+      margin-top: 74px;
       width: 100%;
-      background-color: #2b0000;
-      border-bottom: 4px solid #d4af37;
+      background-color: var(--maroon-dark);
+      border-bottom: 2px solid var(--border-gold);
       position: relative;
       overflow: hidden;
     }
@@ -246,48 +264,52 @@
     .temple-banner img {
       width: 100%;
       height: auto;
-      max-height: clamp(220px, 44vw, 480px);
+      max-height: clamp(210px, 42vw, 450px);
       object-fit: cover;
       object-position: center;
       display: block;
     }
 
     /* =======================
-3. Notice Board
+       3. Notice Board
     ======================= */
     .notice-container {
-      max-width: 1100px;
+      max-width: 1040px;
       width: 100%;
-      margin: 26px auto;
+      margin: 22px auto 0;
       padding: 0 16px;
     }
 
     .notice-board {
-      background: #fff4df;
-      border: 2px solid #8B0000;
-      border-radius: 10px;
-      box-shadow: 0 4px 14px rgba(139, 0, 0, 0.12);
+      background: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
       overflow: hidden;
     }
 
     .notice-header {
-      background: linear-gradient(90deg, #8B0000, #5a0000);
-      color: #ffd700;
+      background: var(--surface-gold-soft);
+      color: var(--maroon);
       padding: 11px 18px;
-      font-size: 19px;
+      font-size: 17.5px;
       font-weight: bold;
       display: flex;
       align-items: center;
       gap: 10px;
-      border-bottom: 2px solid #d4af37;
+      border-bottom: 1px solid var(--border-soft);
       line-height: 1.3;
     }
 
+    .notice-header i {
+      color: var(--gold);
+    }
+
     .notice-body {
-      padding: 15px 20px;
-      font-size: 15.5px;
-      line-height: 1.6;
-      color: #3a0d0d;
+      padding: 14px 18px;
+      font-size: 15px;
+      line-height: 1.62;
+      color: var(--text-muted);
       overflow-wrap: break-word;
     }
 
@@ -297,54 +319,65 @@
     }
 
     .notice-body li {
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .notice-body li:last-child {
       margin-bottom: 0;
     }
 
+    .notice-body strong {
+      color: var(--text-main);
+    }
+
     .notice-body a {
-      color: #8B0000;
+      color: var(--maroon);
       font-weight: bold;
       text-decoration: underline;
       word-break: break-word;
     }
 
     /* =======================
-4. App-Style Sections (Maroon, Gold & Cream)
+       4. Modern App-Style Content (60-30-10 Clean Airy Hierarchy)
     ======================= */
     .app-content-wrapper {
-      max-width: 1100px;
+      max-width: 1040px;
       width: 100%;
-      margin: 28px auto 48px;
+      margin: 24px auto 48px;
       padding: 0 16px;
       display: flex;
       flex-direction: column;
-      gap: 26px;
+      gap: 28px;
+    }
+
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
     .section-heading {
       text-align: center;
-      color: #7a0000;
-      font-size: clamp(21px, 2.5vw, 25px);
+      color: var(--maroon);
+      font-size: clamp(20px, 2.3vw, 24px);
       font-weight: bold;
       line-height: 1.3;
-      margin: 0 0 18px;
-      position: relative;
+      margin: 0;
+      letter-spacing: 0.1px;
     }
 
     .section-heading::after {
       content: "";
       display: block;
-      width: 84px;
+      width: 56px;
       height: 3px;
-      background: #d4af37;
-      margin: 8px auto 0;
-      border-radius: 2px;
+      background: var(--gold);
+      margin: 7px auto 0;
+      border-radius: 999px;
+      opacity: 0.85;
     }
 
-    /* Horizontal Slide Track Helper */
+    /* Horizontal Slide Track */
     .slide-track {
       display: flex;
       flex-direction: row;
@@ -352,48 +385,47 @@
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
-      padding-bottom: 8px;
+      padding: 2px 2px 10px;
       scrollbar-width: thin;
-      scrollbar-color: #8B0000 #fff4df;
+      scrollbar-color: rgba(122, 28, 28, 0.35) transparent;
     }
 
     .slide-track::-webkit-scrollbar {
-      height: 6px;
+      height: 5px;
     }
 
     .slide-track::-webkit-scrollbar-thumb {
-      background: #8B0000;
+      background: rgba(122, 28, 28, 0.35);
       border-radius: 999px;
     }
 
     .slide-track::-webkit-scrollbar-track {
-      background: #fff4df;
-      border-radius: 999px;
+      background: transparent;
     }
 
-    /* Niti Slide Cards (Current Niti, Next Niti, Whole Niti) */
+    /* Niti Slide Cards (Clean White Cards, No Heavy Borders) */
     .niti-slide-card {
       flex: 0 0 calc(33.333% - 10px);
       min-width: 285px;
       scroll-snap-align: start;
-      background: #ffffff;
-      border: 2px solid #e0c07a;
-      border-left: 5px solid #8B0000;
-      border-radius: 12px;
+      background: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
       padding: 16px 18px;
-      box-shadow: 0 4px 12px rgba(139, 0, 0, 0.08);
+      box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       text-decoration: none;
-      color: #2b0909;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      color: var(--text-main);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .niti-slide-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(139, 0, 0, 0.14);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-gold);
     }
 
     .niti-top-row {
@@ -404,30 +436,29 @@
     }
 
     .niti-stage-label {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: bold;
-      color: #7a0000;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
+      color: var(--text-muted);
+      letter-spacing: 0.2px;
     }
 
     .niti-badge {
-      background: #8B0000;
-      color: #ffd700;
+      background: var(--surface-gold-soft);
+      color: var(--maroon);
       font-size: 12px;
       font-weight: bold;
       padding: 3px 10px;
       border-radius: 999px;
-      border: 1px solid #d4af37;
+      border: 1px solid var(--border-gold);
       white-space: nowrap;
     }
 
     .niti-title {
       margin: 0;
-      font-size: 18px;
+      font-size: 17.5px;
       font-weight: bold;
-      color: #4b0000;
-      line-height: 1.4;
+      color: var(--text-main);
+      line-height: 1.42;
     }
 
     .niti-meta-row {
@@ -436,23 +467,21 @@
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      padding-top: 6px;
-      border-top: 1px dashed #e5c47b;
-      font-size: 13.5px;
-      color: #553010;
+      font-size: 13px;
+      color: var(--text-muted);
     }
 
     .niti-status-pill {
-      background: #fff3d6;
-      color: #5a0000;
-      border: 1px solid #d4af37;
+      background: var(--surface-warm);
+      color: var(--maroon);
+      border: 1px solid var(--border-soft);
       border-radius: 999px;
       padding: 2px 10px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: bold;
     }
 
-    /* Row 1: 4 Square Buttons in a Single Row (App Ditto) */
+    /* Row 1: 4 Square Buttons in One Row (Mobile & Desktop) */
     .square-actions-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -461,54 +490,53 @@
 
     .square-action-btn {
       min-width: 0;
-      background: #ffffff;
-      border: 2px solid #e0c07a;
-      border-top: 4px solid #8B0000;
-      border-radius: 12px;
-      padding: 14px 6px;
+      background: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 15px 8px;
       text-align: center;
       text-decoration: none;
-      color: #2b0909;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+      color: var(--text-main);
+      box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 9px;
       cursor: pointer;
       font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .square-action-btn:hover {
-      transform: translateY(-3px);
-      border-color: #8B0000;
-      box-shadow: 0 8px 18px rgba(139, 0, 0, 0.14);
+      transform: translateY(-2px);
+      border-color: var(--border-gold);
+      box-shadow: var(--shadow-hover);
     }
 
     .square-icon-box {
       width: 52px;
       height: 52px;
-      border-radius: 12px;
-      background: #fff3d6;
-      border: 1.5px solid #d4af37;
-      color: #8B0000;
+      border-radius: 14px;
+      background: var(--surface-gold-soft);
+      border: 1px solid var(--border-gold);
+      color: var(--maroon);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 23px;
+      font-size: 22px;
       flex-shrink: 0;
     }
 
     .square-action-label {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: bold;
-      color: #5a0000;
+      color: var(--text-main);
       line-height: 1.25;
       overflow-wrap: break-word;
     }
 
-    /* Row 2: Full-Width Rectangle + Row 3 & 4: 2x2 Grid (App Ditto) */
+    /* Row 2: Full-Width Rectangle + Row 3 & 4: 2x2 Grid */
     .utility-rects-wrap {
       display: flex;
       flex-direction: column;
@@ -516,24 +544,24 @@
     }
 
     .rect-card-full {
-      background: #ffffff;
-      border: 2px solid #e0c07a;
-      border-left: 5px solid #8B0000;
-      border-radius: 12px;
+      background: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
       padding: 16px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
       text-decoration: none;
-      color: #2b0909;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      color: var(--text-main);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .rect-card-full:hover {
       transform: translateY(-2px);
-      box-shadow: 0 7px 16px rgba(139, 0, 0, 0.12);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-gold);
     }
 
     .rect-grid-two {
@@ -544,27 +572,27 @@
 
     .rect-card-half {
       min-width: 0;
-      background: #ffffff;
-      border: 2px solid #e0c07a;
-      border-left: 5px solid #8B0000;
-      border-radius: 12px;
-      padding: 14px 16px;
+      background: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 15px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       text-decoration: none;
-      color: #2b0909;
+      color: var(--text-main);
       cursor: pointer;
       font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
       text-align: left;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .rect-card-half:hover {
       transform: translateY(-2px);
-      box-shadow: 0 7px 16px rgba(139, 0, 0, 0.12);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-gold);
     }
 
     .rect-text-col {
@@ -573,17 +601,17 @@
 
     .rect-title {
       margin: 0 0 3px;
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: bold;
-      color: #5a0000;
+      color: var(--text-main);
       line-height: 1.3;
       overflow-wrap: break-word;
     }
 
     .rect-sub {
       margin: 0;
-      font-size: 13.5px;
-      color: #5c3b1e;
+      font-size: 13px;
+      color: var(--text-muted);
       line-height: 1.35;
       overflow-wrap: break-word;
     }
@@ -591,68 +619,73 @@
     .rect-icon-badge {
       width: 46px;
       height: 46px;
-      border-radius: 10px;
-      background: #fff3d6;
-      border: 1.5px solid #d4af37;
-      color: #8B0000;
+      border-radius: 12px;
+      background: var(--surface-gold-soft);
+      border: 1px solid var(--border-gold);
+      color: var(--maroon);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 19px;
       flex-shrink: 0;
     }
 
-    /* Nearby Sacred Places Block (Tabs + Horizontal Slide Images) */
-    .app-panel-box {
-      background: #fff4df;
-      border: 2px solid #e0c07a;
-      border-top: 5px solid #8B0000;
-      border-radius: 12px;
+    /* Clean Soft Container for Nearby Places & Devotee Essentials */
+    .clean-surface-group {
+      background: var(--surface-warm);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
       padding: 20px 16px;
-      box-shadow: 0 4px 14px rgba(139, 0, 0, 0.08);
+      box-shadow: var(--shadow-card);
     }
 
     .app-tab-bar {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 16px;
-      background: #fff9f0;
-      padding: 6px;
-      border-radius: 10px;
-      border: 1.5px solid #e0c07a;
+      background: var(--bg-ivory);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
     }
 
     .app-tab-btn {
       flex: 1;
       border: none;
       background: transparent;
-      color: #6b0000;
+      color: var(--text-muted);
       font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: bold;
-      padding: 10px 12px;
-      border-radius: 8px;
+      padding: 9px 12px;
+      border-radius: 9px;
       cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .app-tab-btn.active {
-      background: linear-gradient(90deg, #8B0000, #5a0000);
-      color: #ffd700;
-      box-shadow: 0 3px 8px rgba(139, 0, 0, 0.22);
+      background: var(--maroon);
+      color: #FFF8E7;
+      box-shadow: 0 2px 8px rgba(122, 28, 28, 0.18);
     }
 
     .nearby-slide-card {
-      flex: 0 0 calc(45% - 8px);
+      flex: 0 0 calc(42% - 8px);
       min-width: 220px;
       scroll-snap-align: start;
-      background: #ffffff;
-      border: 1.5px solid #e0c07a;
-      border-radius: 10px;
+      background: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+      box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .nearby-slide-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
     }
 
     .nearby-slide-card img {
@@ -660,22 +693,22 @@
       height: 155px;
       object-fit: cover;
       display: block;
-      background: #fff3d6;
+      background: var(--surface-gold-soft);
     }
 
     .nearby-slide-title {
       padding: 10px 12px;
       text-align: center;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: bold;
-      color: #5a0000;
+      color: var(--text-main);
     }
 
     /* Bubble Buttons + Show More Toggle */
     .bubble-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px 12px;
+      gap: 18px 12px;
     }
 
     .bubble-item {
@@ -701,23 +734,29 @@
     }
 
     .bubble-circle {
-      width: 64px;
-      height: 64px;
+      width: 62px;
+      height: 62px;
       border-radius: 50%;
-      background: #ffffff;
-      border: 2px solid #d4af37;
-      box-shadow: 0 4px 10px rgba(139, 0, 0, 0.1);
-      color: #8B0000;
-      font-size: 24px;
+      background: var(--surface-white);
+      border: 1.5px solid var(--border-gold);
+      box-shadow: var(--shadow-card);
+      color: var(--maroon);
+      font-size: 22px;
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .bubble-item:hover .bubble-circle {
+      background: var(--surface-gold-soft);
+      border-color: var(--gold);
     }
 
     .bubble-label {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: bold;
-      color: #3a0d0d;
+      color: var(--text-main);
       line-height: 1.35;
     }
 
@@ -728,24 +767,25 @@
     }
 
     .show-more-btn {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      background: #ffffff;
-      border: 2px solid #8B0000;
-      color: #8B0000;
-      font-size: 16px;
+      background: var(--surface-white);
+      border: 1.5px solid var(--border-gold);
+      color: var(--maroon);
+      font-size: 15px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 3px 10px rgba(139, 0, 0, 0.15);
-      transition: transform 0.25s ease, background-color 0.2s ease, color 0.2s ease;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
 
     .show-more-btn:hover {
-      background: #8B0000;
-      color: #ffd700;
+      background: var(--maroon);
+      border-color: var(--maroon);
+      color: #FFF8E7;
     }
 
     .show-more-btn.expanded i {
@@ -757,12 +797,12 @@
     }
 
     /* =======================
-5. Large Popup Modal
+       5. Large Popup Modal
     ======================= */
     .card-popup-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(44, 26, 20, 0.58);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
@@ -784,13 +824,12 @@
       max-height: 88dvh;
       display: flex;
       flex-direction: column;
-      background: linear-gradient(180deg, #fffdf9 0%, #fff4df 100%);
-      border: 2.5px solid #d4af37;
-      border-top: 6px solid #8B0000;
-      border-radius: 14px;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52);
+      background: var(--surface-white);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 18px;
+      box-shadow: 0 20px 44px rgba(44, 26, 20, 0.28);
       overflow: hidden;
-      transform: scale(0.95) translateY(12px);
+      transform: scale(0.96) translateY(10px);
       transition: transform 0.25s ease;
     }
 
@@ -799,18 +838,17 @@
     }
 
     .card-popup-header {
-      background: linear-gradient(90deg, #8B0000, #4b0000);
-      color: #ffd700;
+      background: linear-gradient(90deg, var(--maroon-dark), var(--maroon));
+      color: #FFF8E7;
       padding: 14px 20px;
-      font-size: 21px;
+      font-size: 20px;
       font-weight: bold;
       line-height: 1.3;
-      text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.65);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      border-bottom: 2px solid #d4af37;
+      border-bottom: 1.5px solid var(--gold);
       flex-shrink: 0;
     }
 
@@ -822,8 +860,8 @@
     }
 
     .card-popup-title-wrap i {
-      font-size: 19px;
-      color: #ffd700;
+      font-size: 18px;
+      color: var(--gold-bright);
       flex-shrink: 0;
     }
 
@@ -832,14 +870,14 @@
     }
 
     .card-popup-close {
-      background: rgba(255, 215, 0, 0.12);
-      border: 1.5px solid rgba(255, 215, 0, 0.45);
+      background: rgba(255, 248, 231, 0.14);
+      border: 1px solid rgba(244, 196, 48, 0.5);
       border-radius: 50%;
       width: 32px;
       height: 32px;
       flex-shrink: 0;
-      color: #ffd700;
-      font-size: 21px;
+      color: #FFF8E7;
+      font-size: 20px;
       line-height: 1;
       display: inline-flex;
       align-items: center;
@@ -851,31 +889,31 @@
 
     .card-popup-close:hover,
     .card-popup-close:active {
-      background-color: #ffd700;
-      color: #4b0000;
+      background-color: var(--gold-bright);
+      color: var(--maroon-dark);
       transform: rotate(90deg) scale(1.05);
     }
 
     .card-popup-body {
-      padding: 20px 22px;
+      padding: 18px 20px;
       text-align: left;
-      color: #2b0909;
+      color: var(--text-main);
+      background: var(--surface-warm);
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       flex: 1 1 auto;
     }
 
     .card-popup-content {
-      background-color: #ffffff;
-      border: 1.5px solid #e5c47b;
-      border-left: 4px solid #8B0000;
-      border-radius: 10px;
+      background-color: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
       padding: 16px 18px;
-      font-size: 16px;
-      line-height: 1.68;
-      color: #2b0909;
+      font-size: 15.5px;
+      line-height: 1.66;
+      color: var(--text-main);
       overflow-wrap: break-word;
-      box-shadow: inset 0 1px 4px rgba(139, 0, 0, 0.05);
+      box-shadow: var(--shadow-card);
     }
 
     .card-popup-content.photo-only {
@@ -890,7 +928,7 @@
       width: 100%;
       max-height: 58dvh;
       object-fit: contain;
-      border-radius: 6px;
+      border-radius: 10px;
       margin: 0;
     }
 
@@ -904,19 +942,19 @@
 
     .card-popup-content .popup-main-heading {
       margin: 0 0 14px;
-      font-size: 19px;
+      font-size: 18.5px;
       font-weight: bold;
-      color: #5a0000;
+      color: var(--maroon);
       text-align: center;
       line-height: 1.4;
     }
 
     .card-popup-content h4 {
       margin: 0 0 10px;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: bold;
-      color: #7a0000;
-      border-bottom: 1.5px solid #e5c47b;
+      color: var(--maroon);
+      border-bottom: 1px solid var(--border-soft);
       padding-bottom: 5px;
     }
 
@@ -934,9 +972,9 @@
       position: relative;
       padding-left: 26px;
       margin-bottom: 9px;
-      font-size: 15.5px;
+      font-size: 15px;
       line-height: 1.58;
-      color: #2b0909;
+      color: var(--text-main);
     }
 
     .card-popup-content li:last-child {
@@ -965,18 +1003,18 @@
 
     .card-popup-footer {
       padding: 12px 20px 16px;
-      background: #fff4df;
-      border-top: 1px solid rgba(212, 175, 55, 0.45);
+      background: var(--surface-white);
+      border-top: 1px solid var(--border-soft);
       display: flex;
       justify-content: flex-end;
       flex-shrink: 0;
     }
 
     .card-popup-btn {
-      background: linear-gradient(180deg, #ffd700, #e0ac00);
-      color: #3b0000;
-      border: 2px solid #8B0000;
-      border-radius: 8px;
+      background: var(--maroon);
+      color: #FFF8E7;
+      border: 1px solid var(--gold);
+      border-radius: 10px;
       padding: 9px 24px;
       font-size: 15px;
       font-weight: bold;
@@ -988,25 +1026,25 @@
     .card-popup-btn:hover,
     .card-popup-btn:active,
     .card-popup-btn:focus-visible {
-      background: linear-gradient(180deg, #8B0000, #5a0000);
-      color: #ffd700;
+      background: var(--maroon-dark);
+      color: var(--gold-bright);
       transform: scale(0.97);
     }
 
     /* =======================
-6. Footer
+       6. Footer
     ======================= */
     .temple-footer {
-      background: radial-gradient(circle, #6b0000, #380000);
-      color: #fff3d6;
-      border-top: 4px solid #d4af37;
+      background: linear-gradient(180deg, var(--maroon), var(--maroon-dark));
+      color: #FFF6E0;
+      border-top: 2px solid var(--gold);
       padding: 26px 20px calc(22px + env(safe-area-inset-bottom));
       text-align: center;
     }
 
     .footer-title {
-      color: #ffd700;
-      font-size: 21px;
+      color: var(--gold-bright);
+      font-size: 20px;
       font-weight: bold;
       line-height: 1.35;
       margin-bottom: 10px;
@@ -1016,57 +1054,57 @@
       max-width: 780px;
       margin: 0 auto;
       padding-top: 12px;
-      border-top: 1px solid rgba(255, 215, 0, 0.3);
+      border-top: 1px solid rgba(255, 246, 224, 0.22);
       font-size: 13.5px;
-      color: #e6cfa3;
+      color: #F2E4C8;
       line-height: 1.55;
       overflow-wrap: break-word;
     }
 
     .footer-disclaimer a {
-      color: #f4c430;
+      color: var(--gold-bright);
       text-decoration: none;
       border-bottom: 1px solid currentColor;
       transition: color 0.2s ease;
     }
 
     .footer-disclaimer a:hover {
-      color: #ffffff;
+      color: #FFFFFF;
     }
 
     /* =======================
-7. Floating Chat Icon
+       7. Floating Chat Icon
     ======================= */
     #chatIcon {
       position: fixed;
-      bottom: calc(24px + env(safe-area-inset-bottom));
-      right: 24px;
-      width: 58px;
-      height: 58px;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      right: 22px;
+      width: 56px;
+      height: 56px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(137deg, #ffd700, #8B0000);
-      color: #ffffff;
-      font-size: 27px;
-      border: 2px solid #ffd700;
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-dark));
+      color: #FFF8E7;
+      font-size: 25px;
+      border: 2px solid var(--gold-bright);
       border-radius: 50%;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 8px 22px rgba(44, 26, 20, 0.25);
       text-decoration: none;
       cursor: pointer;
       z-index: 900;
       transition: transform 0.25s ease, opacity 0.25s ease;
-      animation: pulse 2s infinite;
+      animation: pulse 2.2s infinite;
     }
 
     #chatIcon:hover {
-      transform: scale(1.08);
+      transform: scale(1.07);
     }
 
     @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.55); }
-      70% { box-shadow: 0 0 0 14px rgba(255, 215, 0, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(197, 146, 30, 0.45); }
+      70% { box-shadow: 0 0 0 12px rgba(197, 146, 30, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(197, 146, 30, 0); }
     }
 
     /* =======================
@@ -1082,16 +1120,16 @@
       .right-section {
         flex-direction: column;
         align-items: flex-start;
-        background: #4b0000;
-        border-left: 3px solid gold;
-        border-bottom: 3px solid gold;
+        background: var(--maroon-dark);
+        border-left: 1.5px solid var(--gold);
+        border-bottom: 1.5px solid var(--gold);
         position: fixed;
-        top: 76px;
+        top: 74px;
         right: -100%;
         width: max-content;
         min-width: 185px;
         max-width: 82vw;
-        max-height: calc(100dvh - 76px);
+        max-height: calc(100dvh - 74px);
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
         padding: 18px 20px calc(24px + env(safe-area-inset-bottom));
@@ -1099,8 +1137,8 @@
         border-radius: 0;
         border-bottom-left-radius: 18px;
         z-index: 999;
-        transition: right 0.35s ease;
-        box-shadow: -4px 8px 20px rgba(0, 0, 0, 0.4);
+        transition: right 0.3s ease;
+        box-shadow: -4px 8px 20px rgba(44, 26, 20, 0.28);
       }
 
       #menu-toggle:checked ~ .right-section {
@@ -1119,14 +1157,14 @@
       .right-section li a {
         flex-direction: row;
         gap: 12px;
-        font-size: 16.5px;
+        font-size: 16px;
         padding: 8px 6px;
         text-align: left;
       }
 
       .right-section li a i {
         margin-bottom: 0;
-        width: 24px;
+        width: 22px;
         text-align: center;
       }
 
@@ -1134,14 +1172,14 @@
         width: 100%;
         flex-direction: row;
         gap: 12px;
-        font-size: 16.5px;
+        font-size: 16px;
         padding: 8px 6px;
         text-align: left;
       }
 
       .lang-btn i {
         margin-bottom: 0;
-        width: 24px;
+        width: 22px;
         text-align: center;
       }
     }
@@ -1154,7 +1192,7 @@
 
     @media (max-width: 560px) {
       .golden-navbar {
-        height: 68px;
+        height: 66px;
         padding: 8px 14px;
       }
 
@@ -1168,20 +1206,20 @@
       }
 
       .left-section .logo-text {
-        font-size: 21px;
+        font-size: 20px;
       }
 
       .temple-banner {
-        margin-top: 68px;
+        margin-top: 66px;
       }
 
       .temple-banner img {
-        max-height: 240px;
+        max-height: 230px;
       }
 
       .right-section {
-        top: 68px;
-        max-height: calc(100dvh - 68px);
+        top: 66px;
+        max-height: calc(100dvh - 66px);
       }
 
       .lang-popup {
@@ -1207,7 +1245,7 @@
       .card-popup-box {
         max-width: 100%;
         max-height: 86dvh;
-        border-radius: 12px;
+        border-radius: 16px;
       }
 
       .card-popup-header {
@@ -1259,28 +1297,28 @@
       }
 
       .notice-container {
-        margin: 20px auto;
+        margin: 18px auto 0;
         padding: 0 12px;
       }
 
       .notice-header {
-        font-size: 17.5px;
+        font-size: 16.5px;
         padding: 10px 14px;
       }
 
       .notice-body {
         font-size: 14px;
-        padding: 13px 14px;
+        padding: 12px 14px;
       }
 
       .app-content-wrapper {
-        margin: 22px auto 40px;
+        margin: 20px auto 38px;
         padding: 0 12px;
         gap: 22px;
       }
 
       .section-heading {
-        font-size: 20px;
+        font-size: 19.5px;
       }
 
       .niti-slide-card {
@@ -1288,23 +1326,23 @@
         min-width: 250px;
       }
 
-      /* Keep 4 square buttons in 1 single row on mobile too */
+      /* 4 square buttons in 1 single row on mobile */
       .square-actions-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 8px;
       }
 
       .square-action-btn {
-        padding: 10px 4px;
+        padding: 11px 4px;
         gap: 6px;
-        border-radius: 10px;
+        border-radius: 14px;
       }
 
       .square-icon-box {
         width: 42px;
         height: 42px;
         font-size: 18px;
-        border-radius: 10px;
+        border-radius: 11px;
       }
 
       .square-action-label {
@@ -1312,9 +1350,10 @@
         line-height: 1.2;
       }
 
-      /* Keep Bhakta Nibasa full-width & bottom 4 cards in 2x2 grid on mobile too */
+      /* Bhakta Nibasa full-width + bottom 4 cards in 2x2 grid on mobile */
       .rect-card-full {
-        padding: 13px 14px;
+        padding: 14px 14px;
+        border-radius: 14px;
       }
 
       .rect-grid-two {
@@ -1323,9 +1362,9 @@
       }
 
       .rect-card-half {
-        padding: 11px 10px;
+        padding: 12px 11px;
         gap: 8px;
-        border-radius: 10px;
+        border-radius: 14px;
       }
 
       .rect-title {
@@ -1340,7 +1379,12 @@
         width: 36px;
         height: 36px;
         font-size: 16px;
-        border-radius: 8px;
+        border-radius: 10px;
+      }
+
+      .clean-surface-group {
+        padding: 16px 12px;
+        border-radius: 16px;
       }
 
       .nearby-slide-card {
@@ -1349,13 +1393,13 @@
       }
 
       .bubble-circle {
-        width: 56px;
-        height: 56px;
-        font-size: 21px;
+        width: 54px;
+        height: 54px;
+        font-size: 20px;
       }
 
       .bubble-label {
-        font-size: 13px;
+        font-size: 12.5px;
       }
 
       #chatIcon {
@@ -1454,10 +1498,10 @@
     </div>
   </section>
 
-  <!-- 4. App-Style Content Boxes -->
+  <!-- 4. Modern App-Style Content -->
   <main class="app-content-wrapper">
     <!-- Horizontal Slide Niti Boxes: Current Niti, Next Niti, Whole Niti -->
-    <section aria-label="ନୀତି ବିବରଣୀ">
+    <section class="section-block" aria-label="ନୀତି ବିବରଣୀ">
       <h2 class="section-heading">ନୀତି</h2>
       <div class="slide-track">
         <a href="web13.html" class="niti-slide-card">
@@ -1499,7 +1543,7 @@
     </section>
 
     <!-- Row 1: 4 Square Buttons in One Row -->
-    <section aria-label="ମୁଖ୍ୟ ବିକଳ୍ପ">
+    <section class="section-block" aria-label="ମୁଖ୍ୟ ବିକଳ୍ପ">
       <div class="square-actions-grid">
         <a href="web5.html" class="square-action-btn">
           <div class="square-icon-box"><i class="fa-solid fa-gopuram"></i></div>
@@ -1524,7 +1568,7 @@
     </section>
 
     <!-- Row 2: Full-Width Rectangle (Bhakta Nibasa) + Row 3 & 4: 2x2 Grid -->
-    <section aria-label="ତୀର୍ଥଯାତ୍ରୀ ସୁବିଧା">
+    <section class="section-block" aria-label="ତୀର୍ଥଯାତ୍ରୀ ସୁବିଧା">
       <div class="utility-rects-wrap">
         <a href="https://stayatpurijagannatha.in/" target="_blank" rel="noopener noreferrer" class="rect-card-full">
           <div class="rect-text-col">
@@ -1571,7 +1615,7 @@
     </section>
 
     <!-- Nearby Sacred Places: Tabs + Horizontal Slide Images -->
-    <section class="app-panel-box" aria-label="ନିକଟସ୍ଥ ଧାର୍ମିକ ସ୍ଥଳ">
+    <section class="section-block clean-surface-group" aria-label="ନିକଟସ୍ଥ ଧାର୍ମିକ ସ୍ଥଳ">
       <h2 class="section-heading">ନିକଟସ୍ଥ ଧାର୍ମିକ ସ୍ଥଳ</h2>
       <div class="app-tab-bar" role="tablist">
         <button type="button" class="app-tab-btn active" data-tab="temples">ମନ୍ଦିର</button>
@@ -1581,7 +1625,7 @@
     </section>
 
     <!-- Devotee Essentials: Bubble Buttons + Show More -->
-    <section class="app-panel-box" aria-label="ଯାତ୍ରୀ ତଥା ଭକ୍ତମାନଙ୍କ ଆବଶ୍ୟକତା">
+    <section class="section-block clean-surface-group" aria-label="ଯାତ୍ରୀ ତଥା ଭକ୍ତମାନଙ୍କ ଆବଶ୍ୟକତା">
       <h2 class="section-heading">ଯାତ୍ରୀ ତଥା ଭକ୍ତମାନଙ୍କ ଆବଶ୍ୟକତା</h2>
       <div class="bubble-grid" id="essentialsBubbleGrid"></div>
       <div class="show-more-wrap">
