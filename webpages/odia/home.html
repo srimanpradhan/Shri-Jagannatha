@@ -312,7 +312,7 @@
     }
 
     /* =======================
-4. Quick Sections Grid
+4. Quick Sections Grid & App Content Boxes
     ======================= */
     .sections-wrapper {
       max-width: 1100px;
@@ -399,6 +399,118 @@
       color: #555;
       line-height: 1.5;
       overflow-wrap: break-word;
+    }
+
+    /* App-style Nearby Sacred Places & Devotee Essentials */
+    .app-sub-block {
+      margin-top: 38px;
+      background: #fff4df;
+      border: 2px solid #e0c07a;
+      border-top: 5px solid #8B0000;
+      border-radius: 12px;
+      padding: 22px 18px;
+      box-shadow: 0 4px 14px rgba(139, 0, 0, 0.08);
+    }
+
+    .app-tab-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      background: #fff9f0;
+      padding: 6px;
+      border-radius: 10px;
+      border: 1.5px solid #e0c07a;
+    }
+
+    .app-tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #6b0000;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      font-size: 16px;
+      font-weight: bold;
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .app-tab-btn.active {
+      background: linear-gradient(90deg, #8B0000, #5a0000);
+      color: #ffd700;
+      box-shadow: 0 3px 8px rgba(139, 0, 0, 0.22);
+    }
+
+    .nearby-places-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .nearby-place-card {
+      background: #ffffff;
+      border: 1.5px solid #e0c07a;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nearby-place-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+      background: #fff3d6;
+    }
+
+    .nearby-place-title {
+      padding: 10px 12px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: bold;
+      color: #5a0000;
+    }
+
+    .essentials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .essential-box {
+      background: #ffffff;
+      border: 1.5px solid #e0c07a;
+      border-radius: 10px;
+      padding: 14px 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .essential-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #fff3d6;
+      border: 1.5px solid #d4af37;
+      color: #8B0000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .essential-label {
+      font-size: 14.5px;
+      font-weight: bold;
+      color: #3a0d0d;
+      line-height: 1.35;
     }
 
     /* =======================
@@ -792,7 +904,8 @@
     }
 
     @media (max-width: 820px) {
-      .cards-grid {
+      .cards-grid,
+      .nearby-places-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 16px;
       }
@@ -949,9 +1062,15 @@
         font-size: 13px;
       }
 
-      .cards-grid {
+      .cards-grid,
+      .nearby-places-grid {
         grid-template-columns: 1fr;
         gap: 14px;
+      }
+
+      .essentials-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
       }
 
       #chatIcon {
@@ -1038,7 +1157,7 @@
     </div>
   </section>
 
-  <!-- 4. Easy-to-Go Sections -->
+  <!-- 4. Easy-to-Go Sections & App Content Boxes -->
   <section class="sections-wrapper">
     <h2 class="section-heading">ପ୍ରମୁଖ ବିଭାଗ ସମୂହ</h2>
     <div class="cards-grid">
@@ -1078,6 +1197,22 @@
         <p>ଶ୍ରୀମନ୍ଦିରର ଦର୍ଶନ ନିୟମାବଳୀ ଓ ମନ୍ଦିର ପରିସର ସମ୍ବନ୍ଧୀୟ ସାଧାରଣ ସୂଚନା ଦେଖନ୍ତୁ।</p>
       </a>
     </div>
+
+    <!-- App-style Nearby Sacred Places Box -->
+    <div class="app-sub-block">
+      <h2 class="section-heading">ନିକଟସ୍ଥ ଧାର୍ମିକ ସ୍ଥଳ</h2>
+      <div class="app-tab-bar" role="tablist">
+        <button type="button" class="app-tab-btn active" data-tab="temples">ମନ୍ଦିର</button>
+        <button type="button" class="app-tab-btn" data-tab="rituals">ନୀତିକାନ୍ତି ସ୍ଥଳ</button>
+      </div>
+      <div class="nearby-places-grid" id="nearbyPlacesGrid"></div>
+    </div>
+
+    <!-- App-style Devotee Essentials Box -->
+    <div class="app-sub-block">
+      <h2 class="section-heading">ଯାତ୍ରୀ ତଥା ଭକ୍ତମାନଙ୍କ ଆବଶ୍ୟକତା</h2>
+      <div class="essentials-grid" id="essentialsGrid"></div>
+    </div>
   </section>
 
   <!-- Large Popup for Suchana Phalaka, Dana, and Jatri Suchana -->
@@ -1113,8 +1248,8 @@
   <script>
     /* ======================================================
        NOTICE PHOTO PATH:
-       Photo thile popup re kebal photo rahiba (white box + left red border saha).
-       Photo na milile ba "" rakhile baki content dekha jiba.
+       Photo successfully load hele hi refresh/load re popup asiba.
+       Photo na thile ba load na hele direct web page show haba.
     ====================================================== */
     const NOTICE_BOARD_PHOTO = "../../images/notice.jpg";
     let isNoticePhotoLoaded = false;
@@ -1148,6 +1283,61 @@
     document.querySelectorAll(".right-section li a:not(#lang-btn)").forEach((link) => {
       link.addEventListener("click", function () {
         if (menuToggle) menuToggle.checked = false;
+      });
+    });
+
+    const nearbyData = {
+      temples: [
+        { name: "ମାଉସୀ ମା ମନ୍ଦିର", img: "../../images/mausi_maa.jpg" },
+        { name: "ଗୁଣ୍ଡିଚା ମନ୍ଦିର", img: "../../images/gundicha_mandir.jpg" }
+      ],
+      rituals: [
+        { name: "ଶ୍ରୀମନ୍ଦିର ପରିସର", img: "../../images/srimandir.jpg" }
+      ]
+    };
+
+    const essentialsData = [
+      { label: "ବିଶେଷ ସକ୍ଷମ ବ୍ୟକ୍ତି", icon: "fa-solid fa-wheelchair" },
+      { label: "ଜରୁରୀକାଳୀନ ଯୋଗାଯୋଗ", icon: "fa-solid fa-phone" },
+      { label: "ଲାଇଫ୍ ଗାର୍ଡ୍‌ଙ୍କ ଯୋଗାଯୋଗ", icon: "fa-solid fa-life-ring" },
+      { label: "ହଜିବା ଓ ଖୋଜିବା କେନ୍ଦ୍ର", icon: "fa-solid fa-magnifying-glass" },
+      { label: "ପାନୀୟ ଜଳ", icon: "fa-solid fa-glass-water" },
+      { label: "ଶୌଚାଳୟ", icon: "fa-solid fa-restroom" },
+      { label: "ବେଳାଭୂମି", icon: "fa-solid fa-umbrella-beach" },
+      { label: "ଏଟିଏମ୍", icon: "fa-solid fa-money-check-dollar" },
+      { label: "ଯାତାୟତ ମାର୍ଗ", icon: "fa-solid fa-map" },
+      { label: "ପେଟ୍ରୋଲ୍ ପମ୍ପ", icon: "fa-solid fa-gas-pump" },
+      { label: "ବସ୍ ଷ୍ଟାଣ୍ଡ୍/ରେଳ ଷ୍ଟେସନ୍", icon: "fa-solid fa-train-tram" },
+      { label: "ଚାର୍ଜିଂ ଷ୍ଟେସନ୍", icon: "fa-solid fa-charging-station" }
+    ];
+
+    const nearbyPlacesGrid = document.getElementById("nearbyPlacesGrid");
+    const essentialsGrid = document.getElementById("essentialsGrid");
+
+    function renderNearbyPlaces(tabKey) {
+      const items = nearbyData[tabKey] || nearbyData.temples;
+      nearbyPlacesGrid.innerHTML = items.map((item) => `
+        <div class="nearby-place-card">
+          <img src="${item.img}" alt="${item.name}" onerror="this.src='../../images/srimandir.jpg'">
+          <div class="nearby-place-title">${item.name}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderEssentials() {
+      essentialsGrid.innerHTML = essentialsData.map((box) => `
+        <div class="essential-box">
+          <div class="essential-icon"><i class="${box.icon}"></i></div>
+          <div class="essential-label">${box.label}</div>
+        </div>
+      `).join("");
+    }
+
+    document.querySelectorAll(".app-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".app-tab-btn").forEach((b) => b.classList.remove("active"));
+        this.classList.add("active");
+        renderNearbyPlaces(this.getAttribute("data-tab"));
       });
     });
 
@@ -1261,10 +1451,12 @@
     });
 
     window.addEventListener("DOMContentLoaded", function () {
+      renderNearbyPlaces("temples");
+      renderEssentials();
+
       const cleanPath = (NOTICE_BOARD_PHOTO || "").trim();
       if (!cleanPath) {
         isNoticePhotoLoaded = false;
-        openCardPopup("suchana");
         return;
       }
 
@@ -1275,7 +1467,6 @@
       };
       probe.onerror = function () {
         isNoticePhotoLoaded = false;
-        openCardPopup("suchana");
       };
       probe.src = cleanPath;
     });
