@@ -1134,7 +1134,7 @@
     }
 
     /* =======================
-       Responsive Design
+       Responsive Design (Portrait, Landscape & Desktop Sync)
     ======================= */
     @media (max-width: 1056px) {
       .hamburger {
@@ -1216,7 +1216,176 @@
       }
     }
 
-    @media (max-width: 560px) {
+    /* Mobile Landscape Mode: Balanced, Cohesive & Natural Proportions */
+    @media (orientation: landscape) and (max-width: 960px) {
+      .golden-navbar {
+        height: 58px;
+        padding: 6px calc(16px + env(safe-area-inset-left)) 6px calc(16px + env(safe-area-inset-right));
+      }
+
+      .left-section .logo {
+        width: 36px;
+        height: 36px;
+      }
+
+      .left-section .logo-text {
+        font-size: 18.5px;
+      }
+
+      .right-section {
+        top: 58px;
+        max-height: calc(100dvh - 58px);
+      }
+
+      .temple-banner {
+        margin-top: 58px;
+      }
+
+      .temple-banner img {
+        max-height: 220px;
+      }
+
+      .notice-container {
+        max-width: 880px;
+        margin: 16px auto 0;
+        padding: 0 calc(16px + env(safe-area-inset-left)) 0 calc(16px + env(safe-area-inset-right));
+      }
+
+      .notice-header {
+        font-size: 16px;
+        padding: 9px 15px;
+      }
+
+      .notice-body {
+        font-size: 14px;
+        line-height: 1.55;
+        padding: 11px 15px;
+      }
+
+      .app-content-wrapper {
+        max-width: 880px;
+        margin: 18px auto 34px;
+        padding: 0 calc(16px + env(safe-area-inset-left)) 0 calc(16px + env(safe-area-inset-right));
+        gap: 20px;
+      }
+
+      .section-heading {
+        font-size: 19px;
+      }
+
+      .niti-slide-card {
+        flex: 0 0 calc(50% - 7px);
+        min-width: 260px;
+        padding: 14px 15px;
+        gap: 9px;
+      }
+
+      .niti-title {
+        font-size: 16px;
+      }
+
+      .square-actions-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .square-action-btn {
+        min-height: 104px;
+        padding: 12px 8px;
+        gap: 8px;
+        border-radius: 15px;
+      }
+
+      .square-icon-box {
+        width: 44px;
+        height: 44px;
+        font-size: 19px;
+        border-radius: 12px;
+      }
+
+      .square-action-label {
+        font-size: 13.5px;
+      }
+
+      .utility-rects-wrap {
+        gap: 10px;
+      }
+
+      .rect-card-full {
+        min-height: 74px;
+        padding: 14px 16px;
+        border-radius: 15px;
+      }
+
+      .rect-grid-two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .rect-card-half {
+        min-height: 74px;
+        padding: 13px 14px;
+        border-radius: 15px;
+      }
+
+      .rect-title {
+        font-size: 15.5px;
+      }
+
+      .rect-sub {
+        font-size: 12.5px;
+      }
+
+      .rect-icon-badge {
+        width: 40px;
+        height: 40px;
+        font-size: 17px;
+        border-radius: 11px;
+      }
+
+      .clean-surface-group {
+        padding: 15px 14px;
+        border-radius: 16px;
+      }
+
+      .nearby-slide-card {
+        flex: 0 0 calc(46% - 7px);
+        min-width: 210px;
+      }
+
+      .nearby-slide-card img {
+        height: 130px;
+      }
+
+      .bubble-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px 10px;
+      }
+
+      .bubble-circle {
+        width: 50px;
+        height: 50px;
+        font-size: 18px;
+      }
+
+      .bubble-label {
+        font-size: 12.5px;
+      }
+
+      .temple-footer {
+        padding: 20px calc(16px + env(safe-area-inset-left)) calc(18px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-right));
+      }
+
+      #chatIcon {
+        width: 46px;
+        height: 46px;
+        font-size: 21px;
+        bottom: calc(14px + env(safe-area-inset-bottom));
+        right: calc(14px + env(safe-area-inset-right));
+      }
+    }
+
+    @media (max-width: 560px) and (orientation: portrait) {
       .golden-navbar {
         height: 66px;
         padding: 8px 14px;
