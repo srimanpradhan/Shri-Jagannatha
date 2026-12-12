@@ -416,24 +416,26 @@
 
     .niti-slide-card {
       flex: 0 0 calc(33.333% - 10px);
-      min-width: 285px;
-      min-height: 174px;
+      min-width: 280px;
+      min-height: 134px;
       scroll-snap-align: start;
       background: var(--surface-white);
       border: 1px solid var(--border-hairline);
       border-radius: 16px;
-      padding: 16px 18px;
+      padding: 12px 16px;
       box-shadow: var(--shadow-soft);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 9px;
       text-decoration: none;
       color: var(--ink-primary);
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .niti-slide-card.complete-card {
+      flex: 0 0 210px;
+      min-width: 195px;
       justify-content: center;
       gap: 0;
     }
@@ -451,24 +453,27 @@
       min-height: 24px;
     }
 
-    .niti-badge-live {
-      background: var(--live-green);
+    .niti-badge-live,
+    .niti-badge-upcoming {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
       color: #FFFFFF;
       font-size: 12.5px;
       font-weight: bold;
+      line-height: 1.2;
       padding: 4px 12px;
       border-radius: 999px;
       white-space: nowrap;
     }
 
+    .niti-badge-live {
+      background: var(--live-green);
+    }
+
     .niti-badge-upcoming {
       background: var(--upcoming-red);
-      color: #FFFFFF;
-      font-size: 12.5px;
-      font-weight: bold;
-      padding: 4px 12px;
-      border-radius: 999px;
-      white-space: nowrap;
     }
 
     .niti-main-row {
@@ -488,7 +493,7 @@
       font-size: 19px;
       font-weight: bold;
       color: var(--ink-primary);
-      line-height: 1.38;
+      line-height: 1.32;
       overflow-wrap: break-word;
     }
 
@@ -496,7 +501,7 @@
       width: 68px;
       height: 2px;
       background: var(--upcoming-red);
-      margin-top: 6px;
+      margin-top: 5px;
       border-radius: 999px;
     }
 
@@ -530,12 +535,17 @@
     }
 
     .niti-status-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
       background: var(--status-purple);
       color: #FFFFFF;
       border-radius: 999px;
       padding: 3px 12px;
       font-size: 12.5px;
       font-weight: bold;
+      line-height: 1.2;
       white-space: nowrap;
     }
 
@@ -765,7 +775,7 @@
     .bubble-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px 12px;
+      gap: 16px 12px;
     }
 
     .bubble-item {
@@ -775,15 +785,24 @@
       text-align: center;
       gap: 8px;
       cursor: pointer;
-      background: transparent;
-      border: none;
-      padding: 6px 4px;
+      background: rgba(255, 253, 248, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid transparent;
+      border-radius: 16px;
+      padding: 10px 6px;
       font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      transition: transform 0.2s ease;
+      transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .bubble-item:hover {
-      transform: translateY(-2px);
+    .bubble-item:hover,
+    .bubble-item:focus-visible,
+    .bubble-item.is-pressed {
+      transform: translateY(-3px);
+      background: rgba(255, 246, 220, 0.78);
+      border-color: rgba(229, 169, 16, 0.55);
+      box-shadow: 0 10px 22px rgba(122, 21, 21, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      outline: none;
     }
 
     .bubble-item.hidden-item {
@@ -802,13 +821,17 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .bubble-item:hover .bubble-circle {
-      background: var(--gold-bright);
-      border-color: var(--gold);
-      color: var(--maroon-deep);
+    .bubble-item:hover .bubble-circle,
+    .bubble-item:focus-visible .bubble-circle,
+    .bubble-item.is-pressed .bubble-circle {
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-deep));
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+      transform: scale(1.05);
+      box-shadow: 0 6px 16px rgba(122, 21, 21, 0.24);
     }
 
     .bubble-label {
@@ -816,6 +839,13 @@
       font-weight: bold;
       color: var(--ink-primary);
       line-height: 1.35;
+      transition: color 0.22s ease;
+    }
+
+    .bubble-item:hover .bubble-label,
+    .bubble-item:focus-visible .bubble-label,
+    .bubble-item.is-pressed .bubble-label {
+      color: var(--maroon);
     }
 
     .show-more-wrap {
@@ -1234,7 +1264,12 @@
 
     @media (max-width: 820px) {
       .niti-slide-card {
-        flex: 0 0 82%;
+        flex: 0 0 80%;
+      }
+
+      .niti-slide-card.complete-card {
+        flex: 0 0 190px;
+        min-width: 175px;
       }
     }
 
@@ -1296,13 +1331,15 @@
 
       .niti-slide-card {
         flex: 0 0 calc(50% - 7px);
-        min-width: 260px;
-        min-height: 148px;
-        padding: 14px 15px;
-        gap: 10px;
+        min-width: 250px;
+        min-height: 116px;
+        padding: 10px 14px;
+        gap: 7px;
       }
 
       .niti-slide-card.complete-card {
+        flex: 0 0 185px;
+        min-width: 170px;
         gap: 0;
       }
 
@@ -1543,9 +1580,17 @@
       }
 
       .niti-slide-card {
-        flex: 0 0 88%;
-        min-width: 250px;
-        min-height: 164px;
+        flex: 0 0 85%;
+        min-width: 245px;
+        min-height: 124px;
+        padding: 11px 15px;
+        gap: 8px;
+      }
+
+      .niti-slide-card.complete-card {
+        flex: 0 0 185px;
+        min-width: 170px;
+        gap: 0;
       }
 
       .niti-title {
@@ -1796,7 +1841,7 @@
               <h3 class="rect-title">ହୁଣ୍ଡି ସଂଗ୍ରହ</h3>
               <p class="rect-sub">ଏବେ ଦେଖନ୍ତୁ</p>
             </div>
-            <div class="rect-icon-badge"><i class="fa-solid fa-vault"></i></div>
+            <div class="rect-icon-badge"><i class="fa-solid fa-box"></i></div>
           </button>
         </div>
       </div>
@@ -2096,6 +2141,18 @@
       }).join("");
 
       essentialsBubbleGrid.querySelectorAll(".bubble-item[data-popup]").forEach((btn) => {
+        btn.addEventListener("pointerdown", function () {
+          this.classList.add("is-pressed");
+        });
+        btn.addEventListener("pointerup", function () {
+          this.classList.remove("is-pressed");
+        });
+        btn.addEventListener("pointerleave", function () {
+          this.classList.remove("is-pressed");
+        });
+        btn.addEventListener("pointercancel", function () {
+          this.classList.remove("is-pressed");
+        });
         btn.addEventListener("click", function () {
           openCardPopup(this.getAttribute("data-popup"));
         });
