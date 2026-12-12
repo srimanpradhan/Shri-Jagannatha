@@ -741,6 +741,7 @@
       background: transparent;
       border: none;
       padding: 6px 4px;
+      text-decoration: none;
       font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
       transition: transform 0.2s ease;
     }
@@ -1091,6 +1092,100 @@
       margin-top: 4px;
       font-size: 18px;
       color: var(--ink-primary);
+    }
+
+    .accessible-popup-box {
+      text-align: center;
+      padding: 10px 8px;
+    }
+
+    .accessible-popup-icon {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: var(--surface-gold-light);
+      border: 1.5px solid var(--border-gold-soft);
+      color: var(--maroon);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+
+    .accessible-popup-heading {
+      margin: 0 0 10px;
+      font-size: 19px;
+      font-weight: bold;
+      color: var(--maroon);
+      line-height: 1.35;
+    }
+
+    .accessible-popup-copy {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink-primary);
+    }
+
+    .helpline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .helpline-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      background: var(--bg-clean);
+    }
+
+    .helpline-info {
+      min-width: 0;
+    }
+
+    .helpline-name {
+      font-size: 15px;
+      font-weight: bold;
+      color: var(--ink-primary);
+      line-height: 1.35;
+    }
+
+    .helpline-num {
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--maroon);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .helpline-call-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--surface-gold-light);
+      border: 1.5px solid var(--border-gold-soft);
+      color: var(--maroon);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      flex-shrink: 0;
+      font-size: 15px;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .helpline-call-btn:hover,
+    .helpline-call-btn:focus-visible {
+      background: var(--maroon);
+      color: #FFFFFF;
+      transform: scale(1.05);
+      outline: none;
     }
 
     .card-popup-content p {
@@ -2315,10 +2410,10 @@
     };
 
     const essentialsData = [
-      { label: "ବିଶେଷ ସକ୍ଷମ ବ୍ୟକ୍ତି", icon: "fa-solid fa-wheelchair", popup: "jatri" },
-      { label: "ଜରୁରୀକାଳୀନ ଯୋଗାଯୋଗ", icon: "fa-solid fa-phone", popup: "suchana" },
-      { label: "ଲାଇଫ୍ ଗାର୍ଡ୍‌ଙ୍କ ଯୋଗାଯୋଗ", icon: "fa-solid fa-life-ring", popup: "suchana" },
-      { label: "ହଜିବା ଓ ଖୋଜିବା କେନ୍ଦ୍ର", icon: "fa-solid fa-magnifying-glass", popup: "suchana" },
+      { label: "ବିଶେଷ ସକ୍ଷମ ବ୍ୟକ୍ତି", icon: "fa-solid fa-wheelchair", popup: "divyanga" },
+      { label: "ଜରୁରୀକାଳୀନ ଯୋଗାଯୋଗ", icon: "fa-solid fa-phone", popup: "emergency" },
+      { label: "ଲାଇଫ୍ ଗାର୍ଡ୍‌ଙ୍କ ଯୋଗାଯୋଗ", icon: "fa-solid fa-life-ring", href: "lifeguard-booth.html" },
+      { label: "ହଜିବା ଓ ଖୋଜିବା କେନ୍ଦ୍ର", icon: "fa-solid fa-magnifying-glass", href: "lost-found.html" },
       { label: "ପାନୀୟ ଜଳ", icon: "fa-solid fa-glass-water", popup: "jatri" },
       { label: "ଶୌଚାଳୟ", icon: "fa-solid fa-restroom", popup: "jatri" },
       { label: "ବେଳାଭୂମି", icon: "fa-solid fa-umbrella-beach", popup: "suchana" },
@@ -2348,6 +2443,14 @@
     function renderEssentialsBubbles() {
       essentialsBubbleGrid.innerHTML = essentialsData.map((box, index) => {
         const extraClass = (!isEssentialsExpanded && index >= 9) ? " hidden-item" : "";
+        if (box.href) {
+          return `
+            <a href="${box.href}" class="bubble-item${extraClass}">
+              <span class="bubble-circle"><i class="${box.icon}"></i></span>
+              <span class="bubble-label">${box.label}</span>
+            </a>
+          `;
+        }
         return `
           <button type="button" class="bubble-item${extraClass}" data-popup="${box.popup}">
             <span class="bubble-circle"><i class="${box.icon}"></i></span>
@@ -2379,6 +2482,81 @@
     });
 
     const popupData = {
+      divyanga: {
+        icon: "fa-solid fa-wheelchair",
+        title: "ବିଶେଷ ସକ୍ଷମ ଓ ବରିଷ୍ଠ ନାଗରିକ",
+        text: `
+          <div class="accessible-popup-box">
+            <div class="accessible-popup-icon"><i class="fa-solid fa-wheelchair" aria-hidden="true"></i></div>
+            <h3 class="accessible-popup-heading">ବିଶେଷ ସକ୍ଷମ ଓ ବରିଷ୍ଠ ନାଗରିକ</h3>
+            <p class="accessible-popup-copy">ବରିଷ୍ଠ ନାଗରିକ ଏବଂ ଶାରୀରିକ ଅକ୍ଷମ ଲୋକଙ୍କୁ ପରିବହନ ପାଇଁ ଜଗନ୍ନାଥ ବଲ୍ଲଭ ପାର୍କିଂ ସ୍ଥାନ (ମାର୍କେଟ୍ ଛକ) ରୁ ମନ୍ଦିର ପୂର୍ବ ଦ୍ୱାର (ସିଂହ ଦ୍ୱାର) / ଉତ୍ତର ଦ୍ୱାର ପର୍ଯ୍ୟନ୍ତ ମାଗଣା ବ୍ୟାଟେରୀ ଚାଳିତ ଯାନବାହାନ ସେବା ଉପଲବ୍ଧ ।</p>
+          </div>
+        `
+      },
+      emergency: {
+        icon: "fa-solid fa-phone",
+        title: "ଜରୁରୀକାଳୀନ ଯୋଗାଯୋଗ",
+        text: `
+          <div class="helpline-list">
+            <div class="helpline-row">
+              <div class="helpline-info">
+                <div class="helpline-name">ପୋଲିସ</div>
+                <div class="helpline-num">112</div>
+              </div>
+              <a href="tel:112" class="helpline-call-btn" aria-label="Call Police 112"><i class="fa-solid fa-phone"></i></a>
+            </div>
+            <div class="helpline-row">
+              <div class="helpline-info">
+                <div class="helpline-name">ଆମ୍ବୁଲାନ୍ସ</div>
+                <div class="helpline-num">112</div>
+              </div>
+              <a href="tel:112" class="helpline-call-btn" aria-label="Call Ambulance 112"><i class="fa-solid fa-phone"></i></a>
+            </div>
+            <div class="helpline-row">
+              <div class="helpline-info">
+                <div class="helpline-name">ଅଗ୍ନିଶମ ସେବା</div>
+                <div class="helpline-num">112</div>
+              </div>
+              <a href="tel:112" class="helpline-call-btn" aria-label="Call Fire Service 112"><i class="fa-solid fa-phone"></i></a>
+            </div>
+            <div class="helpline-row">
+              <div class="helpline-info">
+                <div class="helpline-name">ବୟସ୍କ ବ୍ୟକ୍ତିଙ୍କ ପାଇଁ ହେଲ୍ପଲାଇନ୍</div>
+                <div class="helpline-num">1090</div>
+              </div>
+              <a href="tel:1090" class="helpline-call-btn" aria-label="Call Senior Citizen Helpline 1090"><i class="fa-solid fa-phone"></i></a>
+            </div>
+            <div class="helpline-row">
+              <div class="helpline-info">
+                <div class="helpline-name">ଶିଶୁଙ୍କ ପାଇଁ ହେଲ୍ପଲାଇନ୍</div>
+                <div class="helpline-num">1098</div>
+              </div>
+              <a href="tel:1098" class="helpline-call-btn" aria-label="Call Child Helpline 1098"><i class="fa-solid fa-phone"></i></a>
+            </div>
+            <div class="helpline-row">
+              <div class="helpline-info">
+                <div class="helpline-name">ମହିଳାଙ୍କ ହେଲ୍ପଲାଇନ୍</div>
+                <div class="helpline-num">1091</div>
+              </div>
+              <a href="tel:1091" class="helpline-call-btn" aria-label="Call Women Helpline 1091"><i class="fa-solid fa-phone"></i></a>
+            </div>
+            <div class="helpline-row">
+              <div class="helpline-info">
+                <div class="helpline-name">ଲାଇଫ୍ ଗାର୍ଡ୍</div>
+                <div class="helpline-num">8260777771</div>
+              </div>
+              <a href="tel:8260777771" class="helpline-call-btn" aria-label="Call Lifeguard 8260777771"><i class="fa-solid fa-phone"></i></a>
+            </div>
+            <div class="helpline-row">
+              <div class="helpline-info">
+                <div class="helpline-name">ଜାତୀୟ ରାଜପଥ ହେଲ୍ପଲାଇନ୍</div>
+                <div class="helpline-num">1033</div>
+              </div>
+              <a href="tel:1033" class="helpline-call-btn" aria-label="Call National Highway Helpline 1033"><i class="fa-solid fa-phone"></i></a>
+            </div>
+          </div>
+        `
+      },
       suchana: {
         icon: "fa fa-bullhorn",
         title: "ସୂଚନା ଫଳକ",
