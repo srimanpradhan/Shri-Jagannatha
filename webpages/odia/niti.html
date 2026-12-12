@@ -340,9 +340,26 @@
       border-radius: 999px;
     }
 
-    .page-subtitle {
-      margin: 8px 0 0;
-      color: var(--ink-secondary);
+    .list-banner-card {
+      background: linear-gradient(125deg, var(--maroon-deep) 0%, var(--maroon) 72%, #8F1D1D 100%);
+      color: #FFFFFF;
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .list-banner-heading {
+      margin: 0;
+      color: var(--gold-bright);
+      font-size: clamp(19px, 2.2vw, 23px);
+      font-weight: bold;
+      line-height: 1.3;
+    }
+
+    .list-banner-subtext {
+      margin: 6px 0 0;
+      color: #FFF7E0;
       font-size: 14.5px;
       line-height: 1.45;
     }
@@ -374,13 +391,13 @@
       position: relative;
       display: flex;
       justify-content: center;
-      padding-top: 16px;
+      padding-top: 15px;
     }
 
     .timeline-row:not(:last-child) .node-col::after {
       content: "";
       position: absolute;
-      top: 50px;
+      top: 49px;
       bottom: -14px;
       left: 50%;
       transform: translateX(-50%);
@@ -422,6 +439,7 @@
       background: var(--live-green);
       color: #FFFFFF;
       border-color: var(--live-green);
+      box-shadow: 0 0 0 4px rgba(30, 142, 62, 0.18);
     }
 
     .niti-item-box {
@@ -438,8 +456,15 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .timeline-row.is-live .niti-item-box {
+      border: 2px solid var(--live-green);
+      border-left: 6px solid var(--live-green);
+      background: linear-gradient(120deg, #F3FCF6 0%, #FFFFFF 100%);
+      box-shadow: 0 8px 22px rgba(30, 142, 62, 0.14);
     }
 
     .niti-item-box:hover,
@@ -448,6 +473,12 @@
       border-color: var(--gold);
       box-shadow: var(--shadow-lift);
       outline: none;
+    }
+
+    .timeline-row.is-live .niti-item-box:hover,
+    .timeline-row.is-live .niti-item-box:focus-visible {
+      border-color: var(--live-green);
+      box-shadow: 0 10px 24px rgba(30, 142, 62, 0.18);
     }
 
     .niti-item-top {
@@ -466,10 +497,15 @@
       line-height: 1.3;
     }
 
+    .timeline-row.is-live .niti-item-title {
+      color: var(--live-green);
+    }
+
     .niti-pill {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 5px;
       border-radius: 999px;
       padding: 3px 11px;
       font-size: 12px;
@@ -506,15 +542,6 @@
     }
 
     .niti-time-line span {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .niti-open-hint {
-      font-size: 13px;
-      color: var(--maroon);
-      font-weight: bold;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -851,6 +878,11 @@
         margin: 6px 0 0;
       }
 
+      .list-banner-card {
+        padding: 15px 14px;
+        border-radius: 16px;
+      }
+
       .timeline-card {
         padding: 14px 12px;
         border-radius: 16px;
@@ -918,8 +950,12 @@
       <a href="home.html" class="back-home-link"><i class="fa-solid fa-arrow-left"></i><span>ମୁଖ୍ୟ ପୃଷ୍ଠା</span></a>
       <div class="page-title-group">
         <h1 class="page-title">ଆଜିର ନୀତି</h1>
-        <p class="page-subtitle">ନୀତି ଉପରେ କ୍ଲିକ୍ କରି ଫଟୋ ଓ ବିବରଣୀ ଦେଖନ୍ତୁ; ରଙ୍ଗୀନ ଶବ୍ଦ ଉପରେ କ୍ଲିକ୍ କଲେ ଅର୍ଥ ଖୋଲିବ।</p>
       </div>
+    </section>
+
+    <section class="list-banner-card" aria-label="ନୀତିକାନ୍ତି ତାଲିକା ପରିଚୟ">
+      <h2 class="list-banner-heading">ସମ୍ପୂର୍ଣ୍ଣ ନୀତିକାନ୍ତିର ତାଲିକା</h2>
+      <p class="list-banner-subtext">ଏଠାରେ ଶ୍ରୀମନ୍ଦିରର ଆଜିର ସମସ୍ତ ନୀତି ତାଲିକା ଦେଖନ୍ତୁ।</p>
     </section>
 
     <section class="timeline-card" aria-label="ନୀତିକାନ୍ତି ତାଲିକା">
@@ -1011,34 +1047,34 @@
         endTime: "6:31 AM",
         state: "done",
         photo: "../../images/srimandir.jpg",
-        infoHtml: `ଭୋର ସମୟରେ {{term:dwaraphita}} ନୀତି ମାଧ୍ୟମରେ ମନ୍ଦିର ଦ୍ୱାର ଓ {{term:kalabata_dwara}} ଖୋଲାଯାଏ।`
+        infoHtml: "ଭୋର ସମୟରେ {{term:dwaraphita}} ନୀତି ମାଧ୍ୟମରେ ମନ୍ଦିର ଦ୍ୱାର ଓ {{term:kalabata_dwara}} ଖୋଲାଯାଏ।"
       },
       {
         id: "bhitara_sodha",
         title: "ଭିତର ଶୋଧ",
         startTime: "6:32 AM",
         endTime: "7:14 AM",
-        state: "done",
+        state: "live",
         photo: "../../images/srimandir.jpg",
-        infoHtml: `{{term:bhitara_sodha}} ସମୟରେ ଗର୍ଭଗୃହ ଓ ମୁଖ୍ୟ ମଣ୍ଡପର ଶୁଦ୍ଧିକରଣ କାର୍ଯ୍ୟ ସମ୍ପନ୍ନ ହୁଏ।`
+        infoHtml: "{{term:bhitara_sodha}} ସମୟରେ ଗର୍ଭଗୃହ ଓ ମୁଖ୍ୟ ମଣ୍ଡପର ଶୁଦ୍ଧିକରଣ କାର୍ଯ୍ୟ ସମ୍ପନ୍ନ ହୁଏ।"
       },
       {
         id: "mangala_alati",
         title: "ମଙ୍ଗଳ ଆଳତି",
         startTime: "7:14 AM",
         endTime: "7:14 AM",
-        state: "done",
+        state: "upcoming",
         photo: "../../images/srimandir.jpg",
-        infoHtml: `ଶୁଦ୍ଧିକରଣ ପରେ {{term:mangala_alati}} ଦ୍ୱାରା ଶ୍ରୀବିଗ୍ରହମାନଙ୍କର ପ୍ରାତଃ ଆରମ୍ଭ ହୁଏ।`
+        infoHtml: "ଶୁଦ୍ଧିକରଣ ପରେ {{term:mangala_alati}} ଦ୍ୱାରା ଶ୍ରୀବିଗ୍ରହମାନଙ୍କର ପ୍ରାତଃ ଆରମ୍ଭ ହୁଏ।"
       },
       {
         id: "mailama",
         title: "ମଇଲମ",
         startTime: "7:15 AM",
         endTime: "7:15 AM",
-        state: "done",
+        state: "pending",
         photo: "../../images/srimandir.jpg",
-        infoHtml: `{{term:mailama}} ନୀତିରେ ଶ୍ରୀବିଗ୍ରହମାନଙ୍କ ପୂର୍ବ ବସ୍ତ୍ର ଓ ପୁଷ୍ପ ଅଲଗା କରାଯାଏ।`
+        infoHtml: "{{term:mailama}} ନୀତିରେ ଶ୍ରୀବିଗ୍ରହମାନଙ୍କ ପୂର୍ବ ବସ୍ତ୍ର ଓ ପୁଷ୍ପ ଅଲଗା କରାଯାଏ।"
       },
       {
         id: "tadapalagi",
@@ -1047,7 +1083,7 @@
         endTime: "--:--",
         state: "pending",
         photo: "../../images/srimandir.jpg",
-        infoHtml: `{{term:tadapalagi}} ପରେ {{term:abakasha}} ନୀତି ପାଇଁ ପ୍ରସ୍ତୁତି ଆରମ୍ଭ ହୁଏ।`
+        infoHtml: "{{term:tadapalagi}} ପରେ {{term:abakasha}} ନୀତି ପାଇଁ ପ୍ରସ୍ତୁତି ଆରମ୍ଭ ହୁଏ।"
       },
       {
         id: "abakasha_0",
@@ -1056,7 +1092,7 @@
         endTime: "--:--",
         state: "pending",
         photo: "../../images/srimandir.jpg",
-        infoHtml: `{{term:abakasha}} ପର୍ଯ୍ୟାୟରେ ଶ୍ରୀବିଗ୍ରହମାନଙ୍କ ନିତ୍ୟ ଉପଚାର ପାଳନ ହୁଏ।`
+        infoHtml: "{{term:abakasha}} ପର୍ଯ୍ୟାୟରେ ଶ୍ରୀବିଗ୍ରହମାନଙ୍କ ନିତ୍ୟ ଉପଚାର ପାଳନ ହୁଏ।"
       },
       {
         id: "abakasha",
@@ -1065,7 +1101,7 @@
         endTime: "--:--",
         state: "pending",
         photo: "../../images/srimandir.jpg",
-        infoHtml: `{{term:abakasha}} ସମ୍ପୂର୍ଣ୍ଣ ହେବା ପରେ ପରବର୍ତ୍ତୀ ନୀତି ଆରମ୍ଭ ହୁଏ।`
+        infoHtml: "{{term:abakasha}} ସମ୍ପୂର୍ଣ୍ଣ ହେବା ପରେ ପରବର୍ତ୍ତୀ ନୀତି ଆରମ୍ଭ ହୁଏ।"
       }
     ];
 
@@ -1194,18 +1230,13 @@
 
             <button type="button" class="niti-item-box" data-niti-id="${item.id}">
               <div class="niti-item-top">
-                <h2 class="niti-item-title">${item.title}</h2>
+                <h3 class="niti-item-title">${item.title}</h3>
                 <span class="niti-pill ${meta.pillClass}">${meta.pillLabel}</span>
               </div>
 
               <div class="niti-time-line">
                 <span><i class="fa-regular fa-clock"></i> ଆରମ୍ଭ ସମୟ: ${item.startTime || "--:--"}</span>
                 <span><i class="fa-regular fa-hourglass-half"></i> ସମାପନ ସମୟ: ${item.endTime || "--:--"}</span>
-              </div>
-
-              <div class="niti-open-hint">
-                <span>ବିବରଣୀ ଓ ଶବ୍ଦାର୍ଥ ଦେଖନ୍ତୁ</span>
-                <i class="fa-solid fa-chevron-right"></i>
               </div>
             </button>
 
