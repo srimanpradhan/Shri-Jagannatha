@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ଶୌଚାଳୟ - ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-clean: #F9F9FB;
+      --surface-white: #FFFFFF;
+      --surface-gold-light: #FFF6DC;
+      --call-bg: #FDF3D7;
+      --call-bg-press: #F5DCA0;
+      --border-hairline: #E6E4EE;
+      --maroon: #7A1515;
+      --maroon-deep: #4C0909;
+      --maroon-press: #5A0D0D;
+      --nav-bg-start: #2E0505;
+      --nav-bg-mid: #610E0E;
+      --nav-bg-end: #380707;
+      --gold: #E5A910;
+      --gold-bright: #FFD43B;
+      --ink-primary: #1F1A1C;
+      --ink-secondary: #5E5356;
+      --shadow-soft: 0 2px 10px rgba(31, 26, 28, 0.05);
+      --shadow-lift: 0 8px 20px rgba(122, 21, 21, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      min-height: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      background-color: var(--bg-clean);
+      color: var(--ink-primary);
+      scroll-behavior: smooth;
+    }
+
+    .top-header-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 68px;
+      z-index: 1000;
+      background: linear-gradient(100deg, var(--nav-bg-start) 0%, var(--nav-bg-mid) 52%, var(--nav-bg-end) 100%);
+      border-bottom: 2px solid var(--gold-bright);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 6px 20px rgba(24, 3, 3, 0.24);
+    }
+
+    .header-back-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      color: var(--gold-bright);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .header-back-btn:hover,
+    .header-back-btn:focus-visible {
+      background: rgba(255, 212, 59, 0.16);
+      color: #FFFFFF;
+      outline: none;
+    }
+
+    .header-page-title {
+      margin: 0;
+      color: var(--gold-bright);
+      font-size: clamp(19px, 2.3vw, 24px);
+      font-weight: bold;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .page-wrapper {
+      max-width: 960px;
+      width: 100%;
+      margin: 86px auto 44px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .page-header-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .page-heading {
+      margin: 0;
+      color: var(--maroon);
+      font-size: clamp(22px, 2.6vw, 27px);
+      font-weight: bold;
+      line-height: 1.3;
+    }
+
+    .page-heading::after {
+      content: "";
+      display: block;
+      width: 58px;
+      height: 3px;
+      background: var(--gold);
+      margin-top: 8px;
+      border-radius: 999px;
+    }
+
+    .page-subheading {
+      margin: 12px 0 0;
+      color: var(--ink-secondary);
+      font-size: 15.5px;
+      line-height: 1.62;
+    }
+
+    .toilet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .toilet-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.18s ease;
+    }
+
+    .toilet-card:hover,
+    .toilet-card:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lift);
+      border-color: var(--gold);
+      outline: none;
+    }
+
+    .toilet-card:active {
+      background: #FFFDF7;
+      transform: scale(0.99);
+    }
+
+    .toilet-icon-box {
+      width: 92px;
+      height: 82px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      background: var(--surface-gold-light);
+      border: 1px solid rgba(229, 169, 16, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--maroon);
+      font-size: 30px;
+    }
+
+    .toilet-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .toilet-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: bold;
+      color: var(--ink-primary);
+      line-height: 1.35;
+      overflow-wrap: break-word;
+    }
+
+    .toilet-arrow-badge {
+      color: var(--maroon);
+      font-size: 15px;
+      flex-shrink: 0;
+      padding-left: 4px;
+    }
+
+    .temple-footer {
+      margin-top: auto;
+      background: linear-gradient(100deg, var(--nav-bg-start) 0%, var(--nav-bg-mid) 52%, var(--nav-bg-end) 100%);
+      color: var(--gold-bright);
+      border-top: 2px solid var(--gold-bright);
+      padding: 24px 20px calc(20px + env(safe-area-inset-bottom));
+      text-align: center;
+      box-shadow: 0 -6px 20px rgba(24, 3, 3, 0.2);
+    }
+
+    .footer-title {
+      color: var(--gold-bright);
+      font-size: 20px;
+      font-weight: bold;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .footer-disclaimer {
+      max-width: 780px;
+      margin: 0 auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 212, 59, 0.26);
+      font-size: 13.5px;
+      color: var(--gold-bright);
+      line-height: 1.55;
+    }
+
+    @media (max-width: 560px) {
+      .top-header-bar {
+        height: 62px;
+        padding: 8px 14px;
+        gap: 10px;
+      }
+
+      .page-wrapper {
+        margin: 78px auto 36px;
+        padding: 0 12px;
+        gap: 14px;
+      }
+
+      .page-header-card {
+        padding: 16px;
+        border-radius: 16px;
+      }
+
+      .page-subheading {
+        font-size: 14.5px;
+      }
+
+      .toilet-card {
+        padding: 11px 12px;
+        gap: 11px;
+        border-radius: 14px;
+      }
+
+      .toilet-icon-box {
+        width: 74px;
+        height: 68px;
+        border-radius: 10px;
+        font-size: 25px;
+      }
+
+      .toilet-title {
+        font-size: 15px;
+      }
+
+      .toilet-arrow-badge {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-header-bar">
+    <a href="home.html" id="backHomeLink" class="header-back-btn" aria-label="Back to Home"><i class="fa-solid fa-chevron-left"></i></a>
+    <h1 class="header-page-title">ଶୌଚାଳୟ</h1>
+  </header>
+
+  <main class="page-wrapper">
+    <section class="page-header-card">
+      <h2 class="page-heading">ସଫା ଶୌଚାଳୟ ବ୍ୟବହାର କରନ୍ତୁ</h2>
+      <p class="page-subheading">ନିକଟରେ ଉପଲବ୍ଧ କିଛି ଶୌଚାଳୟ।</p>
+    </section>
+
+    <section class="toilet-list" aria-label="ଶୌଚାଳୟ ତାଲିକା">
+      <a href="https://www.google.com/maps/search/?api=1&query=Talabania+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ତାଳବଣିଆ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Udyana+Bibhaga+Kshetra+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ଉଦ୍ୟାନ ବିଭାଗ କ୍ଷେତ୍ର</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Blue+Flag+Beach+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ବ୍ଲୁ ଫ୍ଲାଗ୍ ସମୁଦ୍ରତଟ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Digabareni+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ଦିଗବାରେଣି</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=SCS+College+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ଏସ୍.ସି.ଏସ୍ କଲେଜ୍</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Jatrika+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ଯାତ୍ରୀକା</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Nali+Patia+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ନାଲି ପତିଆ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Sukhalata+Smruti+Uchcha+Bidyalaya+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ସୁଖଲତା ସ୍ମୃତି ଉଚ୍ଚ ବିଦ୍ୟାଳୟ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Gadadhar+Uchcha+Bidyalaya+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ଗଦାଧର ଉଚ୍ଚ ବିଦ୍ୟାଳୟ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Lokanath+Parking+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ଲୋକନାଥ ପାର୍କିଂ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Florish+Inghia+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ଫ୍ଲୋରିଶ୍ ଇଣ୍ଣିଆ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Bagha+Akhada+Matha+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ବାଘ ଆଖଡା ମଠ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Bagala+Dharmashala+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ବଗଲା ଧର୍ମଶାଳା</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Blue+Lily+Hotel+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ବ୍ଲୁ ଲିଲି ହୋଟେଲ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Shani+Mandir+Pakha+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ଶନି ମନ୍ଦିର ପାଖ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Sterling+Hotel+Pakha+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ଷ୍ଟାର୍ଲିଙ୍ଗ୍ ହୋଟେଲ ପାଖ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Surya+Mall+Saha+College+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ସୂର୍ଯ୍ୟ ମଲ୍ ସହ କଲେଜ୍</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Sri+Setu+Gate+Nikata+Asthayi+Helipad+Patia+Pakha+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ଶ୍ରୀ ସେତୁ ଗେଟ୍ ନିକଟ ଅସ୍ଥାୟୀ ହେଲିପ୍ୟାଡ ପତିଆ ପାଖ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Sri+Setu+Gate+Nikata+Matitota+Khela+Patia+Pakha+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ଶ୍ରୀ ସେତୁ ଗେଟ୍ ନିକଟ ମାଟିତୋଟା ଖେଳ ପତିଆ ପାଖ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Indoor+Stadium+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ଇଣ୍ଡୋର୍ ଷ୍ଟାଡିୟମ୍</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Bidhayaka+Atithi+Gruha+Pakha+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ବିଧାୟକ ଅତିଥ୍ ଗୃହ ପାଖ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Bhudan+Khela+Patia+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ଭୂଦାନ ଖେଳ ପତିଆ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Talabania+Patia+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ତାଳବଣିଆ ପତିଆ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Helipad+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ହେଲିପ୍ୟାଡ୍</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Sarakari+ITI+College+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ସରକାରୀ ଆଇ.ଟି.ଆଇ କଲେଜ୍</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Talabania+Kendriya+Bidyalaya+Road+Pakhare+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ତାଳବଣିଆ କେନ୍ଦ୍ରୀୟ ବିଦ୍ୟାଳୟ ରୋଦ୍ ପାଖରେ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=PKD+Odisha+Bunakara+Sangathan+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ପିକେଡିଏ, ଓଡ଼ିଶା ବୁଣାକାର ସଂଗଠନ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=ICICI+Bank+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ଆଇସି ଆଇସି ବ୍ୟାଙ୍କ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Sadasiba+Sanskrit+Biswabidyalaya+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ସଦାସିବ ସଂସ୍କୃତ ବିଶ୍ୱବିଦ୍ୟାଳୟ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Mamani+Hotel+Pakhare+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ମାମାAnimation ହୋଟେଲ୍ ପାଖରେ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Town+Hall+Samnare+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ଟାଉନ ହଲ୍ ସାମ୍ନାରେ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Pratidhwani+Karyalaya+Samnare+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ପ୍ରତିଧ୍ୱନି କାର୍ଯ୍ୟାଳୟ ସାମ୍ନାରେ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=CK+MRAF+Depot+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ଚର୍କ ଏମ ଆର ଏଫ ଡିପୋଟ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Sarakari+Balika+Uchcha+Bidyalaya+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ସରକାରୀ ବାଳିକା ଉଚ୍ଚ ବିଦ୍ୟାଳୟ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Sarakari+Balika+Uchcha+Bidyalaya+Pachha+Parshwa+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ସରକାରୀ ବାଳିକା ଉଚ୍ଚ ବିଦ୍ୟାଳୟ ପଛ ପାର୍ଶ୍ୱ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Ramaballabha+Rasta+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ରାମଭଲ୍ଲବ ରାସ୍ତା</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Kailada+Grass+Samna+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ଝାଇଲଡ଼ ଗ୍ରାସ ସାମ୍ନା</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Puruna+Sadar+Thana+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ପୁରୁଣା ସଦର ଥାନା</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Jayadeba+Murtira+Pachha+Parshwa+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ଜୟଦେବ ମୂର୍ତ୍ତିର ପଛ ପାର୍ଶ୍ୱ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Station+Chhaka+Ru+Garuda+Chhaka+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ଷ୍ଟେସନ ଛକ ରୁ ଗରୁଡ଼ ଛକ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Ghateswar+Lane+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ଘାଟେଶ୍ୱର ଲେନ୍</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Trio+Showroom+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ଟିରିଏସ ସୋରୁମ୍</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Purushottama+Bhakta+Nibasa+Samna+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ପୁରୁଷୋତ୍ତମ ଭକ୍ତ ନିବାସ ସାମ୍ନା</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Kuarapata+Thana+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">କୁଅରପତା ଥାନା</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Garuda+Pratimurti+Samna+Atharanala+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ଗରୁଡ଼ ପ୍ରତିମୂର୍ତ୍ତି ସାମ୍ନା (ଅଠରନଳା)</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Matiapada+Chhaka+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ମାଟିଆପଦା ଛକ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Bus+Stand+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ବସ୍ ଷ୍ଟାଣ୍ଡ୍</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Nandalaya+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ନନ୍ଦଳୟା</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Railway+Quarter+Samna+149B+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ରେଲବାଇ କ୍ୱାଟର ସାମ୍ନା (୧୪୯/ବି)</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Railway+Bishrama+Shed+Parshwa+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ରେଲବାଇ ବିଶ୍ରାମ ସେଡ୍ ପାର୍ଶ୍ୱ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=BSNL+Samna+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ବିଏସଏନଏଲ ସାମ୍ନା</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=PRD+Bibhaga+Karyalaya+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ପିଏଚଇଡି ବିଭାଗ କାର୍ଯ୍ୟାଳୟ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Helipad+Chhaka+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ହେଲିପ୍ୟାଡ୍ ଛକ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=PKD+Park+Chhaka+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ପିକେଡିଏ ପାର୍କ ଛକ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Helipad+Dwara+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ହେଲିପ୍ୟାଡ୍ ଦ୍ୱାର</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Ola+Atithi+Gruha+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ଓଲା ଅତିଥ୍ ଗୃହ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Jagannatha+Stadium+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ଜଗନ୍ନାଥ ଷ୍ଟାଡିୟମ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Penukata+A+Grand+Hotel+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ପେନୁକଟା (ଏ-ଗ୍ରାଣ୍ଡ୍ ହୋଟେଲ)</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=BNR+Hotel+Compound+Wall+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ବିଏନଆର ହୋଟେଲ କମ୍ପାଉଣ୍ଡ ୱାଲ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Food+Court+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ହୋଟେଲ ଫୁଡ୍ କୋର୍ଟ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=SBI+Atithi+Bhabana+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ଏସବିଆଇ ଅତିଥ୍ ଭବନ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Subhash+Bose+Chhaka+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ସୁବାଷ ବୋଷ ଛକ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Samudra+Belabhumi+Thana+Samna+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ସମୁଦ୍ର ବେଳାଭୂମି ଥାନା ସାମ୍ନା</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Swadishtha+Restaurant+Samna+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ସ୍ୱାଦିଷ୍ଟ ରେଷ୍ଟୁରାଣ୍ଟ ସାମ୍ନା</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Digabareni+Chhaka+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ଦିଗବାରେଣି ଛକ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Sona+International+Samna+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ହୋଟେଲ ସୋନା ଇଣ୍ଟରନ୍ୟାସନାଲ ସାମ୍ନା</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Swarnapuri+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ହୋଟେଲ ସ୍ୱର୍ଣ୍ଣପୁରୀ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Odisha+Emporium+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ଓଡ଼ିଶା ଏମ୍ପୋରିୟମ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Gochhikar+Ghar+Kutumba+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ଗୋଛିକର ଘର (କୁଟୁମ୍ବ)</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Rukmini+Birla+Mangala+Bhabana+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ରୁକ୍ମିଣୀ ବିର୍ଲା ମଙ୍ଗଳା ଭବନ</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=School+Road+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ସ୍କୁଲ୍ ରୋଦ୍</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Sri+Rebasa+Matha+Uttara+Dwara+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ଶ୍ରୀ ରେବଶ ମଠ (ଉତ୍ତର ଦ୍ୱାର)</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Rakta+Bhandara+Medical+Chhaka+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ରକ୍ତ ଭଣ୍ଡାର (ମେଡିକାଲ ଛକ)</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Bagha+Akheda+Jaga+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ବାଘା ଆଖେଡା ଜାଗା</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Lokanath+School+Bhitara+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
+        <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
+        <div class="toilet-content">
+          <h3 class="toilet-title">ଲୋକନାଥ ସ୍କୁଲ ଭିତର</h3>
+        </div>
+        <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="temple-footer">
+    <div class="footer-title">ଜୟ ଜଗନ୍ନାଥ 🙏</div>
+    <div class="footer-disclaimer">
+      ଏହି ୱେବସାଇଟ୍ ଭକ୍ତି ଓ ତଥ୍ୟ ପ୍ରଦାନ ଉଦ୍ଦେଶ୍ୟରେ ପ୍ରସ୍ତୁତ କରାଯାଇଛି। ଶ୍ରୀମନ୍ଦିର ପ୍ରଶାସନର ଅଫିସିଆଲ୍ ତଥ୍ୟ ପାଇଁ shreejagannatha.in ପରିଦର୍ଶନ କରନ୍ତୁ।
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const backBtn = document.getElementById("backHomeLink");
+      const homeUrl = "home.html";
+
+      if (backBtn) {
+        backBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          window.location.href = homeUrl;
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
