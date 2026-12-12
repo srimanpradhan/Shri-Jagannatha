@@ -549,6 +549,7 @@
 
     .field select,
     .field input[type="text"],
+    .field input[type="number"],
     .field textarea {
       width: 100%;
       padding: 8px 10px;
@@ -558,6 +559,10 @@
       color: var(--ink-primary);
       font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
       font-size: 14px;
+    }
+
+    .field input[type="number"] {
+      margin-top: 6px;
     }
 
     .field textarea {
@@ -649,7 +654,37 @@
     .save-only-wrap {
       display: flex;
       justify-content: flex-end;
-      padding: 2px 0;
+      padding: 6px 0 2px;
+    }
+
+    .main-save-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-deep) 100%);
+      color: var(--gold-bright);
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 13px 34px;
+      font-size: 17px;
+      font-weight: bold;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(76, 9, 9, 0.22);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, color 0.2s ease;
+    }
+
+    .main-save-btn:hover,
+    .main-save-btn:focus-visible {
+      color: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(76, 9, 9, 0.30);
+      outline: none;
+    }
+
+    .main-save-btn:active {
+      transform: scale(0.98);
     }
 
     .modal-backdrop {
@@ -884,6 +919,11 @@
       .grid-3,
       .grid-2 {
         grid-template-columns: 1fr;
+      }
+
+      .main-save-btn {
+        width: 100%;
+        padding: 13px 20px;
       }
     }
   </style>
@@ -1124,7 +1164,10 @@
     </section>
 
     <div class="save-only-wrap">
-      <button type="button" class="action-btn" onclick="saveAll()">ସେଭ୍</button>
+      <button type="button" class="main-save-btn" onclick="saveAll()">
+        <i class="fa-solid fa-floppy-disk"></i>
+        <span>ସେଭ୍</span>
+      </button>
     </div>
   </main>
 
@@ -1137,7 +1180,8 @@
       <div class="modal-body">
         <div class="field">
           <label>ନୀତି ନମ୍ବର</label>
-          <select id="insertPositionSelect"></select>
+          <select id="insertPositionSelect" onchange="onModalPosSelect(this.value)"></select>
+          <input type="number" id="insertCustomPosInput" min="1" placeholder="କଷ୍ଟମ୍ ନମ୍ବର ଲେଖନ୍ତୁ (ଯଥା: ୨୧)" style="display:none;" oninput="onModalCustomPosInput(this.value)">
         </div>
       </div>
       <div class="modal-footer">
@@ -1157,7 +1201,7 @@
   </footer>
 
   <script>
-    const STORAGE_KEY = "sri_mandira_admin_odia_v1";
+    const STORAGE_KEY = "sri_mandira_admin_odia_v2";
     const API_CONFIG = {
       saveUrl: "/api/portal/save",
       uploadUrl: "/api/upload/photo",
@@ -1204,9 +1248,10 @@
     }
 
     function buildInitialNiti() {
-      const arr = NITI_CATALOG.slice(0, 4).map((item, idx) => ({
+      const arr = NITI_CATALOG.map((item, idx) => ({
         id: "n-" + (idx + 1),
         no: idx + 1,
+        customNoMode: false,
         title: item.title,
         customTitle: "",
         isCustom: false,
@@ -1292,6 +1337,7 @@
 
     let state = loadState();
     let activeEditIndex = null;
+    let modalChosenPos = state.niti.length + 1;
 
     function persist() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -1346,13 +1392,37 @@
 
     function openAddNitiModal() {
       const sel = document.getElementById("insertPositionSelect");
-      const maxPos = state.niti.length + 1;
+      const customInp = document.getElementById("insertCustomPosInput");
+      const defaultPos = state.niti.length + 1;
+      modalChosenPos = defaultPos;
+      const limit = Math.max(20, defaultPos);
       let html = "";
-      for (let i = 1; i <= maxPos; i++) {
-        html += `<option value="${i}" ${i === maxPos ? "selected" : ""}>${esc(toOdiaNum(i))}</option>`;
+      for (let i = 1; i <= limit; i++) {
+        html += `<option value="${i}" ${i === defaultPos ? "selected" : ""}>${esc(toOdiaNum(i))}</option>`;
       }
+      html += `<option value="__CUSTOM_NO__">+ କଷ୍ଟମ୍ ନମ୍ବର</option>`;
       sel.innerHTML = html;
+      customInp.style.display = "none";
+      customInp.value = "";
       document.getElementById("addNitiModal").classList.add("show");
+    }
+
+    function onModalPosSelect(val) {
+      const customInp = document.getElementById("insertCustomPosInput");
+      if (val === "__CUSTOM_NO__") {
+        customInp.style.display = "block";
+        customInp.focus();
+      } else {
+        customInp.style.display = "none";
+        modalChosenPos = Math.max(1, parseInt(val, 10) || 1);
+      }
+    }
+
+    function onModalCustomPosInput(val) {
+      const num = parseInt(val, 10);
+      if (!Number.isNaN(num) && num >= 1) {
+        modalChosenPos = num;
+      }
     }
 
     function closeAddModal(ev) {
@@ -1362,13 +1432,22 @@
     }
 
     function confirmAddNiti() {
-      const chosenPos = Math.max(1, Math.min(parseInt(document.getElementById("insertPositionSelect").value, 10) || (state.niti.length + 1), state.niti.length + 1));
-      const insertIdx = chosenPos - 1;
+      const customInp = document.getElementById("insertCustomPosInput");
+      const selVal = document.getElementById("insertPositionSelect").value;
+      let chosenPos = modalChosenPos;
+      if (selVal === "__CUSTOM_NO__") {
+        chosenPos = Math.max(1, parseInt(customInp.value, 10) || (state.niti.length + 1));
+      } else {
+        chosenPos = Math.max(1, parseInt(selVal, 10) || (state.niti.length + 1));
+      }
+
+      const insertIdx = Math.min(chosenPos - 1, state.niti.length);
       const base = NITI_CATALOG[insertIdx % NITI_CATALOG.length] || NITI_CATALOG[0];
 
       const newItem = {
         id: "n-" + Date.now(),
         no: chosenPos,
+        customNoMode: false,
         title: base.title,
         customTitle: "",
         isCustom: false,
@@ -1393,8 +1472,23 @@
     }
 
     function onNumberOptionChange(idx, val) {
+      const row = state.niti[idx];
+      if (val === "__CUSTOM_NO__") {
+        row.customNoMode = true;
+        renderNitiTimeline();
+        return;
+      }
+      row.customNoMode = false;
       const targetNo = Math.max(1, parseInt(val, 10) || 1);
       renumberCascade(state.niti, idx, targetNo);
+      persist();
+      renderNitiTimeline();
+    }
+
+    function onCustomNumberInput(idx, val) {
+      const num = parseInt(val, 10);
+      if (Number.isNaN(num) || num < 1) return;
+      renumberCascade(state.niti, idx, num);
       persist();
       renderNitiTimeline();
     }
@@ -1490,16 +1584,21 @@
       persist();
     }
 
-    function opts(list, sel) {
-      return list.map((v) => `<option value="${esc(v)}" ${String(v) === String(sel) ? "selected" : ""}>${esc(v)}</option>`).join("");
+    function opts(list, sel, odiaDigits = false) {
+      return list.map((v) => {
+        const label = odiaDigits ? toOdiaNum(v) : v;
+        return `<option value="${esc(v)}" ${String(v) === String(sel) ? "selected" : ""}>${esc(label)}</option>`;
+      }).join("");
     }
 
-    function numberOptions(currentNo, totalCount) {
-      const maxOption = Math.max(totalCount + 10, Number(currentNo) || 1);
+    function numberOptions20(currentNo, customNoMode) {
+      const maxOption = Math.max(20, Number(currentNo) || 1);
       let html = "";
       for (let n = 1; n <= maxOption; n++) {
-        html += `<option value="${n}" ${Number(currentNo) === n ? "selected" : ""}>${esc(toOdiaNum(n))}</option>`;
+        const isSel = !customNoMode && Number(currentNo) === n;
+        html += `<option value="${n}" ${isSel ? "selected" : ""}>${esc(toOdiaNum(n))}</option>`;
       }
+      html += `<option value="__CUSTOM_NO__" ${customNoMode ? "selected" : ""}>+ କଷ୍ଟମ୍ ନମ୍ବର</option>`;
       return html;
     }
 
@@ -1517,7 +1616,7 @@
     }
 
     function fmtTime(h, m, p) {
-      return `${h || "--"}:${m || "--"} ${p || ""}`.trim();
+      return `${toOdiaNum(h || "--")}:${toOdiaNum(m || "--")} ${p || ""}`.trim();
     }
 
     function renderNitiTimeline() {
@@ -1557,8 +1656,11 @@
                     <div class="field">
                       <label>ନୀତି ନମ୍ବର</label>
                       <select onchange="onNumberOptionChange(${idx}, this.value)">
-                        ${numberOptions(displayNo, state.niti.length)}
+                        ${numberOptions20(displayNo, Boolean(item.customNoMode))}
                       </select>
+                      ${item.customNoMode ? `
+                        <input type="number" min="1" value="${esc(displayNo)}" placeholder="ନମ୍ବର ଲେଖନ୍ତୁ" oninput="onCustomNumberInput(${idx}, this.value)">
+                      ` : ""}
                     </div>
                     <div class="field">
                       <label>ନୀତି ନାମ</label>
@@ -1586,16 +1688,16 @@
                     <div class="field">
                       <label>ଆରମ୍ଭ ସମୟ (୧୨ ଘଣ୍ଟିଆ)</label>
                       <div class="hm-picker">
-                        <select onchange="onFieldChange(${idx}, 'startH', this.value)">${opts(HOURS, item.startH)}</select>
-                        <select onchange="onFieldChange(${idx}, 'startM', this.value)">${opts(MINUTES, item.startM)}</select>
+                        <select onchange="onFieldChange(${idx}, 'startH', this.value)">${opts(HOURS, item.startH, true)}</select>
+                        <select onchange="onFieldChange(${idx}, 'startM', this.value)">${opts(MINUTES, item.startM, true)}</select>
                         <select onchange="onFieldChange(${idx}, 'startP', this.value)">${opts(["AM", "PM"], item.startP)}</select>
                       </div>
                     </div>
                     <div class="field">
                       <label>ସମାପନ ସମୟ (୧୨ ଘଣ୍ଟିଆ)</label>
                       <div class="hm-picker">
-                        <select onchange="onFieldChange(${idx}, 'endH', this.value)">${opts(HOURS, item.endH)}</select>
-                        <select onchange="onFieldChange(${idx}, 'endM', this.value)">${opts(MINUTES, item.endM)}</select>
+                        <select onchange="onFieldChange(${idx}, 'endH', this.value)">${opts(HOURS, item.endH, true)}</select>
+                        <select onchange="onFieldChange(${idx}, 'endM', this.value)">${opts(MINUTES, item.endM, true)}</select>
                         <select onchange="onFieldChange(${idx}, 'endP', this.value)">${opts(["AM", "PM"], item.endP)}</select>
                       </div>
                     </div>
@@ -1638,8 +1740,8 @@
       const h = document.getElementById(prefix + "H");
       const m = document.getElementById(prefix + "M");
       const p = document.getElementById(prefix + "P");
-      if (h) h.innerHTML = opts(HOURS, data.hour || "06");
-      if (m) m.innerHTML = opts(MINUTES, data.minute || "00");
+      if (h) h.innerHTML = opts(HOURS, data.hour || "06", true);
+      if (m) m.innerHTML = opts(MINUTES, data.minute || "00", true);
       if (p) p.value = data.period || "AM";
     }
 
