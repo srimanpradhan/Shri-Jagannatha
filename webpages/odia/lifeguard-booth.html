@@ -14,12 +14,12 @@
       --border-gold-soft: #E5C158;
       --maroon: #7A1515;
       --maroon-deep: #4C0909;
-      --ink-dark-maroon: #3B0707;
+      --btn-red: #C62828;
+      --btn-red-hover: #A61B1B;
       --nav-bg-start: #2E0505;
       --nav-bg-mid: #610E0E;
       --nav-bg-end: #380707;
       --gold: #E5A910;
-      --gold-deep: #C98D04;
       --gold-bright: #FFD43B;
       --ink-primary: #1F1A1C;
       --ink-secondary: #5E5356;
@@ -209,9 +209,8 @@
     }
 
     .dir-btn {
-      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 55%, var(--gold-deep) 100%);
-      color: var(--ink-dark-maroon);
-      border: 1px solid var(--gold);
+      background: var(--btn-red);
+      color: #FFFFFF;
       text-decoration: none;
       font-weight: bold;
       font-size: 14px;
@@ -220,15 +219,15 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 2px 6px rgba(201, 141, 4, 0.2);
-      transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      box-shadow: 0 2px 6px rgba(198, 40, 40, 0.22);
+      transition: transform 0.18s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .dir-btn:hover,
     .dir-btn:focus-visible {
+      background: var(--btn-red-hover);
       transform: translateY(-1px);
-      filter: brightness(1.04);
-      box-shadow: 0 4px 12px rgba(201, 141, 4, 0.32);
+      box-shadow: 0 4px 12px rgba(166, 27, 27, 0.3);
       outline: none;
     }
 
