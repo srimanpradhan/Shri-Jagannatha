@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>ଲାଇଫ୍ ଗାର୍ଡ୍ ବୁଥ୍ - ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ</title>
+  <title>ଶ୍ରୀଜଗନ୍ନାଥ - ମୁଖ୍ୟ ପୃଷ୍ଠା</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     :root {
       --bg-clean: #F9F9FB;
       --surface-white: #FFFFFF;
+      --surface-tint: #FFFDF8;
       --surface-gold-light: #FFF6DC;
       --border-hairline: #E6E4EE;
       --border-gold-soft: #F0D996;
@@ -17,6 +18,11 @@
       --nav-bg-start: #2E0505;
       --nav-bg-mid: #610E0E;
       --nav-bg-end: #380707;
+      --red-notice-start: #7A1515;
+      --red-notice-end: #B91C1C;
+      --live-green: #1E8E3E;
+      --upcoming-red: #D91B24;
+      --status-purple: #3B185F;
       --gold: #E5A910;
       --gold-bright: #FFD43B;
       --ink-primary: #1F1A1C;
@@ -184,197 +190,1108 @@
       stroke-dashoffset: -32.42;
     }
 
-    .page-wrapper {
-      max-width: 960px;
+    .temple-banner {
+      margin-top: 74px;
       width: 100%;
-      margin: 94px auto 44px;
+      background-color: var(--maroon-deep);
+      border-bottom: 2px solid var(--gold);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .temple-banner img {
+      width: 100%;
+      height: auto;
+      max-height: clamp(210px, 42vw, 450px);
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .notice-container {
+      max-width: 1040px;
+      width: 100%;
+      margin: 22px auto 0;
       padding: 0 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
     }
 
-    .back-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      width: fit-content;
-      background: var(--surface-gold-light);
-      color: var(--maroon);
-      border: 1px solid var(--border-gold-soft);
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-size: 14.5px;
-      font-weight: bold;
-      text-decoration: none;
-      box-shadow: var(--shadow-soft);
-      transition: transform 0.18s ease, background-color 0.2s ease;
-    }
-
-    .back-pill:hover,
-    .back-pill:focus-visible {
-      transform: translateX(-2px);
-      background: var(--gold-bright);
-      color: var(--maroon-deep);
-      outline: none;
-    }
-
-    .page-header-card {
+    .notice-board {
       background: var(--surface-white);
       border: 1px solid var(--border-hairline);
-      border-radius: 18px;
-      padding: 20px;
+      border-radius: 16px;
       box-shadow: var(--shadow-soft);
+      overflow: hidden;
     }
 
-    .page-heading {
-      margin: 0;
-      color: var(--maroon);
-      font-size: clamp(22px, 2.6vw, 27px);
+    .notice-header {
+      background: linear-gradient(90deg, var(--red-notice-start), var(--red-notice-end));
+      color: #FFFFFF;
+      padding: 12px 18px;
+      font-size: 18px;
       font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1.5px solid var(--gold-bright);
       line-height: 1.3;
     }
 
-    .page-heading::after {
+    .notice-header i {
+      color: var(--gold-bright);
+    }
+
+    .notice-body {
+      padding: 14px 18px;
+      font-size: 15.5px;
+      line-height: 1.62;
+      color: var(--ink-secondary);
+      overflow-wrap: break-word;
+    }
+
+    .notice-body ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .notice-body li {
+      margin-bottom: 6px;
+    }
+
+    .notice-body li:last-child {
+      margin-bottom: 0;
+    }
+
+    .notice-body strong {
+      color: var(--ink-primary);
+    }
+
+    .notice-body a {
+      color: var(--maroon);
+      font-weight: bold;
+      text-decoration: underline;
+      word-break: break-word;
+    }
+
+    .app-content-wrapper {
+      max-width: 1040px;
+      width: 100%;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-heading {
+      text-align: center;
+      color: var(--maroon);
+      font-size: clamp(21px, 2.4vw, 25px);
+      font-weight: bold;
+      line-height: 1.3;
+      margin: 0;
+      letter-spacing: 0.1px;
+    }
+
+    .section-heading::after {
       content: "";
       display: block;
       width: 58px;
       height: 3px;
       background: var(--gold);
-      margin-top: 8px;
+      margin: 7px auto 0;
       border-radius: 999px;
     }
 
-    .page-subheading {
-      margin: 12px 0 0;
-      color: var(--ink-secondary);
-      font-size: 15.5px;
-      line-height: 1.62;
+    .section-heading-link {
+      display: inline-block;
+      color: inherit;
+      text-decoration: none;
+      cursor: pointer;
     }
 
-    .booth-list {
+    .section-heading-link:hover,
+    .section-heading-link:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      outline: none;
+    }
+
+    .slide-track {
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 2px 10px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(122, 21, 21, 0.35) transparent;
+    }
+
+    .slide-track::-webkit-scrollbar {
+      height: 5px;
+    }
+
+    .slide-track::-webkit-scrollbar-thumb {
+      background: rgba(122, 21, 21, 0.35);
+      border-radius: 999px;
+    }
+
+    .slide-track::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .niti-slide-card {
+      flex: 0 0 calc(33.333% - 10px);
+      min-width: 285px;
+      height: 148px;
+      scroll-snap-align: start;
+      background: var(--surface-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink-primary);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .niti-slide-card.complete-card {
+      flex: 0 0 205px;
+      min-width: 190px;
+      height: 148px;
+      justify-content: center;
+      gap: 0;
+    }
+
+    .niti-slide-card:hover,
+    .niti-slide-card:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lift);
+      border-color: var(--gold);
+      outline: none;
+    }
+
+    .niti-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      min-height: 24px;
+    }
+
+    .niti-badge-live,
+    .niti-badge-upcoming {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: bold;
+      line-height: 1.2;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .niti-badge-live {
+      background: var(--live-green);
+    }
+
+    .niti-badge-upcoming {
+      background: var(--upcoming-red);
+    }
+
+    .niti-main-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .niti-title-wrap {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .niti-title {
+      margin: 0;
+      font-size: 18.5px;
+      font-weight: bold;
+      color: var(--ink-primary);
+      line-height: 1.3;
+      overflow-wrap: break-word;
+    }
+
+    .niti-title-line {
+      width: 66px;
+      height: 2px;
+      background: var(--upcoming-red);
+      margin-top: 5px;
+      border-radius: 999px;
+    }
+
+    .niti-arrow-icon {
+      width: 22px;
+      height: 22px;
+      color: var(--ink-primary);
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .niti-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: var(--ink-primary);
+      font-weight: bold;
+    }
+
+    .niti-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .niti-meta-item i {
+      color: var(--ink-secondary);
+    }
+
+    .niti-live-timer {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.3px;
+      color: var(--maroon);
+    }
+
+    .niti-status-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: var(--status-purple);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 12.5px;
+      font-weight: bold;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .square-actions-grid {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .square-action-btn {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      min-width: 0;
+      background: var(--surface-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px;
+      padding: 10px 6px;
+      text-align: center;
+      text-decoration: none;
+      color: var(--ink-primary);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .square-action-btn:hover,
+    .square-action-btn:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: var(--shadow-lift);
+      outline: none;
+    }
+
+    .square-icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--surface-gold-light);
+      border: 1px solid var(--border-gold-soft);
+      color: var(--maroon);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .square-action-label {
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--ink-primary);
+      line-height: 1.22;
+      overflow-wrap: break-word;
+    }
+
+    .utility-rects-wrap {
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
-    .booth-card {
+    .rect-card-full {
+      min-height: 92px;
       background: var(--surface-white);
       border: 1px solid var(--border-hairline);
-      border-radius: 16px;
-      padding: 12px;
+      border-radius: 18px;
+      padding: 18px 20px;
       display: flex;
-      flex-direction: row;
       align-items: center;
-      gap: 14px;
+      justify-content: space-between;
+      gap: 16px;
+      text-decoration: none;
+      color: var(--ink-primary);
       box-shadow: var(--shadow-soft);
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
-    .booth-card:hover {
+    .rect-card-full:hover,
+    .rect-card-full:focus-visible {
       transform: translateY(-2px);
       box-shadow: var(--shadow-lift);
       border-color: var(--gold);
+      outline: none;
     }
 
-    .booth-img {
-      width: 118px;
-      height: 98px;
-      border-radius: 12px;
-      object-fit: cover;
-      flex-shrink: 0;
-      background: var(--surface-gold-light);
+    .rect-grid-two {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .rect-card-half {
+      min-width: 0;
+      min-height: 90px;
+      background: var(--surface-white);
       border: 1px solid var(--border-hairline);
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--ink-primary);
+      cursor: pointer;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      text-align: left;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
-    .booth-content {
-      flex: 1;
+    .rect-card-half:hover,
+    .rect-card-half:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lift);
+      border-color: var(--gold);
+      outline: none;
+    }
+
+    .rect-text-col {
       min-width: 0;
     }
 
-    .booth-title {
-      margin: 0 0 6px;
-      font-size: 17.5px;
+    .rect-title {
+      margin: 0 0 4px;
+      font-size: 18px;
       font-weight: bold;
       color: var(--ink-primary);
+      line-height: 1.3;
+      overflow-wrap: break-word;
+    }
+
+    .rect-sub {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
       line-height: 1.35;
       overflow-wrap: break-word;
     }
 
-    .booth-address {
-      margin: 0 0 10px;
-      font-size: 14px;
-      color: var(--ink-secondary);
-      line-height: 1.45;
-      display: flex;
-      align-items: flex-start;
-      gap: 6px;
-      overflow-wrap: break-word;
-    }
-
-    .booth-address i {
+    .rect-icon-badge {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: var(--surface-gold-light);
+      border: 1px solid var(--border-gold-soft);
       color: var(--maroon);
-      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
       flex-shrink: 0;
     }
 
-    .booth-actions {
+    .clean-surface-group {
+      background: var(--surface-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: 20px;
+      padding: 20px 16px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .app-tab-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      background: var(--bg-clean);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .app-tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      font-size: 16px;
+      font-weight: bold;
+      padding: 9px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .app-tab-btn.active {
+      background: var(--maroon);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(122, 21, 21, 0.2);
+    }
+
+    .nearby-slide-card {
+      flex: 0 0 calc(42% - 8px);
+      min-width: 220px;
+      scroll-snap-align: start;
+      background: var(--surface-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .nearby-slide-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lift);
+    }
+
+    .nearby-slide-card img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      display: block;
+      background: var(--surface-gold-light);
+    }
+
+    .nearby-slide-title {
+      padding: 10px 12px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: bold;
+      color: var(--ink-primary);
+    }
+
+    .bubble-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px 12px;
+    }
+
+    .bubble-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      padding: 6px 4px;
+      text-decoration: none;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      transition: transform 0.2s ease;
+    }
+
+    .bubble-item:hover,
+    .bubble-item:focus-visible {
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .bubble-item.hidden-item {
+      display: none;
+    }
+
+    .bubble-circle {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--surface-gold-light);
+      border: 1.5px solid var(--border-gold-soft);
+      box-shadow: var(--shadow-soft);
+      color: var(--maroon);
+      font-size: 21px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      justify-content: center;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
 
-    .dir-btn {
-      background: linear-gradient(90deg, var(--gold), #F46B45);
-      color: #FFFFFF;
-      text-decoration: none;
-      font-weight: bold;
-      font-style: italic;
+    .bubble-item:hover .bubble-circle,
+    .bubble-item:focus-visible .bubble-circle {
+      background: var(--gold-bright);
+      border-color: var(--gold);
+      color: var(--maroon-deep);
+    }
+
+    .bubble-label {
       font-size: 14px;
-      padding: 7px 16px;
-      border-radius: 10px;
+      font-weight: bold;
+      color: var(--ink-primary);
+      line-height: 1.35;
+    }
+
+    .show-more-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    .show-more-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--surface-gold-light);
+      border: 1.5px solid var(--border-gold-soft);
+      color: var(--maroon);
+      font-size: 15px;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.25s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
 
-    .dir-btn:hover,
-    .dir-btn:focus-visible {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(244, 107, 69, 0.28);
+    .show-more-btn:hover {
+      background: var(--maroon);
+      border-color: var(--maroon);
+      color: #FFFFFF;
+    }
+
+    .show-more-btn.expanded i {
+      transform: rotate(180deg);
+    }
+
+    .show-more-btn i {
+      transition: transform 0.25s ease;
+    }
+
+    .modal-backdrop,
+    .card-popup-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 26, 28, 0.60);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 2100;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.show,
+    .card-popup-backdrop.show {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 380px;
+      background: var(--surface-white);
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 44px rgba(31, 26, 28, 0.28);
+    }
+
+    .modal-header {
+      background: linear-gradient(90deg, var(--maroon-deep), var(--maroon));
+      color: #FFFFFF;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid var(--gold);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 212, 59, 0.55);
+      color: #FFFFFF;
+      font-size: 18px;
+      cursor: pointer;
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.25s ease;
+    }
+
+    .modal-close:hover,
+    .modal-close:active,
+    .modal-close:focus-visible {
+      color: var(--maroon-deep);
+      background: var(--gold-bright);
+      border-color: var(--gold-bright);
+      transform: rotate(90deg);
       outline: none;
     }
 
-    .call-btn {
+    .modal-body {
+      padding: 16px;
+      background: var(--bg-clean);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lang-option-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-hairline);
       background: var(--surface-white);
       color: var(--ink-primary);
-      border: 1px solid var(--border-hairline);
-      text-decoration: none;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      font-size: 15px;
       font-weight: bold;
-      font-size: 14px;
-      padding: 7px 14px;
-      border-radius: 10px;
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 7px;
-      font-variant-numeric: tabular-nums;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
+      justify-content: space-between;
+      cursor: pointer;
     }
 
-    .call-btn:hover,
-    .call-btn:focus-visible {
-      border-color: var(--gold);
+    .lang-option-btn .lang-check {
+      display: none;
+      font-weight: bold;
+    }
+
+    .lang-option-btn.selected {
       background: var(--surface-gold-light);
+      border-color: var(--maroon);
+      color: var(--maroon);
+    }
+
+    .lang-option-btn.selected .lang-check {
+      display: inline;
+    }
+
+    .modal-footer {
+      padding: 12px 16px;
+      background: var(--surface-white);
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .action-btn {
+      background: var(--maroon);
+      color: #FFFFFF;
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 8px 18px;
+      font-size: 14px;
+      font-weight: bold;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .action-btn:hover,
+    .action-btn:focus-visible {
+      background: var(--maroon-deep);
+      color: var(--gold-bright);
       outline: none;
+    }
+
+    .action-btn.soft {
+      background: var(--surface-gold-light);
+      color: var(--maroon);
+      border-color: var(--border-gold-soft);
+    }
+
+    .card-popup-box {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-white);
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      box-shadow: 0 20px 44px rgba(31, 26, 28, 0.28);
+      overflow: hidden;
+      transform: scale(0.96) translateY(10px);
+      transition: transform 0.25s ease;
+    }
+
+    .card-popup-backdrop.show .card-popup-box {
+      transform: scale(1) translateY(0);
+    }
+
+    .card-popup-header {
+      background: linear-gradient(90deg, var(--maroon-deep), var(--maroon));
+      color: #FFFFFF;
+      padding: 14px 20px;
+      font-size: 20px;
+      font-weight: bold;
+      line-height: 1.3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1.5px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    .card-popup-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .card-popup-title-wrap i {
+      font-size: 18px;
+      color: var(--gold-bright);
+      flex-shrink: 0;
+    }
+
+    .card-popup-title-wrap span {
+      overflow-wrap: break-word;
+    }
+
+    .card-popup-close {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 212, 59, 0.55);
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      color: #FFFFFF;
+      font-size: 20px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card-popup-close:hover,
+    .card-popup-close:active {
+      background-color: var(--gold-bright);
+      color: var(--maroon-deep);
+      transform: rotate(90deg) scale(1.05);
+    }
+
+    .card-popup-body {
+      padding: 18px 20px;
+      text-align: left;
+      color: var(--ink-primary);
+      background: var(--bg-clean);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1 1 auto;
+    }
+
+    .card-popup-content {
+      background-color: var(--surface-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 15.5px;
+      line-height: 1.66;
+      color: var(--ink-primary);
+      overflow-wrap: break-word;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card-popup-content.photo-only {
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-popup-photo {
+      display: block;
+      width: 100%;
+      max-height: 58dvh;
+      object-fit: contain;
+      border-radius: 10px;
+      margin: 0;
+    }
+
+    .darshana-popup-status {
+      margin: 0;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--maroon);
+      line-height: 1.5;
+    }
+
+    .darshana-popup-sub {
+      display: block;
+      margin-top: 4px;
+      font-size: 18px;
+      color: var(--ink-primary);
+    }
+
+    .accessible-popup-box {
+      text-align: center;
+      padding: 10px 8px;
+    }
+
+    .accessible-popup-icon {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: var(--surface-gold-light);
+      border: 1.5px solid var(--border-gold-soft);
+      color: var(--maroon);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+
+    .accessible-popup-heading {
+      margin: 0 0 10px;
+      font-size: 19px;
+      font-weight: bold;
+      color: var(--maroon);
+      line-height: 1.35;
+    }
+
+    .accessible-popup-copy {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink-primary);
+    }
+
+    .helpline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .helpline-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      background: var(--bg-clean);
+    }
+
+    .helpline-info {
+      min-width: 0;
+    }
+
+    .helpline-name {
+      font-size: 15px;
+      font-weight: bold;
+      color: var(--ink-primary);
+      line-height: 1.35;
+    }
+
+    .helpline-num {
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--maroon);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .helpline-call-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--surface-gold-light);
+      border: 1.5px solid var(--border-gold-soft);
+      color: var(--maroon);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      flex-shrink: 0;
+      font-size: 15px;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .helpline-call-btn:hover,
+    .helpline-call-btn:focus-visible {
+      background: var(--maroon);
+      color: #FFFFFF;
+      transform: scale(1.05);
+      outline: none;
+    }
+
+    .card-popup-content p {
+      margin: 0 0 12px;
+    }
+
+    .card-popup-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .card-popup-content .popup-main-heading {
+      margin: 0 0 14px;
+      font-size: 18.5px;
+      font-weight: bold;
+      color: var(--maroon);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .card-popup-content h4 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      font-weight: bold;
+      color: var(--maroon);
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 5px;
+    }
+
+    .card-popup-content h4:not(:first-child) {
+      margin-top: 18px;
+    }
+
+    .card-popup-content ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .card-popup-content li {
+      position: relative;
+      padding-left: 26px;
+      margin-bottom: 9px;
+      font-size: 15px;
+      line-height: 1.58;
+      color: var(--ink-primary);
+    }
+
+    .card-popup-content li:last-child {
+      margin-bottom: 0;
+    }
+
+    .card-popup-content ul.do-list li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #1b7a2b;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    .card-popup-content ul.dont-list li::before {
+      content: "⊘";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #b81d13;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    .card-popup-footer {
+      padding: 12px 20px 16px;
+      background: var(--surface-white);
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+
+    .card-popup-btn {
+      background: var(--maroon);
+      color: #FFFFFF;
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 9px 24px;
+      font-size: 15px;
+      font-weight: bold;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.18s ease;
+    }
+
+    .card-popup-btn:hover,
+    .card-popup-btn:active,
+    .card-popup-btn:focus-visible {
+      background: var(--maroon-deep);
+      color: var(--gold-bright);
+      transform: scale(0.97);
     }
 
     .temple-footer {
       background: linear-gradient(100deg, var(--nav-bg-start) 0%, var(--nav-bg-mid) 52%, var(--nav-bg-end) 100%);
       color: var(--gold-bright);
       border-top: 2px solid var(--gold-bright);
-      padding: 24px 20px calc(20px + env(safe-area-inset-bottom));
+      padding: 26px 20px calc(22px + env(safe-area-inset-bottom));
       text-align: center;
       box-shadow: 0 -6px 20px rgba(24, 3, 3, 0.2);
     }
@@ -395,6 +1312,51 @@
       font-size: 13.5px;
       color: var(--gold-bright);
       line-height: 1.55;
+      overflow-wrap: break-word;
+    }
+
+    .footer-disclaimer a {
+      color: var(--gold-bright);
+      text-decoration: none;
+      border-bottom: 1px solid currentColor;
+      transition: color 0.22s ease;
+    }
+
+    .footer-disclaimer a:hover,
+    .footer-disclaimer a:focus-visible {
+      color: #FFFFFF;
+    }
+
+    #chatIcon {
+      position: fixed;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      right: 22px;
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-deep));
+      color: #FFFFFF;
+      font-size: 25px;
+      border: 2px solid var(--gold-bright);
+      border-radius: 50%;
+      box-shadow: 0 8px 22px rgba(31, 26, 28, 0.24);
+      text-decoration: none;
+      cursor: pointer;
+      z-index: 900;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      animation: pulse 2.2s infinite;
+    }
+
+    #chatIcon:hover {
+      transform: scale(1.07);
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(229, 169, 16, 0.45); }
+      70% { box-shadow: 0 0 0 12px rgba(229, 169, 16, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(229, 169, 16, 0); }
     }
 
     @media (max-width: 1056px) {
@@ -432,6 +1394,11 @@
         right: 0;
       }
 
+      #menu-toggle:checked ~ #chatIcon {
+        opacity: 0.25;
+        pointer-events: none;
+      }
+
       .right-section li {
         width: 100%;
       }
@@ -454,10 +1421,202 @@
       }
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 820px) {
+      .niti-slide-card {
+        flex: 0 0 calc(50% - 7px);
+        min-width: 265px;
+      }
+
+      .niti-slide-card.complete-card {
+        flex: 0 0 190px;
+        min-width: 175px;
+      }
+    }
+
+    @media (orientation: landscape) and (max-width: 960px) {
+      .golden-navbar {
+        height: 58px;
+        padding: 6px calc(16px + env(safe-area-inset-left)) 6px calc(16px + env(safe-area-inset-right));
+      }
+
+      .left-section .logo {
+        width: 36px;
+        height: 36px;
+      }
+
+      .left-section .logo-text {
+        font-size: 18.5px;
+      }
+
+      .right-section {
+        top: 58px;
+        max-height: calc(100dvh - 58px);
+      }
+
+      .temple-banner {
+        margin-top: 58px;
+      }
+
+      .temple-banner img {
+        max-height: 220px;
+      }
+
+      .notice-container {
+        max-width: 880px;
+        margin: 16px auto 0;
+        padding: 0 calc(16px + env(safe-area-inset-left)) 0 calc(16px + env(safe-area-inset-right));
+      }
+
+      .notice-header {
+        font-size: 16px;
+        padding: 9px 15px;
+      }
+
+      .notice-body {
+        font-size: 14px;
+        line-height: 1.55;
+        padding: 11px 15px;
+      }
+
+      .app-content-wrapper {
+        max-width: 880px;
+        margin: 18px auto 34px;
+        padding: 0 calc(16px + env(safe-area-inset-left)) 0 calc(16px + env(safe-area-inset-right));
+        gap: 20px;
+      }
+
+      .section-heading {
+        font-size: 19px;
+      }
+
+      .niti-slide-card {
+        flex: 0 0 calc(50% - 7px);
+        min-width: 255px;
+        height: 138px;
+        padding: 11px 15px;
+        gap: 7px;
+      }
+
+      .niti-slide-card.complete-card {
+        flex: 0 0 185px;
+        min-width: 170px;
+        height: 138px;
+        gap: 0;
+      }
+
+      .niti-title {
+        font-size: 16.5px;
+      }
+
+      .square-actions-grid {
+        max-width: 480px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .square-action-btn {
+        padding: 10px 6px;
+        gap: 6px;
+        border-radius: 15px;
+      }
+
+      .square-icon-box {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+        border-radius: 12px;
+      }
+
+      .square-action-label {
+        font-size: 13.5px;
+      }
+
+      .utility-rects-wrap {
+        gap: 10px;
+      }
+
+      .rect-card-full {
+        min-height: 74px;
+        padding: 14px 16px;
+        border-radius: 15px;
+      }
+
+      .rect-grid-two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .rect-card-half {
+        min-height: 74px;
+        padding: 13px 14px;
+        border-radius: 15px;
+      }
+
+      .rect-title {
+        font-size: 16px;
+      }
+
+      .rect-sub {
+        font-size: 13px;
+      }
+
+      .rect-icon-badge {
+        width: 40px;
+        height: 40px;
+        font-size: 17px;
+        border-radius: 11px;
+      }
+
+      .clean-surface-group {
+        padding: 15px 14px;
+        border-radius: 16px;
+      }
+
+      .nearby-slide-card {
+        flex: 0 0 calc(46% - 7px);
+        min-width: 210px;
+      }
+
+      .nearby-slide-card img {
+        height: 130px;
+      }
+
+      .bubble-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px 10px;
+      }
+
+      .bubble-circle {
+        width: 50px;
+        height: 50px;
+        font-size: 18px;
+      }
+
+      .bubble-label {
+        font-size: 13px;
+      }
+
+      .temple-footer {
+        padding: 20px calc(16px + env(safe-area-inset-left)) calc(18px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-right));
+      }
+
+      #chatIcon {
+        width: 46px;
+        height: 46px;
+        font-size: 21px;
+        bottom: calc(14px + env(safe-area-inset-bottom));
+        right: calc(14px + env(safe-area-inset-right));
+      }
+    }
+
+    @media (max-width: 560px) and (orientation: portrait) {
       .golden-navbar {
         height: 66px;
         padding: 8px 14px;
+      }
+
+      .left-section {
+        gap: 10px;
       }
 
       .left-section .logo {
@@ -469,56 +1628,241 @@
         font-size: 20px;
       }
 
+      .temple-banner {
+        margin-top: 66px;
+      }
+
+      .temple-banner img {
+        max-height: 230px;
+      }
+
       .right-section {
         top: 66px;
         max-height: calc(100dvh - 66px);
       }
 
-      .page-wrapper {
-        margin: 82px auto 36px;
-        padding: 0 12px;
-        gap: 16px;
+      .card-popup-backdrop {
+        padding: 12px;
       }
 
-      .page-header-card {
-        padding: 16px;
+      .card-popup-box {
+        max-width: 100%;
+        max-height: 86dvh;
         border-radius: 16px;
       }
 
-      .page-subheading {
+      .card-popup-header {
+        font-size: 18px;
+        padding: 12px 15px;
+      }
+
+      .card-popup-close {
+        width: 28px;
+        height: 28px;
+        font-size: 18px;
+      }
+
+      .card-popup-body {
+        padding: 14px 14px;
+      }
+
+      .card-popup-content {
+        padding: 13px 14px;
+        font-size: 14.5px;
+        line-height: 1.62;
+      }
+
+      .card-popup-content.photo-only {
+        padding: 8px 10px;
+      }
+
+      .card-popup-content .popup-main-heading {
+        font-size: 17px;
+      }
+
+      .card-popup-content h4 {
+        font-size: 16.5px;
+      }
+
+      .card-popup-content li {
+        padding-left: 24px;
+        font-size: 14px;
+        line-height: 1.55;
+      }
+
+      .card-popup-footer {
+        padding: 10px 14px 14px;
+      }
+
+      .card-popup-btn {
+        font-size: 14px;
+        padding: 8px 20px;
+      }
+
+      .notice-container {
+        margin: 18px auto 0;
+        padding: 0 12px;
+      }
+
+      .notice-header {
+        font-size: 17px;
+        padding: 10px 14px;
+      }
+
+      .notice-body {
+        font-size: 14.5px;
+        padding: 12px 14px;
+      }
+
+      .app-content-wrapper {
+        margin: 20px auto 38px;
+        padding: 0 12px;
+        gap: 24px;
+      }
+
+      .section-heading {
+        font-size: 20.5px;
+      }
+
+      .niti-slide-card {
+        flex: 0 0 85%;
+        min-width: 255px;
+        height: 138px;
+        padding: 12px 15px;
+        gap: 8px;
+      }
+
+      .niti-slide-card.complete-card {
+        flex: 0 0 185px;
+        min-width: 170px;
+        height: 138px;
+        gap: 0;
+      }
+
+      .niti-title {
+        font-size: 18.5px;
+      }
+
+      .square-actions-grid {
+        max-width: 100%;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .square-action-btn {
+        padding: 8px 4px;
+        gap: 5px;
+        border-radius: 15px;
+      }
+
+      .square-icon-box {
+        width: 38px;
+        height: 38px;
+        font-size: 17px;
+        border-radius: 12px;
+      }
+
+      .square-action-label {
+        font-size: 12px;
+        line-height: 1.2;
+      }
+
+      .rect-card-full {
+        min-height: 82px;
+        padding: 16px 15px;
+        border-radius: 16px;
+      }
+
+      .rect-grid-two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .rect-card-half {
+        min-height: 80px;
+        padding: 14px 12px;
+        gap: 8px;
+        border-radius: 16px;
+      }
+
+      .rect-title {
+        font-size: 16px;
+      }
+
+      .rect-sub {
+        font-size: 13px;
+      }
+
+      .rect-icon-badge {
+        width: 42px;
+        height: 42px;
+        font-size: 18px;
+        border-radius: 12px;
+      }
+
+      .clean-surface-group {
+        padding: 16px 12px;
+        border-radius: 16px;
+      }
+
+      .nearby-slide-card {
+        flex: 0 0 62%;
+        min-width: 185px;
+      }
+
+      .bubble-circle {
+        width: 54px;
+        height: 54px;
+        font-size: 20px;
+      }
+
+      .bubble-label {
+        font-size: 13px;
+      }
+
+      #chatIcon {
+        width: 50px;
+        height: 50px;
+        font-size: 23px;
+        bottom: calc(16px + env(safe-area-inset-bottom));
+        right: 16px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .left-section .logo-text {
+        font-size: 18px;
+      }
+
+      .niti-title {
+        font-size: 17px;
+      }
+
+      .square-action-label {
+        font-size: 11px;
+      }
+
+      .rect-title {
         font-size: 14.5px;
       }
 
-      .booth-card {
-        padding: 10px;
-        gap: 11px;
-        border-radius: 14px;
+      .rect-sub {
+        font-size: 12px;
       }
 
-      .booth-img {
-        width: 96px;
-        height: 92px;
-        border-radius: 10px;
+      .card-popup-header {
+        font-size: 16.5px;
+        padding: 11px 12px;
       }
 
-      .booth-title {
-        font-size: 15.5px;
-      }
-
-      .booth-address {
-        font-size: 13px;
-        margin-bottom: 8px;
-      }
-
-      .dir-btn,
-      .call-btn {
-        font-size: 13px;
-        padding: 6px 11px;
-        border-radius: 8px;
+      .card-popup-content {
+        font-size: 14px;
+        padding: 12px;
       }
     }
   </style>
 </head>
+
 <body>
   <nav class="golden-navbar">
     <div class="left-section">
@@ -541,93 +1885,825 @@
       <li><a href="web16.html"><i class="fa fa-comments"></i><span>ଚାଟ୍ ବୋଟ୍</span></a></li>
       <li><a href="web23.html"><i class="fa fa-spa"></i><span>ସେବକ</span></a></li>
       <li><a href="web22.html"><i class="fa fa-dove"></i><span>ବେଶ</span></a></li>
+      <li><button type="button" class="nav-tab-btn" id="lang-btn" onclick="openLangModal()"><i class="fa fa-globe"></i><span>ଭାଷା</span></button></li>
     </ul>
   </nav>
 
-  <main class="page-wrapper">
-    <a href="index.html" class="back-pill"><i class="fa-solid fa-arrow-left"></i><span>ମୁଖ୍ୟ ପୃଷ୍ଠା</span></a>
+  <div class="modal-backdrop" id="langModal" onclick="closeLangModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="modal-title">ଭାଷା ବାଛନ୍ତୁ</h3>
+        <button type="button" class="modal-close" onclick="closeLangModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <button type="button" class="lang-option-btn selected" data-url="index.html" onclick="pickLangOption(this)">
+          <span>ଓଡ଼ିଆ</span>
+          <span class="lang-check">✓</span>
+        </button>
+        <button type="button" class="lang-option-btn" data-url="web7.html" onclick="pickLangOption(this)">
+          <span>हिन्दी</span>
+          <span class="lang-check">✓</span>
+        </button>
+        <button type="button" class="lang-option-btn" data-url="web6.html" onclick="pickLangOption(this)">
+          <span>English</span>
+          <span class="lang-check">✓</span>
+        </button>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="action-btn soft" onclick="closeLangModal()">ବାତିଲ୍</button>
+        <button type="button" class="action-btn" onclick="applyLangModal()">ନିଶ୍ଚିତ</button>
+      </div>
+    </div>
+  </div>
 
-    <section class="page-header-card">
-      <h1 class="page-heading">ଲାଇଫ୍ ଗାର୍ଡ୍ ବୁଥ୍</h1>
-      <p class="page-subheading">ଏକ ନିରାପଦ ବେଳାଭୂମିର ଅଭିଜ୍ଞତା ନିଶ୍ଚିତ କରିବାକୁ ନିକଟତମ ଲାଇଫ୍ ଗାର୍ଡ୍ ବୁଥ୍ ସନ୍ଧାନ କରନ୍ତୁ ।</p>
+  <section class="temple-banner">
+    <img src="../../images/srimandir.jpg" alt="ଶ୍ରୀ ମନ୍ଦିର, ପୁରୀ">
+  </section>
+
+  <section class="notice-container">
+    <div class="notice-board">
+      <div class="notice-header">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>ସ୍ପଷ୍ଟୀକରଣ</span>
+      </div>
+      <div class="notice-body">
+        <ul>
+          <li><strong>ସୂଚନା:</strong> ଏହା ଶ୍ରୀମନ୍ଦିର ପ୍ରଶାସନର ଅଫିସିଆଲ୍ ୱେବସାଇଟ୍ ନୁହେଁ; ଏହା କେବଳ ଭକ୍ତି ଓ ତଥ୍ୟ ପ୍ରଦାନ ଉଦ୍ଦେଶ୍ୟରେ ନିର୍ମିତ। ଏଠାରେ କୌଣସି ପ୍ରକୃତ ଆର୍ଥିକ କାରବାର ହୁଏ ନାହିଁ—ଅଫିସିଆଲ୍ ସୂଚନା ଓ ଗେଷ୍ଟ ହାଉସ୍ ବୁକିଂ ପାଇଁ <a href="https://shreejagannatha.in" target="_blank" rel="noopener noreferrer">shreejagannatha.in</a> ଦେଖନ୍ତୁ।</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <main class="app-content-wrapper">
+    <section class="section-block" aria-label="ନୀତି ବିବରଣୀ">
+      <h2 class="section-heading"><a href="niti.html" class="section-heading-link">ନୀତି</a></h2>
+      <div class="slide-track" id="nitiSlideTrack"></div>
     </section>
 
-    <section class="booth-list" aria-label="ଲାଇଫ୍ ଗାର୍ଡ୍ ବୁଥ୍ ତାଲିକା">
-      <article class="booth-card">
-        <img src="../../images/lifeguard_niladri.jpg" alt="ଲାଇଫ୍‌ଗାର୍ଡ ବୁଥ ନୀଳାଦ୍ରି ବେଳାଭୂମି" class="booth-img" onerror="this.src='../../images/srimandir.jpg'">
-        <div class="booth-content">
-          <h2 class="booth-title">ଲାଇଫ୍‌ଗାର୍ଡ ବୁଥ ନୀଳାଦ୍ରି ବେଳାଭୂମି</h2>
-          <p class="booth-address"><i class="fa-solid fa-location-dot"></i><span>ବାଙ୍କି ମୁହାଣ, ପୁରୀ, ଓଡିଶା, ୭୫୨୦୦୨</span></p>
-          <div class="booth-actions">
-            <a href="https://www.google.com/maps/search/?api=1&query=Niladri+Beach+Puri" target="_blank" rel="noopener noreferrer" class="dir-btn">Direction</a>
-            <a href="tel:8260777771" class="call-btn"><i class="fa-solid fa-phone"></i><span>82607 77771</span></a>
-          </div>
-        </div>
-      </article>
+    <section class="section-block" aria-label="ମୁଖ୍ୟ ବିକଳ୍ପ">
+      <div class="square-actions-grid">
+        <button type="button" class="square-action-btn" id="darshanActionBtn" onclick="openDarshanaPopup()">
+          <div class="square-icon-box"><i class="fa-solid fa-gopuram"></i></div>
+          <span class="square-action-label">ଦର୍ଶନ</span>
+        </button>
 
-      <article class="booth-card">
-        <img src="../../images/lifeguard_blueflag.jpg" alt="ଲାଇଫ୍‌ଗାର୍ଡ ବୁଥ ବ୍ଲୁଫ୍ଲାଗ ବେଳାଭୂମି" class="booth-img" onerror="this.src='../../images/srimandir.jpg'">
-        <div class="booth-content">
-          <h2 class="booth-title">ଲାଇଫ୍‌ଗାର୍ଡ ବୁଥ ବ୍ଲୁଫ୍ଲାଗ ବେଳାଭୂମି</h2>
-          <p class="booth-address"><i class="fa-solid fa-location-dot"></i><span>ଚକ୍ରତୀର୍ଥ ରୋଡ଼, ପୁରୀ, ଓଡିଶା, ୭୫୨୦୦୨</span></p>
-          <div class="booth-actions">
-            <a href="https://www.google.com/maps/search/?api=1&query=Blue+Flag+Beach+Puri" target="_blank" rel="noopener noreferrer" class="dir-btn">Direction</a>
-            <a href="tel:8260777771" class="call-btn"><i class="fa-solid fa-phone"></i><span>82607 77771</span></a>
-          </div>
-        </div>
-      </article>
+        <a href="mahaprasada.html" class="square-action-btn">
+          <div class="square-icon-box"><i class="fa-solid fa-bowl-rice"></i></div>
+          <span class="square-action-label">ମହାପ୍ରସାଦ</span>
+        </a>
 
-      <article class="booth-card">
-        <img src="../../images/lifeguard_golden.jpg" alt="ଲାଇଫ୍‌ଗାର୍ଡ ବୁଥ ଗୋଲ୍ଡେନ୍ ବେଳାଭୂମି" class="booth-img" onerror="this.src='../../images/srimandir.jpg'">
-        <div class="booth-content">
-          <h2 class="booth-title">ଲାଇଫ୍‌ଗାର୍ଡ ବୁଥ ଗୋଲ୍ଡେନ୍ ବେଳାଭୂମି</h2>
-          <p class="booth-address"><i class="fa-solid fa-location-dot"></i><span>ଭିଆପି ରୋଡ଼ , ପୁରୀ, ଓଡିଶା, ୭୫୨୦୦୨</span></p>
-          <div class="booth-actions">
-            <a href="https://www.google.com/maps/search/?api=1&query=Golden+Beach+Puri" target="_blank" rel="noopener noreferrer" class="dir-btn">Direction</a>
-            <a href="tel:8260777771" class="call-btn"><i class="fa-solid fa-phone"></i><span>82607 77771</span></a>
-          </div>
-        </div>
-      </article>
+        <a href="parba-parbani.html" class="square-action-btn">
+          <div class="square-icon-box"><i class="fa-solid fa-om"></i></div>
+          <span class="square-action-label">ପର୍ବପର୍ବାଣି</span>
+        </a>
 
-      <article class="booth-card">
-        <img src="../../images/lifeguard_lighthouse.jpg" alt="ଲାଇଫ୍‌ଗାର୍ଡ ବୁଥ ଲାଇଟ୍ ହାଉସ୍(ଘର)" class="booth-img" onerror="this.src='../../images/srimandir.jpg'">
-        <div class="booth-content">
-          <h2 class="booth-title">ଲାଇଫ୍‌ଗାର୍ଡ ବୁଥ ଲାଇଟ୍ ହାଉସ୍(ଘର)</h2>
-          <p class="booth-address"><i class="fa-solid fa-location-dot"></i><span>ନୂଆ ମେରାଇନ ଡ୍ରାଇଭ ରୋଡ଼, ପୁରୀ, ଓଡିଶା, ୭୫୨୦୦୧</span></p>
-          <div class="booth-actions">
-            <a href="https://www.google.com/maps/search/?api=1&query=Light+House+Puri" target="_blank" rel="noopener noreferrer" class="dir-btn">Direction</a>
-            <a href="tel:8260777771" class="call-btn"><i class="fa-solid fa-phone"></i><span>82607 77771</span></a>
-          </div>
-        </div>
-      </article>
+        <button type="button" class="square-action-btn" data-popup="jatri">
+          <div class="square-icon-box"><i class="fa-solid fa-circle-check"></i></div>
+          <span class="square-action-label">ଯାତ୍ରୀ ସୂଚନା</span>
+        </button>
+      </div>
+    </section>
 
-      <article class="booth-card">
-        <img src="../../images/lifeguard_swargadwar.jpg" alt="ଲାଇଫ୍‌ଗାର୍ଡ ବୁଥ ସ୍ୱର୍ଗଦ୍ୱାର ବେଳାଭୂମି" class="booth-img" onerror="this.src='../../images/srimandir.jpg'">
-        <div class="booth-content">
-          <h2 class="booth-title">ଲାଇଫ୍‌ଗାର୍ଡ ବୁଥ ସ୍ୱର୍ଗଦ୍ୱାର ବେଳାଭୂମି</h2>
-          <p class="booth-address"><i class="fa-solid fa-location-dot"></i><span>ଶଙ୍କର ରୋଡ଼, ପୁରୀ, ଓଡିଶା, ୭୫୨୦୦୨</span></p>
-          <div class="booth-actions">
-            <a href="https://www.google.com/maps/search/?api=1&query=Swargadwar+Beach+Puri" target="_blank" rel="noopener noreferrer" class="dir-btn">Direction</a>
-            <a href="tel:8260777771" class="call-btn"><i class="fa-solid fa-phone"></i><span>82607 77771</span></a>
+    <section class="section-block" aria-label="ତୀର୍ଥଯାତ୍ରୀ ସୁବିଧା">
+      <div class="utility-rects-wrap">
+        <a href="https://stayatpurijagannatha.in/" target="_blank" rel="noopener noreferrer" class="rect-card-full">
+          <div class="rect-text-col">
+            <h3 class="rect-title">ଭକ୍ତ ନିବାସ</h3>
+            <p class="rect-sub">ତୀର୍ଥଯାତ୍ରୀମାନଙ୍କ ପାଇଁ ମନ୍ଦିର ପାଖରେ ରହିବା ସ୍ଥାନ</p>
           </div>
+          <div class="rect-icon-badge"><i class="fa-solid fa-hotel"></i></div>
+        </a>
+
+        <div class="rect-grid-two">
+          <button type="button" class="rect-card-half" data-popup="suchana">
+            <div class="rect-text-col">
+              <h3 class="rect-title">ପାର୍କିଂ</h3>
+              <p class="rect-sub">୨, ୩, ୪ ଚକିଆ</p>
+            </div>
+            <div class="rect-icon-badge"><i class="fa-solid fa-square-parking"></i></div>
+          </button>
+
+          <button type="button" class="rect-card-half" data-popup="suchana">
+            <div class="rect-text-col">
+              <h3 class="rect-title">ଜୋତା ଷ୍ଟାଣ୍ଡ୍</h3>
+              <p class="rect-sub">ନିଃଶୁଳ୍କ ସେବା</p>
+            </div>
+            <div class="rect-icon-badge"><i class="fa-solid fa-shoe-prints"></i></div>
+          </button>
+
+          <button type="button" class="rect-card-half" data-popup="dana">
+            <div class="rect-text-col">
+              <h3 class="rect-title">ଅନଲାଇନ୍ ଦାନ</h3>
+              <p class="rect-sub">ଦାନ କରନ୍ତୁ</p>
+            </div>
+            <div class="rect-icon-badge"><i class="fa-solid fa-hand-holding-heart"></i></div>
+          </button>
+
+          <button type="button" class="rect-card-half" data-popup="hundi">
+            <div class="rect-text-col">
+              <h3 class="rect-title">ହୁଣ୍ଡି ସଂଗ୍ରହ</h3>
+              <p class="rect-sub">ଏବେ ଦେଖନ୍ତୁ</p>
+            </div>
+            <div class="rect-icon-badge"><i class="fa-solid fa-box"></i></div>
+          </button>
         </div>
-      </article>
+      </div>
+    </section>
+
+    <section class="section-block clean-surface-group" aria-label="ନିକଟସ୍ଥ ଧାର୍ମିକ ସ୍ଥଳ">
+      <h2 class="section-heading">ନିକଟସ୍ଥ ଧାର୍ମିକ ସ୍ଥଳ</h2>
+      <div class="app-tab-bar" role="tablist">
+        <button type="button" class="app-tab-btn active" data-tab="temples">ମନ୍ଦିର</button>
+        <button type="button" class="app-tab-btn" data-tab="rituals">ନୀତିକାନ୍ତି ସ୍ଥଳ</button>
+      </div>
+      <div class="slide-track" id="nearbySlideTrack"></div>
+    </section>
+
+    <section class="section-block clean-surface-group" aria-label="ଯାତ୍ରୀ ତଥା ଭକ୍ତମାନଙ୍କ ଆବଶ୍ୟକତା">
+      <h2 class="section-heading">ଯାତ୍ରୀ ତଥା ଭକ୍ତମାନଙ୍କ ଆବଶ୍ୟକତା</h2>
+      <div class="bubble-grid" id="essentialsBubbleGrid"></div>
+      <div class="show-more-wrap">
+        <button type="button" class="show-more-btn" id="showMoreEssentialsBtn" aria-expanded="false" aria-label="Show More">
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+      </div>
     </section>
   </main>
 
-  <footer class="temple-footer">
+  <div class="card-popup-backdrop" id="cardPopupBackdrop" role="dialog" aria-modal="true" aria-labelledby="cardPopupTitle">
+    <div class="card-popup-box">
+      <div class="card-popup-header">
+        <span class="card-popup-title-wrap">
+          <i id="cardPopupIcon" class="fa fa-bullhorn" aria-hidden="true"></i>
+          <span id="cardPopupTitle">ସୂଚନା</span>
+        </span>
+        <button type="button" class="card-popup-close" id="cardPopupClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="card-popup-body">
+        <div class="card-popup-content" id="cardPopupText"></div>
+      </div>
+      <div class="card-popup-footer">
+        <button type="button" class="card-popup-btn" id="cardPopupOk">ଠିକ୍ ଅଛି</button>
+      </div>
+    </div>
+  </div>
+
+  <footer id="footer" class="temple-footer">
     <div class="footer-title">ଜୟ ଜଗନ୍ନାଥ 🙏</div>
     <div class="footer-disclaimer">
-      ଏହି ୱେବସାଇଟ୍ ଭକ୍ତି ଓ ତଥ୍ୟ ପ୍ରଦାନ ଉଦ୍ଦେଶ୍ୟରେ ପ୍ରସ୍ତୁତ କରାଯାଇଛି। ଶ୍ରୀମନ୍ଦିର ପ୍ରଶାସନର ଅଫିସିଆଲ୍ ତଥ୍ୟ ପାଇଁ shreejagannatha.in ପରିଦର୍ଶନ କରନ୍ତୁ।
+      ଏହି ୱେବସାଇଟ୍ ଭକ୍ତି ଓ ତଥ୍ୟ ପ୍ରଦାନ ଉଦ୍ଦେଶ୍ୟରେ ପ୍ରସ୍ତୁତ କରାଯାଇଛି। ଶ୍ରୀମନ୍ଦିର ପ୍ରଶାସନର ଅଫିସିଆଲ୍ ତଥ୍ୟ ପାଇଁ <a href="https://shreejagannatha.in" target="_blank" rel="noopener noreferrer">shreejagannatha.in</a> ପରିଦର୍ଶନ କରନ୍ତୁ।
     </div>
   </footer>
 
+  <a id="chatIcon" href="web16.html" title="ଚାଟ୍ ବୋଟ୍">💬</a>
+
   <script>
+    const PORTAL_STORAGE_KEY = "sri_mandira_portal_data_v1";
+    const NITI_TARGET_PAGE = "niti.html";
+    const DEFAULT_INITIAL_TIMER_MS = (33 * 60 + 32) * 1000;
+    const pageBootMs = Date.now();
+
+    const liveNitiConfig = {
+      current: {
+        badge: "ଚାଲୁଅଛି",
+        badgeType: "live",
+        title: "ଭିତର ଶୋଧ",
+        startTimeLabel: "ଆରମ୍ଭ ସମୟ: 06:32 AM",
+        startedAtMs: null,
+        baseElapsedMs: DEFAULT_INITIAL_TIMER_MS,
+        updatedAtMs: pageBootMs,
+        link: NITI_TARGET_PAGE
+      },
+      next: {
+        badge: "ଆଗାମୀ",
+        badgeType: "upcoming",
+        title: "ମଙ୍ଗଳ ଆଳତି",
+        dateLabel: "12 Dec 2026",
+        statusText: "ଆରମ୍ଭ ହୋଇନାହିଁ",
+        link: NITI_TARGET_PAGE
+      },
+      special: {
+        enabled: false,
+        badge: "ବିଶେଷ ନୀତି",
+        badgeType: "upcoming",
+        title: "",
+        dateLabel: "",
+        statusText: "",
+        link: NITI_TARGET_PAGE
+      },
+      complete: {
+        title: "ସମ୍ପୂର୍ଣ୍ଣ ନୀତିକାନ୍ତି",
+        link: NITI_TARGET_PAGE
+      }
+    };
+
+    let darshanaState = {
+      status: "open",
+      type: "bahara"
+    };
+
+    let noticePhotoUrl = "";
+    let lastShownNoticePhotoUrl = "";
+    let selectedLangUrl = "index.html";
+
+    function parseDurationStringToMs(val) {
+      if (typeof val !== "string") return null;
+      const parts = val.trim().split(":").map((n) => Number(n));
+      if (parts.some((n) => !Number.isFinite(n) || n < 0)) return null;
+      if (parts.length === 3) {
+        return ((parts[0] * 3600) + (parts[1] * 60) + parts[2]) * 1000;
+      }
+      if (parts.length === 2) {
+        return ((parts[0] * 60) + parts[1]) * 1000;
+      }
+      return null;
+    }
+
+    function syncAllFromDashboard() {
+      let parsed = null;
+      try {
+        const raw = localStorage.getItem(PORTAL_STORAGE_KEY);
+        if (raw) {
+          parsed = JSON.parse(raw);
+        }
+      } catch (err) {
+        console.error(err);
+      }
+
+      if (!parsed || typeof parsed !== "object") return;
+
+      if (parsed.darshana && typeof parsed.darshana === "object") {
+        darshanaState = {
+          status: parsed.darshana.status === "closed" ? "closed" : "open",
+          type: parsed.darshana.type === "bhitara" ? "bhitara" : "bahara"
+        };
+      }
+
+      const curSource = parsed.currentNiti || parsed.nitiCurrent || (parsed.niti && parsed.niti.current);
+      if (curSource && typeof curSource === "object") {
+        if (typeof curSource.title === "string" && curSource.title.trim()) {
+          liveNitiConfig.current.title = curSource.title.trim();
+        }
+        if (typeof curSource.badge === "string" && curSource.badge.trim()) {
+          liveNitiConfig.current.badge = curSource.badge.trim();
+        }
+        if (curSource.badgeType === "live" || curSource.badgeType === "upcoming") {
+          liveNitiConfig.current.badgeType = curSource.badgeType;
+        }
+        const timeText = curSource.startTimeLabel || curSource.startTime || curSource.time;
+        if (typeof timeText === "string" && timeText.trim()) {
+          liveNitiConfig.current.startTimeLabel = timeText.trim().startsWith("ଆରମ୍ଭ ସମୟ")
+            ? timeText.trim()
+            : `ଆରମ୍ଭ ସମୟ: ${timeText.trim()}`;
+        }
+
+        const startMs = Number(curSource.startedAtMs ?? curSource.startTimestamp ?? curSource.startTimeMs);
+        if (Number.isFinite(startMs) && startMs > 0) {
+          liveNitiConfig.current.startedAtMs = startMs;
+        } else {
+          liveNitiConfig.current.startedAtMs = null;
+          let baseMs = null;
+          if (Number.isFinite(Number(curSource.elapsedMs)) && Number(curSource.elapsedMs) >= 0) {
+            baseMs = Number(curSource.elapsedMs);
+          } else if (Number.isFinite(Number(curSource.baseElapsedMs)) && Number(curSource.baseElapsedMs) >= 0) {
+            baseMs = Number(curSource.baseElapsedMs);
+          } else {
+            baseMs = parseDurationStringToMs(curSource.elapsed || curSource.timer || curSource.duration);
+          }
+          if (baseMs !== null) {
+            liveNitiConfig.current.baseElapsedMs = baseMs;
+            const savedAt = Number(curSource.updatedAtMs ?? parsed.updatedAtMs ?? parsed.savedAt ?? Date.now());
+            liveNitiConfig.current.updatedAtMs = Number.isFinite(savedAt) && savedAt > 0 ? savedAt : Date.now();
+          }
+        }
+      }
+
+      const nxtSource = parsed.nextNiti || parsed.nitiNext || (parsed.niti && parsed.niti.next);
+      if (nxtSource && typeof nxtSource === "object") {
+        if (typeof nxtSource.title === "string" && nxtSource.title.trim()) {
+          liveNitiConfig.next.title = nxtSource.title.trim();
+        }
+        if (typeof nxtSource.badge === "string" && nxtSource.badge.trim()) {
+          liveNitiConfig.next.badge = nxtSource.badge.trim();
+        }
+        if (nxtSource.badgeType === "live" || nxtSource.badgeType === "upcoming") {
+          liveNitiConfig.next.badgeType = nxtSource.badgeType;
+        }
+        const dateText = nxtSource.dateLabel || nxtSource.date || nxtSource.time;
+        if (typeof dateText === "string" && dateText.trim()) {
+          liveNitiConfig.next.dateLabel = dateText.trim();
+        }
+        if (typeof nxtSource.statusText === "string") {
+          liveNitiConfig.next.statusText = nxtSource.statusText.trim();
+        }
+      }
+
+      const spcSource = parsed.specialNiti || parsed.nitiSpecial || (parsed.niti && parsed.niti.special);
+      if (spcSource && typeof spcSource === "object") {
+        liveNitiConfig.special.enabled = Boolean(spcSource.enabled);
+        if (typeof spcSource.title === "string") liveNitiConfig.special.title = spcSource.title.trim();
+        if (typeof spcSource.badge === "string" && spcSource.badge.trim()) liveNitiConfig.special.badge = spcSource.badge.trim();
+        if (spcSource.badgeType === "live" || spcSource.badgeType === "upcoming") liveNitiConfig.special.badgeType = spcSource.badgeType;
+        const spcDate = spcSource.dateLabel || spcSource.date || spcSource.time;
+        if (typeof spcDate === "string") liveNitiConfig.special.dateLabel = spcDate.trim();
+        if (typeof spcSource.statusText === "string") liveNitiConfig.special.statusText = spcSource.statusText.trim();
+      }
+
+      const cmpSource = parsed.completeNiti || parsed.nitiComplete || (parsed.niti && parsed.niti.complete);
+      if (cmpSource && typeof cmpSource === "object" && typeof cmpSource.title === "string" && cmpSource.title.trim()) {
+        liveNitiConfig.complete.title = cmpSource.title.trim();
+      }
+
+      if (parsed.notice && typeof parsed.notice === "object" && typeof parsed.notice.photo === "string") {
+        noticePhotoUrl = parsed.notice.photo.trim();
+      } else if (typeof parsed.noticePhoto === "string") {
+        noticePhotoUrl = parsed.noticePhoto.trim();
+      }
+    }
+
+    function openDarshanaPopup() {
+      syncAllFromDashboard();
+      const kathaText = darshanaState.type === "bhitara" ? "ଭିତର କାଠ" : "ବାହାର କାଠ";
+      const popupHtml = darshanaState.status === "closed"
+        ? `<p class="darshana-popup-status">ଦର୍ଶନ ବନ୍ଦ ଅଛି</p>`
+        : `<p class="darshana-popup-status">ଦର୍ଶନ ଚାଲୁଅଛି:<span class="darshana-popup-sub">${kathaText}</span></p>`;
+
+      cardIcon.className = "fa-solid fa-gopuram";
+      cardTitle.textContent = "ଦର୍ଶନ";
+      cardText.classList.remove("photo-only");
+      cardText.innerHTML = popupHtml;
+      cardBackdrop.classList.add("show");
+      document.body.style.overflow = "hidden";
+    }
+
+    const nitiSlideTrack = document.getElementById("nitiSlideTrack");
+
+    function getCardArrowSvg() {
+      return `
+        <svg class="niti-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 6 15 12 9 18"></polyline>
+        </svg>
+      `;
+    }
+
+    function formatElapsed(ms) {
+      const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+      const hours = String(Math.floor(totalSeconds / 3600)).padStart(2, "0");
+      const minutes = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
+      const seconds = String(totalSeconds % 60).padStart(2, "0");
+      return `${hours}:${minutes}:${seconds}`;
+    }
+
+    function getCurrentElapsedText() {
+      const startMs = Number(liveNitiConfig.current.startedAtMs);
+      if (Number.isFinite(startMs) && startMs > 0) {
+        return formatElapsed(Date.now() - startMs);
+      }
+      const anchorMs = Number(liveNitiConfig.current.updatedAtMs || pageBootMs);
+      const elapsedSinceAnchor = Math.max(0, Date.now() - anchorMs);
+      return formatElapsed((liveNitiConfig.current.baseElapsedMs ?? DEFAULT_INITIAL_TIMER_MS) + elapsedSinceAnchor);
+    }
+
+    function renderNitiSlides() {
+      const cards = [];
+      const cur = liveNitiConfig.current;
+      const nxt = liveNitiConfig.next;
+      const spc = liveNitiConfig.special;
+      const cmp = liveNitiConfig.complete;
+      const arrowSvg = getCardArrowSvg();
+
+      if (cur && cur.title) {
+        const curBadgeClass = cur.badgeType === "upcoming" ? "niti-badge-upcoming" : "niti-badge-live";
+        cards.push(`
+          <a href="${NITI_TARGET_PAGE}" class="niti-slide-card">
+            <div class="niti-top-row">
+              <span class="${curBadgeClass}">${cur.badge || "ଚାଲୁଅଛି"}</span>
+            </div>
+            <div class="niti-main-row">
+              <div class="niti-title-wrap">
+                <h3 class="niti-title">${cur.title}</h3>
+                <div class="niti-title-line"></div>
+              </div>
+              ${arrowSvg}
+            </div>
+            <div class="niti-meta-row">
+              <span class="niti-meta-item"><i class="fa-regular fa-calendar"></i> ${cur.startTimeLabel || ""}</span>
+              <span class="niti-meta-item niti-live-timer" id="liveElapsedTimer"><i class="fa-regular fa-clock"></i> ${getCurrentElapsedText()}</span>
+            </div>
+          </a>
+        `);
+      }
+
+      if (spc && spc.enabled && spc.title) {
+        const spcBadgeClass = spc.badgeType === "live" ? "niti-badge-live" : "niti-badge-upcoming";
+        cards.push(`
+          <a href="${NITI_TARGET_PAGE}" class="niti-slide-card">
+            <div class="niti-top-row">
+              <span class="${spcBadgeClass}">${spc.badge || "ବିଶେଷ ନୀତି"}</span>
+            </div>
+            <div class="niti-main-row">
+              <div class="niti-title-wrap">
+                <h3 class="niti-title">${spc.title}</h3>
+                <div class="niti-title-line"></div>
+              </div>
+              ${arrowSvg}
+            </div>
+            <div class="niti-meta-row">
+              <span class="niti-meta-item"><i class="fa-regular fa-calendar"></i> ${spc.dateLabel || ""}</span>
+              ${spc.statusText ? `<span class="niti-status-pill">${spc.statusText}</span>` : ""}
+            </div>
+          </a>
+        `);
+      }
+
+      if (nxt && nxt.title) {
+        const nxtBadgeClass = nxt.badgeType === "live" ? "niti-badge-live" : "niti-badge-upcoming";
+        cards.push(`
+          <a href="${NITI_TARGET_PAGE}" class="niti-slide-card">
+            <div class="niti-top-row">
+              <span class="${nxtBadgeClass}">${nxt.badge || "ଆଗାମୀ"}</span>
+            </div>
+            <div class="niti-main-row">
+              <div class="niti-title-wrap">
+                <h3 class="niti-title">${nxt.title}</h3>
+                <div class="niti-title-line"></div>
+              </div>
+              ${arrowSvg}
+            </div>
+            <div class="niti-meta-row">
+              <span class="niti-meta-item"><i class="fa-regular fa-calendar"></i> ${nxt.dateLabel || ""}</span>
+              ${nxt.statusText ? `<span class="niti-status-pill">${nxt.statusText}</span>` : ""}
+            </div>
+          </a>
+        `);
+      }
+
+      if (cmp && cmp.title) {
+        cards.push(`
+          <a href="${NITI_TARGET_PAGE}" class="niti-slide-card complete-card">
+            <div class="niti-main-row">
+              <div class="niti-title-wrap">
+                <h3 class="niti-title">${cmp.title}</h3>
+              </div>
+              ${arrowSvg}
+            </div>
+          </a>
+        `);
+      }
+
+      nitiSlideTrack.innerHTML = cards.join("");
+    }
+
+    setInterval(() => {
+      const timerEl = document.getElementById("liveElapsedTimer");
+      if (timerEl) {
+        timerEl.innerHTML = `<i class="fa-regular fa-clock"></i> ${getCurrentElapsedText()}`;
+      }
+    }, 1000);
+
+    const langModal = document.getElementById("langModal");
+    const menuToggle = document.getElementById("menu-toggle");
+
+    function openLangModal() {
+      if (document.activeElement) document.activeElement.blur();
+      if (menuToggle) menuToggle.checked = false;
+      langModal.classList.add("show");
+    }
+
+    function pickLangOption(btn) {
+      document.querySelectorAll("#langModal .lang-option-btn").forEach((b) => {
+        b.classList.toggle("selected", b === btn);
+      });
+      selectedLangUrl = btn.getAttribute("data-url") || "index.html";
+    }
+
+    function closeLangModal(ev) {
+      if (!ev || ev.target.id === "langModal") {
+        langModal.classList.remove("show");
+      }
+    }
+
+    function applyLangModal() {
+      const targetUrl = selectedLangUrl;
+      langModal.classList.remove("show");
+      if (targetUrl) {
+        window.location.href = targetUrl;
+      }
+    }
+
     document.querySelectorAll(".right-section li a").forEach((link) => {
       link.addEventListener("click", function () {
-        const toggle = document.getElementById("menu-toggle");
-        if (toggle) toggle.checked = false;
+        if (menuToggle) menuToggle.checked = false;
       });
+    });
+
+    const nearbyData = {
+      temples: [
+        { name: "ମାଉସୀ ମା ମନ୍ଦିର", img: "../../images/mausi_maa.jpg" },
+        { name: "ଗୁଣ୍ଡିଚା ମନ୍ଦିର", img: "../../images/gundicha_mandir.jpg" },
+        { name: "ଶ୍ରୀମନ୍ଦିର", img: "../../images/srimandir.jpg" }
+      ],
+      rituals: [
+        { name: "ଶ୍ରୀମନ୍ଦିର ପରିସର", img: "../../images/srimandir.jpg" },
+        { name: "ଗୁଣ୍ଡିଚା ମନ୍ଦିର", img: "../../images/gundicha_mandir.jpg" }
+      ]
+    };
+
+    const essentialsData = [
+      { label: "ବିଶେଷ ସକ୍ଷମ ବ୍ୟକ୍ତି", icon: "fa-solid fa-wheelchair", popup: "divyanga" },
+      { label: "ଜରୁରୀକାଳୀନ ଯୋଗାଯୋଗ", icon: "fa-solid fa-phone", popup: "emergency" },
+      { label: "ଲାଇଫ୍ ଗାର୍ଡ୍‌ଙ୍କ ଯୋଗାଯୋଗ", icon: "fa-solid fa-life-ring", href: "lifeguard-booth.html" },
+      { label: "ହଜିବା ଓ ଖୋଜିବା କେନ୍ଦ୍ର", icon: "fa-solid fa-magnifying-glass", href: "lost-found.html" },
+      { label: "ପାନୀୟ ଜଳ", icon: "fa-solid fa-glass-water", popup: "jatri" },
+      { label: "ଶୌଚାଳୟ", icon: "fa-solid fa-restroom", popup: "jatri" },
+      { label: "ବେଳାଭୂମି", icon: "fa-solid fa-umbrella-beach", popup: "suchana" },
+      { label: "ଏଟିଏମ୍", icon: "fa-solid fa-money-check-dollar", popup: "dana" },
+      { label: "ଯାତାୟତ ମାର୍ଗ", icon: "fa-solid fa-map", popup: "suchana" },
+      { label: "ପେଟ୍ରୋଲ୍ ପମ୍ପ", icon: "fa-solid fa-gas-pump", popup: "suchana" },
+      { label: "ବସ୍ ଷ୍ଟାଣ୍ଡ୍/ରେଳ ଷ୍ଟେସନ୍", icon: "fa-solid fa-train-tram", popup: "suchana" },
+      { label: "ଚାର୍ଜିଂ ଷ୍ଟେସନ୍", icon: "fa-solid fa-charging-station", popup: "suchana" }
+    ];
+
+    const nearbySlideTrack = document.getElementById("nearbySlideTrack");
+    const essentialsBubbleGrid = document.getElementById("essentialsBubbleGrid");
+    const showMoreEssentialsBtn = document.getElementById("showMoreEssentialsBtn");
+    let isEssentialsExpanded = false;
+
+    function renderNearbySlides(tabKey) {
+      const items = nearbyData[tabKey] || nearbyData.temples;
+      nearbySlideTrack.innerHTML = items.map((item) => `
+        <div class="nearby-slide-card">
+          <img src="${item.img}" alt="${item.name}" onerror="this.src='../../images/srimandir.jpg'">
+          <div class="nearby-slide-title">${item.name}</div>
+        </div>
+      `).join("");
+      nearbySlideTrack.scrollLeft = 0;
+    }
+
+    function renderEssentialsBubbles() {
+      essentialsBubbleGrid.innerHTML = essentialsData.map((box, index) => {
+        const extraClass = (!isEssentialsExpanded && index >= 9) ? " hidden-item" : "";
+        if (box.href) {
+          return `
+            <a href="${box.href}" class="bubble-item${extraClass}">
+              <span class="bubble-circle"><i class="${box.icon}"></i></span>
+              <span class="bubble-label">${box.label}</span>
+            </a>
+          `;
+        }
+        return `
+          <button type="button" class="bubble-item${extraClass}" data-popup="${box.popup}">
+            <span class="bubble-circle"><i class="${box.icon}"></i></span>
+            <span class="bubble-label">${box.label}</span>
+          </button>
+        `;
+      }).join("");
+
+      essentialsBubbleGrid.querySelectorAll(".bubble-item[data-popup]").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          openCardPopup(this.getAttribute("data-popup"));
+        });
+      });
+    }
+
+    document.querySelectorAll(".app-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".app-tab-btn").forEach((b) => b.classList.remove("active"));
+        this.classList.add("active");
+        renderNearbySlides(this.getAttribute("data-tab"));
+      });
+    });
+
+    showMoreEssentialsBtn.addEventListener("click", function () {
+      isEssentialsExpanded = !isEssentialsExpanded;
+      this.classList.toggle("expanded", isEssentialsExpanded);
+      this.setAttribute("aria-expanded", String(isEssentialsExpanded));
+      renderEssentialsBubbles();
+    });
+
+    const popupData = {
+      divyanga: {
+        icon: "fa-solid fa-wheelchair",
+        title: "ବିଶେଷ ସକ୍ଷମ ଓ ବରିଷ୍ଠ ନାଗରିକ",
+        text: `
+          <div class="accessible-popup-box">
+            <div class="accessible-popup-icon"><i class="fa-solid fa-wheelchair" aria-hidden="true"></i></div>
+            <h3 class="accessible-popup-heading">ବିଶେଷ ସକ୍ଷମ ଓ ବରିଷ୍ଠ ନାଗରିକ</h3>
+            <p class="accessible-popup-copy">ବରିଷ୍ଠ ନାଗରିକ ଏବଂ ଶାରୀରିକ ଅକ୍ଷମ ଲୋକଙ୍କୁ ପରିବହନ ପାଇଁ ଜଗନ୍ନାଥ ବଲ୍ଲଭ ପାର୍କିଂ ସ୍ଥାନ (ମାର୍କେଟ୍ ଛକ) ରୁ ମନ୍ଦିର ପୂର୍ବ ଦ୍ୱାର (ସିଂହ ଦ୍ୱାର) / ଉତ୍ତର ଦ୍ୱାର ପର୍ଯ୍ୟନ୍ତ ମାଗଣା ବ୍ୟାଟେରୀ ଚାଳିତ ଯାନବାହାନ ସେବା ଉପଲବ୍ଧ ।</p>
+          </div>
+        `
+      },
+      emergency: {
+        icon: "fa-solid fa-phone",
+        title: "ଜରୁରୀକାଳୀନ ଯୋଗାଯୋଗ",
+        text: `
+          <div class="helpline-list">
+            <div class="helpline-row">
+              <div class="helpline-info">
+                <div class="helpline-name">ପୋଲିସ</div>
+                <div class="helpline-num">112</div>
+              </div>
+              <a href="tel:112" class="helpline-call-btn" aria-label="Call Police 112"><i class="fa-solid fa-phone"></i></a>
+            </div>
+            <div class="helpline-row">
+              <div class="helpline-info">
+                <div class="helpline-name">ଆମ୍ବୁଲାନ୍ସ</div>
+                <div class="helpline-num">112</div>
+              </div>
+              <a href="tel:112" class="helpline-call-btn" aria-label="Call Ambulance 112"><i class="fa-solid fa-phone"></i></a>
+            </div>
+            <div class="helpline-row">
+              <div class="helpline-info">
+                <div class="helpline-name">ଅଗ୍ନିଶମ ସେବା</div>
+                <div class="helpline-num">112</div>
+              </div>
+              <a href="tel:112" class="helpline-call-btn" aria-label="Call Fire Service 112"><i class="fa-solid fa-phone"></i></a>
+            </div>
+            <div class="helpline-row">
+              <div class="helpline-info">
+                <div class="helpline-name">ବୟସ୍କ ବ୍ୟକ୍ତିଙ୍କ ପାଇଁ ହେଲ୍ପଲାଇନ୍</div>
+                <div class="helpline-num">1090</div>
+              </div>
+              <a href="tel:1090" class="helpline-call-btn" aria-label="Call Senior Citizen Helpline 1090"><i class="fa-solid fa-phone"></i></a>
+            </div>
+            <div class="helpline-row">
+              <div class="helpline-info">
+                <div class="helpline-name">ଶିଶୁଙ୍କ ପାଇଁ ହେଲ୍ପଲାଇନ୍</div>
+                <div class="helpline-num">1098</div>
+              </div>
+              <a href="tel:1098" class="helpline-call-btn" aria-label="Call Child Helpline 1098"><i class="fa-solid fa-phone"></i></a>
+            </div>
+            <div class="helpline-row">
+              <div class="helpline-info">
+                <div class="helpline-name">ମହିଳାଙ୍କ ହେଲ୍ପଲାଇନ୍</div>
+                <div class="helpline-num">1091</div>
+              </div>
+              <a href="tel:1091" class="helpline-call-btn" aria-label="Call Women Helpline 1091"><i class="fa-solid fa-phone"></i></a>
+            </div>
+            <div class="helpline-row">
+              <div class="helpline-info">
+                <div class="helpline-name">ଲାଇଫ୍ ଗାର୍ଡ୍</div>
+                <div class="helpline-num">8260777771</div>
+              </div>
+              <a href="tel:8260777771" class="helpline-call-btn" aria-label="Call Lifeguard 8260777771"><i class="fa-solid fa-phone"></i></a>
+            </div>
+            <div class="helpline-row">
+              <div class="helpline-info">
+                <div class="helpline-name">ଜାତୀୟ ରାଜପଥ ହେଲ୍ପଲାଇନ୍</div>
+                <div class="helpline-num">1033</div>
+              </div>
+              <a href="tel:1033" class="helpline-call-btn" aria-label="Call National Highway Helpline 1033"><i class="fa-solid fa-phone"></i></a>
+            </div>
+          </div>
+        `
+      },
+      suchana: {
+        icon: "fa fa-bullhorn",
+        title: "ସୂଚନା ଫଳକ",
+        text: `
+          <p>ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ସ୍ୱତନ୍ତ୍ର ସାମୟିକ ଘୋଷଣା ବା ପରିବର୍ତ୍ତନ ଅପଡେଟ୍ ହୋଇନାହିଁ। ସାଧାରଣ ଦିନମାନଙ୍କରେ ଶ୍ରୀମନ୍ଦିରର ଦୈନିକ ନୀତିକାନ୍ତି ଓ ଦର୍ଶନ ବ୍ୟବସ୍ଥା ନିୟମିତ ଭାବେ ଚାଲିଥାଏ।</p>
+          <p>କୌଣସି ଜରୁରୀ, ପର୍ବପର୍ବାଣୀ ବା ସାମୟିକ ବନ୍ଦ ସମ୍ବନ୍ଧୀୟ ସୂଚନା ପାଇଁ ସର୍ବଦା ଶ୍ରୀମନ୍ଦିର ପ୍ରଶାସନର ଅଫିସିଆଲ୍ ସୂଚନା ଓ ୱେବସାଇଟ୍ (shreejagannatha.in) ଯାଞ୍ଚ କରନ୍ତୁ।</p>
+        `
+      },
+      dana: {
+        icon: "fa fa-landmark",
+        title: "ଦାନ କରନ୍ତୁ",
+        text: `
+          <p>ଆପଣ ଶ୍ରୀ ଜଗନ୍ନାଥ ମନ୍ଦିରର ସରକାରୀ ୱେବସାଇଟ୍ ମାଧ୍ୟମରେ ଅନଲାଇନରେ ଦାନ କରିପାରିବେ।</p>
+          <p><strong>ଦାନ ବିଷୟରେ ଅଧିକ ସୂଚନା ପାଇଁ, ଦୟାକରି ଯୋଗାଯୋଗ କରନ୍ତୁ:</strong></p>
+          <p><a href="https://www.shreejagannatha.in" target="_blank" rel="noopener noreferrer">www.shreejagannatha.in</a><br>ଇମେଲ୍: jagannatha.or@nic.in<br>ଫୋନ୍ : (୦୬୭୫୨) ୨୨୨୦୧</p>
+          <p>ପୁରୀର ଗ୍ରାଣ୍ଡ୍ ରୋଡରେ ଥିବା ମୁଖ୍ୟ କାର୍ଯ୍ୟାଳୟର ଦାନ ପ୍ରକୋଷ୍ଠ ଶାଖା କାର୍ଯ୍ୟାଳୟ, ଶ୍ରୀଜଗନ୍ନାଥ ମନ୍ଦିର, ପୁରୀ।</p>
+          <p>ଶ୍ରୀ ଜଗନ୍ନାଥ ମନ୍ଦିରର ସୂଚନା କେନ୍ଦ୍ର:<br>(a) ସିଂହଦ୍ୱାର, ପୁରୀ<br>(b) ଗୁଣ୍ଡିଚା ମନ୍ଦିର, ପୁରୀ<br>(c) ରେଳ ଷ୍ଟେସନ୍, ପୁରୀ<br>(d) ଜୟଦେବ ଭବନ, ସଚିବାଳୟ ମାର୍ଗ, ଭୁବନେଶ୍ୱର</p>
+        `
+      },
+      hundi: {
+        icon: "fa fa-coins",
+        title: "ହୁଣ୍ଡି ସଂଗ୍ରହ",
+        text: `
+          <p><em>12 Dec 2026, Saturday</em></p>
+          <p><em>No Hundi collection data available for today.</em></p>
+        `
+      },
+      jatri: {
+        icon: "fa fa-info-circle",
+        title: "ଯାତ୍ରୀ ସୂଚନା",
+        text: `
+          <h3 class="popup-main-heading">ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ ପୁରୀରେ କରିବା ଓ ନକରିବା କାମ</h3>
+
+          <h4>କରନ୍ତୁ:</h4>
+          <ul class="do-list">
+            <li>ଶ୍ରୀମନ୍ଦିରରେ ଶାନ୍ତି ଓ ସୁବ୍ୟବସ୍ଥିତ ଦର୍ଶନ ପାଇଁ ଶୃଙ୍ଖଳାବଦ୍ଧ ଭାବେ ଧାଡ଼ିରେ ଆସନ୍ତୁ।</li>
+            <li>ଶ୍ରୀଜଗନ୍ନାଥ ମନ୍ଦିରରେ ପ୍ରାଚୀନ ରୀତି ଓ ପ୍ରଥାକୁ ସମ୍ମାନ ଦିଅନ୍ତୁ ଏବଂ ସହ-ତୀର୍ଥଯାତ୍ରୀ ଭକ୍ତ ମାନଙ୍କ ମଧ୍ୟରେ ଧାର୍ମିକ ଭାବନାକୁ ପ୍ରୋତ୍ସାହିତ କରନ୍ତୁ।</li>
+            <li>ମନ୍ଦିର ଭିତରେ ପୂର୍ଣ୍ଣ ନିରବତା ପାଳନ କରନ୍ତୁ।</li>
+            <li>ମନ୍ଦିର ପରିସରରେ ଥିବା ହୁଣ୍ଡି ଓ ଶାଖା କାର୍ଯ୍ୟାଳୟରେ ଆପଣଙ୍କର ଦାନ ଅର୍ପଣ କରନ୍ତୁ।</li>
+            <li>ଶ୍ରୀଜଗନ୍ନାଥ ମନ୍ଦିର ପରିସରକୁ ପରିଷ୍କାର ରଖନ୍ତୁ।</li>
+            <li>ସ୍ନାନ ଓ ଶୌଚ କରି ସଫା ପୋଷାକ ପିନ୍ଧି ମନ୍ଦିରରେ ପ୍ରବେଶ କରନ୍ତୁ।</li>
+            <li>ପକେଟମାର ଓ ମାଙ୍କଡ଼ମାନଙ୍କଠାରୁ ସତର୍କ ରୁହନ୍ତୁ।</li>
+          </ul>
+
+          <h4>କରନ୍ତୁ ନାହିଁ:</h4>
+          <ul class="dont-list">
+            <li>ଦେବତାଙ୍କ ଦର୍ଶନ ସମୟରେ ମଦ ବା ଅନ୍ୟ କୌଣସି ମାଦକ ଦ୍ରବ୍ୟ ସେବନ କରିବା ନିଷିଦ୍ଧ।</li>
+            <li>ମନ୍ଦିର ପରିସରକୁ ମାଂସାହାର କରି ଯିବା ନିଷିଦ୍ଧ।</li>
+            <li>ମନ୍ଦିର ପରିସରକୁ ରନ୍ଧା ଖାଦ୍ୟ ନେଇଯିବା ନିଷିଦ୍ଧ।</li>
+            <li>ମନ୍ଦିର ପରିସରରେ ଭିକ୍ଷାବୃତ୍ତି କରିବା ଅନୁଚିତ।</li>
+            <li>ମନ୍ଦିର ପରିସରରେ ଛେପ ପକାଇବା କିମ୍ବା ଅସଭ୍ୟ ଆଚରଣ କରିବା ନିଷିଦ୍ଧ।</li>
+            <li>ଜଳକୁ ନଷ୍ଟ କରନ୍ତୁ ନାହିଁ।</li>
+            <li>ମନ୍ଦିର ପରିସରରେ ଛେପ ପକାଇବା, ପରିସ୍ରା କରିବା ବା ଶୌଚ କରିବା ନିଷିଦ୍ଧ ଅଟେ।</li>
+            <li>ମନ୍ଦିର ପରିସର ଭିତରେ ଏବଂ ଚାରିପାଖରେ ଜୋତା ଓ ଚମଡ଼ା ଜିନିଷ ବ୍ୟବହାର ନିଷିଦ୍ଧ ଅଟେ।</li>
+            <li>ମନ୍ଦିର ପରିସରକୁ ଛତା, ମୋବାଇଲ୍ ଫୋନ୍, ଇଲେକ୍ଟ୍ରୋନିକ୍ ଉପକରଣ, ଚମଡ଼ା ଜିନିଷ ଇତ୍ୟାଦି ସାଙ୍ଗରେ ନେଇଯିବାକୁ ନିଷିଦ୍ଧ ଅଟେ।</li>
+            <li>ମନ୍ଦିର ପରିସର ମଧ୍ୟରେ ଟୋପି ପିନ୍ଧନ୍ତୁ ନାହିଁ।</li>
+          </ul>
+        `
+      }
+    };
+
+    const cardBackdrop = document.getElementById("cardPopupBackdrop");
+    const cardIcon = document.getElementById("cardPopupIcon");
+    const cardTitle = document.getElementById("cardPopupTitle");
+    const cardText = document.getElementById("cardPopupText");
+    const cardClose = document.getElementById("cardPopupClose");
+    const cardOk = document.getElementById("cardPopupOk");
+
+    function openCardPopup(key) {
+      const data = popupData[key];
+      if (!data) return;
+      cardIcon.className = data.icon;
+      cardTitle.textContent = data.title;
+      cardText.classList.remove("photo-only");
+      cardText.innerHTML = data.text;
+      cardBackdrop.classList.add("show");
+      document.body.style.overflow = "hidden";
+    }
+
+    function openNoticePhotoPopup(photoSrc) {
+      cardIcon.className = "fa fa-bullhorn";
+      cardTitle.textContent = "ସୂଚନା ଫଳକ";
+      cardText.classList.add("photo-only");
+      cardText.innerHTML = `<img src="${photoSrc}" alt="ସୂଚନା ଫଳକ ଫଟୋ" class="card-popup-photo">`;
+      cardBackdrop.classList.add("show");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCardPopup() {
+      cardBackdrop.classList.remove("show");
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll("[data-popup]").forEach((el) => {
+      if (el.classList.contains("bubble-item")) return;
+      el.addEventListener("click", function (e) {
+        if (this.tagName === "A") e.preventDefault();
+        openCardPopup(this.getAttribute("data-popup"));
+      });
+    });
+
+    cardClose.addEventListener("click", closeCardPopup);
+    cardOk.addEventListener("click", closeCardPopup);
+
+    cardBackdrop.addEventListener("click", function (e) {
+      if (e.target === cardBackdrop) {
+        closeCardPopup();
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        if (cardBackdrop.classList.contains("show")) {
+          closeCardPopup();
+        }
+        if (langModal.classList.contains("show")) {
+          langModal.classList.remove("show");
+        }
+      }
+    });
+
+    function checkAndLaunchNoticePhoto() {
+      const cleanPath = (noticePhotoUrl || "").trim();
+      if (!cleanPath || cleanPath === lastShownNoticePhotoUrl) return;
+
+      const probe = new Image();
+      probe.onload = function () {
+        lastShownNoticePhotoUrl = cleanPath;
+        openNoticePhotoPopup(cleanPath);
+      };
+      probe.src = cleanPath;
+    }
+
+    window.addEventListener("storage", function (e) {
+      if (e.key === PORTAL_STORAGE_KEY) {
+        syncAllFromDashboard();
+        renderNitiSlides();
+        checkAndLaunchNoticePhoto();
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", function () {
+      syncAllFromDashboard();
+      renderNitiSlides();
+      renderNearbySlides("temples");
+      renderEssentialsBubbles();
+      checkAndLaunchNoticePhoto();
     });
   </script>
 </body>
