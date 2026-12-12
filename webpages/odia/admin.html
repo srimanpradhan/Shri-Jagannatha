@@ -118,14 +118,20 @@ button, select, input, textarea {
 }
 .section-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   margin-bottom: 12px;
 }
 .section-bar h2 {
   font-size: 1.1rem;
   color: var(--maroon);
+}
+.add-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 .niti-card {
   background: var(--surface);
@@ -133,6 +139,22 @@ button, select, input, textarea {
   border-radius: 8px;
   padding: 12px;
   margin-bottom: 10px;
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.pos-tag {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--maroon);
+  background: var(--gold-soft);
+  border: 1px solid var(--line);
+  padding: 2px 8px;
+  border-radius: 999px;
 }
 .row-3 {
   display: grid;
@@ -259,7 +281,10 @@ button, select, input, textarea {
   <section id="panel-niti" class="panel active">
     <div class="section-bar">
       <h2>ଦୈନିକ ନୀତି</h2>
-      <button class="btn btn-maroon" onclick="addNitiRow()">+ ନୀତି ଯୋଡ଼ନ୍ତୁ</button>
+      <div class="add-group">
+        <button class="btn btn-soft" onclick="addNitiAt(0)">+ ଆଗରେ ଯୋଡ଼ନ୍ତୁ</button>
+        <button class="btn btn-maroon" onclick="addNitiAt(null)">+ ଶେଷରେ ଯୋଡ଼ନ୍ତୁ</button>
+      </div>
     </div>
     <div id="nitiContainer"></div>
   </section>
@@ -635,10 +660,10 @@ function openTab(tabName) {
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tabName));
 }
 
-function addNitiRow() {
+function createNewNitiItem() {
   const first = catalog[0] || { name: 'ଦ୍ୱାର ଫିଟା', details: '' };
-  state.niti.push({
-    id: 'n-' + Date.now(),
+  return {
+    id: 'n-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
     name: first.name,
     customName: '',
     isCustom: false,
@@ -649,7 +674,17 @@ function addNitiRow() {
     photo: '',
     photoName: '',
     details: first.details
-  });
+  };
+}
+
+function addNitiAt(index) {
+  const item = createNewNitiItem();
+  if (index === null || index === undefined) {
+    state.niti.push(item);
+  } else {
+    const safeIndex = Math.max(0, Math.min(index, state.niti.length));
+    state.niti.splice(safeIndex, 0, item);
+  }
   persistLocal();
   renderNiti();
 }
@@ -770,6 +805,11 @@ function renderNiti() {
     const card = document.createElement('div');
     card.className = 'niti-card';
     card.innerHTML = `
+      <div class="card-head">
+        <span class="pos-tag">#${idx + 1}</span>
+        <button class="btn btn-soft" onclick="addNitiAt(${idx + 1})">+ ଏଠାରେ ଯୋଡ଼ନ୍ତୁ</button>
+      </div>
+
       <div class="row-3">
         <div class="field">
           <label>ନୀତି ନାମ</label>
