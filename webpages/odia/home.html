@@ -308,7 +308,7 @@
       background: linear-gradient(90deg, var(--red-notice-start), var(--red-notice-end));
       color: #FFFFFF;
       padding: 12px 18px;
-      font-size: 17.5px;
+      font-size: 18px;
       font-weight: bold;
       display: flex;
       align-items: center;
@@ -323,7 +323,7 @@
 
     .notice-body {
       padding: 14px 18px;
-      font-size: 15px;
+      font-size: 15.5px;
       line-height: 1.62;
       color: var(--ink-secondary);
       overflow-wrap: break-word;
@@ -372,7 +372,7 @@
     .section-heading {
       text-align: center;
       color: var(--maroon);
-      font-size: clamp(20px, 2.3vw, 24px);
+      font-size: clamp(21px, 2.4vw, 25px);
       font-weight: bold;
       line-height: 1.3;
       margin: 0;
@@ -417,6 +417,7 @@
     .niti-slide-card {
       flex: 0 0 calc(33.333% - 10px);
       min-width: 285px;
+      min-height: 174px;
       scroll-snap-align: start;
       background: var(--surface-white);
       border: 1px solid var(--border-hairline);
@@ -430,6 +431,11 @@
       text-decoration: none;
       color: var(--ink-primary);
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .niti-slide-card.complete-card {
+      justify-content: center;
+      gap: 0;
     }
 
     .niti-slide-card:hover {
@@ -448,7 +454,7 @@
     .niti-badge-live {
       background: var(--live-green);
       color: #FFFFFF;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: bold;
       padding: 4px 12px;
       border-radius: 999px;
@@ -458,7 +464,7 @@
     .niti-badge-upcoming {
       background: var(--upcoming-red);
       color: #FFFFFF;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: bold;
       padding: 4px 12px;
       border-radius: 999px;
@@ -479,11 +485,16 @@
 
     .niti-title {
       margin: 0;
-      font-size: 18px;
+      font-size: 19px;
       font-weight: bold;
       color: var(--ink-primary);
       line-height: 1.38;
       overflow-wrap: break-word;
+    }
+
+    .niti-slide-card.complete-card .niti-title {
+      font-size: 23px;
+      line-height: 1.32;
     }
 
     .niti-title-line {
@@ -494,12 +505,12 @@
       border-radius: 999px;
     }
 
-    .niti-arrow {
+    .niti-arrow-icon {
+      width: 22px;
+      height: 22px;
       color: var(--ink-primary);
-      font-size: 20px;
-      font-weight: bold;
       flex-shrink: 0;
-      line-height: 1;
+      display: block;
     }
 
     .niti-meta-row {
@@ -508,7 +519,7 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      font-size: 13.5px;
+      font-size: 14px;
       color: var(--ink-primary);
       font-weight: bold;
     }
@@ -528,7 +539,7 @@
       color: #FFFFFF;
       border-radius: 999px;
       padding: 3px 12px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: bold;
       white-space: nowrap;
     }
@@ -581,7 +592,7 @@
     }
 
     .square-action-label {
-      font-size: 15.5px;
+      font-size: 16px;
       font-weight: bold;
       color: var(--ink-primary);
       line-height: 1.25;
@@ -654,7 +665,7 @@
 
     .rect-title {
       margin: 0 0 4px;
-      font-size: 18px;
+      font-size: 18.5px;
       font-weight: bold;
       color: var(--ink-primary);
       line-height: 1.3;
@@ -663,7 +674,7 @@
 
     .rect-sub {
       margin: 0;
-      font-size: 14px;
+      font-size: 14.5px;
       color: var(--ink-secondary);
       line-height: 1.35;
       overflow-wrap: break-word;
@@ -707,7 +718,7 @@
       background: transparent;
       color: var(--ink-secondary);
       font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      font-size: 15.5px;
+      font-size: 16px;
       font-weight: bold;
       padding: 9px 12px;
       border-radius: 9px;
@@ -751,7 +762,7 @@
     .nearby-slide-title {
       padding: 10px 12px;
       text-align: center;
-      font-size: 15.5px;
+      font-size: 16px;
       font-weight: bold;
       color: var(--ink-primary);
     }
@@ -806,7 +817,7 @@
     }
 
     .bubble-label {
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: bold;
       color: var(--ink-primary);
       line-height: 1.35;
@@ -1291,12 +1302,21 @@
       .niti-slide-card {
         flex: 0 0 calc(50% - 7px);
         min-width: 260px;
+        min-height: 148px;
         padding: 14px 15px;
         gap: 10px;
       }
 
+      .niti-slide-card.complete-card {
+        gap: 0;
+      }
+
       .niti-title {
-        font-size: 16px;
+        font-size: 16.5px;
+      }
+
+      .niti-slide-card.complete-card .niti-title {
+        font-size: 20px;
       }
 
       .square-actions-grid {
@@ -1319,7 +1339,7 @@
       }
 
       .square-action-label {
-        font-size: 13.5px;
+        font-size: 14px;
       }
 
       .utility-rects-wrap {
@@ -1344,11 +1364,11 @@
       }
 
       .rect-title {
-        font-size: 15.5px;
+        font-size: 16px;
       }
 
       .rect-sub {
-        font-size: 12.5px;
+        font-size: 13px;
       }
 
       .rect-icon-badge {
@@ -1384,7 +1404,7 @@
       }
 
       .bubble-label {
-        font-size: 12.5px;
+        font-size: 13px;
       }
 
       .temple-footer {
@@ -1512,12 +1532,12 @@
       }
 
       .notice-header {
-        font-size: 16.5px;
+        font-size: 17px;
         padding: 10px 14px;
       }
 
       .notice-body {
-        font-size: 14px;
+        font-size: 14.5px;
         padding: 12px 14px;
       }
 
@@ -1528,12 +1548,21 @@
       }
 
       .section-heading {
-        font-size: 19.5px;
+        font-size: 20.5px;
       }
 
       .niti-slide-card {
         flex: 0 0 88%;
         min-width: 250px;
+        min-height: 164px;
+      }
+
+      .niti-title {
+        font-size: 18.5px;
+      }
+
+      .niti-slide-card.complete-card .niti-title {
+        font-size: 22px;
       }
 
       .square-actions-grid {
@@ -1556,7 +1585,7 @@
       }
 
       .square-action-label {
-        font-size: 12.5px;
+        font-size: 13px;
         line-height: 1.22;
       }
 
@@ -1579,11 +1608,11 @@
       }
 
       .rect-title {
-        font-size: 15.5px;
+        font-size: 16px;
       }
 
       .rect-sub {
-        font-size: 12.5px;
+        font-size: 13px;
       }
 
       .rect-icon-badge {
@@ -1610,7 +1639,7 @@
       }
 
       .bubble-label {
-        font-size: 12.5px;
+        font-size: 13px;
       }
 
       #chatIcon {
@@ -1627,16 +1656,24 @@
         font-size: 18px;
       }
 
+      .niti-title {
+        font-size: 17px;
+      }
+
+      .niti-slide-card.complete-card .niti-title {
+        font-size: 20px;
+      }
+
       .square-action-label {
-        font-size: 11.5px;
+        font-size: 12px;
       }
 
       .rect-title {
-        font-size: 14px;
+        font-size: 14.5px;
       }
 
       .rect-sub {
-        font-size: 11.5px;
+        font-size: 12px;
       }
 
       .card-popup-header {
@@ -1868,6 +1905,14 @@
 
     const nitiSlideTrack = document.getElementById("nitiSlideTrack");
 
+    function getCardArrowSvg() {
+      return `
+        <svg class="niti-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 6 15 12 9 18"></polyline>
+        </svg>
+      `;
+    }
+
     function formatElapsed(ms) {
       const totalSeconds = Math.max(0, Math.floor(ms / 1000));
       const hours = String(Math.floor(totalSeconds / 3600)).padStart(2, "0");
@@ -1890,6 +1935,7 @@
       const nxt = liveNitiConfig.next;
       const spc = liveNitiConfig.special;
       const cmp = liveNitiConfig.complete;
+      const arrowSvg = getCardArrowSvg();
 
       if (cur && cur.title) {
         const curBadgeClass = cur.badgeType === "upcoming" ? "niti-badge-upcoming" : "niti-badge-live";
@@ -1903,7 +1949,7 @@
                 <h3 class="niti-title">${cur.title}</h3>
                 <div class="niti-title-line"></div>
               </div>
-              <span class="niti-arrow" aria-hidden="true">&gt;</span>
+              ${arrowSvg}
             </div>
             <div class="niti-meta-row">
               <span class="niti-meta-item"><i class="fa-regular fa-calendar"></i> ${cur.startTimeLabel || ""}</span>
@@ -1925,7 +1971,7 @@
                 <h3 class="niti-title">${spc.title}</h3>
                 <div class="niti-title-line"></div>
               </div>
-              <span class="niti-arrow" aria-hidden="true">&gt;</span>
+              ${arrowSvg}
             </div>
             <div class="niti-meta-row">
               <span class="niti-meta-item"><i class="fa-regular fa-calendar"></i> ${spc.dateLabel || ""}</span>
@@ -1947,7 +1993,7 @@
                 <h3 class="niti-title">${nxt.title}</h3>
                 <div class="niti-title-line"></div>
               </div>
-              <span class="niti-arrow" aria-hidden="true">&gt;</span>
+              ${arrowSvg}
             </div>
             <div class="niti-meta-row">
               <span class="niti-meta-item"><i class="fa-regular fa-calendar"></i> ${nxt.dateLabel || ""}</span>
@@ -1959,15 +2005,13 @@
 
       if (cmp && cmp.title) {
         cards.push(`
-          <a href="${cmp.link || "web13.html"}" class="niti-slide-card">
-            <div class="niti-top-row"></div>
+          <a href="${cmp.link || "web13.html"}" class="niti-slide-card complete-card">
             <div class="niti-main-row">
               <div class="niti-title-wrap">
                 <h3 class="niti-title">${cmp.title}</h3>
               </div>
-              <span class="niti-arrow" aria-hidden="true">&gt;</span>
+              ${arrowSvg}
             </div>
-            <div class="niti-meta-row"></div>
           </a>
         `);
       }
