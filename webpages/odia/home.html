@@ -1965,7 +1965,8 @@
   <script>
     const PORTAL_STORAGE_KEY = "sri_mandira_portal_data_v1";
     const NITI_TARGET_PAGE = "niti.html";
-    const INITIAL_TIMER_MS = (33 * 60 + 32) * 1000;
+    const DEFAULT_INITIAL_TIMER_MS = (33 * 60 + 32) * 1000;
+    const pageBootMs = Date.now();
 
     const liveNitiConfig = {
       current: {
@@ -1974,8 +1975,8 @@
         title: "ଭିତର ଶୋଧ",
         startTimeLabel: "ଆରମ୍ଭ ସମୟ: 06:32 AM",
         startedAtMs: null,
-        baseElapsedMs: INITIAL_TIMER_MS,
-        pageLoadMs: Date.now(),
+        baseElapsedMs: DEFAULT_INITIAL_TIMER_MS,
+        updatedAtMs: pageBootMs,
         link: NITI_TARGET_PAGE
       },
       next: {
@@ -2007,43 +2008,126 @@
     };
 
     let noticePhotoUrl = "";
+    let lastShownNoticePhotoUrl = "";
     let selectedLangUrl = "index.html";
 
-    function loadDashboardState() {
+    function parseDurationStringToMs(val) {
+      if (typeof val !== "string") return null;
+      const parts = val.trim().split(":").map((n) => Number(n));
+      if (parts.some((n) => !Number.isFinite(n) || n < 0)) return null;
+      if (parts.length === 3) {
+        return ((parts[0] * 3600) + (parts[1] * 60) + parts[2]) * 1000;
+      }
+      if (parts.length === 2) {
+        return ((parts[0] * 60) + parts[1]) * 1000;
+      }
+      return null;
+    }
+
+    function syncAllFromDashboard() {
+      let parsed = null;
       try {
         const raw = localStorage.getItem(PORTAL_STORAGE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-
-        if (parsed.darshana && typeof parsed.darshana === "object") {
-          darshanaState = {
-            status: parsed.darshana.status === "closed" ? "closed" : "open",
-            type: parsed.darshana.type === "bhitara" ? "bhitara" : "bahara"
-          };
-        }
-
-        if (parsed.currentNiti && typeof parsed.currentNiti === "object") {
-          if (typeof parsed.currentNiti.title === "string" && parsed.currentNiti.title.trim()) {
-            liveNitiConfig.current.title = parsed.currentNiti.title.trim();
-          }
-          if (typeof parsed.currentNiti.startTimeLabel === "string" && parsed.currentNiti.startTimeLabel.trim()) {
-            liveNitiConfig.current.startTimeLabel = parsed.currentNiti.startTimeLabel.trim();
-          }
-          const parsedStartMs = Number(parsed.currentNiti.startedAtMs);
-          if (Number.isFinite(parsedStartMs) && parsedStartMs > 0) {
-            liveNitiConfig.current.startedAtMs = parsedStartMs;
-          }
-        }
-
-        if (parsed.notice && typeof parsed.notice === "object" && typeof parsed.notice.photo === "string") {
-          noticePhotoUrl = parsed.notice.photo.trim();
+        if (raw) {
+          parsed = JSON.parse(raw);
         }
       } catch (err) {
         console.error(err);
       }
+
+      if (!parsed || typeof parsed !== "object") return;
+
+      if (parsed.darshana && typeof parsed.darshana === "object") {
+        darshanaState = {
+          status: parsed.darshana.status === "closed" ? "closed" : "open",
+          type: parsed.darshana.type === "bhitara" ? "bhitara" : "bahara"
+        };
+      }
+
+      const curSource = parsed.currentNiti || parsed.nitiCurrent || (parsed.niti && parsed.niti.current);
+      if (curSource && typeof curSource === "object") {
+        if (typeof curSource.title === "string" && curSource.title.trim()) {
+          liveNitiConfig.current.title = curSource.title.trim();
+        }
+        if (typeof curSource.badge === "string" && curSource.badge.trim()) {
+          liveNitiConfig.current.badge = curSource.badge.trim();
+        }
+        if (curSource.badgeType === "live" || curSource.badgeType === "upcoming") {
+          liveNitiConfig.current.badgeType = curSource.badgeType;
+        }
+        const timeText = curSource.startTimeLabel || curSource.startTime || curSource.time;
+        if (typeof timeText === "string" && timeText.trim()) {
+          liveNitiConfig.current.startTimeLabel = timeText.trim().startsWith("ଆରମ୍ଭ ସମୟ")
+            ? timeText.trim()
+            : `ଆରମ୍ଭ ସମୟ: ${timeText.trim()}`;
+        }
+
+        const startMs = Number(curSource.startedAtMs ?? curSource.startTimestamp ?? curSource.startTimeMs);
+        if (Number.isFinite(startMs) && startMs > 0) {
+          liveNitiConfig.current.startedAtMs = startMs;
+        } else {
+          liveNitiConfig.current.startedAtMs = null;
+          let baseMs = null;
+          if (Number.isFinite(Number(curSource.elapsedMs)) && Number(curSource.elapsedMs) >= 0) {
+            baseMs = Number(curSource.elapsedMs);
+          } else if (Number.isFinite(Number(curSource.baseElapsedMs)) && Number(curSource.baseElapsedMs) >= 0) {
+            baseMs = Number(curSource.baseElapsedMs);
+          } else {
+            baseMs = parseDurationStringToMs(curSource.elapsed || curSource.timer || curSource.duration);
+          }
+          if (baseMs !== null) {
+            liveNitiConfig.current.baseElapsedMs = baseMs;
+            const savedAt = Number(curSource.updatedAtMs ?? parsed.updatedAtMs ?? parsed.savedAt ?? Date.now());
+            liveNitiConfig.current.updatedAtMs = Number.isFinite(savedAt) && savedAt > 0 ? savedAt : Date.now();
+          }
+        }
+      }
+
+      const nxtSource = parsed.nextNiti || parsed.nitiNext || (parsed.niti && parsed.niti.next);
+      if (nxtSource && typeof nxtSource === "object") {
+        if (typeof nxtSource.title === "string" && nxtSource.title.trim()) {
+          liveNitiConfig.next.title = nxtSource.title.trim();
+        }
+        if (typeof nxtSource.badge === "string" && nxtSource.badge.trim()) {
+          liveNitiConfig.next.badge = nxtSource.badge.trim();
+        }
+        if (nxtSource.badgeType === "live" || nxtSource.badgeType === "upcoming") {
+          liveNitiConfig.next.badgeType = nxtSource.badgeType;
+        }
+        const dateText = nxtSource.dateLabel || nxtSource.date || nxtSource.time;
+        if (typeof dateText === "string" && dateText.trim()) {
+          liveNitiConfig.next.dateLabel = dateText.trim();
+        }
+        if (typeof nxtSource.statusText === "string") {
+          liveNitiConfig.next.statusText = nxtSource.statusText.trim();
+        }
+      }
+
+      const spcSource = parsed.specialNiti || parsed.nitiSpecial || (parsed.niti && parsed.niti.special);
+      if (spcSource && typeof spcSource === "object") {
+        liveNitiConfig.special.enabled = Boolean(spcSource.enabled);
+        if (typeof spcSource.title === "string") liveNitiConfig.special.title = spcSource.title.trim();
+        if (typeof spcSource.badge === "string" && spcSource.badge.trim()) liveNitiConfig.special.badge = spcSource.badge.trim();
+        if (spcSource.badgeType === "live" || spcSource.badgeType === "upcoming") liveNitiConfig.special.badgeType = spcSource.badgeType;
+        const spcDate = spcSource.dateLabel || spcSource.date || spcSource.time;
+        if (typeof spcDate === "string") liveNitiConfig.special.dateLabel = spcDate.trim();
+        if (typeof spcSource.statusText === "string") liveNitiConfig.special.statusText = spcSource.statusText.trim();
+      }
+
+      const cmpSource = parsed.completeNiti || parsed.nitiComplete || (parsed.niti && parsed.niti.complete);
+      if (cmpSource && typeof cmpSource === "object" && typeof cmpSource.title === "string" && cmpSource.title.trim()) {
+        liveNitiConfig.complete.title = cmpSource.title.trim();
+      }
+
+      if (parsed.notice && typeof parsed.notice === "object" && typeof parsed.notice.photo === "string") {
+        noticePhotoUrl = parsed.notice.photo.trim();
+      } else if (typeof parsed.noticePhoto === "string") {
+        noticePhotoUrl = parsed.noticePhoto.trim();
+      }
     }
 
     function openDarshanaPopup() {
+      syncAllFromDashboard();
       const kathaText = darshanaState.type === "bhitara" ? "ଭିତର କାଠ" : "ବାହାର କାଠ";
       const popupHtml = darshanaState.status === "closed"
         ? `<p class="darshana-popup-status">ଦର୍ଶନ ବନ୍ଦ ଅଛି</p>`
@@ -2080,8 +2164,9 @@
       if (Number.isFinite(startMs) && startMs > 0) {
         return formatElapsed(Date.now() - startMs);
       }
-      const elapsedSinceLoad = Date.now() - Number(liveNitiConfig.current.pageLoadMs || Date.now());
-      return formatElapsed((liveNitiConfig.current.baseElapsedMs || INITIAL_TIMER_MS) + elapsedSinceLoad);
+      const anchorMs = Number(liveNitiConfig.current.updatedAtMs || pageBootMs);
+      const elapsedSinceAnchor = Math.max(0, Date.now() - anchorMs);
+      return formatElapsed((liveNitiConfig.current.baseElapsedMs ?? DEFAULT_INITIAL_TIMER_MS) + elapsedSinceAnchor);
     }
 
     function renderNitiSlides() {
@@ -2309,7 +2394,7 @@
           <p>ଆପଣ ଶ୍ରୀ ଜଗନ୍ନାଥ ମନ୍ଦିରର ସରକାରୀ ୱେବସାଇଟ୍ ମାଧ୍ୟମରେ ଅନଲାଇନରେ ଦାନ କରିପାରିବେ।</p>
           <p><strong>ଦାନ ବିଷୟରେ ଅଧିକ ସୂଚନା ପାଇଁ, ଦୟାକରି ଯୋଗାଯୋଗ କରନ୍ତୁ:</strong></p>
           <p><a href="https://www.shreejagannatha.in" target="_blank" rel="noopener noreferrer">www.shreejagannatha.in</a><br>ଇମେଲ୍: jagannatha.or@nic.in<br>ଫୋନ୍ : (୦୬୭୫୨) ୨୨୨୦୧</p>
-          <p>ପୁରୀର ଗ୍ରାଣ୍ଡ୍ ରୋଡରେ ଥିବା ମୁଖ୍ୟ କାର୍ଯ୍ୟାଳୟରେ ଦାନ ପ୍ରକୋଷ୍ଠ ଶାଖା କାର୍ଯ୍ୟାଳୟ, ଶ୍ରୀଜଗନ୍ନାଥ ମନ୍ଦିର ଭିତରେ, ପୁରୀ।</p>
+          <p>ପୁରୀର ଗ୍ରାଣ୍ଡ୍ ରୋଡରେ ଥିବା ମୁଖ୍ୟ କାର୍ଯ୍ୟାଳୟର ଦାନ ପ୍ରକୋଷ୍ଠ ଶାଖା କାର୍ଯ୍ୟାଳୟ, ଶ୍ରୀଜଗନ୍ନାଥ ମନ୍ଦିର, ପୁରୀ।</p>
           <p>ଶ୍ରୀ ଜଗନ୍ନାଥ ମନ୍ଦିରର ସୂଚନା କେନ୍ଦ୍ର:<br>(a) ସିଂହଦ୍ୱାର, ପୁରୀ<br>(b) ଗୁଣ୍ଡିଚା ମନ୍ଦିର, ପୁରୀ<br>(c) ରେଳ ଷ୍ଟେସନ୍, ପୁରୀ<br>(d) ଜୟଦେବ ଭବନ, ସଚିବାଳୟ ମାର୍ଗ, ଭୁବନେଶ୍ୱର</p>
         `
       },
@@ -2417,17 +2502,26 @@
 
     function checkAndLaunchNoticePhoto() {
       const cleanPath = (noticePhotoUrl || "").trim();
-      if (!cleanPath) return;
+      if (!cleanPath || cleanPath === lastShownNoticePhotoUrl) return;
 
       const probe = new Image();
       probe.onload = function () {
+        lastShownNoticePhotoUrl = cleanPath;
         openNoticePhotoPopup(cleanPath);
       };
       probe.src = cleanPath;
     }
 
+    window.addEventListener("storage", function (e) {
+      if (e.key === PORTAL_STORAGE_KEY) {
+        syncAllFromDashboard();
+        renderNitiSlides();
+        checkAndLaunchNoticePhoto();
+      }
+    });
+
     window.addEventListener("DOMContentLoaded", function () {
-      loadDashboardState();
+      syncAllFromDashboard();
       renderNitiSlides();
       renderNearbySlides("temples");
       renderEssentialsBubbles();
