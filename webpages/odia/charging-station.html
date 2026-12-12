@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ଚାର୍ଜିଂ ଷ୍ଟେସନ - ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-clean: #F9F9FB;
+      --surface-white: #FFFFFF;
+      --surface-gold-light: #FFF6DC;
+      --call-bg: #FDF3D7;
+      --call-bg-press: #F5DCA0;
+      --border-hairline: #E6E4EE;
+      --maroon: #7A1515;
+      --maroon-deep: #4C0909;
+      --maroon-press: #5A0D0D;
+      --nav-bg-start: #2E0505;
+      --nav-bg-mid: #610E0E;
+      --nav-bg-end: #380707;
+      --gold: #E5A910;
+      --gold-bright: #FFD43B;
+      --ink-primary: #1F1A1C;
+      --ink-secondary: #5E5356;
+      --shadow-soft: 0 2px 10px rgba(31, 26, 28, 0.05);
+      --shadow-lift: 0 8px 20px rgba(122, 21, 21, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      min-height: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      background-color: var(--bg-clean);
+      color: var(--ink-primary);
+      scroll-behavior: smooth;
+    }
+
+    .top-header-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 68px;
+      z-index: 1000;
+      background: linear-gradient(100deg, var(--nav-bg-start) 0%, var(--nav-bg-mid) 52%, var(--nav-bg-end) 100%);
+      border-bottom: 2px solid var(--gold-bright);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 6px 20px rgba(24, 3, 3, 0.24);
+    }
+
+    .header-back-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      color: var(--gold-bright);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .header-back-btn:hover,
+    .header-back-btn:focus-visible {
+      background: rgba(255, 212, 59, 0.16);
+      color: #FFFFFF;
+      outline: none;
+    }
+
+    .header-page-title {
+      margin: 0;
+      color: var(--gold-bright);
+      font-size: clamp(19px, 2.3vw, 24px);
+      font-weight: bold;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .page-wrapper {
+      max-width: 960px;
+      width: 100%;
+      margin: 86px auto 44px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .page-header-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .page-heading {
+      margin: 0;
+      color: var(--maroon);
+      font-size: clamp(22px, 2.6vw, 27px);
+      font-weight: bold;
+      line-height: 1.3;
+    }
+
+    .page-heading::after {
+      content: "";
+      display: block;
+      width: 58px;
+      height: 3px;
+      background: var(--gold);
+      margin-top: 8px;
+      border-radius: 999px;
+    }
+
+    .page-subheading {
+      margin: 12px 0 0;
+      color: var(--ink-secondary);
+      font-size: 15.5px;
+      line-height: 1.62;
+    }
+
+    .station-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .station-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.18s ease;
+    }
+
+    .station-card:hover,
+    .station-card:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lift);
+      border-color: var(--gold);
+      outline: none;
+    }
+
+    .station-card:active {
+      background: #FFFDF7;
+      transform: scale(0.99);
+    }
+
+    .station-icon-box {
+      width: 96px;
+      height: 88px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      background: var(--surface-gold-light);
+      border: 1px solid rgba(229, 169, 16, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--maroon);
+      font-size: 32px;
+    }
+
+    .station-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .station-title {
+      margin: 0 0 6px;
+      font-size: 17.5px;
+      font-weight: bold;
+      color: var(--ink-primary);
+      line-height: 1.35;
+      overflow-wrap: break-word;
+    }
+
+    .station-address {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      overflow-wrap: break-word;
+    }
+
+    .station-address i {
+      color: var(--maroon);
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .station-map-badge {
+      color: var(--maroon);
+      font-size: 15px;
+      flex-shrink: 0;
+      padding-left: 4px;
+    }
+
+    .temple-footer {
+      margin-top: auto;
+      background: linear-gradient(100deg, var(--nav-bg-start) 0%, var(--nav-bg-mid) 52%, var(--nav-bg-end) 100%);
+      color: var(--gold-bright);
+      border-top: 2px solid var(--gold-bright);
+      padding: 24px 20px calc(20px + env(safe-area-inset-bottom));
+      text-align: center;
+      box-shadow: 0 -6px 20px rgba(24, 3, 3, 0.2);
+    }
+
+    .footer-title {
+      color: var(--gold-bright);
+      font-size: 20px;
+      font-weight: bold;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .footer-disclaimer {
+      max-width: 780px;
+      margin: 0 auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 212, 59, 0.26);
+      font-size: 13.5px;
+      color: var(--gold-bright);
+      line-height: 1.55;
+    }
+
+    @media (max-width: 560px) {
+      .top-header-bar {
+        height: 62px;
+        padding: 8px 14px;
+        gap: 10px;
+      }
+
+      .page-wrapper {
+        margin: 78px auto 36px;
+        padding: 0 12px;
+        gap: 14px;
+      }
+
+      .page-header-card {
+        padding: 16px;
+        border-radius: 16px;
+      }
+
+      .page-subheading {
+        font-size: 14.5px;
+      }
+
+      .station-card {
+        padding: 11px 12px;
+        gap: 11px;
+        border-radius: 14px;
+      }
+
+      .station-icon-box {
+        width: 82px;
+        height: 78px;
+        border-radius: 10px;
+        font-size: 28px;
+      }
+
+      .station-title {
+        font-size: 15px;
+        margin-bottom: 4px;
+      }
+
+      .station-address {
+        font-size: 12.5px;
+      }
+
+      .station-map-badge {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-header-bar">
+    <a href="home.html" id="backHomeLink" class="header-back-btn" aria-label="Back to Home"><i class="fa-solid fa-chevron-left"></i></a>
+    <h1 class="header-page-title">ଚାର୍ଜିଂ ଷ୍ଟେସନ</h1>
+  </header>
+
+  <main class="page-wrapper">
+    <section class="page-header-card">
+      <h2 class="page-heading">ଚାର୍ଜିଂ ଷ୍ଟେସନ</h2>
+      <p class="page-subheading">ନିକଟତମ ଚାର୍ଜିଂ ଷ୍ଟେସନ ।</p>
+    </section>
+
+    <section class="station-list" aria-label="ଚାର୍ଜିଂ ଷ୍ଟେସନ ତାଲିକା">
+      <a href="https://www.google.com/maps/search/?api=1&query=Relku+Charging+Station+Balia+Panda+Housing+Board+Colony+Puri" target="_blank" rel="noopener noreferrer" class="station-card">
+        <div class="station-icon-box" aria-hidden="true">
+          <i class="fa-solid fa-charging-station"></i>
+        </div>
+        <div class="station-content">
+          <h3 class="station-title">ରେଲକୁ ଚାର୍ଜିଂ ଷ୍ଟେସନ</h3>
+          <p class="station-address"><i class="fa-solid fa-location-dot"></i><span>ଗ୍ରାଣ୍ଡ ରିସର୍ଟ, ବଳିଆ ପଣ୍ଡା ହାଉସିଂ ବୋର୍ଡ କଲୋନୀ, ପୁରୀ, ଓଡ଼ିଶା, ୭୫୨୦୦୨</span></p>
+        </div>
+        <span class="station-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=BPCL+Charging+Station+Marine+Drive+Balukhand+Puri" target="_blank" rel="noopener noreferrer" class="station-card">
+        <div class="station-icon-box" aria-hidden="true">
+          <i class="fa-solid fa-charging-station"></i>
+        </div>
+        <div class="station-content">
+          <h3 class="station-title">ବିପିସିଏଲ ଚାର୍ଜିଂ ଷ୍ଟେସନ</h3>
+          <p class="station-address"><i class="fa-solid fa-location-dot"></i><span>ମେରାଇନ ଡ୍ରାଇଭ, ବାଲୁଖଣ୍ଡ ମୌଜା, ହୋଟେଲ ତିରାଇନ, ପୁରୀ, ଓଡ଼ିଶା, ୭୫୨୦୦୨</span></p>
+        </div>
+        <span class="station-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Ather+Charging+Station+Atharnala+Road+Kumbharpada+Puri" target="_blank" rel="noopener noreferrer" class="station-card">
+        <div class="station-icon-box" aria-hidden="true">
+          <i class="fa-solid fa-charging-station"></i>
+        </div>
+        <div class="station-content">
+          <h3 class="station-title">ଆଥର ଚାର୍ଜିଂ ଷ୍ଟେସନ</h3>
+          <p class="station-address"><i class="fa-solid fa-location-dot"></i><span>ଅଠରନଳା ରୋଡ଼, କୁମ୍ଭାରପଡ଼ା ପୋଲିସ ଷ୍ଟେସନ, କୁମ୍ଭାରପଡ଼ା, ପୁରୀ, ଓଡ଼ିଶା, ୭୫୨୦୦୨</span></p>
+        </div>
+        <span class="station-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Tata+Power+Charging+Station+Grand+Road+Balagandi+Puri" target="_blank" rel="noopener noreferrer" class="station-card">
+        <div class="station-icon-box" aria-hidden="true">
+          <i class="fa-solid fa-charging-station"></i>
+        </div>
+        <div class="station-content">
+          <h3 class="station-title">ଟାଟା ପାୱାର ଚାର୍ଜିଂ ଷ୍ଟେସନ</h3>
+          <p class="station-address"><i class="fa-solid fa-location-dot"></i><span>ଗ୍ରାଣ୍ଡ ରୋଡ଼, ବଳଗଣ୍ଡି, ପୁରୀ, ଓଡ଼ିଶା, ୭୫୨୦୦୨</span></p>
+        </div>
+        <span class="station-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Kateri+Second+TPCODL+Grand+Road+Balagandi+Puri" target="_blank" rel="noopener noreferrer" class="station-card">
+        <div class="station-icon-box" aria-hidden="true">
+          <i class="fa-solid fa-charging-station"></i>
+        </div>
+        <div class="station-content">
+          <h3 class="station-title">କଟେରୀ ସେକୁନ ଟିପିସିଓଡିଏଲ</h3>
+          <p class="station-address"><i class="fa-solid fa-location-dot"></i><span>ଗ୍ରାଣ୍ଡ ରୋଡ଼, ବଳଗଣ୍ଡି, ପୁରୀ, ଓଡ଼ିଶା, ୭୫୨୦୦୨</span></p>
+        </div>
+        <span class="station-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Ather+Grid+Charging+Station+Grand+Road+Badashankha+Puri" target="_blank" rel="noopener noreferrer" class="station-card">
+        <div class="station-icon-box" aria-hidden="true">
+          <i class="fa-solid fa-charging-station"></i>
+        </div>
+        <div class="station-content">
+          <h3 class="station-title">ଆଥର ଗ୍ରୀଡ ଚାର୍ଜିଂ ଷ୍ଟେସନ</h3>
+          <p class="station-address"><i class="fa-solid fa-location-dot"></i><span>ରାଣୀ ସତୀ ଭବନ, ଗ୍ରାଣ୍ଡ ରୋଡ଼, ବଡ଼ଶଙ୍ଖ, ପୁରୀ, ଓଡ଼ିଶା, ୭୫୨୦୦୨</span></p>
+        </div>
+        <span class="station-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=GK+Rickshaw+Charging+Station+Gopalakrishna+Lane+Gajapati+Nagar+Puri" target="_blank" rel="noopener noreferrer" class="station-card">
+        <div class="station-icon-box" aria-hidden="true">
+          <i class="fa-solid fa-charging-station"></i>
+        </div>
+        <div class="station-content">
+          <h3 class="station-title">ଜି.କେ ରିକସା ଚାର୍ଜିଂ ଷ୍ଟେସନ</h3>
+          <p class="station-address"><i class="fa-solid fa-location-dot"></i><span>ଗୋପାଳକୃଷ୍ଣ ଲେନ, ଗଜପତି ନଗର, ପୁରୀ, ଓଡ଼ିଶା, ୭୫୨୦୦୨</span></p>
+        </div>
+        <span class="station-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="temple-footer">
+    <div class="footer-title">ଜୟ ଜଗନ୍ନାଥ 🙏</div>
+    <div class="footer-disclaimer">
+      ଏହି ୱେବସାଇଟ୍ ଭକ୍ତି ଓ ତଥ୍ୟ ପ୍ରଦାନ ଉଦ୍ଦେଶ୍ୟରେ ପ୍ରସ୍ତୁତ କରାଯାଇଛି। ଶ୍ରୀମନ୍ଦିର ପ୍ରଶାସନର ଅଫିସିଆଲ୍ ତଥ୍ୟ ପାଇଁ shreejagannatha.in ପରିଦର୍ଶନ କରନ୍ତୁ।
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const backBtn = document.getElementById("backHomeLink");
+      const homeUrl = "home.html";
+
+      if (backBtn) {
+        backBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          window.location.href = homeUrl;
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
