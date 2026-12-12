@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ଶ୍ରୀଜଗନ୍ନାଥ - ଆଜିର ନୀତି</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-clean: #F9F9FB;
+      --surface-white: #FFFFFF;
+      --surface-tint: #FFFDF8;
+      --surface-gold-light: #FFF6DC;
+      --border-hairline: #E6E4EE;
+      --border-gold-soft: #F0D996;
+      --maroon: #7A1515;
+      --maroon-deep: #4C0909;
+      --nav-bg-start: #2E0505;
+      --nav-bg-mid: #610E0E;
+      --nav-bg-end: #380707;
+      --live-green: #1E8E3E;
+      --upcoming-red: #D91B24;
+      --status-purple: #3B185F;
+      --gold: #E5A910;
+      --gold-bright: #FFD43B;
+      --ink-primary: #1F1A1C;
+      --ink-secondary: #5E5356;
+      --shadow-soft: 0 2px 10px rgba(31, 26, 28, 0.05);
+      --shadow-lift: 0 8px 20px rgba(122, 21, 21, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      background-color: var(--bg-clean);
+      color: var(--ink-primary);
+      scroll-behavior: smooth;
+    }
+
+    .golden-navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 74px;
+      z-index: 1000;
+      background: linear-gradient(100deg, var(--nav-bg-start) 0%, var(--nav-bg-mid) 52%, var(--nav-bg-end) 100%);
+      border-bottom: 2px solid var(--gold-bright);
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 6px 20px rgba(24, 3, 3, 0.24);
+    }
+
+    .left-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .left-section .logo {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      border: 2px solid var(--gold-bright);
+      border-radius: 50%;
+      box-shadow: 0 0 12px rgba(255, 212, 59, 0.4);
+      object-fit: cover;
+    }
+
+    .left-section .logo-text {
+      color: var(--gold-bright);
+      font-size: clamp(20px, 2.3vw, 25px);
+      font-weight: bold;
+      letter-spacing: 0.2px;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .right-section {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .right-section li a {
+      color: var(--gold-bright);
+      font-size: 16.5px;
+      font-weight: bold;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      line-height: 1.25;
+      white-space: nowrap;
+      transition: color 0.22s ease, transform 0.2s ease;
+    }
+
+    .right-section li a i,
+    .right-section li a span {
+      color: inherit;
+      transition: color 0.22s ease;
+    }
+
+    .right-section li a i {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .right-section li a:hover,
+    .right-section li a:focus-visible {
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--gold-bright);
+      font-size: 16.5px;
+      font-weight: bold;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      line-height: 1.25;
+      white-space: nowrap;
+      padding: 0;
+      gap: 0;
+      transition: color 0.22s ease, transform 0.2s ease;
+    }
+
+    .lang-btn i,
+    .lang-btn span {
+      color: inherit;
+      transition: color 0.22s ease;
+    }
+
+    .lang-btn i {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .lang-btn:hover,
+    .lang-btn:focus-visible {
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .lang-popup {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translate(-50%, 200vh);
+      width: calc(100% - 32px);
+      max-width: 360px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px 18px 0 0;
+      box-shadow: 0 -8px 28px rgba(31, 26, 28, 0.16);
+      padding: 18px 20px calc(18px + env(safe-area-inset-bottom));
+      transition: transform 0.3s ease;
+      z-index: 9999;
+    }
+
+    .lang-popup.show {
+      transform: translate(-50%, 0);
+    }
+
+    .popup-content {
+      text-align: center;
+    }
+
+    .popup-content h3 {
+      margin: 0 0 12px;
+      color: var(--maroon);
+      font-size: 18.5px;
+    }
+
+    .popup-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .popup-options button {
+      background-color: var(--maroon);
+      color: #FFFFFF;
+      border: 1px solid var(--gold);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 15.5px;
+      font-weight: bold;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .popup-options button:hover,
+    .popup-options button:active,
+    .popup-options button:focus-visible,
+    .popup-options button.is-pressed {
+      background-color: var(--maroon-deep);
+      transform: scale(0.98);
+      box-shadow: 0 4px 12px rgba(31, 26, 28, 0.2);
+    }
+
+    #menu-toggle {
+      display: none;
+    }
+
+    .hamburger {
+      display: none;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .hamburger svg {
+      height: 2.35em;
+      transition: transform 500ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .line {
+      fill: none;
+      stroke: var(--gold-bright);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 3;
+      transition: stroke 0.22s ease,
+                  stroke-dasharray 500ms cubic-bezier(0.4, 0, 0.2, 1),
+                  stroke-dashoffset 500ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .hamburger:hover .line {
+      stroke: #FFFFFF;
+    }
+
+    .line-top-bottom {
+      stroke-dasharray: 12 63;
+    }
+
+    #menu-toggle:checked + .hamburger svg {
+      transform: rotate(-45deg);
+    }
+
+    #menu-toggle:checked + .hamburger svg .line-top-bottom {
+      stroke-dasharray: 20 300;
+      stroke-dashoffset: -32.42;
+    }
+
+    .page-shell {
+      max-width: 920px;
+      width: 100%;
+      margin: 74px auto 48px;
+      padding: 20px 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .page-head-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .back-home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: var(--surface-gold-light);
+      color: var(--maroon);
+      border: 1px solid var(--border-gold-soft);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 15px;
+      font-weight: bold;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .back-home-link:hover,
+    .back-home-link:focus-visible {
+      background: var(--maroon);
+      color: var(--gold-bright);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .page-title-group {
+      text-align: center;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .page-title {
+      margin: 0;
+      color: var(--maroon);
+      font-size: clamp(22px, 2.6vw, 27px);
+      font-weight: bold;
+      line-height: 1.28;
+    }
+
+    .page-title::after {
+      content: "";
+      display: block;
+      width: 64px;
+      height: 3px;
+      background: var(--gold);
+      margin: 7px auto 0;
+      border-radius: 999px;
+    }
+
+    .page-subtitle {
+      margin: 8px 0 0;
+      color: var(--ink-secondary);
+      font-size: 14.5px;
+      line-height: 1.45;
+    }
+
+    .timeline-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .timeline-list {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .timeline-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr) 36px;
+      align-items: stretch;
+      gap: 12px;
+    }
+
+    .node-col {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      padding-top: 16px;
+    }
+
+    .timeline-row:not(:last-child) .node-col::after {
+      content: "";
+      position: absolute;
+      top: 50px;
+      bottom: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      background: var(--border-hairline);
+    }
+
+    .timeline-row.is-done:not(:last-child) .node-col::after {
+      background: var(--gold);
+    }
+
+    .timeline-row.is-live:not(:last-child) .node-col::after {
+      background: var(--live-green);
+    }
+
+    .step-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: bold;
+      background: var(--surface-gold-light);
+      color: var(--maroon);
+      border: 1.5px solid var(--border-gold-soft);
+      z-index: 1;
+      flex-shrink: 0;
+    }
+
+    .timeline-row.is-done .step-badge {
+      background: var(--gold);
+      color: var(--maroon-deep);
+      border-color: var(--gold);
+    }
+
+    .timeline-row.is-live .step-badge {
+      background: var(--live-green);
+      color: #FFFFFF;
+      border-color: var(--live-green);
+    }
+
+    .niti-item-box {
+      width: 100%;
+      background: var(--surface-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      padding: 14px 16px;
+      text-align: left;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      color: var(--ink-primary);
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .niti-item-box:hover,
+    .niti-item-box:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: var(--shadow-lift);
+      outline: none;
+    }
+
+    .niti-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .niti-item-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--ink-primary);
+      line-height: 1.3;
+    }
+
+    .niti-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-size: 12px;
+      font-weight: bold;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    .pill-done {
+      background: var(--maroon);
+    }
+
+    .pill-live {
+      background: var(--live-green);
+    }
+
+    .pill-upcoming {
+      background: var(--upcoming-red);
+    }
+
+    .pill-pending {
+      background: var(--status-purple);
+    }
+
+    .niti-time-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      font-weight: bold;
+    }
+
+    .niti-time-line span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .niti-open-hint {
+      font-size: 13px;
+      color: var(--maroon);
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .right-mark-col {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .right-status-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-clean);
+      color: var(--ink-secondary);
+    }
+
+    .timeline-row.is-done .right-status-icon {
+      background: var(--surface-gold-light);
+      border-color: var(--border-gold-soft);
+      color: var(--maroon);
+    }
+
+    .timeline-row.is-live .right-status-icon {
+      background: #E9F7EE;
+      border-color: #A6DEB9;
+      color: var(--live-green);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 26, 28, 0.60);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 2100;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 660px;
+      max-height: 88dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-white);
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      box-shadow: 0 20px 44px rgba(31, 26, 28, 0.28);
+      overflow: hidden;
+      transform: scale(0.96) translateY(8px);
+      transition: transform 0.22s ease;
+    }
+
+    .modal-backdrop.show .modal-box {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-header {
+      background: linear-gradient(90deg, var(--maroon-deep), var(--maroon));
+      color: #FFFFFF;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1.5px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: bold;
+      line-height: 1.3;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 212, 59, 0.55);
+      color: #FFFFFF;
+      font-size: 20px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .modal-close:hover,
+    .modal-close:focus-visible {
+      background: var(--gold-bright);
+      color: var(--maroon-deep);
+      transform: rotate(90deg);
+      outline: none;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      background: var(--bg-clean);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1 1 auto;
+    }
+
+    .modal-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .niti-photo {
+      width: 100%;
+      max-height: 250px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border-hairline);
+      background: var(--surface-gold-light);
+      display: block;
+    }
+
+    .niti-info-text {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.72;
+      color: var(--ink-primary);
+      overflow-wrap: break-word;
+    }
+
+    .term-highlight {
+      background: var(--surface-gold-light);
+      color: var(--maroon);
+      border-bottom: 2px solid var(--gold);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .term-highlight:hover,
+    .term-highlight:focus-visible {
+      background: var(--gold-bright);
+      color: var(--maroon-deep);
+      outline: none;
+    }
+
+    .modal-footer {
+      padding: 12px 18px 15px;
+      background: var(--surface-white);
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .modal-btn {
+      background: var(--maroon);
+      color: #FFFFFF;
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 8px 20px;
+      font-size: 14.5px;
+      font-weight: bold;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .modal-btn:hover,
+    .modal-btn:focus-visible {
+      background: var(--maroon-deep);
+      color: var(--gold-bright);
+      outline: none;
+    }
+
+    .term-backdrop {
+      z-index: 2200;
+    }
+
+    .term-box {
+      max-width: 480px;
+    }
+
+    .term-def-text {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.66;
+      color: var(--ink-primary);
+    }
+
+    .temple-footer {
+      background: linear-gradient(100deg, var(--nav-bg-start) 0%, var(--nav-bg-mid) 52%, var(--nav-bg-end) 100%);
+      color: var(--gold-bright);
+      border-top: 2px solid var(--gold-bright);
+      padding: 24px 20px calc(20px + env(safe-area-inset-bottom));
+      text-align: center;
+      box-shadow: 0 -6px 20px rgba(24, 3, 3, 0.2);
+    }
+
+    .footer-title {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .footer-disclaimer {
+      max-width: 780px;
+      margin: 0 auto;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 1056px) {
+      .hamburger {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .right-section {
+        flex-direction: column;
+        align-items: flex-start;
+        background: var(--nav-bg-start);
+        border-left: 1.5px solid var(--gold-bright);
+        border-bottom: 1.5px solid var(--gold-bright);
+        position: fixed;
+        top: 74px;
+        right: -100%;
+        width: max-content;
+        min-width: 185px;
+        max-width: 82vw;
+        max-height: calc(100dvh - 74px);
+        overflow-y: auto;
+        padding: 18px 20px calc(24px + env(safe-area-inset-bottom));
+        gap: 12px;
+        border-bottom-left-radius: 18px;
+        z-index: 999;
+        transition: right 0.3s ease;
+        box-shadow: -4px 8px 20px rgba(24, 3, 3, 0.32);
+      }
+
+      #menu-toggle:checked ~ .right-section {
+        right: 0;
+      }
+
+      .right-section li {
+        width: 100%;
+      }
+
+      .right-section li a,
+      .lang-btn {
+        width: 100%;
+        flex-direction: row;
+        gap: 12px;
+        font-size: 16px;
+        padding: 8px 6px;
+        text-align: left;
+      }
+
+      .right-section li a i,
+      .lang-btn i {
+        margin-bottom: 0;
+        width: 22px;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .golden-navbar {
+        height: 66px;
+        padding: 8px 14px;
+      }
+
+      .left-section .logo {
+        width: 40px;
+        height: 40px;
+      }
+
+      .left-section .logo-text {
+        font-size: 20px;
+      }
+
+      .right-section {
+        top: 66px;
+        max-height: calc(100dvh - 66px);
+      }
+
+      .page-shell {
+        margin: 66px auto 38px;
+        padding: 14px 12px 0;
+      }
+
+      .page-head-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 14px;
+      }
+
+      .page-title-group {
+        text-align: left;
+        width: 100%;
+      }
+
+      .page-title::after {
+        margin: 6px 0 0;
+      }
+
+      .timeline-card {
+        padding: 14px 12px;
+        border-radius: 16px;
+      }
+
+      .timeline-row {
+        grid-template-columns: 32px minmax(0, 1fr) 30px;
+        gap: 8px;
+      }
+
+      .step-badge {
+        width: 30px;
+        height: 30px;
+        font-size: 13px;
+      }
+
+      .niti-item-box {
+        padding: 12px 13px;
+      }
+
+      .niti-item-title {
+        font-size: 16.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="golden-navbar">
+    <div class="left-section">
+      <img src="jaga3.png" alt="Jagannath Logo" class="logo">
+      <span class="logo-text">ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ</span>
+    </div>
+
+    <input type="checkbox" id="menu-toggle">
+    <label class="hamburger" for="menu-toggle" aria-label="Toggle Menu">
+      <svg viewBox="0 0 32 32">
+        <path class="line line-top-bottom" d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"></path>
+        <path class="line" d="M7 16 27 16"></path>
+      </svg>
+    </label>
+
+    <ul class="right-section">
+      <li><a href="home.html"><i class="fa fa-home"></i><span>ମୁଖ୍ୟ ପୃଷ୍ଠା</span></a></li>
+      <li><a href="niti.html"><i class="fa fa-bell"></i><span>ନିତ୍ୟ ସେବା</span></a></li>
+      <li><a href="web5.html"><i class="fa fa-om"></i><span>ସମ୍ପୂର୍ଣ୍ଣ ତଥ୍ୟ</span></a></li>
+      <li><a href="web16.html"><i class="fa fa-comments"></i><span>ଚାଟ୍ ବୋଟ୍</span></a></li>
+      <li><a href="web23.html"><i class="fa fa-spa"></i><span>ସେବକ</span></a></li>
+      <li><a href="web22.html"><i class="fa fa-dove"></i><span>ବେଶ</span></a></li>
+      <li><a href="#" id="lang-btn" class="lang-btn"><i class="fa fa-globe"></i><span>ଭାଷା</span></a></li>
+    </ul>
+  </nav>
+
+  <div class="lang-popup" id="lang-popup">
+    <div class="popup-content">
+      <h3>🌺 ଭାଷା ବଦଳାନ୍ତୁ</h3>
+      <div class="popup-options">
+        <button type="button" class="lang-option-btn" data-url="web7.html">हिंदी</button>
+        <button type="button" class="lang-option-btn" data-url="web6.html">English</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-shell">
+    <section class="page-head-card">
+      <a href="home.html" class="back-home-link"><i class="fa-solid fa-arrow-left"></i><span>ମୁଖ୍ୟ ପୃଷ୍ଠା</span></a>
+      <div class="page-title-group">
+        <h1 class="page-title">ଆଜିର ନୀତି</h1>
+        <p class="page-subtitle">ନୀତି ଉପରେ କ୍ଲିକ୍ କରି ଫଟୋ ଓ ବିବରଣୀ ଦେଖନ୍ତୁ; ରଙ୍ଗୀନ ଶବ୍ଦ ଉପରେ କ୍ଲିକ୍ କଲେ ଅର୍ଥ ଖୋଲିବ।</p>
+      </div>
+    </section>
+
+    <section class="timeline-card" aria-label="ନୀତିକାନ୍ତି ତାଲିକା">
+      <div class="timeline-list" id="nitiTimelineList"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="nitiModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="nitiModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="modal-title" id="nitiModalTitle">ନୀତି ବିବରଣୀ</h2>
+        <button type="button" class="modal-close" id="nitiModalClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-card">
+          <img id="nitiModalPhoto" src="../../images/srimandir.jpg" alt="ନୀତି ଫଟୋ" class="niti-photo" onerror="this.src='../../images/srimandir.jpg'">
+          <p class="niti-info-text" id="nitiModalInfo"></p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="modal-btn" id="nitiModalOk">ଠିକ୍ ଅଛି</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop term-backdrop" id="termModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="termModalTitle">
+    <div class="modal-box term-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="termModalTitle">ଶବ୍ଦର ଅର୍ଥ</h3>
+        <button type="button" class="modal-close" id="termModalClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-card">
+          <p class="term-def-text" id="termModalDefinition"></p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="modal-btn" id="termModalOk">ବନ୍ଦ କରନ୍ତୁ</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="temple-footer">
+    <div class="footer-title">ଜୟ ଜଗନ୍ନାଥ 🙏</div>
+    <div class="footer-disclaimer">
+      ଏହି ପୃଷ୍ଠା କେବଳ ସୂଚନା ଓ ଭକ୍ତି ଉଦ୍ଦେଶ୍ୟରେ ପ୍ରସ୍ତୁତ; ନୀତି ସ୍ଥିତି ଓ ସମୟ ଡ୍ୟାସବୋର୍ଡ୍ ଅନୁଯାୟୀ ନିୟନ୍ତ୍ରିତ।
+    </div>
+  </footer>
+
+  <script>
+    const MANUAL_STORAGE_KEY = "sri_mandira_manual_niti_state_v1";
+
+    const TERM_DEFINITIONS = {
+      dwaraphita: {
+        label: "ଦ୍ୱାରଫିଟା",
+        definition: "ଭୋର ସମୟରେ ମନ୍ଦିରର ପ୍ରବେଶ ଦ୍ୱାର ଓ କଳାହାଟ ଦ୍ୱାର ଖୋଲିବାର ପରମ୍ପରା।"
+      },
+      kalabata_dwara: {
+        label: "କଳାହାଟ ଦ୍ୱାର",
+        definition: "ଶ୍ରୀମନ୍ଦିରର ଗର୍ଭଗୃହ ଆଗରେ ଥିବା ପବିତ୍ର ଦ୍ୱାର।"
+      },
+      bhitara_sodha: {
+        label: "ଭିତର ଶୋଧ",
+        definition: "ମନ୍ଦିର ଭିତର ଓ ଗର୍ଭଗୃହ ପରିସରକୁ ପବିତ୍ର ଓ ପରିଷ୍କାର କରିବାର ନୀତି।"
+      },
+      mangala_alati: {
+        label: "ମଙ୍ଗଳ ଆଳତି",
+        definition: "ଶ୍ରୀବିଗ୍ରହମାନଙ୍କୁ ଜାଗ୍ରତ କରିବା ପାଇଁ କରାଯାଉଥିବା ପ୍ରାତଃକାଳୀନ ଆଳତି।"
+      },
+      mailama: {
+        label: "ମଇଲମ",
+        definition: "ପୂର୍ବ ଦିନର ପୁଷ୍ପ, ମାଳ ଓ ବସ୍ତ୍ର ପରିବର୍ତ୍ତନ କରି ନୂଆ ସଜସଜ୍ଜା କରିବାର ବିଧି।"
+      },
+      tadapalagi: {
+        label: "ତଡ଼ପଲାଗି",
+        definition: "ଶ୍ରୀବିଗ୍ରହମାନଙ୍କୁ ନୂତନ ବସ୍ତ୍ର ପରିଧାନ କରାଇବାର ନୀତି।"
+      },
+      abakasha: {
+        label: "ଅବକାଶ ପୂଜା",
+        definition: "ଶ୍ରୀବିଗ୍ରହମାନଙ୍କ ଦନ୍ତଧାବନ, ସ୍ନାନ ଓ ପ୍ରାତଃକାଳୀନ ଶୃଙ୍ଗାର ସମ୍ବନ୍ଧୀୟ ପୂଜା।"
+      }
+    };
+
+    const DEFAULT_NITI_ITEMS = [
+      {
+        id: "dwaraphita",
+        title: "ଦ୍ୱାରଫିଟା",
+        startTime: "6:31 AM",
+        endTime: "6:31 AM",
+        state: "done",
+        photo: "../../images/srimandir.jpg",
+        infoHtml: `ଭୋର ସମୟରେ {{term:dwaraphita}} ନୀତି ମାଧ୍ୟମରେ ମନ୍ଦିର ଦ୍ୱାର ଓ {{term:kalabata_dwara}} ଖୋଲାଯାଏ।`
+      },
+      {
+        id: "bhitara_sodha",
+        title: "ଭିତର ଶୋଧ",
+        startTime: "6:32 AM",
+        endTime: "7:14 AM",
+        state: "done",
+        photo: "../../images/srimandir.jpg",
+        infoHtml: `{{term:bhitara_sodha}} ସମୟରେ ଗର୍ଭଗୃହ ଓ ମୁଖ୍ୟ ମଣ୍ଡପର ଶୁଦ୍ଧିକରଣ କାର୍ଯ୍ୟ ସମ୍ପନ୍ନ ହୁଏ।`
+      },
+      {
+        id: "mangala_alati",
+        title: "ମଙ୍ଗଳ ଆଳତି",
+        startTime: "7:14 AM",
+        endTime: "7:14 AM",
+        state: "done",
+        photo: "../../images/srimandir.jpg",
+        infoHtml: `ଶୁଦ୍ଧିକରଣ ପରେ {{term:mangala_alati}} ଦ୍ୱାରା ଶ୍ରୀବିଗ୍ରହମାନଙ୍କର ପ୍ରାତଃ ଆରମ୍ଭ ହୁଏ।`
+      },
+      {
+        id: "mailama",
+        title: "ମଇଲମ",
+        startTime: "7:15 AM",
+        endTime: "7:15 AM",
+        state: "done",
+        photo: "../../images/srimandir.jpg",
+        infoHtml: `{{term:mailama}} ନୀତିରେ ଶ୍ରୀବିଗ୍ରହମାନଙ୍କ ପୂର୍ବ ବସ୍ତ୍ର ଓ ପୁଷ୍ପ ଅଲଗା କରାଯାଏ।`
+      },
+      {
+        id: "tadapalagi",
+        title: "ତଡ଼ପଲାଗି",
+        startTime: "--:--",
+        endTime: "--:--",
+        state: "pending",
+        photo: "../../images/srimandir.jpg",
+        infoHtml: `{{term:tadapalagi}} ପରେ {{term:abakasha}} ନୀତି ପାଇଁ ପ୍ରସ୍ତୁତି ଆରମ୍ଭ ହୁଏ।`
+      },
+      {
+        id: "abakasha_0",
+        title: "ଅବକାଶ ପୂଜା ୦।",
+        startTime: "--:--",
+        endTime: "--:--",
+        state: "pending",
+        photo: "../../images/srimandir.jpg",
+        infoHtml: `{{term:abakasha}} ପର୍ଯ୍ୟାୟରେ ଶ୍ରୀବିଗ୍ରହମାନଙ୍କ ନିତ୍ୟ ଉପଚାର ପାଳନ ହୁଏ।`
+      },
+      {
+        id: "abakasha",
+        title: "ଅବକାଶ ପୂଜା",
+        startTime: "--:--",
+        endTime: "--:--",
+        state: "pending",
+        photo: "../../images/srimandir.jpg",
+        infoHtml: `{{term:abakasha}} ସମ୍ପୂର୍ଣ୍ଣ ହେବା ପରେ ପରବର୍ତ୍ତୀ ନୀତି ଆରମ୍ଭ ହୁଏ।`
+      }
+    ];
+
+    function loadManualState() {
+      try {
+        const raw = localStorage.getItem(MANUAL_STORAGE_KEY);
+        if (!raw) return { items: DEFAULT_NITI_ITEMS, customTerms: {} };
+        const parsed = JSON.parse(raw);
+        return {
+          items: Array.isArray(parsed.items) && parsed.items.length ? parsed.items : DEFAULT_NITI_ITEMS,
+          customTerms: parsed.customTerms && typeof parsed.customTerms === "object" ? parsed.customTerms : {}
+        };
+      } catch (_) {
+        return { items: DEFAULT_NITI_ITEMS, customTerms: {} };
+      }
+    }
+
+    function getStateMeta(state) {
+      if (state === "live") {
+        return {
+          rowClass: "is-live",
+          pillClass: "pill-live",
+          pillLabel: "ଚାଲୁଅଛି",
+          iconClass: "fa-solid fa-play"
+        };
+      }
+      if (state === "upcoming") {
+        return {
+          rowClass: "",
+          pillClass: "pill-upcoming",
+          pillLabel: "ଆଗାମୀ",
+          iconClass: "fa-regular fa-clock"
+        };
+      }
+      if (state === "done") {
+        return {
+          rowClass: "is-done",
+          pillClass: "pill-done",
+          pillLabel: "ସମ୍ପୂର୍ଣ୍ଣ",
+          iconClass: "fa-solid fa-check"
+        };
+      }
+      return {
+        rowClass: "",
+        pillClass: "pill-pending",
+        pillLabel: "ଅପେକ୍ଷାରତ",
+        iconClass: "fa-solid fa-check"
+      };
+    }
+
+    const timelineListEl = document.getElementById("nitiTimelineList");
+    const nitiModalBackdrop = document.getElementById("nitiModalBackdrop");
+    const nitiModalTitle = document.getElementById("nitiModalTitle");
+    const nitiModalPhoto = document.getElementById("nitiModalPhoto");
+    const nitiModalInfo = document.getElementById("nitiModalInfo");
+    const nitiModalClose = document.getElementById("nitiModalClose");
+    const nitiModalOk = document.getElementById("nitiModalOk");
+
+    const termModalBackdrop = document.getElementById("termModalBackdrop");
+    const termModalTitle = document.getElementById("termModalTitle");
+    const termModalDefinition = document.getElementById("termModalDefinition");
+    const termModalClose = document.getElementById("termModalClose");
+    const termModalOk = document.getElementById("termModalOk");
+
+    let activeManualData = loadManualState();
+
+    function getAllTerms() {
+      return { ...TERM_DEFINITIONS, ...(activeManualData.customTerms || {}) };
+    }
+
+    function formatHighlightedInfo(rawHtml) {
+      const allTerms = getAllTerms();
+      return String(rawHtml || "").replace(/\{\{term:([a-zA-Z0-9_-]+)\}\}/g, (_, key) => {
+        const entry = allTerms[key];
+        const label = entry ? entry.label : key;
+        return `<button type="button" class="term-highlight" data-term-key="${key}">${label}</button>`;
+      });
+    }
+
+    function openTermDefinition(termKey) {
+      const allTerms = getAllTerms();
+      const entry = allTerms[termKey];
+      termModalTitle.textContent = entry ? entry.label : "ଶବ୍ଦର ଅର୍ଥ";
+      termModalDefinition.textContent = entry ? entry.definition : "ଏହି ଶବ୍ଦର ଅର୍ଥ ଡ୍ୟାସବୋର୍ଡ୍‌ରେ ଯୋଡ଼ାଯାଇପାରିବ।";
+      termModalBackdrop.classList.add("show");
+    }
+
+    function closeTermDefinition() {
+      termModalBackdrop.classList.remove("show");
+    }
+
+    function openNitiPopup(item) {
+      nitiModalTitle.textContent = item.title || "ନୀତି ବିବରଣୀ";
+      nitiModalPhoto.src = (item.photo && item.photo.trim()) ? item.photo.trim() : "../../images/srimandir.jpg";
+      nitiModalPhoto.alt = item.title || "ନୀତି ଫଟୋ";
+      nitiModalInfo.innerHTML = formatHighlightedInfo(item.infoHtml || "");
+
+      nitiModalInfo.querySelectorAll(".term-highlight").forEach((btn) => {
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          openTermDefinition(this.getAttribute("data-term-key"));
+        });
+      });
+
+      nitiModalBackdrop.classList.add("show");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeNitiPopup() {
+      closeTermDefinition();
+      nitiModalBackdrop.classList.remove("show");
+      document.body.style.overflow = "";
+    }
+
+    function renderNitiTimeline() {
+      activeManualData = loadManualState();
+      const items = activeManualData.items;
+
+      timelineListEl.innerHTML = items.map((item, idx) => {
+        const meta = getStateMeta(item.state);
+        return `
+          <div class="timeline-row ${meta.rowClass}">
+            <div class="node-col">
+              <span class="step-badge">${idx + 1}</span>
+            </div>
+
+            <button type="button" class="niti-item-box" data-niti-id="${item.id}">
+              <div class="niti-item-top">
+                <h2 class="niti-item-title">${item.title}</h2>
+                <span class="niti-pill ${meta.pillClass}">${meta.pillLabel}</span>
+              </div>
+
+              <div class="niti-time-line">
+                <span><i class="fa-regular fa-clock"></i> ଆରମ୍ଭ ସମୟ: ${item.startTime || "--:--"}</span>
+                <span><i class="fa-regular fa-hourglass-half"></i> ସମାପନ ସମୟ: ${item.endTime || "--:--"}</span>
+              </div>
+
+              <div class="niti-open-hint">
+                <span>ବିବରଣୀ ଓ ଶବ୍ଦାର୍ଥ ଦେଖନ୍ତୁ</span>
+                <i class="fa-solid fa-chevron-right"></i>
+              </div>
+            </button>
+
+            <div class="right-mark-col">
+              <span class="right-status-icon"><i class="${meta.iconClass}"></i></span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      timelineListEl.querySelectorAll(".niti-item-box").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const targetId = this.getAttribute("data-niti-id");
+          const found = activeManualData.items.find((x) => x.id === targetId);
+          if (found) openNitiPopup(found);
+        });
+      });
+    }
+
+    const langBtn = document.getElementById("lang-btn");
+    const popup = document.getElementById("lang-popup");
+    const menuToggle = document.getElementById("menu-toggle");
+
+    langBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      popup.classList.toggle("show");
+    });
+
+    window.addEventListener("click", function (e) {
+      if (!popup.contains(e.target) && !langBtn.contains(e.target)) {
+        popup.classList.remove("show");
+      }
+    });
+
+    document.querySelectorAll(".lang-option-btn").forEach((btn) => {
+      btn.addEventListener("click", function () {
+        const targetUrl = this.getAttribute("data-url");
+        this.classList.add("is-pressed");
+        setTimeout(() => {
+          window.location.href = targetUrl;
+        }, 140);
+      });
+    });
+
+    document.querySelectorAll(".right-section li a:not(#lang-btn)").forEach((link) => {
+      link.addEventListener("click", function () {
+        if (menuToggle) menuToggle.checked = false;
+      });
+    });
+
+    nitiModalClose.addEventListener("click", closeNitiPopup);
+    nitiModalOk.addEventListener("click", closeNitiPopup);
+    nitiModalBackdrop.addEventListener("click", function (e) {
+      if (e.target === nitiModalBackdrop) closeNitiPopup();
+    });
+
+    termModalClose.addEventListener("click", closeTermDefinition);
+    termModalOk.addEventListener("click", closeTermDefinition);
+    termModalBackdrop.addEventListener("click", function (e) {
+      if (e.target === termModalBackdrop) closeTermDefinition();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        if (termModalBackdrop.classList.contains("show")) {
+          closeTermDefinition();
+        } else if (nitiModalBackdrop.classList.contains("show")) {
+          closeNitiPopup();
+        } else if (popup.classList.contains("show")) {
+          popup.classList.remove("show");
+        }
+      }
+    });
+
+    window.addEventListener("storage", function (e) {
+      if (e.key === MANUAL_STORAGE_KEY) {
+        renderNitiTimeline();
+      }
+    });
+
+    renderNitiTimeline();
+  </script>
+</body>
+</html>
