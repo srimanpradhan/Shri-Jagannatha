@@ -176,14 +176,18 @@
       transform: scale(0.99);
     }
 
-    .pump-img {
-      width: 112px;
-      height: 92px;
+    .pump-thumb-box {
+      width: 96px;
+      height: 88px;
       border-radius: 12px;
-      object-fit: cover;
       flex-shrink: 0;
       background: var(--surface-gold-light);
-      border: 1px solid var(--border-hairline);
+      border: 1px solid rgba(229, 169, 16, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--maroon);
+      font-size: 32px;
     }
 
     .pump-content {
@@ -219,7 +223,7 @@
 
     .pump-map-badge {
       color: var(--maroon);
-      font-size: 16px;
+      font-size: 15px;
       flex-shrink: 0;
       padding-left: 4px;
     }
@@ -280,10 +284,11 @@
         border-radius: 14px;
       }
 
-      .pump-img {
-        width: 90px;
-        height: 84px;
+      .pump-thumb-box {
+        width: 82px;
+        height: 78px;
         border-radius: 10px;
+        font-size: 28px;
       }
 
       .pump-title {
@@ -296,7 +301,7 @@
       }
 
       .pump-map-badge {
-        font-size: 14.5px;
+        font-size: 14px;
       }
     }
   </style>
@@ -315,7 +320,9 @@
 
     <section class="pump-list" aria-label="ନିକଟସ୍ଥ ପେଟ୍ରୋଲ ପମ୍ପ ତାଲିକା">
       <a href="https://www.google.com/maps/search/?api=1&query=HP+Petrol+Pump+Balighat+Puri" target="_blank" rel="noopener noreferrer" class="pump-card">
-        <img src="../../images/petrol_pump.jpg" alt="ଏଚପି ପେଟ୍ରୋଲ ପମ୍ପ" class="pump-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="pump-thumb-box" aria-hidden="true">
+          <i class="fa-solid fa-gas-pump"></i>
+        </div>
         <div class="pump-content">
           <h3 class="pump-title">ଏଚପି ପେଟ୍ରୋଲ ପମ୍ପ</h3>
           <p class="pump-address"><i class="fa-solid fa-location-dot"></i><span>ବାଲିଘାଟ, ପୁରୀ</span></p>
@@ -324,7 +331,9 @@
       </a>
 
       <a href="https://www.google.com/maps/search/?api=1&query=Indian+Oil+Petrol+Pump+Matitota+Square+Badagaon+Puri" target="_blank" rel="noopener noreferrer" class="pump-card">
-        <img src="../../images/petrol_pump.jpg" alt="ଇଣ୍ଡିଆନ ଅଏଲ" class="pump-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="pump-thumb-box" aria-hidden="true">
+          <i class="fa-solid fa-gas-pump"></i>
+        </div>
         <div class="pump-content">
           <h3 class="pump-title">ଇଣ୍ଡିଆନ ଅଏଲ</h3>
           <p class="pump-address"><i class="fa-solid fa-location-dot"></i><span>ଗ୍ରାଉନୁ ଫ୍ଲୋର ମାଟିତଟା ସ୍କ୍ୱୟାର , ବଡ଼ଗାଁ , ପୁରୀ</span></p>
@@ -333,7 +342,9 @@
       </a>
 
       <a href="https://www.google.com/maps/search/?api=1&query=Bharat+Petrol+Pump+Balukhand+Puri" target="_blank" rel="noopener noreferrer" class="pump-card">
-        <img src="../../images/petrol_pump.jpg" alt="ଭାରତ ପେଟ୍ରୋଲ ପମ୍ପ" class="pump-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="pump-thumb-box" aria-hidden="true">
+          <i class="fa-solid fa-gas-pump"></i>
+        </div>
         <div class="pump-content">
           <h3 class="pump-title">ଭାରତ ପେଟ୍ରୋଲ ପମ୍ପ</h3>
           <p class="pump-address"><i class="fa-solid fa-location-dot"></i><span>ବାଲୁଖଣ୍ଡ ତହସିଲ, ପୁରୀ</span></p>
@@ -342,7 +353,9 @@
       </a>
 
       <a href="https://www.google.com/maps/search/?api=1&query=Indian+Oil+Biraharekrushnapur+Puri" target="_blank" rel="noopener noreferrer" class="pump-card">
-        <img src="../../images/petrol_pump.jpg" alt="ଇଣ୍ଡିଆନ ଅଏଲ" class="pump-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="pump-thumb-box" aria-hidden="true">
+          <i class="fa-solid fa-gas-pump"></i>
+        </div>
         <div class="pump-content">
           <h3 class="pump-title">ଇଣ୍ଡିଆନ ଅଏଲ</h3>
           <p class="pump-address"><i class="fa-solid fa-location-dot"></i><span>ବୀରହରେକୃଷ୍ଣ ପୁର, ପୁରୀ</span></p>
@@ -351,7 +364,9 @@
       </a>
 
       <a href="https://www.google.com/maps/search/?api=1&query=Indian+Oil+Balighat+Puri" target="_blank" rel="noopener noreferrer" class="pump-card">
-        <img src="../../images/petrol_pump.jpg" alt="ଇଣ୍ଡିଆନ ଅଏଲ" class="pump-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="pump-thumb-box" aria-hidden="true">
+          <i class="fa-solid fa-gas-pump"></i>
+        </div>
         <div class="pump-content">
           <h3 class="pump-title">ଇଣ୍ଡିଆନ ଅଏଲ</h3>
           <p class="pump-address"><i class="fa-solid fa-location-dot"></i><span>ହର୍ଟିକଲଚର ନର୍ସରି ପାଖରେ, ବାଲିଘାଟ , ପୁରୀ</span></p>
@@ -360,7 +375,9 @@
       </a>
 
       <a href="https://www.google.com/maps/search/?api=1&query=Indian+Oil+Brahmagiri+Gopinathpur+Puri" target="_blank" rel="noopener noreferrer" class="pump-card">
-        <img src="../../images/petrol_pump.jpg" alt="ଇଣ୍ଡିଆନ ଅଏଲ" class="pump-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="pump-thumb-box" aria-hidden="true">
+          <i class="fa-solid fa-gas-pump"></i>
+        </div>
         <div class="pump-content">
           <h3 class="pump-title">ଇଣ୍ଡିଆନ ଅଏଲ</h3>
           <p class="pump-address"><i class="fa-solid fa-location-dot"></i><span>କଲେଜ ଛକ ପାଖରେ, ବ୍ରହ୍ମଗିରି, ଗୋପୀନାଥ ପୁର, ପୁରୀ</span></p>
