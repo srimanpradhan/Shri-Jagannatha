@@ -471,14 +471,16 @@
 
     .niti-item-top {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
     }
 
     .niti-item-title {
       margin: 0;
+      flex: 1;
+      min-width: 0;
       font-size: 18px;
       font-weight: bold;
       color: var(--ink-primary);
@@ -500,6 +502,7 @@
       font-weight: bold;
       color: #FFFFFF;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .pill-done {
@@ -1120,8 +1123,8 @@
           <div class="field">
             <label>ଦର୍ଶନ ସ୍ଥିତି</label>
             <select id="dsStatus" onchange="onDarshanaStatusChange(this.value)">
-              <option value="open">ଦର୍ଶନ ଚାଲୁଅଛି</option>
-              <option value="closed">ଦର୍ଶନ ବନ୍ଦ ଅଛି</option>
+              <option value="open">ଚାଲୁଅଛି</option>
+              <option value="closed">ବନ୍ଦ ଅଛି</option>
             </select>
           </div>
           <div class="field" id="dsTypeField">
@@ -1749,8 +1752,8 @@
       document.getElementById("dsTypeField").style.display = isClosed ? "none" : "block";
       const typeLabel = state.darshana.type === "bhitara" ? "ଭିତର କାଠ" : "ବାହାର କାଠ";
       document.getElementById("dsPreviewBox").textContent = isClosed
-        ? "ଦର୍ଶନ ବନ୍ଦ ଅଛି"
-        : `ଦର୍ଶନ ଚାଲୁଅଛି • ${typeLabel}`;
+        ? "ବନ୍ଦ ଅଛି"
+        : `ଚାଲୁଅଛି • ${typeLabel}`;
     }
 
     function setSec(sec, key, val) {
@@ -1797,14 +1800,14 @@
       const liveNiti = state.niti.find((n) => n.status === "ଚାଲୁଅଛି") || state.niti[0];
       const liveMaha = state.mahaprasada.find((m) => m.status === "ଚାଲୁଅଛି") || state.mahaprasada[0];
       const dsText = state.darshana.status === "closed"
-        ? "ଦର୍ଶନ ବନ୍ଦ ଅଛି"
-        : `ଦର୍ଶନ ଚାଲୁଅଛି • ${state.darshana.type === "bhitara" ? "ଭିତର କାଠ" : "ବାହାର କାଠ"}`;
+        ? "ବନ୍ଦ ଅଛି"
+        : `ଚାଲୁଅଛି • ${state.darshana.type === "bhitara" ? "ଭିତର କାଠ" : "ବାହାର କାଠ"}`;
 
       const nitiStatus = liveNiti?.status || "ଅପେକ୍ଷାରତ";
       const mahaStatus = liveMaha?.status || "ଅପେକ୍ଷାରତ";
       const nitiMeta = getStatusMeta(nitiStatus);
       const mahaMeta = getStatusMeta(mahaStatus);
-      const dsBadgeText = state.darshana.status === "closed" ? "ଦର୍ଶନ ବନ୍ଦ ଅଛି" : "ଦର୍ଶନ ଚାଲୁଅଛି";
+      const dsBadgeText = state.darshana.status === "closed" ? "ବନ୍ଦ ଅଛି" : "ଚାଲୁଅଛି";
       const dsBadgeClass = state.darshana.status === "closed" ? "pill-upcoming" : "pill-live";
       const hasNoticePhoto = Boolean(state.notice.photo);
       const noticeBadgeClass = hasNoticePhoto ? "pill-live" : "pill-upcoming";
