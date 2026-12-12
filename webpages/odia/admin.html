@@ -66,19 +66,10 @@ button, select, input, textarea {
   background: var(--gold);
   color: var(--maroon-dark);
 }
-.btn-maroon {
-  background: var(--maroon);
-  color: #FFF;
-}
 .btn-ghost {
   background: rgba(255, 255, 255, 0.1);
   color: #FFF;
   border-color: rgba(229, 169, 16, 0.65);
-}
-.btn-soft {
-  background: var(--gold-soft);
-  color: var(--maroon-dark);
-  border-color: var(--line);
 }
 .tabs {
   display: flex;
@@ -116,29 +107,49 @@ button, select, input, textarea {
 .panel.active {
   display: block;
 }
-.section-bar {
+.insert-slot {
+  position: relative;
+  height: 22px;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 12px;
+  justify-content: center;
+  margin: 2px 0;
 }
-.section-bar h2 {
-  font-size: 1.1rem;
-  color: var(--maroon);
+.insert-slot::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: #DFC89E;
+  opacity: 0.55;
 }
-.add-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+.plus-btn {
+  position: relative;
+  z-index: 2;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--maroon);
+  background: var(--gold-soft);
+  color: var(--maroon-dark);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.plus-btn:hover {
+  background: var(--gold);
 }
 .niti-card {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 12px;
-  margin-bottom: 10px;
 }
 .card-head {
   display: flex;
@@ -147,14 +158,46 @@ button, select, input, textarea {
   gap: 8px;
   margin-bottom: 8px;
 }
-.pos-tag {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--maroon);
+.num-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   background: var(--gold-soft);
   border: 1px solid var(--line);
+  border-radius: 6px;
   padding: 2px 8px;
-  border-radius: 999px;
+}
+.num-box span {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--maroon);
+}
+.num-box input[type="number"] {
+  width: 54px;
+  padding: 3px 6px;
+  border: 1px solid #CBB68E;
+  border-radius: 5px;
+  background: #FFF;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+.del-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid #E5B4B4;
+  background: #FFF2F2;
+  color: #991B1B;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.del-btn:hover {
+  background: #FEE2E2;
 }
 .row-3 {
   display: grid;
@@ -279,13 +322,6 @@ button, select, input, textarea {
 
 <main class="wrap">
   <section id="panel-niti" class="panel active">
-    <div class="section-bar">
-      <h2>ଦୈନିକ ନୀତି</h2>
-      <div class="add-group">
-        <button class="btn btn-soft" onclick="addNitiAt(0)">+ ଆଗରେ ଯୋଡ଼ନ୍ତୁ</button>
-        <button class="btn btn-maroon" onclick="addNitiAt(null)">+ ଶେଷରେ ଯୋଡ଼ନ୍ତୁ</button>
-      </div>
-    </div>
     <div id="nitiContainer"></div>
   </section>
 
@@ -497,11 +533,9 @@ button, select, input, textarea {
 <div id="toast" class="toast"></div>
 
 <script>
-const STORAGE_KEY = 'sri_mandira_portal_state_v2';
-const CATALOG_KEY = 'sri_mandira_niti_catalog_v2';
+const STORAGE_KEY = 'sri_mandira_portal_state_v4';
 const API_CONFIG = {
   saveUrl: '/api/portal/save',
-  catalogUrl: '/api/niti/catalog',
   uploadUrl: '/api/upload/photo',
   enabled: false
 };
@@ -511,43 +545,57 @@ const HOURS = ['01','02','03','04','05','06','07','08','09','10','11','12'];
 const MINUTES = ['00','05','10','15','20','25','30','35','40','45','50','55'];
 
 const FRONTEND_NITI_CATALOG = [
-  { name: 'ଦ୍ୱାର ଫିଟା', details: 'ପ୍ରାତଃ ସମୟରେ ମନ୍ଦିର ଦ୍ୱାର ଖୋଲିବା ନୀତି।' },
-  { name: 'ମଙ୍ଗଳ ଆଳତି', details: 'ପ୍ରଭୁଙ୍କ ପ୍ରାତଃ ମଙ୍ଗଳ ଆଳତି।' },
-  { name: 'ଅବକାଶ', details: 'ଦନ୍ତଘଷା ଓ ଅବକାଶ ନୀତି।' },
-  { name: 'ସକାଳ ଧୂପ', details: 'ସକାଳ ଧୂପ ଓ ବାଳଭୋଗ।' },
-  { name: 'ମଧ୍ୟାହ୍ନ ଧୂପ', details: 'ମଧ୍ୟାହ୍ନ ଭୋଗ ଓ ନୀତି।' },
-  { name: 'ସନ୍ଧ୍ୟା ଆଳତି', details: 'ସନ୍ଧ୍ୟା ଆଳତି ଓ ଦୀପଦାନ।' },
-  { name: 'ବଡ଼ ସିଂହାର ବେଶ', details: 'ରାତ୍ରି ଶୃଙ୍ଗାର ଓ ବଡ଼ ସିଂହାର ବେଶ।' },
-  { name: 'ପହୁଡ଼', details: 'ଶୟନ ଓ ଦ୍ୱାର ବନ୍ଦ ନୀତି।' }
+  { name: 'ଦ୍ୱାରଫିଟା', details: 'ଶ୍ରୀମନ୍ଦିରର ମୁଖ୍ୟ ଦ୍ୱାର ଖୋଲାଯାଏ। ପୁଜାରୀମାନେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କ ଦର୍ଶନ ପାଇଁ ଦ୍ୱାର ଖୋଲନ୍ତି। ଏହା ଦିନର ପ୍ରଥମ ସେବା ଅଟେ।' },
+  { name: 'ମଙ୍ଗଳ ଆରତି', details: 'ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କ ମଙ୍ଗଳ ଆରତି କରାଯାଏ। ଏହା ହେଉଛି ଦିନର ପ୍ରଥମ ଆରତି, ଯେଉଁଥିରେ ମନ୍ତ୍ରୋଚ୍ଚାର, ଘଣ୍ଟା ଓ ଶଂଖଧ୍ୱନି ସହିତ ଭଗବାନଙ୍କର ପୂଜା ହୁଏ।' },
+  { name: 'ମଇଲମ', details: 'ମଙ୍ଗଳ ଆରତି ପରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କୁ ବିଶ୍ରାମ ଦିଆଯାଏ। ଏହି ସମୟରେ ସେବକମାନେ ଭଗବାନଙ୍କର ଶୃଙ୍ଗାର ଆଦିର ପ୍ରସ୍ତୁତି କରନ୍ତି। ଏହି ସେବାଟି ହେଉଛି ଭଗବାନଙ୍କର ଆନ୍ତରିକ ବିଶ୍ରାମ ଓ ଆଗାମୀ ପୂଜା ପୂର୍ବରୁ ହେଉଥିବା ପ୍ରସ୍ତୁତି ସମୟ।' },
+  { name: 'ଅବକାଶ', details: 'ଏହି ସମୟରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କୁ ସ୍ନାନ କରାଯାଏ। ଦନ୍ତଧାବନ (ଦାନ୍ତ ସଫା କରିବା), ଜଳପାନ ଓ ଅନ୍ୟାନ୍ୟ ଦିନଚର୍ଯ୍ୟା କାର୍ଯ୍ୟ ପ୍ରତୀକାତ୍ମକ ଭାବେ ସମ୍ପନ୍ନ କରାଯାଏ। ଏହା ଭଗବାନଙ୍କର ବ୍ୟକ୍ତିଗତ ସକାଳ ଦିନଚର୍ଯ୍ୟା ଭାବେ ମନାଯାଏ।' },
+  { name: 'ବେଶ ଲାଗି', details: 'ଏହି ସମୟରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କୁ ଭବ୍ୟ ବସ୍ତ୍ର ଓ ଅଳଙ୍କାର ପିନ୍ଧାଯାଏ। ପୁଜାରୀମାନେ ଗଭୀର ଭକ୍ତି ଓ ସମ୍ମାନ ସହିତ ଭଗବାନଙ୍କ ଦିବ୍ୟ ଶୃଙ୍ଗାର କରନ୍ତି। ଏହି ସେବା ଭଗବାନଙ୍କ ଦିବ୍ୟ ରୂପକୁ ଭକ୍ତଙ୍କ ଦର୍ଶନ ଯୋଗ୍ୟ କରିବା ପାଇଁ କରାଯାଏ।' },
+  { name: 'ରୋଷ ହୋମ', details: 'ଏହା ଏକ ବିଶେଷ ଯଜ୍ଞୀୟ କ୍ରିୟା ଯାହା ମନ୍ଦିର ଭିତରେ ସମ୍ପନ୍ନ ହୁଏ। ଏଥିରେ ଅଗ୍ନିକୁ ଆହୁତି ଦିଆଯାଏ, ଯାହା ମନ୍ଦିର ପରିବେଶକୁ ଶୁଦ୍ଧ ଓ ପବିତ୍ର କରିଥାଏ। ଏହି ପରମ୍ପରା ବେଦିକ ପଦ୍ଧତିଅନୁଯାୟୀ ଚାଲିଥାଏ ଓ ଏହା ଭଗବାନଙ୍କ ସୁରକ୍ଷା ଓ ସମସ୍ତ ବ୍ରହ୍ମାଣ୍ଡର କଲ୍ୟାଣ ପାଇଁ କରାଯାଏ।' },
+  { name: 'ସୂର୍ଯ୍ୟ ପୂଜା', details: 'ଏହି ସମୟରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥଙ୍କ ସମ୍ମୁଖରେ ସୂର୍ଯ୍ୟଦେବଙ୍କ ପୂଜା କରାଯାଏ। ପୁଜାରୀମାନେ ବେଦମନ୍ତ୍ର ସହିତ ସୂର୍ଯ୍ୟଙ୍କୁ ଅର୍ଘ୍ୟ ଦେଇଥାନ୍ତି, ଯାହା ଦ୍ୱାରା ଭଗବାନଙ୍କୁ ଉର୍ଜା ଓ ପ୍ରକାଶ ଦେଇଥିବା ସୂର୍ଯ୍ୟଙ୍କ ପ୍ରତି କୃତଜ୍ଞତା ଜଣାଯାଏ। ଏହି ପୂଜା ପ୍ରକୃତି ଓ ବ୍ରହ୍ମାଣ୍ଡୀୟ ଶକ୍ତିମାନ୍ୟଙ୍କ ପ୍ରତି ସମ୍ମାନର ପ୍ରତୀକ ଭାବେ ମନାଯାଏ।' },
+  { name: 'ଦ୍ୱାରପାଳ ପୂଜା', details: 'ଏହି ସମୟରେ ମନ୍ଦିର ଦ୍ୱାରର ସୁରକ୍ଷା କରୁଥିବା ଦେବତା, ଅର୍ଥାତ୍ ଜୟ, ବିଜୟ ଏବଂ ମା\' ତୋରଣ ଲକ୍ଷ୍ମୀଙ୍କ ପରି ଦ୍ୱାରପାଳମାନଙ୍କର ପୂଜା କରାଯାଏ। ଏହି ସେବା ମନ୍ଦିରର ସୁରକ୍ଷା ବ୍ୟବସ୍ଥା ଓ ଦିବ୍ୟତାକୁ ସମ୍ମାନ ଦେବା ପାଇଁ କରାଯାଏ। ଦ୍ୱାରପାଳମାନଙ୍କୁ ପୁଷ୍ପ, ଜଳ ଓ ମନ୍ତ୍ର ଦ୍ୱାରା ଶ୍ରଦ୍ଧାପୂର୍ବକ ପୂଜା କରାଯାଏ ଏବଂ ମା\' ତୋରଣ ଲକ୍ଷ୍ମୀକୁ ସାଢ଼ୀ ପିନ୍ଧାଇ, ପୁଷ୍ପ ଦ୍ୱାରା ସଜାଇ ଦିଆଯାଏ।' },
+  { name: 'ଗୋପାଳ ବଲ୍ଲଭ', details: 'ଏହି ସେବା ଭଗବାନ୍ ଶ୍ରୀଜଗନ୍ନାଥଙ୍କର ପ୍ରଭାତକାଳୀନ ଭୋଜନ ସେବା ଅଟେ। ଏଥିରେ ଭଗବାନ୍‌ଙ୍କୁ ଫଳ, ଦୁଧ, ଦହି, ଲାଭା, ଖଜୁରି, ନଡିଆ, ଖୀର ଇତ୍ୟାଦି ହାଲୁକା ଓ ସାଦା ପଦାର୍ଥ ଅର୍ପଣ କରାଯାଏ। ଏହି ସେବା ଭଗବାନଙ୍କୁ ବାଳ ଗୋପାଳ ରୂପେ ଭୋଜନ କରୁଥିବାର ଭାବନାରେ କରାଯାଏ। ଏହାକୁ ଭଗବାନଙ୍କ ପ୍ରେମପୂର୍ଣ୍ଣ ଅହାର ବୋଲି ମନାଯାଏ।' },
+  { name: 'ସକାଳ ଧୂପ', details: 'ଏହା ଭଗବାନ୍ ଶ୍ରୀଜଗନ୍ନାଥଙ୍କ ଦିନର ମୁଖ୍ୟ ଭୋଗ ସେବା ଅଟେ। ଏହି ସମୟରେ ଭଗବାନ୍‌ଙ୍କୁ ବିଭିନ୍ନ ପ୍ରକାରର ବ୍ୟଞ୍ଜନ ଅର୍ପଣ କରାଯାଏ, ଯାହାକୁ "ସକାଳ ଧୂପ ଭୋଗ" ବୋଲି କୁହାଯାଏ। ଏଥିରେ ଚାଉଳ, ଡାଲି, ତରକାରୀ, ମିଠା ଇତ୍ୟାଦି ପାରମ୍ପରିକ ଓ ଶୁଦ୍ଧ ବ୍ୟଞ୍ଜନ ଅନ୍ତର୍ଭୁକ୍ତ। ଭୋଗ ଅର୍ପଣ ପରେ ମନ୍ଦିରରେ ମଧୁର ଧୂପ ଓ ଦୀପ ସହିତ ବିଶେଷ ପୂଜା କରାଯାଏ।' },
+  { name: 'ଭୋଗ ମଣ୍ଡପ', details: 'ଏହି ସମୟରେ ଭଗବାନ୍ ଶ୍ରୀଜଗନ୍ନାଥଙ୍କ ପାଇଁ "ଭୋଗମଣ୍ଡପ" ନାମକ ବିଶେଷ ସ୍ଥାନରେ ଏକ ଭବ୍ୟ ଏବଂ ବିସ୍ତୃତ ଭୋଗ ଅର୍ପଣ କରାଯାଏ। ଏହି ଭୋଗ ସାଧାରଣ ଭକ୍ତମାନେ ପାଇଁ ମଧ୍ୟ ଅର୍ପଣ ସ୍ୱରୂପ ଥାଏ, ଯାହା ପରେ ମହାପ୍ରସାଦ ରୂପେ ବଣ୍ଟନ କରାଯାଏ। ଭୋଗମଣ୍ଡପ ସେବାରେ ବହୁ ପରିମାଣରେ ବିଭିନ୍ନ ପ୍ରକାର ବ୍ୟଞ୍ଜନ ଯଥା ଖେଚୁଡ଼ି, ଡାଲି, ତରକାରୀ, ମିଠା ଇତ୍ୟାଦି ଅନ୍ତର୍ଭୁକ୍ତ ଥାଏ। ଏହି ସେବା ଅତ୍ୟନ୍ତ ଶ୍ରଦ୍ଧା ଓ ବିଧିପୂର୍ବକ ସମ୍ପନ୍ନ କରାଯାଏ।' },
+  { name: 'ମଧ୍ୟାହ୍ନ ଧୂପ', details: 'ଏହା ଶ୍ରୀମନ୍ଦିରର ସବୁଠୁ ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ ଏବଂ ବ୍ୟାପକ ଭୋଗ ସେବା। ଏହି ସମୟରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କୁ ମଧ୍ୟାହ୍ନର ପ୍ରଧାନ ଭୋଗ ଅର୍ପିତ କରାଯାଏ। ଭୋଗରେ ଅନେକ ଶୁଦ୍ଧ ଶାକାହାରୀ ବ୍ୟଞ୍ଜନ ଥାଏ, ଯାହା ପାରମ୍ପରିକ ପ୍ରଣାଳୀ ଅନୁଯାୟୀ ମନ୍ଦିରର ରୋସୋଇଘରରେ ପକାଯାଏ। ଏହି ସେବା ସମୟରେ ମନ୍ତ୍ରୋଚ୍ଚାର, ଧୂପ, ଦୀପ ଓ ପୂଜା ବିଧି ସହିତ ଭଗବାନଙ୍କୁ ଭୋଗ ଅର୍ପଣ କରାଯାଏ। ଏହି ସେବା ପରେ ଭଗବାନ ବିଶ୍ରାମ କରନ୍ତି।' },
+  { name: 'ସନ୍ଧ୍ୟା ଆରତି', details: 'ଏହି ସେବା ହେଉଛି ଭଗବାନ୍‍ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରା ଠାକୁରାଣୀଙ୍କ ଦିନ ଶେଷ ଆରତି। ସନ୍ଧ୍ୟା ବେଳେ ଦୀପ, ଧୂପ, ଶଂଖ ଓ ଘଂଟା ଧ୍ୱନି ସହ ଭଗବାନଙ୍କ ଭବ୍ୟ ଆରତି କରାଯାଏ। ଏହି ଆରତି ଦିନବ୍ୟାପୀ ସେବାର ସମାପନର ଭାବନା ସହ ହୁଏ ଏବଂ ଭଗବାନଙ୍କୁ ପୁନଃ ଭକ୍ତଙ୍କ ଦର୍ଶନ ପାଇଁ ଶୃଙ୍ଗାର କରାଯାଏ। ଏହି ସମୟରେ ମନ୍ଦିରର ପରିବେଶ ଅତ୍ୟନ୍ତ ଭକ୍ତିମୟ ଓ ଶାନ୍ତିପୂର୍ଣ୍ଣ ହୁଏ।' },
+  { name: 'ସନ୍ଧ୍ୟା ଧୂପ', details: 'ଏହି ସେବାରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କୁ ସନ୍ଧ୍ୟା ସମୟର ଭୋଗ ଅର୍ପଣ କରାଯାଏ। ଏଥିରେ ଭିନ୍ନ ଭିନ୍ନ ପ୍ରକାରର ଖାଦ୍ୟ ପଦାର୍ଥ — ଭାତ, ଡାଲି, ତରକାରୀ ଓ ମିଠା ଦିଆଯାଏ। ଏହି ସମୟରେ ଧୂପ, ଦୀପ ଓ ମନ୍ତ୍ରୋଚ୍ଚାର ସହିତ ପୂଜା ପୂର୍ଣ୍ଣ କରାଯାଏ। ଏହା ଦିନର ଶେଷ ଭୋଗ ସେବା ବୋଲି ଗଣାଯାଏ ଏବଂ ଏହା ପରେ ଭଗବାନଙ୍କୁ ବିଶ୍ରାମ ପାଇଁ ନିଆଯାଏ।' },
+  { name: 'ମଇଲମ ଓ ଚନ୍ଦନ ଲାଗି', details: 'ସନ୍ଧ୍ୟା ଧୂପ ପରେ ଭଗବାନଙ୍କୁ ବିଶ୍ରାମ ପାଇଁ ପ୍ରସ୍ତୁତ କରାଯାଏ। ଏହି ସେବାରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କ ପୋଷାକ ପରିବର୍ତ୍ତନ କରାଯାଏ ଓ ତାଙ୍କୁ ଶୀତଳତା ଦେବା ପାଇଁ ଚନ୍ଦନ ଲେପ ଲଗାଯାଏ। ଏହି ସେବା ଭଗବାନଙ୍କୁ ଶାନ୍ତି ଓ ବିଶ୍ରାମ ଦେବା ଉଦ୍ଦେଶ୍ୟରେ କରାଯାଏ। ଏହା ପରେ ଭଗବାନଙ୍କୁ ରାତି ବିଶ୍ରାମ ପୂର୍ବରୁ ଶେଷ ଭୋଗ ଅର୍ପଣ କରାଯାଏ।' },
+  { name: 'ବଡ଼ ସିଂହାର ବେଶ', details: 'ଏହା ଦିନର ଶେଷ ଓ ସବୁଠୁ ଭବ୍ୟ ଶୃଙ୍ଗାର ସେବା ଅଟେ। ଏହି ସମୟରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କୁ ରତ୍ନ ଜଡିତ ବସ୍ତ୍ର, ଆଭୂଷଣ, ଫୁଲମାଳା ଓ ଚନ୍ଦନ ଓଡ଼ାଇ ବହୁତ ଶୋଭାମୟ ଭାବେ ଶୃଙ୍ଗାର କରାଯାଏ। ଏହାକୁ "ବଡ଼ ସିଂହାର ବେଶ" କୁହାଯାଏ, ଯାହା ଭଗବାନଙ୍କ ଦିବ୍ୟ ଓ ରାଜସିକ ସ୍ୱରୂପ ଅଟେ। ଏହି ଶୃଙ୍ଗାର ବିଶେଷ ମନ୍ତ୍ର ଓ ଭକ୍ତି ଭାବରେ ସମ୍ପନ୍ନ ହୁଏ, ଏବଂ ଏହା ପରେ ଭଗବାନଙ୍କୁ ରାତ୍ରି ବିଶ୍ରାମ ପାଇଁ ପ୍ରସ୍ତୁତ କରାଯାଏ।' },
+  { name: 'ବଡ଼ ସିଂହାର ଧୂପ', details: 'ବଡ଼ ସିଂହାର ବେଶ ପରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କୁ ଦିନର ଶେଷ ଭୋଗ ଅର୍ପିତ କରାଯାଏ, ଯାହାକୁ ବଡ଼ ସିଂହାର ଧୂପ ବୋଲି କୁହାଯାଏ। ଏହି ସେବାରେ ସ୍ବାଦିଷ୍ଟ ଓ ଶୁଦ୍ଧ ବ୍ୟଞ୍ଜନ ଭଗବାନଙ୍କୁ ଅର୍ପିତ ହୁଏ। ଧୂପ, ଦୀପ ଓ ମନ୍ତ୍ର ସହିତ ପୂଜା କରି ଭଗବାନଙ୍କୁ ପୂର୍ଣ୍ଣ ଶ୍ରଦ୍ଧା ସହିତ ଭୋଗ ଦିଆଯାଏ। ଏହା ଦିନର ଶେଷ ପୂଜା ଅଟେ। ଏହା ପରେ ଭଗବାନ ରାତିରେ ଶୟନ ପାଇଁ ନିଜ ଶୟନସ୍ଥଳକୁ ଯାଆନ୍ତି।' },
+  { name: 'ଖଟସେଜ ଲାଗି ଓ ପହୁଡ଼', details: 'ଏହା ଦିନର ଶେଷ ସେବା ଯେଉଁଥିରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କ ଶୟନ ବିଗ୍ରହଙ୍କୁ ଭଣ୍ଡାର ଘରରୁ ରତ୍ନବେଦୀକୁ ଆଣି ଶ୍ରୀଜଗନ୍ନାଥଙ୍କ ନିକଟରେ ରଖାଯାଏ। ଭଗବାନଙ୍କ ଶୟନ ପାଇଁ ଖଟ ପ୍ରସ୍ତୁତ କରାଯାଏ। ଏହି ସେବାକୁ "ଖଟସେଜ ଲାଗି" ବୋଲାଯାଏ, ଏବଂ "ପହୁଡ଼" ର ଅର୍ଥ ହେଉଛି ଭଗବାନଙ୍କର ବିଶ୍ରାମ। ପୁଜାରୀମାନେ ଭଗବାନଙ୍କୁ ରାତ୍ରି ବିଶ୍ରାମ ପାଇଁ ବିଧିପୂର୍ବକ ଶୟନ କରାନ୍ତି। ମନ୍ତ୍ରୋଚ୍ଚାର, ଶାନ୍ତି ପାଠ ଓ ଶୟନଗୀତ ସହିତ ଭଗବାନଙ୍କୁ ବିଶ୍ରାମ ଦିଆଯାଏ। ଏହା ପରେ ମନ୍ଦିରର ଦ୍ୱାର ବନ୍ଦ କରାଯାଏ ଏବଂ ସେବା କାର୍ଯ୍ୟ ସମାପ୍ତ ହୁଏ।' },
+  { name: 'ମେକାପ ସର୍ପାଙ୍ଗ', details: 'ମେକାପ ସେବକଙ୍କ ଦ୍ୱାରା ସମ୍ପନ୍ନ ହେଉଥିବା ସର୍ପାଙ୍ଗ ନୀତି ଓ ଶୃଙ୍ଗାର ସେବା।' },
+  { name: 'ଭିତର ଶୋଧ', details: 'ଗର୍ଭଗୃହ ଓ ମନ୍ଦିର ଭିତରର ଶୋଧ ଓ ପରିଷ୍କାର ନୀତି।' }
 ];
 
 const DEFAULT_STATE = {
   niti: [
     {
       id: 'n-1',
-      name: 'ଦ୍ୱାର ଫିଟା',
-      customName: '',
-      isCustom: false,
-      status: 'ସମ୍ପୂର୍ଣ୍ଣ',
-      hour: '05',
-      minute: '00',
-      period: 'AM',
-      photo: '',
-      photoName: '',
-      details: 'ପ୍ରାତଃ ସମୟରେ ମନ୍ଦିର ଦ୍ୱାର ଖୋଲିବା ନୀତି।'
-    },
-    {
-      id: 'n-2',
-      name: 'ମଙ୍ଗଳ ଆଳତି',
+      boxNo: 1,
+      name: FRONTEND_NITI_CATALOG[0].name,
       customName: '',
       isCustom: false,
       status: 'ଚାଲୁଅଛି',
+      hour: '04',
+      minute: '30',
+      period: 'AM',
+      photo: '',
+      photoName: '',
+      details: FRONTEND_NITI_CATALOG[0].details
+    },
+    {
+      id: 'n-2',
+      boxNo: 2,
+      name: FRONTEND_NITI_CATALOG[1].name,
+      customName: '',
+      isCustom: false,
+      status: 'ଆଗାମୀ',
       hour: '05',
       minute: '30',
       period: 'AM',
       photo: '',
       photoName: '',
-      details: 'ପ୍ରଭୁଙ୍କ ପ୍ରାତଃ ମଙ୍ଗଳ ଆଳତି।'
+      details: FRONTEND_NITI_CATALOG[1].details
     }
   ],
   home: { mode: 'normal', language: 'or', photo: '', photoName: '', details: '' },
@@ -557,44 +605,34 @@ const DEFAULT_STATE = {
   chatbot: { topic: 'ନୀତି ସମୟ', photo: '', photoName: '', details: '' }
 };
 
-function loadCatalog() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(CATALOG_KEY) || '[]');
-    const map = new Map();
-    FRONTEND_NITI_CATALOG.forEach(item => map.set(item.name, { ...item }));
-    if (Array.isArray(saved)) {
-      saved.forEach(item => {
-        if (item && item.name) {
-          map.set(item.name, { name: item.name, details: item.details || '' });
-        }
-      });
+function syncSequentialNumbers(items, startIndex = 0, startNo = 1) {
+  let currentNo = Math.max(1, Number(startNo) || 1);
+  for (let i = 0; i < items.length; i++) {
+    if (i < startIndex) {
+      items[i].boxNo = i + 1;
+    } else {
+      items[i].boxNo = currentNo++;
     }
-    return Array.from(map.values());
-  } catch (e) {
-    return FRONTEND_NITI_CATALOG.map(item => ({ ...item }));
-  }
-}
-
-function saveCatalog(list) {
-  localStorage.setItem(CATALOG_KEY, JSON.stringify(list));
-  if (API_CONFIG.enabled) {
-    fetch(API_CONFIG.catalogUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json; charset=UTF-8' },
-      body: JSON.stringify(list)
-    }).catch(() => {});
   }
 }
 
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return structuredClone(DEFAULT_STATE);
+    if (!raw) {
+      const fresh = structuredClone(DEFAULT_STATE);
+      syncSequentialNumbers(fresh.niti);
+      return fresh;
+    }
     const parsed = JSON.parse(raw);
+    const mergedNiti = Array.isArray(parsed.niti) && parsed.niti.length
+      ? parsed.niti
+      : structuredClone(DEFAULT_STATE.niti);
+    syncSequentialNumbers(mergedNiti);
     return {
       ...structuredClone(DEFAULT_STATE),
       ...parsed,
-      niti: Array.isArray(parsed.niti) && parsed.niti.length ? parsed.niti : structuredClone(DEFAULT_STATE.niti),
+      niti: mergedNiti,
       home: { ...DEFAULT_STATE.home, ...(parsed.home || {}) },
       besha: { ...DEFAULT_STATE.besha, ...(parsed.besha || {}) },
       sebaka: { ...DEFAULT_STATE.sebaka, ...(parsed.sebaka || {}) },
@@ -602,11 +640,12 @@ function loadState() {
       chatbot: { ...DEFAULT_STATE.chatbot, ...(parsed.chatbot || {}) }
     };
   } catch (e) {
-    return structuredClone(DEFAULT_STATE);
+    const fallback = structuredClone(DEFAULT_STATE);
+    syncSequentialNumbers(fallback.niti);
+    return fallback;
   }
 }
 
-let catalog = loadCatalog();
 let state = loadState();
 
 function persistLocal() {
@@ -621,23 +660,13 @@ function notify(msg) {
 }
 
 async function savePortalState() {
-  catalog.forEach(catItem => {
-    state.niti.forEach(row => {
-      const effectiveName = (row.isCustom ? row.customName : row.name).trim();
-      if (effectiveName && effectiveName === catItem.name && row.details) {
-        catItem.details = row.details;
-      }
-    });
-  });
-  saveCatalog(catalog);
   persistLocal();
-
   if (API_CONFIG.enabled) {
     try {
       const res = await fetch(API_CONFIG.saveUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json; charset=UTF-8' },
-        body: JSON.stringify({ state, catalog })
+        body: JSON.stringify(state)
       });
       if (res.ok) {
         notify('Saved to backend & local');
@@ -649,7 +678,7 @@ async function savePortalState() {
 }
 
 function copyJson() {
-  const payload = JSON.stringify({ state, catalog }, null, 2);
+  const payload = JSON.stringify(state, null, 2);
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(payload).then(() => notify('JSON copied'));
   }
@@ -660,10 +689,11 @@ function openTab(tabName) {
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tabName));
 }
 
-function createNewNitiItem() {
-  const first = catalog[0] || { name: 'ଦ୍ୱାର ଫିଟା', details: '' };
+function createNewNitiItem(boxNo = 1) {
+  const first = FRONTEND_NITI_CATALOG[0] || { name: 'ଦ୍ୱାରଫିଟା', details: '' };
   return {
     id: 'n-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+    boxNo,
     name: first.name,
     customName: '',
     isCustom: false,
@@ -677,14 +707,29 @@ function createNewNitiItem() {
   };
 }
 
-function addNitiAt(index) {
-  const item = createNewNitiItem();
-  if (index === null || index === undefined) {
-    state.niti.push(item);
-  } else {
-    const safeIndex = Math.max(0, Math.min(index, state.niti.length));
-    state.niti.splice(safeIndex, 0, item);
-  }
+function insertNitiAt(index) {
+  const safeIndex = Math.max(0, Math.min(index, state.niti.length));
+  const prevNo = safeIndex > 0 ? (Number(state.niti[safeIndex - 1].boxNo) || safeIndex) : 0;
+  const newItem = createNewNitiItem(prevNo + 1);
+  state.niti.splice(safeIndex, 0, newItem);
+  syncSequentialNumbers(state.niti, safeIndex, prevNo + 1);
+  persistLocal();
+  renderNiti();
+}
+
+function deleteNitiAt(index) {
+  if (index < 0 || index >= state.niti.length) return;
+  const removedNo = Number(state.niti[index].boxNo) || (index + 1);
+  state.niti.splice(index, 1);
+  syncSequentialNumbers(state.niti, index, removedNo);
+  persistLocal();
+  renderNiti();
+}
+
+function onBoxNumberChange(index, rawValue) {
+  const parsed = parseInt(rawValue, 10);
+  const startNo = Number.isNaN(parsed) || parsed < 1 ? 1 : parsed;
+  syncSequentialNumbers(state.niti, index, startNo);
   persistLocal();
   renderNiti();
 }
@@ -697,7 +742,7 @@ function onSelectNitiName(index, value) {
   } else {
     row.isCustom = false;
     row.name = value;
-    const found = catalog.find(c => c.name === value);
+    const found = FRONTEND_NITI_CATALOG.find(c => c.name === value);
     if (found && found.details) {
       row.details = found.details;
     }
@@ -709,29 +754,12 @@ function onSelectNitiName(index, value) {
 function onCustomNameInput(index, value) {
   const row = state.niti[index];
   row.customName = value;
-  const clean = value.trim();
-  if (clean) {
-    let existing = catalog.find(c => c.name === clean);
-    if (!existing) {
-      existing = { name: clean, details: row.details || '' };
-      catalog.push(existing);
-      saveCatalog(catalog);
-    }
-    row.name = clean;
-  }
+  row.name = value.trim();
   persistLocal();
 }
 
 function onNitiField(index, key, value) {
   state.niti[index][key] = value;
-  if (key === 'details') {
-    const cleanName = (state.niti[index].isCustom ? state.niti[index].customName : state.niti[index].name).trim();
-    const catEntry = catalog.find(c => c.name === cleanName);
-    if (catEntry) {
-      catEntry.details = value;
-      saveCatalog(catalog);
-    }
-  }
   persistLocal();
 }
 
@@ -793,76 +821,89 @@ function buildOptions(list, selected) {
   return list.map(v => `<option value="${esc(v)}" ${v === selected ? 'selected' : ''}>${esc(v)}</option>`).join('');
 }
 
+function makeInsertBar(posIndex) {
+  return `
+    <div class="insert-slot">
+      <button type="button" class="plus-btn" onclick="insertNitiAt(${posIndex})" title="Add box">+</button>
+    </div>
+  `;
+}
+
 function renderNiti() {
   const container = document.getElementById('nitiContainer');
-  container.innerHTML = '';
+  let html = makeInsertBar(0);
 
   state.niti.forEach((row, idx) => {
-    const catalogOpts = catalog
+    const catalogOpts = FRONTEND_NITI_CATALOG
       .map(c => `<option value="${esc(c.name)}" ${!row.isCustom && row.name === c.name ? 'selected' : ''}>${esc(c.name)}</option>`)
       .join('');
 
-    const card = document.createElement('div');
-    card.className = 'niti-card';
-    card.innerHTML = `
-      <div class="card-head">
-        <span class="pos-tag">#${idx + 1}</span>
-        <button class="btn btn-soft" onclick="addNitiAt(${idx + 1})">+ ଏଠାରେ ଯୋଡ଼ନ୍ତୁ</button>
-      </div>
+    html += `
+      <div class="niti-card">
+        <div class="card-head">
+          <div class="num-box">
+            <span>#</span>
+            <input type="number" min="1" value="${esc(row.boxNo ?? (idx + 1))}" onchange="onBoxNumberChange(${idx}, this.value)">
+          </div>
+          <button type="button" class="del-btn" onclick="deleteNitiAt(${idx})" title="Delete">✕</button>
+        </div>
 
-      <div class="row-3">
-        <div class="field">
-          <label>ନୀତି ନାମ</label>
-          <select onchange="onSelectNitiName(${idx}, this.value)">
-            ${catalogOpts}
-            <option value="__CUSTOM__" ${row.isCustom ? 'selected' : ''}>+ ନୂଆ ନୀତି (Custom)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Status</label>
-          <select onchange="onNitiField(${idx}, 'status', this.value)">
-            ${buildOptions(STATUS_OPTIONS, row.status)}
-          </select>
-        </div>
-        <div class="field">
-          <label>Timing (Hour : Minute AM/PM)</label>
-          <div class="time-picker">
-            <select onchange="onNitiField(${idx}, 'hour', this.value)">${buildOptions(HOURS, row.hour)}</select>
-            <select onchange="onNitiField(${idx}, 'minute', this.value)">${buildOptions(MINUTES, row.minute)}</select>
-            <select onchange="onNitiField(${idx}, 'period', this.value)">${buildOptions(['AM', 'PM'], row.period)}</select>
+        <div class="row-3">
+          <div class="field">
+            <label>ନୀତି ନାମ</label>
+            <select onchange="onSelectNitiName(${idx}, this.value)">
+              ${catalogOpts}
+              <option value="__CUSTOM__" ${row.isCustom ? 'selected' : ''}>+ ନୂଆ ନୀତି (Custom)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Status</label>
+            <select onchange="onNitiField(${idx}, 'status', this.value)">
+              ${buildOptions(STATUS_OPTIONS, row.status)}
+            </select>
+          </div>
+          <div class="field">
+            <label>Timing (Hour : Minute AM/PM)</label>
+            <div class="time-picker">
+              <select onchange="onNitiField(${idx}, 'hour', this.value)">${buildOptions(HOURS, row.hour)}</select>
+              <select onchange="onNitiField(${idx}, 'minute', this.value)">${buildOptions(MINUTES, row.minute)}</select>
+              <select onchange="onNitiField(${idx}, 'period', this.value)">${buildOptions(['AM', 'PM'], row.period)}</select>
+            </div>
           </div>
         </div>
-      </div>
 
-      ${row.isCustom ? `
+        ${row.isCustom ? `
+          <div class="row-2">
+            <div class="field">
+              <label>Custom Niti Name</label>
+              <input type="text" value="${esc(row.customName)}" placeholder="ନୂଆ ନୀତି ନାମ ଲେଖନ୍ତୁ" oninput="onCustomNameInput(${idx}, this.value)">
+            </div>
+          </div>
+        ` : ''}
+
         <div class="row-2">
           <div class="field">
-            <label>Custom Niti Name</label>
-            <input type="text" value="${esc(row.customName)}" placeholder="ନୂଆ ନୀତି ନାମ ଲେଖନ୍ତୁ" oninput="onCustomNameInput(${idx}, this.value)">
+            <label>Photo</label>
+            <div class="photo-box">
+              <label class="file-trigger">
+                Upload Photo
+                <input type="file" accept="image/*" onchange="handleNitiPhoto(${idx}, this)">
+              </label>
+              ${row.photo ? `<img class="thumb" src="${esc(row.photo)}" alt="">` : `<span class="thumb"></span>`}
+              <span class="file-name">${esc(row.photoName || 'No photo')}</span>
+            </div>
           </div>
-        </div>
-      ` : ''}
-
-      <div class="row-2">
-        <div class="field">
-          <label>Photo</label>
-          <div class="photo-box">
-            <label class="file-trigger">
-              Upload Photo
-              <input type="file" accept="image/*" onchange="handleNitiPhoto(${idx}, this)">
-            </label>
-            ${row.photo ? `<img class="thumb" src="${esc(row.photo)}" alt="">` : `<span class="thumb"></span>`}
-            <span class="file-name">${esc(row.photoName || 'No photo')}</span>
+          <div class="field">
+            <label>Details</label>
+            <textarea oninput="onNitiField(${idx}, 'details', this.value)">${esc(row.details)}</textarea>
           </div>
-        </div>
-        <div class="field">
-          <label>Details</label>
-          <textarea oninput="onNitiField(${idx}, 'details', this.value)">${esc(row.details)}</textarea>
         </div>
       </div>
+      ${makeInsertBar(idx + 1)}
     `;
-    container.appendChild(card);
   });
+
+  container.innerHTML = html;
 }
 
 function populateTimeSelects(prefix, data) {
