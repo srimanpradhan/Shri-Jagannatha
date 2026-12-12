@@ -615,33 +615,6 @@
       overflow-wrap: break-word;
     }
 
-    .square-action-sub {
-      font-size: 11.5px;
-      font-weight: bold;
-      line-height: 1.2;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--surface-gold-light);
-      color: var(--maroon);
-      border: 1px solid var(--border-gold-soft);
-      max-width: 100%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .square-action-sub.is-live {
-      background: var(--live-green);
-      color: #FFFFFF;
-      border-color: var(--live-green);
-    }
-
-    .square-action-sub.is-closed {
-      background: var(--upcoming-red);
-      color: #FFFFFF;
-      border-color: var(--upcoming-red);
-    }
-
     .utility-rects-wrap {
       display: flex;
       flex-direction: column;
@@ -1109,55 +1082,6 @@
       color: #b81d13;
       font-weight: bold;
       font-size: 15px;
-    }
-
-    .dana-info-block {
-      margin-bottom: 14px;
-    }
-
-    .dana-info-block:last-child {
-      margin-bottom: 0;
-    }
-
-    .dana-contact-list {
-      list-style: none;
-      margin: 8px 0 0;
-      padding: 0;
-    }
-
-    .dana-contact-list li {
-      padding-left: 0;
-      margin-bottom: 4px;
-    }
-
-    .dana-center-list {
-      list-style: none;
-      margin: 6px 0 0;
-      padding: 0;
-    }
-
-    .dana-center-list li {
-      padding-left: 0;
-      margin-bottom: 3px;
-    }
-
-    .hundi-popup-box {
-      text-align: center;
-      padding: 8px 6px;
-    }
-
-    .hundi-date-text {
-      margin: 0 0 16px;
-      font-size: 16px;
-      font-style: italic;
-      color: var(--ink-secondary);
-    }
-
-    .hundi-empty-text {
-      margin: 0;
-      font-size: 16px;
-      font-style: italic;
-      color: var(--ink-primary);
     }
 
     .card-popup-footer {
@@ -1714,11 +1638,6 @@
         line-height: 1.2;
       }
 
-      .square-action-sub {
-        font-size: 10.5px;
-        padding: 2px 5px;
-      }
-
       .rect-card-full {
         min-height: 82px;
         padding: 16px 15px;
@@ -1792,10 +1711,6 @@
 
       .square-action-label {
         font-size: 11px;
-      }
-
-      .square-action-sub {
-        font-size: 10px;
       }
 
       .rect-title {
@@ -1883,8 +1798,7 @@
       <div class="square-actions-grid">
         <a href="web5.html" class="square-action-btn" id="darshanActionBtn">
           <div class="square-icon-box"><i class="fa-solid fa-gopuram"></i></div>
-          <span class="square-action-label">ଦର୍ଶନ</span>
-          <span class="square-action-sub" id="darshanStatusBadge">ଭିତର କାଠ</span>
+          <span class="square-action-label" id="darshanActionLabel">ଦର୍ଶନ</span>
         </a>
 
         <a href="mahaprasada.html" class="square-action-btn">
@@ -1999,7 +1913,6 @@
 
   <script>
     const PORTAL_STORAGE_KEY = "sri_mandira_portal_data_v1";
-    const DEFAULT_NOTICE_PHOTO = "../../images/notice.jpg";
 
     const liveNitiConfig = {
       current: {
@@ -2039,8 +1952,7 @@
       type: "ଭିତର କାଠ"
     };
 
-    let noticePhotoUrl = DEFAULT_NOTICE_PHOTO;
-    let isNoticePhotoLoaded = false;
+    let noticePhotoUrl = "";
 
     function loadDashboardState() {
       try {
@@ -2064,17 +1976,15 @@
     }
 
     function renderDarshanaStatus() {
-      const badgeEl = document.getElementById("darshanStatusBadge");
-      if (!badgeEl) return;
-
-      badgeEl.classList.remove("is-live", "is-closed");
+      const labelEl = document.getElementById("darshanActionLabel");
+      if (!labelEl) return;
 
       if (darshanaState.status === "ବନ୍ଦ ଅଛି") {
-        badgeEl.textContent = "ଦର୍ଶନ ବନ୍ଦ ଅଛି";
-        badgeEl.classList.add("is-closed");
+        labelEl.textContent = "ଦର୍ଶନ ବନ୍ଦ ଅଛି";
+      } else if (darshanaState.type === "ବାହାର କାଠ") {
+        labelEl.textContent = "ବାହାର କାଠ ଦର୍ଶନ";
       } else {
-        badgeEl.textContent = darshanaState.type || "ଭିତର କାଠ";
-        badgeEl.classList.add("is-live");
+        labelEl.textContent = "ଭିତର କାଠ ଦର୍ଶନ";
       }
     }
 
@@ -2309,80 +2219,33 @@
       renderEssentialsBubbles();
     });
 
-    function getSuchanaContent() {
-      if (isNoticePhotoLoaded && noticePhotoUrl) {
-        return {
-          photoOnly: true,
-          html: `<img src="${noticePhotoUrl}" alt="ସୂଚନା ଫଳକ ଫଟୋ" class="card-popup-photo">`
-        };
-      }
-
-      return {
-        photoOnly: false,
-        html: `
-          <p>ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ସ୍ୱତନ୍ତ୍ର ସାମୟିକ ଘୋଷଣା ବା ପରିବର୍ତ୍ତନ ଅପଡେଟ୍ ହୋଇନାହିଁ। ସାଧାରଣ ଦିନମାନଙ୍କରେ ଶ୍ରୀମନ୍ଦିରର ଦୈନିକ ନୀତିକାନ୍ତି ଓ ଦର୍ଶନ ବ୍ୟବସ୍ଥା ନିୟମିତ ଭାବେ ଚାଲିଥାଏ।</p>
-          <p>କୌଣସି ଜରୁରୀ, ପର୍ବପର୍ବାଣୀ ବା ସାମୟିକ ବନ୍ଦ ସମ୍ବନ୍ଧୀୟ ସୂଚନା ପାଇଁ ସର୍ବଦା ଶ୍ରୀମନ୍ଦିର ପ୍ରଶାସନର ଅଫିସିଆଲ୍ ସୂଚନା ଓ ୱେବସାଇଟ୍ (shreejagannatha.in) ଯାଞ୍ଚ କରନ୍ତୁ।</p>
-        `
-      };
-    }
-
-    function getHundiContent() {
-      const now = new Date();
-      const day = String(now.getDate()).padStart(2, "0");
-      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-      const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-      const dateStr = `${day} ${months[now.getMonth()]} ${now.getFullYear()}, ${weekdays[now.getDay()]}`;
-
-      return {
-        photoOnly: false,
-        html: `
-          <div class="hundi-popup-box">
-            <p class="hundi-date-text">${dateStr}</p>
-            <p class="hundi-empty-text">No Hundi collection data available for today.</p>
-          </div>
-        `
-      };
-    }
-
     const popupData = {
       suchana: {
         icon: "fa fa-bullhorn",
         title: "ସୂଚନା ଫଳକ",
-        getContent: getSuchanaContent
+        text: `
+          <p>ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ସ୍ୱତନ୍ତ୍ର ସାମୟିକ ଘୋଷଣା ବା ପରିବର୍ତ୍ତନ ଅପଡେଟ୍ ହୋଇନାହିଁ। ସାଧାରଣ ଦିନମାନଙ୍କରେ ଶ୍ରୀମନ୍ଦିରର ଦୈନିକ ନୀତିକାନ୍ତି ଓ ଦର୍ଶନ ବ୍ୟବସ୍ଥା ନିୟମିତ ଭାବେ ଚାଲିଥାଏ।</p>
+          <p>କୌଣସି ଜରୁରୀ, ପର୍ବପର୍ବାଣୀ ବା ସାମୟିକ ବନ୍ଦ ସମ୍ବନ୍ଧୀୟ ସୂଚନା ପାଇଁ ସର୍ବଦା ଶ୍ରୀମନ୍ଦିର ପ୍ରଶାସନର ଅଫିସିଆଲ୍ ସୂଚନା ଓ ୱେବସାଇଟ୍ (shreejagannatha.in) ଯାଞ୍ଚ କରନ୍ତୁ।</p>
+        `
       },
       dana: {
         icon: "fa fa-landmark",
         title: "ଦାନ କରନ୍ତୁ",
         text: `
-          <div class="dana-info-block">
-            <p>ଆପଣ ଶ୍ରୀ ଜଗନ୍ନାଥ ମନ୍ଦିରର ସରକାରୀ ୱେବସାଇଟ୍ ମାଧ୍ୟମରେ ଅନଲାଇନରେ ଦାନ କରିପାରିବେ।</p>
-          </div>
-          <div class="dana-info-block">
-            <p><strong>ଦାନ ବିଷୟରେ ଅଧିକ ସୂଚନା ପାଇଁ, ଦୟାକରି ଯୋଗାଯୋଗ କରନ୍ତୁ:</strong></p>
-            <ul class="dana-contact-list">
-              <li><a href="https://www.shreejagannatha.in" target="_blank" rel="noopener noreferrer">www.shreejagannatha.in</a></li>
-              <li>ଇମେଲ୍: jagannatha.or@nic.in</li>
-              <li>ଫୋନ୍ : (୦୬୭୫୨) ୨୨୨୦୧</li>
-            </ul>
-          </div>
-          <div class="dana-info-block">
-            <p>ପୁରୀର ଗ୍ରାଣ୍ଡ୍ ରୋଡରେ ଥିବା ମୁଖ୍ୟ କାର୍ଯ୍ୟାଳୟରେ ଦାନ ପ୍ରକୋଷ୍ଠ ଶାଖା କାର୍ଯ୍ୟାଳୟ, ଶ୍ରୀଜଗନ୍ନାଥ ମନ୍ଦିର ଭିତରେ, ପୁରୀ।</p>
-          </div>
-          <div class="dana-info-block">
-            <p>ଶ୍ରୀ ଜଗନ୍ନାଥ ମନ୍ଦିରର ସୂଚନା କେନ୍ଦ୍ର:</p>
-            <ul class="dana-center-list">
-              <li>(a) ସିଂହଦ୍ୱାର, ପୁରୀ</li>
-              <li>(b) ଗୁଣ୍ଡିଚା ମନ୍ଦିର, ପୁରୀ</li>
-              <li>(c) ରେଳ ଷ୍ଟେସନ୍, ପୁରୀ</li>
-              <li>(d) ଜୟଦେବ ଭବନ, ସଚିବାଳୟ ମାର୍ଗ, ଭୁବନେଶ୍ୱର</li>
-            </ul>
-          </div>
+          <p>ଆପଣ ଶ୍ରୀ ଜଗନ୍ନାଥ ମନ୍ଦିରର ସରକାରୀ ୱେବସାଇଟ୍ ମାଧ୍ୟମରେ ଅନଲାଇନରେ ଦାନ କରିପାରିବେ।</p>
+          <p><strong>ଦାନ ବିଷୟରେ ଅଧିକ ସୂଚନା ପାଇଁ, ଦୟାକରି ଯୋଗାଯୋଗ କରନ୍ତୁ:</strong></p>
+          <p><a href="https://www.shreejagannatha.in" target="_blank" rel="noopener noreferrer">www.shreejagannatha.in</a><br>ଇମେଲ୍: jagannatha.or@nic.in<br>ଫୋନ୍ : (୦୬୭୫୨) ୨୨୨୦୧</p>
+          <p>ପୁରୀର ଗ୍ରାଣ୍ଡ୍ ରୋଡରେ ଥିବା ମୁଖ୍ୟ କାର୍ଯ୍ୟାଳୟରେ ଦାନ ପ୍ରକୋଷ୍ଠ ଶାଖା କାର୍ଯ୍ୟାଳୟ, ଶ୍ରୀଜଗନ୍ନାଥ ମନ୍ଦିର ଭିତରେ, ପୁରୀ।</p>
+          <p>ଶ୍ରୀ ଜଗନ୍ନାଥ ମନ୍ଦିରର ସୂଚନା କେନ୍ଦ୍ର:<br>(a) ସିଂହଦ୍ୱାର, ପୁରୀ<br>(b) ଗୁଣ୍ଡିଚା ମନ୍ଦିର, ପୁରୀ<br>(c) ରେଳ ଷ୍ଟେସନ୍, ପୁରୀ<br>(d) ଜୟଦେବ ଭବନ, ସଚିବାଳୟ ମାର୍ଗ, ଭୁବନେଶ୍ୱର</p>
         `
       },
       hundi: {
         icon: "fa fa-coins",
         title: "ହୁଣ୍ଡି ସଂଗ୍ରହ",
-        getContent: getHundiContent
+        text: `
+          <p><em>12 Dec 2026, Saturday</em></p>
+          <p><em>No Hundi collection data available for today.</em></p>
+        `
       },
       jatri: {
         icon: "fa fa-info-circle",
@@ -2430,16 +2293,17 @@
       if (!data) return;
       cardIcon.className = data.icon;
       cardTitle.textContent = data.title;
+      cardText.classList.remove("photo-only");
+      cardText.innerHTML = data.text;
+      cardBackdrop.classList.add("show");
+      document.body.style.overflow = "hidden";
+    }
 
-      if (typeof data.getContent === "function") {
-        const res = data.getContent();
-        cardText.classList.toggle("photo-only", Boolean(res.photoOnly));
-        cardText.innerHTML = res.html;
-      } else {
-        cardText.classList.remove("photo-only");
-        cardText.innerHTML = data.text;
-      }
-
+    function openNoticePhotoPopup(photoSrc) {
+      cardIcon.className = "fa fa-bullhorn";
+      cardTitle.textContent = "ସୂଚନା ଫଳକ";
+      cardText.classList.add("photo-only");
+      cardText.innerHTML = `<img src="${photoSrc}" alt="ସୂଚନା ଫଳକ ଫଟୋ" class="card-popup-photo">`;
       cardBackdrop.classList.add("show");
       document.body.style.overflow = "hidden";
     }
@@ -2479,18 +2343,11 @@
 
     function checkAndLaunchNoticePhoto() {
       const cleanPath = (noticePhotoUrl || "").trim();
-      if (!cleanPath) {
-        isNoticePhotoLoaded = false;
-        return;
-      }
+      if (!cleanPath) return;
 
       const probe = new Image();
       probe.onload = function () {
-        isNoticePhotoLoaded = true;
-        openCardPopup("suchana");
-      };
-      probe.onerror = function () {
-        isNoticePhotoLoaded = false;
+        openNoticePhotoPopup(cleanPath);
       };
       probe.src = cleanPath;
     }
