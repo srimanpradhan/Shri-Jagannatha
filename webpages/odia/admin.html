@@ -58,7 +58,6 @@ body {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  object-fit: cover;
   border: 2px solid var(--gold);
   background: var(--maroon-dark);
   display: inline-flex;
@@ -100,6 +99,7 @@ body {
   border: 1px solid transparent;
   background: transparent;
   cursor: pointer;
+  white-space: nowrap;
 }
 .nav-item:hover, .nav-item.active {
   background: rgba(229, 169, 16, 0.18);
@@ -744,7 +744,7 @@ button, select, input, textarea {
 <div id="toast" class="toast"></div>
 
 <script>
-const STORAGE_KEY = 'sri_mandira_timeline_admin_v2';
+const STORAGE_KEY = 'sri_mandira_timeline_admin_v3';
 const API_CONFIG = {
   saveUrl: '/api/portal/save',
   uploadUrl: '/api/upload/photo',
