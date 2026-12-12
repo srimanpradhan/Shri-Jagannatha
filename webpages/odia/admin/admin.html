@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>ଶ୍ରୀଜଗନ୍ନାଥ - ଆଡମିନ୍ ଡ୍ୟାସବୋର୍ଡ୍</title>
+  <title>ପ୍ରଶାସନିକ ପରିଚାଳନା ଫଳକ</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     :root {
@@ -212,6 +212,32 @@
       flex-wrap: wrap;
     }
 
+    .back-home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-gold-light);
+      color: var(--maroon);
+      border: 1px solid var(--border-gold-soft);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 14.5px;
+      font-weight: bold;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .back-home-btn:hover,
+    .back-home-btn:focus-visible {
+      background: var(--maroon);
+      color: var(--gold-bright);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
     .page-title-group {
       text-align: center;
       flex: 1;
@@ -309,20 +335,15 @@
     }
 
     .home-card-title {
-      font-size: 14px;
-      font-weight: bold;
-      color: var(--ink-secondary);
-    }
-
-    .home-card-main {
       font-size: 17px;
       font-weight: bold;
       color: var(--maroon);
     }
 
     .home-card-sub {
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--ink-secondary);
+      font-weight: bold;
     }
 
     .timeline-card {
@@ -1050,7 +1071,7 @@
     </label>
 
     <ul class="right-section">
-      <li><button type="button" class="nav-tab-btn active" data-tab="home" onclick="switchTab('home')"><i class="fa fa-home"></i><span>ମୁଖ୍ୟ</span></button></li>
+      <li><button type="button" class="nav-tab-btn active" data-tab="home" onclick="switchTab('home')"><i class="fa fa-home"></i><span>ମୁଖ୍ୟ ପୃଷ୍ଠା</span></button></li>
       <li><button type="button" class="nav-tab-btn" data-tab="niti" onclick="switchTab('niti')"><i class="fa fa-bell"></i><span>ଆଜିର ନୀତି</span></button></li>
       <li><button type="button" class="nav-tab-btn" data-tab="mahaprasada" onclick="switchTab('mahaprasada')"><i class="fa fa-utensils"></i><span>ମହାପ୍ରସାଦ</span></button></li>
       <li><button type="button" class="nav-tab-btn" data-tab="darshana" onclick="switchTab('darshana')"><i class="fa fa-gopuram"></i><span>ଦର୍ଶନ</span></button></li>
@@ -1062,11 +1083,17 @@
 
   <main class="page-shell">
     <section class="page-head-card">
+      <button type="button" class="back-home-btn" id="backHomeBtn" onclick="switchTab('home')" style="display:none;">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>ମୁଖ୍ୟ ପୃଷ୍ଠା</span>
+      </button>
+
       <div class="page-title-group">
-        <h1 class="page-title">ଆଡମିନ୍ ଡ୍ୟାସବୋର୍ଡ୍</h1>
-        <p class="list-sub-text">ଯେକୌଣସି ବାକ୍ସକୁ କ୍ଲିକ୍ କରି ଏଡିଟ୍ କରନ୍ତୁ; ସେଭ୍ କଲେ ମୁଖ୍ୟ ପୋର୍ଟାଲ୍ ସହିତ ସିଙ୍କ୍ ହେବ।</p>
+        <h1 class="page-title" id="pageHeading">ପ୍ରଶାସନିକ ପରିଚାଳନା ଫଳକ</h1>
+        <p class="list-sub-text" id="pageSubheading">ଶ୍ରୀ ଜଗନ୍ନାଥ ଧାମ ୱେବସାଇଟ ର ପରିଚାଳନା ପାଇଁ ଏକ ବ୍ୟବସ୍ଥିତ ଓ ସୁଗମ କେନ୍ଦ୍ର ।</p>
       </div>
-      <button type="button" class="add-niti-btn" id="topAddBtn" onclick="openAddItemModal()">+ ନୀତି ଯୋଡ଼ନ୍ତୁ</button>
+
+      <button type="button" class="add-niti-btn" id="topAddBtn" onclick="openAddItemModal()" style="display:none;">+ ନୀତି ଯୋଡ଼ନ୍ତୁ</button>
     </section>
 
     <section id="panel-home" class="panel active">
@@ -1149,11 +1176,11 @@
       </div>
       <div class="modal-body">
         <button type="button" class="lang-option-btn" data-lang="or" onclick="pickLang('or')">
-          <span>ଓଡ଼ିଆ (Odia)</span>
+          <span>ଓଡ଼ିଆ</span>
           <span class="lang-check">✓</span>
         </button>
         <button type="button" class="lang-option-btn" data-lang="hi" onclick="pickLang('hi')">
-          <span>हिन्दी (Hindi)</span>
+          <span>हिन्दी</span>
           <span class="lang-check">✓</span>
         </button>
         <button type="button" class="lang-option-btn" data-lang="en" onclick="pickLang('en')">
@@ -1171,14 +1198,14 @@
   <div class="modal-backdrop" id="addNitiModal" onclick="closeAddModal(event)">
     <div class="modal-box" onclick="event.stopPropagation()">
       <div class="modal-header">
-        <h3 class="modal-title" id="addModalHeading">କେଉଁ ନମ୍ବରରେ ନୀତି ଯୋଡ଼ିବେ?</h3>
+        <h3 class="modal-title">କେଉଁ ନମ୍ବରରେ ଯୋଡ଼ିବେ?</h3>
         <button type="button" class="modal-close" onclick="closeAddModal()">&times;</button>
       </div>
       <div class="modal-body">
         <div class="field">
-          <label id="addModalPosLabel">ନୀତି ନମ୍ବର</label>
+          <label>ନମ୍ବର</label>
           <select id="insertPositionSelect" onchange="onModalPosSelect(this.value)"></select>
-          <input type="number" id="insertCustomPosInput" min="1" placeholder="କଷ୍ଟମ୍ ନମ୍ବର ଲେଖନ୍ତୁ (ଯଥା: ୨୧)" style="display:none;" oninput="onModalCustomPosInput(this.value)">
+          <input type="number" id="insertCustomPosInput" min="1" placeholder="କଷ୍ଟମ୍ ନମ୍ବର ଲେଖନ୍ତୁ" style="display:none;" oninput="onModalCustomPosInput(this.value)">
         </div>
       </div>
       <div class="modal-footer">
@@ -1210,7 +1237,33 @@
       return String(val ?? "").replace(/\d/g, (d) => ODIA_DIGITS[Number(d)]);
     }
 
-    const LANG_NAMES = { or: "ଓଡ଼ିଆ", hi: "हिन्दी", en: "English" };
+    const SECTION_META = {
+      home: {
+        title: "ପ୍ରଶାସନିକ ପରିଚାଳନା ଫଳକ",
+        subheading: "ଶ୍ରୀ ଜଗନ୍ନାଥ ଧାମ ୱେବସାଇଟ ର ପରିଚାଳନା ପାଇଁ ଏକ ବ୍ୟବସ୍ଥିତ ଓ ସୁଗମ କେନ୍ଦ୍ର ।"
+      },
+      niti: {
+        title: "ଆଜିର ନୀତି",
+        subheading: "ଦୈନନ୍ଦିନ ନୀତିକାନ୍ତି, ସମୟ ଓ ସ୍ଥିତିର ସଠିକ ଅପଡେଟ ।"
+      },
+      mahaprasada: {
+        title: "ମହାପ୍ରସାଦ",
+        subheading: "ମହାପ୍ରସାଦ ତାଲିକା ଓ ସମୟସୂଚୀର ସୁବ୍ୟବସ୍ଥିତ ନିୟନ୍ତ୍ରଣ ।"
+      },
+      darshana: {
+        title: "ଦର୍ଶନ",
+        subheading: "ଦର୍ଶନ ସ୍ଥିତି ଓ ପ୍ରକାରର ତୁରନ୍ତ ସୂଚନା ।"
+      },
+      notice: {
+        title: "ସୂଚନା",
+        subheading: "ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ ସୂଚନାର ସଠିକ ଅପଡେଟ ଓ ପ୍ରଦର୍ଶନ ।"
+      },
+      chatbot: {
+        title: "ଚାଟ୍ ବୋଟ୍",
+        subheading: "ଭକ୍ତମାନଙ୍କ ସହାୟତା ପାଇଁ ଚାଟ୍ ବୋଟ୍ ବିଷୟବସ୍ତୁର ପରିଚାଳନା ।"
+      }
+    };
+
     const STATUSES = ["ସମ୍ପୂର୍ଣ୍ଣ", "ଚାଲୁଅଛି", "ଆଗାମୀ", "ଅପେକ୍ଷାରତ"];
     const HOURS = ["01","02","03","04","05","06","07","08","09","10","11","12"];
     const MINUTES = ["00","05","10","15","20","25","30","35","40","45","50","55"];
@@ -1393,24 +1446,31 @@
             body: JSON.stringify(state)
           });
           if (res.ok) {
-            notify("Saved");
+            notify("ସେଭ୍ ହୋଇଗଲା");
             return;
           }
         } catch (_) {}
       }
-      notify("Saved");
+      notify("ସେଭ୍ ହୋଇଗଲା");
     }
 
-    function updateTopAddBtn() {
-      const btn = document.getElementById("topAddBtn");
+    function updateHeaderChrome() {
+      const meta = SECTION_META[currentTab] || SECTION_META.home;
+      document.getElementById("pageHeading").textContent = meta.title;
+      document.getElementById("pageSubheading").textContent = meta.subheading;
+
+      const backBtn = document.getElementById("backHomeBtn");
+      backBtn.style.display = currentTab === "home" ? "none" : "inline-flex";
+
+      const addBtn = document.getElementById("topAddBtn");
       if (currentTab === "niti") {
-        btn.style.display = "inline-block";
-        btn.textContent = "+ ନୀତି ଯୋଡ଼ନ୍ତୁ";
+        addBtn.style.display = "inline-block";
+        addBtn.textContent = "+ ନୀତି ଯୋଡ଼ନ୍ତୁ";
       } else if (currentTab === "mahaprasada") {
-        btn.style.display = "inline-block";
-        btn.textContent = "+ ମହାପ୍ରସାଦ ଯୋଡ଼ନ୍ତୁ";
+        addBtn.style.display = "inline-block";
+        addBtn.textContent = "+ ମହାପ୍ରସାଦ ଯୋଡ଼ନ୍ତୁ";
       } else {
-        btn.style.display = "none";
+        addBtn.style.display = "none";
       }
     }
 
@@ -1418,7 +1478,7 @@
       currentTab = name;
       document.querySelectorAll(".nav-tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
       document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === "panel-" + name));
-      updateTopAddBtn();
+      updateHeaderChrome();
       const menuToggle = document.getElementById("menu-toggle");
       if (menuToggle) menuToggle.checked = false;
       renderAll();
@@ -1745,19 +1805,17 @@
         <button type="button" class="home-summary-card" onclick="switchTab('niti')">
           <div class="home-card-top">
             <span class="home-card-title">ଆଜିର ନୀତି</span>
-            <span class="niti-pill pill-live">${esc(liveNiti?.status || "ଅପଡେଟ୍")}</span>
+            <span class="niti-pill pill-live">${esc(liveNiti?.status || "")}</span>
           </div>
-          <div class="home-card-main">${esc(liveNiti?.title || "")}</div>
-          <div class="home-card-sub">${esc(fmtTime(liveNiti?.startH, liveNiti?.startM, liveNiti?.startP))} - ${esc(fmtTime(liveNiti?.endH, liveNiti?.endM, liveNiti?.endP))}</div>
+          <div class="home-card-sub">${esc(liveNiti?.title || "")}</div>
         </button>
 
         <button type="button" class="home-summary-card" onclick="switchTab('mahaprasada')">
           <div class="home-card-top">
             <span class="home-card-title">ମହାପ୍ରସାଦ</span>
-            <span class="niti-pill pill-upcoming">${esc(liveMaha?.status || "ଅପଡେଟ୍")}</span>
+            <span class="niti-pill pill-upcoming">${esc(liveMaha?.status || "")}</span>
           </div>
-          <div class="home-card-main">${esc(liveMaha?.title || "")}</div>
-          <div class="home-card-sub">${esc(fmtTime(liveMaha?.startH, liveMaha?.startM, liveMaha?.startP))} - ${esc(fmtTime(liveMaha?.endH, liveMaha?.endM, liveMaha?.endP))}</div>
+          <div class="home-card-sub">${esc(liveMaha?.title || "")}</div>
         </button>
 
         <button type="button" class="home-summary-card" onclick="switchTab('darshana')">
@@ -1765,17 +1823,15 @@
             <span class="home-card-title">ଦର୍ଶନ</span>
             <span class="niti-pill pill-done">${esc(state.darshana.status === "closed" ? "ବନ୍ଦ" : "ଚାଲୁ")}</span>
           </div>
-          <div class="home-card-main">${esc(dsText)}</div>
-          <div class="home-card-sub">ଭାଷା: ${esc(LANG_NAMES[state.language] || "ଓଡ଼ିଆ")}</div>
+          <div class="home-card-sub">${esc(dsText)}</div>
         </button>
 
         <button type="button" class="home-summary-card" onclick="switchTab('notice')">
           <div class="home-card-top">
             <span class="home-card-title">ସୂଚନା</span>
-            <span class="niti-pill pill-pending">${state.notice.photo ? "ଫଟୋ ଅଛି" : "ଫଟୋ ନାହିଁ"}</span>
+            <span class="niti-pill pill-pending">${state.notice.photo ? "✓" : "-"}</span>
           </div>
-          <div class="home-card-main">${esc(state.notice.photoName || "ସୂଚନା ଫଟୋ")}</div>
-          <div class="home-card-sub">ଚାଟ୍ ବୋଟ୍: ${esc(toOdiaNum((state.chatbot.specialNote || "").trim().length))} ଅକ୍ଷର</div>
+          <div class="home-card-sub">${esc(state.notice.photoName || "ସୂଚନା")}</div>
         </button>
       `;
     }
@@ -1907,7 +1963,7 @@
 
       const previewWrap = document.getElementById("noticePhotoPreviewWrap");
       if (state.notice.photo) {
-        previewWrap.innerHTML = `<img src="${esc(state.notice.photo)}" alt="ସୂଚନା ଫଟୋ" class="single-photo-preview">`;
+        previewWrap.innerHTML = `<img src="${esc(state.notice.photo)}" alt="ସୂଚନା" class="single-photo-preview">`;
       } else {
         previewWrap.innerHTML = `<div class="file-label" style="max-width:none;">କୌଣସି ଫଟୋ ଚୟନ ହୋଇନାହିଁ</div>`;
       }
@@ -1916,6 +1972,7 @@
     }
 
     function renderAll() {
+      updateHeaderChrome();
       renderHomeOverview();
       renderTimeline("niti");
       renderTimeline("mahaprasada");
@@ -1937,10 +1994,7 @@
       }
     });
 
-    updateTopAddBtn();
     renderAll();
   </script>
 </body>
 </html>
-
-
