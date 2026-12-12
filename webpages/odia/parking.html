@@ -375,64 +375,78 @@
   </footer>
 
   <script>
-    const parkingSpots = [
-      {
-        id: "jb-complex",
-        name: "ଜଗନ୍ନାଥ ବଲ୍ଲଭ ପାର୍କିଂ କମ୍ପ୍ଲେକ୍ସ",
-        location: "ଚନ୍ଦନଚକତା ପାଖ, ପୁରୀ",
-        img: "../../images/parking_jb_complex.jpg",
-        mapQuery: "Jagannath+Ballav+Parking+Complex+Chandan+Chakata+Puri+Odisha",
-        vehicles: ["four"]
-      },
-      {
-        id: "jb-benupokhari",
-        name: "ଜଗନ୍ନାଥ ବଲ୍ଲଭ ପାର୍କିଂ",
-        location: "ବେଣୁ ପୋଖରୀ ପାଖ, ପୁରୀ",
-        img: "../../images/parking_jb_benupokhari.jpg",
-        mapQuery: "Jagannath+Ballav+Parking+Benu+Pokhari+Puri+Odisha",
-        vehicles: ["four", "two"]
-      },
-      {
-        id: "municipality-market",
-        name: "ପୁରୀ ମ୍ୟୁନିସିପାଲିଟି ମାର୍କେଟ୍ ପାର୍କିଂ",
-        location: "ଗ୍ରାଣ୍ଡ୍ ରୋଡ଼୍, ପୁରୀ",
-        img: "../../images/parking_municipality_market.jpg",
-        mapQuery: "Puri+Municipality+Market+Parking+Grand+Road+Puri+Odisha",
-        vehicles: ["four", "two"]
-      },
-      {
-        id: "purusottama-car",
-        name: "ପୁରୁଷୋତ୍ତମ କାର ପାର୍କିଂ",
-        location: "ହସ୍ପିଟାଲ୍ ପାଖରେ, ପୁରୀ",
-        img: "../../images/parking_purusottama.jpg",
-        mapQuery: "Purusottama+Car+Parking+Hospital+Road+Puri+Odisha",
-        vehicles: ["four"]
-      },
-      {
-        id: "mahodadhi-complex",
-        name: "ମହୋଦଧୂ ମାର୍କେଟ୍ କମ୍ପ୍ଲେକ୍ସ",
-        location: "ମାଛ ମାର୍କେଟ୍, ରାଣୁମତୀ ରୋଡ଼୍, ପୁରୀ",
-        img: "../../images/parking_mahodadhi.jpg",
-        mapQuery: "Mahodadhi+Market+Complex+Ranumati+Road+Puri+Odisha",
-        vehicles: ["four", "two"]
-      },
-      {
-        id: "blue-flag-beach",
-        name: "ବ୍ଲୁ ଫ୍ଲାଗ ବିଚ୍",
-        location: "ସୁବାସ ବୋଷ ଛକ ପୁରୀ",
-        img: "../../images/parking_blue_flag.jpg",
-        mapQuery: "Blue+Flag+Beach+Parking+Subash+Bose+Square+Puri+Odisha",
-        vehicles: ["four", "two"]
-      },
-      {
-        id: "jatrika-parking",
-        name: "ଯାତ୍ରୀକା ପାର୍କିଂ",
-        location: "ବଡ଼ା ଖୁଣ୍ଟ ପାଖରେ, ପୁରୀ",
-        img: "../../images/parking_jatrika.jpg",
-        mapQuery: "Jatrika+Parking+Bada+Khunta+Puri+Odisha",
-        vehicles: ["four"]
-      }
-    ];
+    const parkingData = {
+      four: [
+        {
+          name: "ଜଗନ୍ନାଥ ବଲ୍ଲଭ ପାର୍କିଂ କମ୍ପ୍ଲେକ୍ସ",
+          location: "ଚନ୍ଦନଚକତା ପାଖ, ପୁରୀ",
+          img: "../../images/parking_jb_complex.jpg",
+          mapQuery: "Jagannath+Ballav+Parking+Complex+Chandan+Chakata+Puri+Odisha"
+        },
+        {
+          name: "ଜଗନ୍ନାଥ ବଲ୍ଲଭ ପାର୍କିଂ",
+          location: "ବେଣୁ ପୋଖରୀ ପାଖ, ପୁରୀ",
+          img: "../../images/parking_jb_benupokhari.jpg",
+          mapQuery: "Jagannath+Ballav+Parking+Benu+Pokhari+Puri+Odisha"
+        },
+        {
+          name: "ପୁରୀ ମ୍ୟୁନିସିପାଲିଟି ମାର୍କେଟ୍ ପାର୍କିଂ",
+          location: "ଗ୍ରାଣ୍ଡ୍ ରୋଡ଼୍, ପୁରୀ",
+          img: "../../images/parking_municipality_market.jpg",
+          mapQuery: "Puri+Municipality+Market+Parking+Grand+Road+Puri+Odisha"
+        },
+        {
+          name: "ପୁରୁଷୋତ୍ତମ କାର ପାର୍କିଂ",
+          location: "ହସ୍ପିଟାଲ୍ ପାଖରେ, ପୁରୀ",
+          img: "../../images/parking_purusottama.jpg",
+          mapQuery: "Purusottama+Car+Parking+Hospital+Road+Puri+Odisha"
+        },
+        {
+          name: "ମହୋଦଧୂ ମାର୍କେଟ୍ କମ୍ପ୍ଲେକ୍ସ",
+          location: "ମାଛ ମାର୍କେଟ୍, ରାଣୁମତୀ ରୋଡ଼୍, ପୁରୀ",
+          img: "../../images/parking_mahodadhi.jpg",
+          mapQuery: "Mahodadhi+Market+Complex+Ranumati+Road+Puri+Odisha"
+        },
+        {
+          name: "ବ୍ଲୁ ଫ୍ଲାଗ ବିଚ୍",
+          location: "ସୁବାସ ବୋଷ ଛକ ପୁରୀ",
+          img: "../../images/parking_blue_flag.jpg",
+          mapQuery: "Blue+Flag+Beach+Parking+Subash+Bose+Square+Puri+Odisha"
+        },
+        {
+          name: "ଯାତ୍ରୀକା ପାର୍କିଂ",
+          location: "ବଡ଼ା ଖୁଣ୍ଟ ପାଖରେ, ପୁରୀ",
+          img: "../../images/parking_jatrika.jpg",
+          mapQuery: "Jatrika+Parking+Bada+Khunta+Puri+Odisha"
+        }
+      ],
+      two: [
+        {
+          name: "ଜଗନ୍ନାଥ ବଲ୍ଲଭ ପାର୍କିଂ",
+          location: "ବେଣୁ ପୋଖରୀ ପାଖ, ପୁରୀ",
+          img: "../../images/parking_jb_benupokhari.jpg",
+          mapQuery: "Jagannath+Ballav+Parking+Benu+Pokhari+Puri+Odisha"
+        },
+        {
+          name: "ପୁରୀ ମ୍ୟୁନିସିପାଲିଟି ମାର୍କେଟ୍ ପାର୍କିଂ",
+          location: "ଗ୍ରାଣ୍ଡ୍ ରୋଡ଼୍, ପୁରୀ",
+          img: "../../images/parking_municipality_market.jpg",
+          mapQuery: "Puri+Municipality+Market+Parking+Grand+Road+Puri+Odisha"
+        },
+        {
+          name: "ମହୋଦଧୂ ମାର୍କେଟ୍ କମ୍ପ୍ଲେକ୍ସ",
+          location: "ମାଛ ମାର୍କେଟ୍, ରାଣୁମତୀ ରୋଡ଼୍, ପୁରୀ",
+          img: "../../images/parking_mahodadhi.jpg",
+          mapQuery: "Mahodadhi+Market+Complex+Ranumati+Road+Puri+Odisha"
+        },
+        {
+          name: "ବ୍ଲୁ ଫ୍ଲାଗ ବିଚ୍",
+          location: "ସୁବାସ ବୋଷ ଛକ ପୁରୀ",
+          img: "../../images/parking_blue_flag.jpg",
+          mapQuery: "Blue+Flag+Beach+Parking+Subash+Bose+Square+Puri+Odisha"
+        }
+      ]
+    };
 
     let activeVehicle = "four";
 
@@ -453,9 +467,9 @@
 
     function renderParkingCards() {
       const listEl = document.getElementById("parkingList");
-      const filtered = parkingSpots.filter((spot) => spot.vehicles.includes(activeVehicle));
+      const spots = parkingData[activeVehicle] || parkingData.four;
 
-      listEl.innerHTML = filtered.map((spot) => {
+      listEl.innerHTML = spots.map((spot) => {
         const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${spot.mapQuery}`;
         return `
           <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="parking-card">
