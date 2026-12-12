@@ -42,181 +42,62 @@
       scroll-behavior: smooth;
     }
 
-    .golden-navbar {
+    .top-header-bar {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
-      height: 74px;
+      height: 68px;
       z-index: 1000;
       background: linear-gradient(100deg, var(--nav-bg-start) 0%, var(--nav-bg-mid) 52%, var(--nav-bg-end) 100%);
       border-bottom: 2px solid var(--gold-bright);
-      padding: 10px 20px;
+      padding: 10px 18px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       box-shadow: 0 6px 20px rgba(24, 3, 3, 0.24);
     }
 
-    .left-section {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .left-section .logo {
-      width: 46px;
-      height: 46px;
-      flex-shrink: 0;
-      border: 2px solid var(--gold-bright);
+    .header-back-btn {
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      box-shadow: 0 0 12px rgba(255, 212, 59, 0.4);
-      object-fit: cover;
+      color: var(--gold-bright);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .left-section .logo-text {
+    .header-back-btn:hover,
+    .header-back-btn:focus-visible {
+      background: rgba(255, 212, 59, 0.16);
+      color: #FFFFFF;
+      outline: none;
+    }
+
+    .header-page-title {
+      margin: 0;
       color: var(--gold-bright);
-      font-size: clamp(20px, 2.3vw, 25px);
+      font-size: clamp(19px, 2.3vw, 24px);
       font-weight: bold;
-      letter-spacing: 0.2px;
-      line-height: 1.2;
+      line-height: 1.25;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .right-section {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .right-section li a,
-    .right-section li button.nav-tab-btn {
-      background: transparent;
-      border: none;
-      color: var(--gold-bright);
-      font-size: 15px;
-      font-weight: bold;
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      text-decoration: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      line-height: 1.25;
-      white-space: nowrap;
-      cursor: pointer;
-      padding: 4px 6px;
-      transition: color 0.2s ease, transform 0.2s ease;
-    }
-
-    .right-section li a i,
-    .right-section li a span,
-    .right-section li button.nav-tab-btn i,
-    .right-section li button.nav-tab-btn span {
-      color: inherit;
-      transition: color 0.2s ease;
-    }
-
-    .right-section li a i,
-    .right-section li button.nav-tab-btn i {
-      font-size: 16.5px;
-      margin-bottom: 4px;
-    }
-
-    .right-section li a:hover,
-    .right-section li a:active,
-    .right-section li a:focus-visible,
-    .right-section li button.nav-tab-btn:hover,
-    .right-section li button.nav-tab-btn:active,
-    .right-section li button.nav-tab-btn:focus-visible {
-      color: #FFFFFF;
-      transform: scale(1.06);
-      outline: none;
-    }
-
-    #menu-toggle {
-      display: none;
-    }
-
-    .hamburger {
-      display: none;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .hamburger svg {
-      height: 2.35em;
-      transition: transform 500ms cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .line {
-      fill: none;
-      stroke: var(--gold-bright);
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-width: 3;
-      transition: stroke 0.22s ease,
-                  stroke-dasharray 500ms cubic-bezier(0.4, 0, 0.2, 1),
-                  stroke-dashoffset 500ms cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .hamburger:hover .line {
-      stroke: #FFFFFF;
-    }
-
-    .line-top-bottom {
-      stroke-dasharray: 12 63;
-    }
-
-    #menu-toggle:checked + .hamburger svg {
-      transform: rotate(-45deg);
-    }
-
-    #menu-toggle:checked + .hamburger svg .line-top-bottom {
-      stroke-dasharray: 20 300;
-      stroke-dashoffset: -32.42;
-    }
-
     .page-wrapper {
       max-width: 960px;
       width: 100%;
-      margin: 94px auto 44px;
+      margin: 86px auto 44px;
       padding: 0 16px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
-    }
-
-    .back-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      width: fit-content;
-      background: var(--surface-gold-light);
-      color: var(--maroon);
-      border: 1px solid var(--border-gold-soft);
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-size: 14.5px;
-      font-weight: bold;
-      text-decoration: none;
-      box-shadow: var(--shadow-soft);
-      transition: transform 0.18s ease, background-color 0.2s ease;
-    }
-
-    .back-pill:hover,
-    .back-pill:focus-visible {
-      transform: translateX(-2px);
-      background: var(--gold-bright);
-      color: var(--maroon-deep);
-      outline: none;
+      gap: 18px;
     }
 
     .page-header-card {
@@ -397,87 +278,17 @@
       line-height: 1.55;
     }
 
-    @media (max-width: 1056px) {
-      .hamburger {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .right-section {
-        flex-direction: column;
-        align-items: flex-start;
-        background: var(--nav-bg-start);
-        border-left: 1.5px solid var(--gold-bright);
-        border-bottom: 1.5px solid var(--gold-bright);
-        position: fixed;
-        top: 74px;
-        right: -100%;
-        width: max-content;
-        min-width: 195px;
-        max-width: 82vw;
-        max-height: calc(100dvh - 74px);
-        overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
-        padding: 18px 20px calc(24px + env(safe-area-inset-bottom));
-        gap: 10px;
-        border-radius: 0;
-        border-bottom-left-radius: 18px;
-        z-index: 999;
-        transition: right 0.3s ease;
-        box-shadow: -4px 8px 20px rgba(24, 3, 3, 0.32);
-      }
-
-      #menu-toggle:checked ~ .right-section {
-        right: 0;
-      }
-
-      .right-section li {
-        width: 100%;
-      }
-
-      .right-section li a,
-      .right-section li button.nav-tab-btn {
-        width: 100%;
-        flex-direction: row;
-        gap: 12px;
-        font-size: 16px;
-        padding: 8px 6px;
-        text-align: left;
-      }
-
-      .right-section li a i,
-      .right-section li button.nav-tab-btn i {
-        margin-bottom: 0;
-        width: 22px;
-        text-align: center;
-      }
-    }
-
     @media (max-width: 560px) {
-      .golden-navbar {
-        height: 66px;
+      .top-header-bar {
+        height: 62px;
         padding: 8px 14px;
-      }
-
-      .left-section .logo {
-        width: 40px;
-        height: 40px;
-      }
-
-      .left-section .logo-text {
-        font-size: 20px;
-      }
-
-      .right-section {
-        top: 66px;
-        max-height: calc(100dvh - 66px);
+        gap: 10px;
       }
 
       .page-wrapper {
-        margin: 82px auto 36px;
+        margin: 78px auto 36px;
         padding: 0 12px;
-        gap: 16px;
+        gap: 14px;
       }
 
       .page-header-card {
@@ -520,35 +331,14 @@
   </style>
 </head>
 <body>
-  <nav class="golden-navbar">
-    <div class="left-section">
-      <img src="jaga3.png" alt="Jagannath Logo" class="logo">
-      <span class="logo-text">ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ</span>
-    </div>
-
-    <input type="checkbox" id="menu-toggle">
-    <label class="hamburger" for="menu-toggle" aria-label="Toggle Menu">
-      <svg viewBox="0 0 32 32">
-        <path class="line line-top-bottom" d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"></path>
-        <path class="line" d="M7 16 27 16"></path>
-      </svg>
-    </label>
-
-    <ul class="right-section">
-      <li><a href="index.html"><i class="fa fa-home"></i><span>ମୁଖ୍ୟ ପୃଷ୍ଠା</span></a></li>
-      <li><a href="web5.html"><i class="fa fa-om"></i><span>ସମ୍ପୂର୍ଣ୍ଣ ତଥ୍ୟ</span></a></li>
-      <li><a href="web13.html"><i class="fa fa-bell"></i><span>ନିତ୍ୟ ସେବା</span></a></li>
-      <li><a href="web16.html"><i class="fa fa-comments"></i><span>ଚାଟ୍ ବୋଟ୍</span></a></li>
-      <li><a href="web23.html"><i class="fa fa-spa"></i><span>ସେବକ</span></a></li>
-      <li><a href="web22.html"><i class="fa fa-dove"></i><span>ବେଶ</span></a></li>
-    </ul>
-  </nav>
+  <header class="top-header-bar">
+    <a href="index.html" class="header-back-btn" aria-label="Back to Home"><i class="fa-solid fa-chevron-left"></i></a>
+    <h1 class="header-page-title">ଲାଇଫ୍ ଗାର୍ଡ୍ ବୁଥ୍</h1>
+  </header>
 
   <main class="page-wrapper">
-    <a href="index.html" class="back-pill"><i class="fa-solid fa-arrow-left"></i><span>ମୁଖ୍ୟ ପୃଷ୍ଠା</span></a>
-
     <section class="page-header-card">
-      <h1 class="page-heading">ଲାଇଫ୍ ଗାର୍ଡ୍ ବୁଥ୍</h1>
+      <h2 class="page-heading">ଲାଇଫ୍ ଗାର୍ଡ୍ ବୁଥ୍</h2>
       <p class="page-subheading">ଏକ ନିରାପଦ ବେଳାଭୂମିର ଅଭିଜ୍ଞତା ନିଶ୍ଚିତ କରିବାକୁ ନିକଟତମ ଲାଇଫ୍ ଗାର୍ଡ୍ ବୁଥ୍ ସନ୍ଧାନ କରନ୍ତୁ ।</p>
     </section>
 
@@ -556,7 +346,7 @@
       <article class="booth-card">
         <img src="../../images/lifeguard_niladri.jpg" alt="ଲାଇଫ୍‌ଗାର୍ଡ ବୁଥ ନୀଳାଦ୍ରି ବେଳାଭୂମି" class="booth-img" onerror="this.src='../../images/srimandir.jpg'">
         <div class="booth-content">
-          <h2 class="booth-title">ଲାଇଫ୍‌ଗାର୍ଡ ବୁଥ ନୀଳାଦ୍ରି ବେଳାଭୂମି</h2>
+          <h3 class="booth-title">ଲାଇଫ୍‌ଗାର୍ଡ ବୁଥ ନୀଳାଦ୍ରି ବେଳାଭୂମି</h3>
           <p class="booth-address"><i class="fa-solid fa-location-dot"></i><span>ବାଙ୍କି ମୁହାଣ, ପୁରୀ, ଓଡିଶା, ୭୫୨୦୦୨</span></p>
           <div class="booth-actions">
             <a href="https://www.google.com/maps/search/?api=1&query=Niladri+Beach+Puri" target="_blank" rel="noopener noreferrer" class="dir-btn">Direction</a>
@@ -568,7 +358,7 @@
       <article class="booth-card">
         <img src="../../images/lifeguard_blueflag.jpg" alt="ଲାଇଫ୍‌ଗାର୍ଡ ବୁଥ ବ୍ଲୁଫ୍ଲାଗ ବେଳାଭୂମି" class="booth-img" onerror="this.src='../../images/srimandir.jpg'">
         <div class="booth-content">
-          <h2 class="booth-title">ଲାଇଫ୍‌ଗାର୍ଡ ବୁଥ ବ୍ଲୁଫ୍ଲାଗ ବେଳାଭୂମି</h2>
+          <h3 class="booth-title">ଲାଇଫ୍‌ଗାର୍ଡ ବୁଥ ବ୍ଲୁଫ୍ଲାଗ ବେଳାଭୂମି</h3>
           <p class="booth-address"><i class="fa-solid fa-location-dot"></i><span>ଚକ୍ରତୀର୍ଥ ରୋଡ଼, ପୁରୀ, ଓଡିଶା, ୭୫୨୦୦୨</span></p>
           <div class="booth-actions">
             <a href="https://www.google.com/maps/search/?api=1&query=Blue+Flag+Beach+Puri" target="_blank" rel="noopener noreferrer" class="dir-btn">Direction</a>
@@ -580,7 +370,7 @@
       <article class="booth-card">
         <img src="../../images/lifeguard_golden.jpg" alt="ଲାଇଫ୍‌ଗାର୍ଡ ବୁଥ ଗୋଲ୍ଡେନ୍ ବେଳାଭୂମି" class="booth-img" onerror="this.src='../../images/srimandir.jpg'">
         <div class="booth-content">
-          <h2 class="booth-title">ଲାଇଫ୍‌ଗାର୍ଡ ବୁଥ ଗୋଲ୍ଡେନ୍ ବେଳାଭୂମି</h2>
+          <h3 class="booth-title">ଲାଇଫ୍‌ଗାର୍ଡ ବୁଥ ଗୋଲ୍ଡେନ୍ ବେଳାଭୂମି</h3>
           <p class="booth-address"><i class="fa-solid fa-location-dot"></i><span>ଭିଆପି ରୋଡ଼ , ପୁରୀ, ଓଡିଶା, ୭୫୨୦୦୨</span></p>
           <div class="booth-actions">
             <a href="https://www.google.com/maps/search/?api=1&query=Golden+Beach+Puri" target="_blank" rel="noopener noreferrer" class="dir-btn">Direction</a>
@@ -592,7 +382,7 @@
       <article class="booth-card">
         <img src="../../images/lifeguard_lighthouse.jpg" alt="ଲାଇଫ୍‌ଗାର୍ଡ ବୁଥ ଲାଇଟ୍ ହାଉସ୍(ଘର)" class="booth-img" onerror="this.src='../../images/srimandir.jpg'">
         <div class="booth-content">
-          <h2 class="booth-title">ଲାଇଫ୍‌ଗାର୍ଡ ବୁଥ ଲାଇଟ୍ ହାଉସ୍(ଘର)</h2>
+          <h3 class="booth-title">ଲାଇଫ୍‌ଗାର୍ଡ ବୁଥ ଲାଇଟ୍ ହାଉସ୍(ଘର)</h3>
           <p class="booth-address"><i class="fa-solid fa-location-dot"></i><span>ନୂଆ ମେରାଇନ ଡ୍ରାଇଭ ରୋଡ଼, ପୁରୀ, ଓଡିଶା, ୭୫୨୦୦୧</span></p>
           <div class="booth-actions">
             <a href="https://www.google.com/maps/search/?api=1&query=Light+House+Puri" target="_blank" rel="noopener noreferrer" class="dir-btn">Direction</a>
@@ -604,7 +394,7 @@
       <article class="booth-card">
         <img src="../../images/lifeguard_swargadwar.jpg" alt="ଲାଇଫ୍‌ଗାର୍ଡ ବୁଥ ସ୍ୱର୍ଗଦ୍ୱାର ବେଳାଭୂମି" class="booth-img" onerror="this.src='../../images/srimandir.jpg'">
         <div class="booth-content">
-          <h2 class="booth-title">ଲାଇଫ୍‌ଗାର୍ଡ ବୁଥ ସ୍ୱର୍ଗଦ୍ୱାର ବେଳାଭୂମି</h2>
+          <h3 class="booth-title">ଲାଇଫ୍‌ଗାର୍ଡ ବୁଥ ସ୍ୱର୍ଗଦ୍ୱାର ବେଳାଭୂମି</h3>
           <p class="booth-address"><i class="fa-solid fa-location-dot"></i><span>ଶଙ୍କର ରୋଡ଼, ପୁରୀ, ଓଡିଶା, ୭୫୨୦୦୨</span></p>
           <div class="booth-actions">
             <a href="https://www.google.com/maps/search/?api=1&query=Swargadwar+Beach+Puri" target="_blank" rel="noopener noreferrer" class="dir-btn">Direction</a>
@@ -621,14 +411,5 @@
       ଏହି ୱେବସାଇଟ୍ ଭକ୍ତି ଓ ତଥ୍ୟ ପ୍ରଦାନ ଉଦ୍ଦେଶ୍ୟରେ ପ୍ରସ୍ତୁତ କରାଯାଇଛି। ଶ୍ରୀମନ୍ଦିର ପ୍ରଶାସନର ଅଫିସିଆଲ୍ ତଥ୍ୟ ପାଇଁ shreejagannatha.in ପରିଦର୍ଶନ କରନ୍ତୁ।
     </div>
   </footer>
-
-  <script>
-    document.querySelectorAll(".right-section li a").forEach((link) => {
-      link.addEventListener("click", function () {
-        const toggle = document.getElementById("menu-toggle");
-        if (toggle) toggle.checked = false;
-      });
-    });
-  </script>
 </body>
 </html>
