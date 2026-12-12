@@ -11,15 +11,15 @@
       --surface-white: #FFFFFF;
       --surface-gold-light: #FFF6DC;
       --border-hairline: #E6E4EE;
-      --border-gold-soft: #F0D996;
+      --border-gold-soft: #E5C158;
       --maroon: #7A1515;
       --maroon-deep: #4C0909;
-      --btn-maroon: #6B0D0D;
-      --btn-maroon-hover: #520808;
+      --ink-dark-maroon: #3B0707;
       --nav-bg-start: #2E0505;
       --nav-bg-mid: #610E0E;
       --nav-bg-end: #380707;
       --gold: #E5A910;
+      --gold-deep: #C98D04;
       --gold-bright: #FFD43B;
       --ink-primary: #1F1A1C;
       --ink-secondary: #5E5356;
@@ -209,8 +209,9 @@
     }
 
     .dir-btn {
-      background: var(--btn-maroon);
-      color: #FFFFFF;
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 55%, var(--gold-deep) 100%);
+      color: var(--ink-dark-maroon);
+      border: 1px solid var(--gold);
       text-decoration: none;
       font-weight: bold;
       font-size: 14px;
@@ -219,20 +220,22 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: transform 0.18s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 2px 6px rgba(201, 141, 4, 0.2);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
 
     .dir-btn:hover,
     .dir-btn:focus-visible {
-      background: var(--btn-maroon-hover);
       transform: translateY(-1px);
-      box-shadow: 0 4px 10px rgba(107, 13, 13, 0.25);
+      filter: brightness(1.04);
+      box-shadow: 0 4px 12px rgba(201, 141, 4, 0.32);
       outline: none;
     }
 
     .call-btn {
-      background: var(--btn-maroon);
-      color: #FFFFFF;
+      background: var(--surface-gold-light);
+      color: var(--maroon);
+      border: 1px solid var(--border-gold-soft);
       text-decoration: none;
       font-weight: bold;
       font-size: 14px;
@@ -242,14 +245,14 @@
       align-items: center;
       gap: 7px;
       font-variant-numeric: tabular-nums;
-      transition: transform 0.18s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
     }
 
     .call-btn:hover,
     .call-btn:focus-visible {
-      background: var(--btn-maroon-hover);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 10px rgba(107, 13, 13, 0.25);
+      border-color: var(--gold);
+      background: var(--surface-white);
+      color: var(--maroon-deep);
       outline: none;
     }
 
