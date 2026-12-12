@@ -3,18 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shri Mandira Admin</title>
+<title>ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ — Admin</title>
 <style>
 :root {
   --maroon: #7A1515;
-  --maroon-dark: #4E0B0B;
+  --maroon-dark: #4D0B0B;
   --gold: #E5A910;
-  --gold-soft: #FFF7E0;
-  --bg: #F8F3E8;
-  --surface: #FFFFFF;
+  --gold-soft: #FFF6DC;
+  --bg: #F6F1E6;
+  --card: #FFFFFF;
   --ink: #221614;
   --muted: #6C5852;
-  --line: #E3D2B2;
+  --line: #E4D3B4;
+  --green: #15803D;
+  --green-bg: #DCFCE7;
+  --amber: #B45309;
+  --amber-bg: #FEF3C7;
+  --purple: #6B21A8;
+  --purple-bg: #F3E8FF;
+  --slate: #475569;
+  --slate-bg: #F1F5F9;
 }
 * {
   box-sizing: border-box;
@@ -27,7 +35,7 @@ body {
   color: var(--ink);
   font-size: 15px;
 }
-.topbar {
+.header {
   background: linear-gradient(90deg, var(--maroon-dark), var(--maroon));
   color: #FFF;
   padding: 12px 16px;
@@ -41,12 +49,29 @@ body {
   top: 0;
   z-index: 50;
 }
-.topbar-title {
-  font-size: 1.15rem;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--maroon-dark);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #FFF3CC;
+}
+.brand-title {
+  font-size: 1.12rem;
   font-weight: 700;
   color: var(--gold);
 }
-.topbar-actions {
+.actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -56,9 +81,9 @@ button, select, input, textarea {
 }
 .btn {
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: 7px;
   padding: 7px 12px;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -66,10 +91,14 @@ button, select, input, textarea {
   background: var(--gold);
   color: var(--maroon-dark);
 }
-.btn-ghost {
+.btn-outline {
   background: rgba(255, 255, 255, 0.1);
   color: #FFF;
-  border-color: rgba(229, 169, 16, 0.65);
+  border-color: rgba(229, 169, 16, 0.7);
+}
+.btn-maroon {
+  background: var(--maroon);
+  color: #FFF;
 }
 .tabs {
   display: flex;
@@ -78,17 +107,16 @@ button, select, input, textarea {
   padding: 10px 16px;
   background: #EFE2C6;
   border-bottom: 1px solid var(--line);
-  scrollbar-width: thin;
 }
 .tab {
   white-space: nowrap;
   padding: 7px 12px;
-  border-radius: 6px;
+  border-radius: 7px;
   border: 1px solid var(--line);
   background: #FFFDF8;
   color: var(--maroon-dark);
   font-weight: 700;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   cursor: pointer;
 }
 .tab.active {
@@ -97,8 +125,8 @@ button, select, input, textarea {
   border-color: var(--maroon);
 }
 .wrap {
-  max-width: 1040px;
-  margin: 16px auto 40px;
+  max-width: 920px;
+  margin: 16px auto 44px;
   padding: 0 14px;
 }
 .panel {
@@ -107,104 +135,150 @@ button, select, input, textarea {
 .panel.active {
   display: block;
 }
-.insert-slot {
-  position: relative;
-  height: 22px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 2px 0;
-}
-.insert-slot::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 1px;
-  background: #DFC89E;
-  opacity: 0.55;
-}
-.plus-btn {
-  position: relative;
-  z-index: 2;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 1px solid var(--maroon);
-  background: var(--gold-soft);
-  color: var(--maroon-dark);
-  font-weight: 700;
-  font-size: 1rem;
-  line-height: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-.plus-btn:hover {
-  background: var(--gold);
-}
-.niti-card {
-  background: var(--surface);
+.top-card {
+  background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 12px;
-}
-.card-head {
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 8px;
+  gap: 10px;
 }
-.num-box {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--gold-soft);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 2px 8px;
-}
-.num-box span {
-  font-size: 0.82rem;
-  font-weight: 700;
+.top-card h2 {
+  font-size: 1.2rem;
   color: var(--maroon);
 }
-.num-box input[type="number"] {
-  width: 54px;
-  padding: 3px 6px;
-  border: 1px solid #CBB68E;
-  border-radius: 5px;
-  background: #FFF;
-  color: var(--ink);
-  font-weight: 700;
-  font-size: 0.86rem;
+.top-card p {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-top: 2px;
 }
-.del-btn {
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
-  border: 1px solid #E5B4B4;
-  background: #FFF2F2;
-  color: #991B1B;
+.timeline-list {
+  position: relative;
+}
+.timeline-row {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+  align-items: start;
+}
+.step-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 10px;
+}
+.step-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
   font-weight: 700;
-  font-size: 0.92rem;
-  cursor: pointer;
+  font-size: 0.9rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  border: 2px solid transparent;
 }
-.del-btn:hover {
-  background: #FEE2E2;
+.c-chaluachhi {
+  background: var(--green-bg);
+  color: var(--green);
+  border-color: #86EFAC;
 }
-.row-3 {
+.c-sampurna {
+  background: var(--slate-bg);
+  color: var(--slate);
+  border-color: #CBD5E1;
+}
+.c-agami {
+  background: var(--amber-bg);
+  color: var(--amber);
+  border-color: #FCD34D;
+}
+.c-apekhyarata {
+  background: var(--gold-soft);
+  color: var(--maroon);
+  border-color: var(--line);
+}
+.step-line {
+  width: 2px;
+  height: 46px;
+  background: #D8C7A8;
+  margin-top: 6px;
+}
+.niti-box {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 13px 14px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.niti-box.active-state {
+  border-color: #16A34A;
+  box-shadow: 0 3px 12px rgba(22, 163, 74, 0.1);
+}
+.niti-box.editing {
+  border-color: var(--maroon);
+  box-shadow: 0 4px 14px rgba(122, 21, 21, 0.12);
+  cursor: default;
+}
+.box-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.niti-title {
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.status-pill {
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.s-chaluachhi {
+  background: var(--green);
+  color: #FFF;
+}
+.s-sampurna {
+  background: #475569;
+  color: #FFF;
+}
+.s-agami {
+  background: var(--amber);
+  color: #FFF;
+}
+.s-apekhyarata {
+  background: var(--purple);
+  color: #FFF;
+}
+.time-meta {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.editor-area {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+.grid-3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
 }
-.row-2 {
+.grid-2 {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 10px;
@@ -223,57 +297,61 @@ button, select, input, textarea {
   width: 100%;
   padding: 7px 9px;
   border: 1px solid #CBB68E;
-  border-radius: 6px;
+  border-radius: 7px;
   background: #FFF;
   color: var(--ink);
   font-size: 0.9rem;
 }
 .field textarea {
-  min-height: 58px;
+  min-height: 62px;
   resize: vertical;
 }
-.time-picker {
+.hm-picker {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  gap: 6px;
+  gap: 5px;
 }
-.photo-box {
+.photo-row {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
 }
-.file-trigger {
+.upload-btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   padding: 7px 11px;
-  border-radius: 6px;
+  border-radius: 7px;
   border: 1px dashed var(--maroon);
   background: var(--gold-soft);
   color: var(--maroon-dark);
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   cursor: pointer;
 }
-.file-trigger input[type="file"] {
+.upload-btn input {
   display: none;
 }
 .thumb {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
+  border-radius: 7px;
   object-fit: cover;
-  border-radius: 6px;
   border: 1px solid var(--line);
   background: #F4ECE0;
 }
-.file-name {
+.file-label {
   font-size: 0.78rem;
   color: var(--muted);
-  max-width: 160px;
+  max-width: 150px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.editor-foot {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
 }
 .toast {
   position: fixed;
@@ -283,7 +361,7 @@ button, select, input, textarea {
   color: var(--gold);
   border: 1px solid var(--gold);
   padding: 9px 14px;
-  border-radius: 7px;
+  border-radius: 8px;
   font-weight: 700;
   font-size: 0.88rem;
   opacity: 0;
@@ -295,7 +373,7 @@ button, select, input, textarea {
   opacity: 1;
 }
 @media (max-width: 720px) {
-  .row-3, .row-2 {
+  .grid-3, .grid-2 {
     grid-template-columns: 1fr;
   }
 }
@@ -303,74 +381,84 @@ button, select, input, textarea {
 </head>
 <body>
 
-<header class="topbar">
-  <div class="topbar-title">ଶ୍ରୀ ମନ୍ଦିର Admin</div>
-  <div class="topbar-actions">
-    <button class="btn btn-gold" onclick="savePortalState()">ସେଭ୍</button>
-    <button class="btn btn-ghost" onclick="copyJson()">JSON କପି</button>
+<header class="header">
+  <div class="brand">
+    <span class="brand-badge">ॐ</span>
+    <span class="brand-title">ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ — Admin</span>
+  </div>
+  <div class="actions">
+    <button class="btn btn-gold" onclick="saveAll()">ସେଭ୍</button>
+    <button class="btn btn-outline" onclick="copyJson()">JSON କପି</button>
   </div>
 </header>
 
 <nav class="tabs">
-  <button class="tab active" data-tab="niti" onclick="openTab('niti')">ଦୈନିକ ନୀତି</button>
-  <button class="tab" data-tab="home" onclick="openTab('home')">Home / General</button>
-  <button class="tab" data-tab="besha" onclick="openTab('besha')">ବେଶ</button>
-  <button class="tab" data-tab="sebaka" onclick="openTab('sebaka')">ସେବକ</button>
-  <button class="tab" data-tab="tathya" onclick="openTab('tathya')">ସମ୍ପୂର୍ଣ୍ଣ ତଥ୍ୟ</button>
-  <button class="tab" data-tab="chatbot" onclick="openTab('chatbot')">Chatbot</button>
+  <button class="tab active" data-tab="niti" onclick="switchTab('niti')">ଆଜିର ନୀତି</button>
+  <button class="tab" data-tab="home" onclick="switchTab('home')">Home / General</button>
+  <button class="tab" data-tab="besha" onclick="switchTab('besha')">ବେଶ</button>
+  <button class="tab" data-tab="sebaka" onclick="switchTab('sebaka')">ସେବକ</button>
+  <button class="tab" data-tab="tathya" onclick="switchTab('tathya')">ସମ୍ପୂର୍ଣ୍ଣ ତଥ୍ୟ</button>
+  <button class="tab" data-tab="chatbot" onclick="switchTab('chatbot')">Chatbot</button>
 </nav>
 
 <main class="wrap">
   <section id="panel-niti" class="panel active">
-    <div id="nitiContainer"></div>
+    <div class="top-card">
+      <div>
+        <h2>ଆଜିର ନୀତି</h2>
+        <p>ଯେକୌଣସି ନୀତି ବାକ୍ସକୁ କ୍ଲିକ୍ କରି ଏଡିଟ୍ କରନ୍ତୁ — status ଓ ପରବର୍ତ୍ତୀ ନୀତି ଆପେ ଅପଡେଟ୍ ହେବ।</p>
+      </div>
+      <button class="btn btn-maroon" onclick="addNiti()">+ ନୀତି ଯୋଡ଼ନ୍ତୁ</button>
+    </div>
+    <div id="timelineContainer" class="timeline-list"></div>
   </section>
 
   <section id="panel-home" class="panel">
-    <div class="niti-card">
-      <div class="row-2">
+    <div class="niti-box editing">
+      <div class="grid-2">
         <div class="field">
           <label>Portal Mode</label>
-          <select id="homeMode" onchange="setSection('home', 'mode', this.value)">
+          <select id="homeMode" onchange="setSec('home', 'mode', this.value)">
             <option value="normal">Normal Darshan</option>
             <option value="special">Special Niti / Festival</option>
-            <option value="restricted">Restricted / Crowd Alert</option>
+            <option value="restricted">Crowd / Entry Alert</option>
           </select>
         </div>
         <div class="field">
           <label>Default Language</label>
-          <select id="homeLang" onchange="setSection('home', 'language', this.value)">
+          <select id="homeLang" onchange="setSec('home', 'language', this.value)">
             <option value="or">ଓଡ଼ିଆ</option>
             <option value="hi">हिन्दी</option>
             <option value="en">English</option>
           </select>
         </div>
       </div>
-      <div class="row-2">
+      <div class="grid-2">
         <div class="field">
-          <label>Photo Upload</label>
-          <div class="photo-box">
-            <label class="file-trigger">
+          <label>Photo</label>
+          <div class="photo-row">
+            <label class="upload-btn">
               Upload Photo
-              <input type="file" accept="image/*" onchange="handleSectionPhoto('home', this)">
+              <input type="file" accept="image/*" onchange="onSecPhoto('home', this)">
             </label>
             <img id="homeThumb" class="thumb" alt="">
-            <span id="homeFileName" class="file-name"></span>
+            <span id="homeFile" class="file-label"></span>
           </div>
         </div>
         <div class="field">
           <label>Details</label>
-          <textarea id="homeDetails" oninput="setSection('home', 'details', this.value)"></textarea>
+          <textarea id="homeDetails" oninput="setSec('home', 'details', this.value)"></textarea>
         </div>
       </div>
     </div>
   </section>
 
   <section id="panel-besha" class="panel">
-    <div class="niti-card">
-      <div class="row-3">
+    <div class="niti-box editing">
+      <div class="grid-3">
         <div class="field">
-          <label>Besha Option</label>
-          <select id="beshaName" onchange="setSection('besha', 'name', this.value)">
+          <label>Besha</label>
+          <select id="beshaName" onchange="setSec('besha', 'name', this.value)">
             <option value="ରାଜାଧିରାଜ ବେଶ">ରାଜାଧିରାଜ ବେଶ</option>
             <option value="ସୁନା ବେଶ">ସୁନା ବେଶ</option>
             <option value="ବଡ଼ ତଢ଼ାଉ ବେଶ">ବଡ଼ ତଢ଼ାଉ ବେଶ</option>
@@ -379,42 +467,42 @@ button, select, input, textarea {
         </div>
         <div class="field">
           <label>Timing (12h)</label>
-          <div class="time-picker">
-            <select id="beshaHour" onchange="setSectionTime('besha', 'hour', this.value)"></select>
-            <select id="beshaMin" onchange="setSectionTime('besha', 'minute', this.value)"></select>
-            <select id="beshaPeriod" onchange="setSectionTime('besha', 'period', this.value)">
+          <div class="hm-picker">
+            <select id="beshaH" onchange="setSecTime('besha', 'hour', this.value)"></select>
+            <select id="beshaM" onchange="setSecTime('besha', 'minute', this.value)"></select>
+            <select id="beshaP" onchange="setSecTime('besha', 'period', this.value)">
               <option value="AM">AM</option>
               <option value="PM">PM</option>
             </select>
           </div>
         </div>
         <div class="field">
-          <label>Photo Upload</label>
-          <div class="photo-box">
-            <label class="file-trigger">
+          <label>Photo</label>
+          <div class="photo-row">
+            <label class="upload-btn">
               Upload Photo
-              <input type="file" accept="image/*" onchange="handleSectionPhoto('besha', this)">
+              <input type="file" accept="image/*" onchange="onSecPhoto('besha', this)">
             </label>
             <img id="beshaThumb" class="thumb" alt="">
-            <span id="beshaFileName" class="file-name"></span>
+            <span id="beshaFile" class="file-label"></span>
           </div>
         </div>
       </div>
-      <div class="row-2">
+      <div class="grid-2">
         <div class="field">
           <label>Details</label>
-          <textarea id="beshaDetails" oninput="setSection('besha', 'details', this.value)"></textarea>
+          <textarea id="beshaDetails" oninput="setSec('besha', 'details', this.value)"></textarea>
         </div>
       </div>
     </div>
   </section>
 
   <section id="panel-sebaka" class="panel">
-    <div class="niti-card">
-      <div class="row-3">
+    <div class="niti-box editing">
+      <div class="grid-3">
         <div class="field">
           <label>Sebaka Group</label>
-          <select id="sebakaGroup" onchange="setSection('sebaka', 'group', this.value)">
+          <select id="sebakaGroup" onchange="setSec('sebaka', 'group', this.value)">
             <option value="ପୁଷ୍ପାଳକ">ପୁଷ୍ପାଳକ</option>
             <option value="ମେକାପ">ମେକାପ</option>
             <option value="ଖୁଣ୍ଟିଆ">ଖୁଣ୍ଟିଆ</option>
@@ -422,43 +510,43 @@ button, select, input, textarea {
           </select>
         </div>
         <div class="field">
-          <label>Shift Timing (12h)</label>
-          <div class="time-picker">
-            <select id="sebakaHour" onchange="setSectionTime('sebaka', 'hour', this.value)"></select>
-            <select id="sebakaMin" onchange="setSectionTime('sebaka', 'minute', this.value)"></select>
-            <select id="sebakaPeriod" onchange="setSectionTime('sebaka', 'period', this.value)">
+          <label>Timing (12h)</label>
+          <div class="hm-picker">
+            <select id="sebakaH" onchange="setSecTime('sebaka', 'hour', this.value)"></select>
+            <select id="sebakaM" onchange="setSecTime('sebaka', 'minute', this.value)"></select>
+            <select id="sebakaP" onchange="setSecTime('sebaka', 'period', this.value)">
               <option value="AM">AM</option>
               <option value="PM">PM</option>
             </select>
           </div>
         </div>
         <div class="field">
-          <label>Photo Upload</label>
-          <div class="photo-box">
-            <label class="file-trigger">
+          <label>Photo</label>
+          <div class="photo-row">
+            <label class="upload-btn">
               Upload Photo
-              <input type="file" accept="image/*" onchange="handleSectionPhoto('sebaka', this)">
+              <input type="file" accept="image/*" onchange="onSecPhoto('sebaka', this)">
             </label>
             <img id="sebakaThumb" class="thumb" alt="">
-            <span id="sebakaFileName" class="file-name"></span>
+            <span id="sebakaFile" class="file-label"></span>
           </div>
         </div>
       </div>
-      <div class="row-2">
+      <div class="grid-2">
         <div class="field">
           <label>Details</label>
-          <textarea id="sebakaDetails" oninput="setSection('sebaka', 'details', this.value)"></textarea>
+          <textarea id="sebakaDetails" oninput="setSec('sebaka', 'details', this.value)"></textarea>
         </div>
       </div>
     </div>
   </section>
 
   <section id="panel-tathya" class="panel">
-    <div class="niti-card">
-      <div class="row-3">
+    <div class="niti-box editing">
+      <div class="grid-3">
         <div class="field">
           <label>Category</label>
-          <select id="tathyaCategory" onchange="setSection('tathya', 'category', this.value)">
+          <select id="tathyaCat" onchange="setSec('tathya', 'category', this.value)">
             <option value="ଦର୍ଶନ">ଦର୍ଶନ</option>
             <option value="ମହାପ୍ରସାଦ">ମହାପ୍ରସାଦ</option>
             <option value="ମନ୍ଦିର ନିୟମ">ମନ୍ଦିର ନିୟମ</option>
@@ -466,42 +554,42 @@ button, select, input, textarea {
         </div>
         <div class="field">
           <label>Timing (12h)</label>
-          <div class="time-picker">
-            <select id="tathyaHour" onchange="setSectionTime('tathya', 'hour', this.value)"></select>
-            <select id="tathyaMin" onchange="setSectionTime('tathya', 'minute', this.value)"></select>
-            <select id="tathyaPeriod" onchange="setSectionTime('tathya', 'period', this.value)">
+          <div class="hm-picker">
+            <select id="tathyaH" onchange="setSecTime('tathya', 'hour', this.value)"></select>
+            <select id="tathyaM" onchange="setSecTime('tathya', 'minute', this.value)"></select>
+            <select id="tathyaP" onchange="setSecTime('tathya', 'period', this.value)">
               <option value="AM">AM</option>
               <option value="PM">PM</option>
             </select>
           </div>
         </div>
         <div class="field">
-          <label>Photo Upload</label>
-          <div class="photo-box">
-            <label class="file-trigger">
+          <label>Photo</label>
+          <div class="photo-row">
+            <label class="upload-btn">
               Upload Photo
-              <input type="file" accept="image/*" onchange="handleSectionPhoto('tathya', this)">
+              <input type="file" accept="image/*" onchange="onSecPhoto('tathya', this)">
             </label>
             <img id="tathyaThumb" class="thumb" alt="">
-            <span id="tathyaFileName" class="file-name"></span>
+            <span id="tathyaFile" class="file-label"></span>
           </div>
         </div>
       </div>
-      <div class="row-2">
+      <div class="grid-2">
         <div class="field">
           <label>Details</label>
-          <textarea id="tathyaDetails" oninput="setSection('tathya', 'details', this.value)"></textarea>
+          <textarea id="tathyaDetails" oninput="setSec('tathya', 'details', this.value)"></textarea>
         </div>
       </div>
     </div>
   </section>
 
   <section id="panel-chatbot" class="panel">
-    <div class="niti-card">
-      <div class="row-2">
+    <div class="niti-box editing">
+      <div class="grid-2">
         <div class="field">
           <label>Topic</label>
-          <select id="botTopic" onchange="setSection('chatbot', 'topic', this.value)">
+          <select id="botTopic" onchange="setSec('chatbot', 'topic', this.value)">
             <option value="ନୀତି ସମୟ">ନୀତି ସମୟ</option>
             <option value="ବେଶ">ବେଶ</option>
             <option value="ମହାପ୍ରସାଦ">ମହାପ୍ରସାଦ</option>
@@ -509,21 +597,21 @@ button, select, input, textarea {
           </select>
         </div>
         <div class="field">
-          <label>Photo Upload</label>
-          <div class="photo-box">
-            <label class="file-trigger">
+          <label>Photo</label>
+          <div class="photo-row">
+            <label class="upload-btn">
               Upload Photo
-              <input type="file" accept="image/*" onchange="handleSectionPhoto('chatbot', this)">
+              <input type="file" accept="image/*" onchange="onSecPhoto('chatbot', this)">
             </label>
             <img id="botThumb" class="thumb" alt="">
-            <span id="botFileName" class="file-name"></span>
+            <span id="botFile" class="file-label"></span>
           </div>
         </div>
       </div>
-      <div class="row-2">
+      <div class="grid-2">
         <div class="field">
           <label>Details</label>
-          <textarea id="botDetails" oninput="setSection('chatbot', 'details', this.value)"></textarea>
+          <textarea id="botDetails" oninput="setSec('chatbot', 'details', this.value)"></textarea>
         </div>
       </div>
     </div>
@@ -533,71 +621,61 @@ button, select, input, textarea {
 <div id="toast" class="toast"></div>
 
 <script>
-const STORAGE_KEY = 'sri_mandira_portal_state_v4';
+const STORAGE_KEY = 'sri_mandira_timeline_admin_v1';
 const API_CONFIG = {
   saveUrl: '/api/portal/save',
   uploadUrl: '/api/upload/photo',
   enabled: false
 };
 
-const STATUS_OPTIONS = ['ସମ୍ପୂର୍ଣ୍ଣ', 'ଚାଲୁଅଛି', 'ଆଗାମୀ', 'ଅପେକ୍ଷାରତ'];
+const STATUSES = ['ସମ୍ପୂର୍ଣ୍ଣ', 'ଚାଲୁଅଛି', 'ଆଗାମୀ', 'ଅପେକ୍ଷାରତ'];
 const HOURS = ['01','02','03','04','05','06','07','08','09','10','11','12'];
 const MINUTES = ['00','05','10','15','20','25','30','35','40','45','50','55'];
 
-const FRONTEND_NITI_CATALOG = [
-  { name: 'ଦ୍ୱାରଫିଟା', details: 'ଶ୍ରୀମନ୍ଦିରର ମୁଖ୍ୟ ଦ୍ୱାର ଖୋଲାଯାଏ। ପୁଜାରୀମାନେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କ ଦର୍ଶନ ପାଇଁ ଦ୍ୱାର ଖୋଲନ୍ତି। ଏହା ଦିନର ପ୍ରଥମ ସେବା ଅଟେ।' },
-  { name: 'ମଙ୍ଗଳ ଆରତି', details: 'ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କ ମଙ୍ଗଳ ଆରତି କରାଯାଏ। ଏହା ହେଉଛି ଦିନର ପ୍ରଥମ ଆରତି, ଯେଉଁଥିରେ ମନ୍ତ୍ରୋଚ୍ଚାର, ଘଣ୍ଟା ଓ ଶଂଖଧ୍ୱନି ସହିତ ଭଗବାନଙ୍କର ପୂଜା ହୁଏ।' },
-  { name: 'ମଇଲମ', details: 'ମଙ୍ଗଳ ଆରତି ପରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କୁ ବିଶ୍ରାମ ଦିଆଯାଏ। ଏହି ସମୟରେ ସେବକମାନେ ଭଗବାନଙ୍କର ଶୃଙ୍ଗାର ଆଦିର ପ୍ରସ୍ତୁତି କରନ୍ତି। ଏହି ସେବାଟି ହେଉଛି ଭଗବାନଙ୍କର ଆନ୍ତରିକ ବିଶ୍ରାମ ଓ ଆଗାମୀ ପୂଜା ପୂର୍ବରୁ ହେଉଥିବା ପ୍ରସ୍ତୁତି ସମୟ।' },
-  { name: 'ଅବକାଶ', details: 'ଏହି ସମୟରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କୁ ସ୍ନାନ କରାଯାଏ। ଦନ୍ତଧାବନ (ଦାନ୍ତ ସଫା କରିବା), ଜଳପାନ ଓ ଅନ୍ୟାନ୍ୟ ଦିନଚର୍ଯ୍ୟା କାର୍ଯ୍ୟ ପ୍ରତୀକାତ୍ମକ ଭାବେ ସମ୍ପନ୍ନ କରାଯାଏ। ଏହା ଭଗବାନଙ୍କର ବ୍ୟକ୍ତିଗତ ସକାଳ ଦିନଚର୍ଯ୍ୟା ଭାବେ ମନାଯାଏ।' },
-  { name: 'ବେଶ ଲାଗି', details: 'ଏହି ସମୟରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କୁ ଭବ୍ୟ ବସ୍ତ୍ର ଓ ଅଳଙ୍କାର ପିନ୍ଧାଯାଏ। ପୁଜାରୀମାନେ ଗଭୀର ଭକ୍ତି ଓ ସମ୍ମାନ ସହିତ ଭଗବାନଙ୍କ ଦିବ୍ୟ ଶୃଙ୍ଗାର କରନ୍ତି। ଏହି ସେବା ଭଗବାନଙ୍କ ଦିବ୍ୟ ରୂପକୁ ଭକ୍ତଙ୍କ ଦର୍ଶନ ଯୋଗ୍ୟ କରିବା ପାଇଁ କରାଯାଏ।' },
-  { name: 'ରୋଷ ହୋମ', details: 'ଏହା ଏକ ବିଶେଷ ଯଜ୍ଞୀୟ କ୍ରିୟା ଯାହା ମନ୍ଦିର ଭିତରେ ସମ୍ପନ୍ନ ହୁଏ। ଏଥିରେ ଅଗ୍ନିକୁ ଆହୁତି ଦିଆଯାଏ, ଯାହା ମନ୍ଦିର ପରିବେଶକୁ ଶୁଦ୍ଧ ଓ ପବିତ୍ର କରିଥାଏ। ଏହି ପରମ୍ପରା ବେଦିକ ପଦ୍ଧତିଅନୁଯାୟୀ ଚାଲିଥାଏ ଓ ଏହା ଭଗବାନଙ୍କ ସୁରକ୍ଷା ଓ ସମସ୍ତ ବ୍ରହ୍ମାଣ୍ଡର କଲ୍ୟାଣ ପାଇଁ କରାଯାଏ।' },
-  { name: 'ସୂର୍ଯ୍ୟ ପୂଜା', details: 'ଏହି ସମୟରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥଙ୍କ ସମ୍ମୁଖରେ ସୂର୍ଯ୍ୟଦେବଙ୍କ ପୂଜା କରାଯାଏ। ପୁଜାରୀମାନେ ବେଦମନ୍ତ୍ର ସହିତ ସୂର୍ଯ୍ୟଙ୍କୁ ଅର୍ଘ୍ୟ ଦେଇଥାନ୍ତି, ଯାହା ଦ୍ୱାରା ଭଗବାନଙ୍କୁ ଉର୍ଜା ଓ ପ୍ରକାଶ ଦେଇଥିବା ସୂର୍ଯ୍ୟଙ୍କ ପ୍ରତି କୃତଜ୍ଞତା ଜଣାଯାଏ। ଏହି ପୂଜା ପ୍ରକୃତି ଓ ବ୍ରହ୍ମାଣ୍ଡୀୟ ଶକ୍ତିମାନ୍ୟଙ୍କ ପ୍ରତି ସମ୍ମାନର ପ୍ରତୀକ ଭାବେ ମନାଯାଏ।' },
-  { name: 'ଦ୍ୱାରପାଳ ପୂଜା', details: 'ଏହି ସମୟରେ ମନ୍ଦିର ଦ୍ୱାରର ସୁରକ୍ଷା କରୁଥିବା ଦେବତା, ଅର୍ଥାତ୍ ଜୟ, ବିଜୟ ଏବଂ ମା\' ତୋରଣ ଲକ୍ଷ୍ମୀଙ୍କ ପରି ଦ୍ୱାରପାଳମାନଙ୍କର ପୂଜା କରାଯାଏ। ଏହି ସେବା ମନ୍ଦିରର ସୁରକ୍ଷା ବ୍ୟବସ୍ଥା ଓ ଦିବ୍ୟତାକୁ ସମ୍ମାନ ଦେବା ପାଇଁ କରାଯାଏ। ଦ୍ୱାରପାଳମାନଙ୍କୁ ପୁଷ୍ପ, ଜଳ ଓ ମନ୍ତ୍ର ଦ୍ୱାରା ଶ୍ରଦ୍ଧାପୂର୍ବକ ପୂଜା କରାଯାଏ ଏବଂ ମା\' ତୋରଣ ଲକ୍ଷ୍ମୀକୁ ସାଢ଼ୀ ପିନ୍ଧାଇ, ପୁଷ୍ପ ଦ୍ୱାରା ସଜାଇ ଦିଆଯାଏ।' },
-  { name: 'ଗୋପାଳ ବଲ୍ଲଭ', details: 'ଏହି ସେବା ଭଗବାନ୍ ଶ୍ରୀଜଗନ୍ନାଥଙ୍କର ପ୍ରଭାତକାଳୀନ ଭୋଜନ ସେବା ଅଟେ। ଏଥିରେ ଭଗବାନ୍‌ଙ୍କୁ ଫଳ, ଦୁଧ, ଦହି, ଲାଭା, ଖଜୁରି, ନଡିଆ, ଖୀର ଇତ୍ୟାଦି ହାଲୁକା ଓ ସାଦା ପଦାର୍ଥ ଅର୍ପଣ କରାଯାଏ। ଏହି ସେବା ଭଗବାନଙ୍କୁ ବାଳ ଗୋପାଳ ରୂପେ ଭୋଜନ କରୁଥିବାର ଭାବନାରେ କରାଯାଏ। ଏହାକୁ ଭଗବାନଙ୍କ ପ୍ରେମପୂର୍ଣ୍ଣ ଅହାର ବୋଲି ମନାଯାଏ।' },
-  { name: 'ସକାଳ ଧୂପ', details: 'ଏହା ଭଗବାନ୍ ଶ୍ରୀଜଗନ୍ନାଥଙ୍କ ଦିନର ମୁଖ୍ୟ ଭୋଗ ସେବା ଅଟେ। ଏହି ସମୟରେ ଭଗବାନ୍‌ଙ୍କୁ ବିଭିନ୍ନ ପ୍ରକାରର ବ୍ୟଞ୍ଜନ ଅର୍ପଣ କରାଯାଏ, ଯାହାକୁ "ସକାଳ ଧୂପ ଭୋଗ" ବୋଲି କୁହାଯାଏ। ଏଥିରେ ଚାଉଳ, ଡାଲି, ତରକାରୀ, ମିଠା ଇତ୍ୟାଦି ପାରମ୍ପରିକ ଓ ଶୁଦ୍ଧ ବ୍ୟଞ୍ଜନ ଅନ୍ତର୍ଭୁକ୍ତ। ଭୋଗ ଅର୍ପଣ ପରେ ମନ୍ଦିରରେ ମଧୁର ଧୂପ ଓ ଦୀପ ସହିତ ବିଶେଷ ପୂଜା କରାଯାଏ।' },
-  { name: 'ଭୋଗ ମଣ୍ଡପ', details: 'ଏହି ସମୟରେ ଭଗବାନ୍ ଶ୍ରୀଜଗନ୍ନାଥଙ୍କ ପାଇଁ "ଭୋଗମଣ୍ଡପ" ନାମକ ବିଶେଷ ସ୍ଥାନରେ ଏକ ଭବ୍ୟ ଏବଂ ବିସ୍ତୃତ ଭୋଗ ଅର୍ପଣ କରାଯାଏ। ଏହି ଭୋଗ ସାଧାରଣ ଭକ୍ତମାନେ ପାଇଁ ମଧ୍ୟ ଅର୍ପଣ ସ୍ୱରୂପ ଥାଏ, ଯାହା ପରେ ମହାପ୍ରସାଦ ରୂପେ ବଣ୍ଟନ କରାଯାଏ। ଭୋଗମଣ୍ଡପ ସେବାରେ ବହୁ ପରିମାଣରେ ବିଭିନ୍ନ ପ୍ରକାର ବ୍ୟଞ୍ଜନ ଯଥା ଖେଚୁଡ଼ି, ଡାଲି, ତରକାରୀ, ମିଠା ଇତ୍ୟାଦି ଅନ୍ତର୍ଭୁକ୍ତ ଥାଏ। ଏହି ସେବା ଅତ୍ୟନ୍ତ ଶ୍ରଦ୍ଧା ଓ ବିଧିପୂର୍ବକ ସମ୍ପନ୍ନ କରାଯାଏ।' },
-  { name: 'ମଧ୍ୟାହ୍ନ ଧୂପ', details: 'ଏହା ଶ୍ରୀମନ୍ଦିରର ସବୁଠୁ ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ ଏବଂ ବ୍ୟାପକ ଭୋଗ ସେବା। ଏହି ସମୟରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କୁ ମଧ୍ୟାହ୍ନର ପ୍ରଧାନ ଭୋଗ ଅର୍ପିତ କରାଯାଏ। ଭୋଗରେ ଅନେକ ଶୁଦ୍ଧ ଶାକାହାରୀ ବ୍ୟଞ୍ଜନ ଥାଏ, ଯାହା ପାରମ୍ପରିକ ପ୍ରଣାଳୀ ଅନୁଯାୟୀ ମନ୍ଦିରର ରୋସୋଇଘରରେ ପକାଯାଏ। ଏହି ସେବା ସମୟରେ ମନ୍ତ୍ରୋଚ୍ଚାର, ଧୂପ, ଦୀପ ଓ ପୂଜା ବିଧି ସହିତ ଭଗବାନଙ୍କୁ ଭୋଗ ଅର୍ପଣ କରାଯାଏ। ଏହି ସେବା ପରେ ଭଗବାନ ବିଶ୍ରାମ କରନ୍ତି।' },
-  { name: 'ସନ୍ଧ୍ୟା ଆରତି', details: 'ଏହି ସେବା ହେଉଛି ଭଗବାନ୍‍ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରା ଠାକୁରାଣୀଙ୍କ ଦିନ ଶେଷ ଆରତି। ସନ୍ଧ୍ୟା ବେଳେ ଦୀପ, ଧୂପ, ଶଂଖ ଓ ଘଂଟା ଧ୍ୱନି ସହ ଭଗବାନଙ୍କ ଭବ୍ୟ ଆରତି କରାଯାଏ। ଏହି ଆରତି ଦିନବ୍ୟାପୀ ସେବାର ସମାପନର ଭାବନା ସହ ହୁଏ ଏବଂ ଭଗବାନଙ୍କୁ ପୁନଃ ଭକ୍ତଙ୍କ ଦର୍ଶନ ପାଇଁ ଶୃଙ୍ଗାର କରାଯାଏ। ଏହି ସମୟରେ ମନ୍ଦିରର ପରିବେଶ ଅତ୍ୟନ୍ତ ଭକ୍ତିମୟ ଓ ଶାନ୍ତିପୂର୍ଣ୍ଣ ହୁଏ।' },
-  { name: 'ସନ୍ଧ୍ୟା ଧୂପ', details: 'ଏହି ସେବାରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କୁ ସନ୍ଧ୍ୟା ସମୟର ଭୋଗ ଅର୍ପଣ କରାଯାଏ। ଏଥିରେ ଭିନ୍ନ ଭିନ୍ନ ପ୍ରକାରର ଖାଦ୍ୟ ପଦାର୍ଥ — ଭାତ, ଡାଲି, ତରକାରୀ ଓ ମିଠା ଦିଆଯାଏ। ଏହି ସମୟରେ ଧୂପ, ଦୀପ ଓ ମନ୍ତ୍ରୋଚ୍ଚାର ସହିତ ପୂଜା ପୂର୍ଣ୍ଣ କରାଯାଏ। ଏହା ଦିନର ଶେଷ ଭୋଗ ସେବା ବୋଲି ଗଣାଯାଏ ଏବଂ ଏହା ପରେ ଭଗବାନଙ୍କୁ ବିଶ୍ରାମ ପାଇଁ ନିଆଯାଏ।' },
-  { name: 'ମଇଲମ ଓ ଚନ୍ଦନ ଲାଗି', details: 'ସନ୍ଧ୍ୟା ଧୂପ ପରେ ଭଗବାନଙ୍କୁ ବିଶ୍ରାମ ପାଇଁ ପ୍ରସ୍ତୁତ କରାଯାଏ। ଏହି ସେବାରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କ ପୋଷାକ ପରିବର୍ତ୍ତନ କରାଯାଏ ଓ ତାଙ୍କୁ ଶୀତଳତା ଦେବା ପାଇଁ ଚନ୍ଦନ ଲେପ ଲଗାଯାଏ। ଏହି ସେବା ଭଗବାନଙ୍କୁ ଶାନ୍ତି ଓ ବିଶ୍ରାମ ଦେବା ଉଦ୍ଦେଶ୍ୟରେ କରାଯାଏ। ଏହା ପରେ ଭଗବାନଙ୍କୁ ରାତି ବିଶ୍ରାମ ପୂର୍ବରୁ ଶେଷ ଭୋଗ ଅର୍ପଣ କରାଯାଏ।' },
-  { name: 'ବଡ଼ ସିଂହାର ବେଶ', details: 'ଏହା ଦିନର ଶେଷ ଓ ସବୁଠୁ ଭବ୍ୟ ଶୃଙ୍ଗାର ସେବା ଅଟେ। ଏହି ସମୟରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କୁ ରତ୍ନ ଜଡିତ ବସ୍ତ୍ର, ଆଭୂଷଣ, ଫୁଲମାଳା ଓ ଚନ୍ଦନ ଓଡ଼ାଇ ବହୁତ ଶୋଭାମୟ ଭାବେ ଶୃଙ୍ଗାର କରାଯାଏ। ଏହାକୁ "ବଡ଼ ସିଂହାର ବେଶ" କୁହାଯାଏ, ଯାହା ଭଗବାନଙ୍କ ଦିବ୍ୟ ଓ ରାଜସିକ ସ୍ୱରୂପ ଅଟେ। ଏହି ଶୃଙ୍ଗାର ବିଶେଷ ମନ୍ତ୍ର ଓ ଭକ୍ତି ଭାବରେ ସମ୍ପନ୍ନ ହୁଏ, ଏବଂ ଏହା ପରେ ଭଗବାନଙ୍କୁ ରାତ୍ରି ବିଶ୍ରାମ ପାଇଁ ପ୍ରସ୍ତୁତ କରାଯାଏ।' },
-  { name: 'ବଡ଼ ସିଂହାର ଧୂପ', details: 'ବଡ଼ ସିଂହାର ବେଶ ପରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କୁ ଦିନର ଶେଷ ଭୋଗ ଅର୍ପିତ କରାଯାଏ, ଯାହାକୁ ବଡ଼ ସିଂହାର ଧୂପ ବୋଲି କୁହାଯାଏ। ଏହି ସେବାରେ ସ୍ବାଦିଷ୍ଟ ଓ ଶୁଦ୍ଧ ବ୍ୟଞ୍ଜନ ଭଗବାନଙ୍କୁ ଅର୍ପିତ ହୁଏ। ଧୂପ, ଦୀପ ଓ ମନ୍ତ୍ର ସହିତ ପୂଜା କରି ଭଗବାନଙ୍କୁ ପୂର୍ଣ୍ଣ ଶ୍ରଦ୍ଧା ସହିତ ଭୋଗ ଦିଆଯାଏ। ଏହା ଦିନର ଶେଷ ପୂଜା ଅଟେ। ଏହା ପରେ ଭଗବାନ ରାତିରେ ଶୟନ ପାଇଁ ନିଜ ଶୟନସ୍ଥଳକୁ ଯାଆନ୍ତି।' },
-  { name: 'ଖଟସେଜ ଲାଗି ଓ ପହୁଡ଼', details: 'ଏହା ଦିନର ଶେଷ ସେବା ଯେଉଁଥିରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କ ଶୟନ ବିଗ୍ରହଙ୍କୁ ଭଣ୍ଡାର ଘରରୁ ରତ୍ନବେଦୀକୁ ଆଣି ଶ୍ରୀଜଗନ୍ନାଥଙ୍କ ନିକଟରେ ରଖାଯାଏ। ଭଗବାନଙ୍କ ଶୟନ ପାଇଁ ଖଟ ପ୍ରସ୍ତୁତ କରାଯାଏ। ଏହି ସେବାକୁ "ଖଟସେଜ ଲାଗି" ବୋଲାଯାଏ, ଏବଂ "ପହୁଡ଼" ର ଅର୍ଥ ହେଉଛି ଭଗବାନଙ୍କର ବିଶ୍ରାମ। ପୁଜାରୀମାନେ ଭଗବାନଙ୍କୁ ରାତ୍ରି ବିଶ୍ରାମ ପାଇଁ ବିଧିପୂର୍ବକ ଶୟନ କରାନ୍ତି। ମନ୍ତ୍ରୋଚ୍ଚାର, ଶାନ୍ତି ପାଠ ଓ ଶୟନଗୀତ ସହିତ ଭଗବାନଙ୍କୁ ବିଶ୍ରାମ ଦିଆଯାଏ। ଏହା ପରେ ମନ୍ଦିରର ଦ୍ୱାର ବନ୍ଦ କରାଯାଏ ଏବଂ ସେବା କାର୍ଯ୍ୟ ସମାପ୍ତ ହୁଏ।' },
-  { name: 'ମେକାପ ସର୍ପାଙ୍ଗ', details: 'ମେକାପ ସେବକଙ୍କ ଦ୍ୱାରା ସମ୍ପନ୍ନ ହେଉଥିବା ସର୍ପାଙ୍ଗ ନୀତି ଓ ଶୃଙ୍ଗାର ସେବା।' },
-  { name: 'ଭିତର ଶୋଧ', details: 'ଗର୍ଭଗୃହ ଓ ମନ୍ଦିର ଭିତରର ଶୋଧ ଓ ପରିଷ୍କାର ନୀତି।' }
+const NITI_CATALOG = [
+  { name: 'ଦ୍ୱାରଫିଟା', startH: '04', startM: '30', startP: 'AM', endH: '05', endM: '30', endP: 'AM', details: 'ଶ୍ରୀମନ୍ଦିରର ମୁଖ୍ୟ ଦ୍ୱାର ଖୋଲାଯାଏ। ପୁଜାରୀମାନେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କ ଦର୍ଶନ ପାଇଁ ଦ୍ୱାର ଖୋଲନ୍ତି। ଏହା ଦିନର ପ୍ରଥମ ସେବା ଅଟେ।' },
+  { name: 'ମଙ୍ଗଳ ଆରତି', startH: '05', startM: '30', startP: 'AM', endH: '06', endM: '00', endP: 'AM', details: 'ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କ ମଙ୍ଗଳ ଆରତି କରାଯାଏ। ଏହା ହେଉଛି ଦିନର ପ୍ରଥମ ଆରତି, ଯେଉଁଥିରେ ମନ୍ତ୍ରୋଚ୍ଚାର, ଘଣ୍ଟା ଓ ଶଂଖଧ୍ୱନି ସହିତ ଭଗବାନଙ୍କର ପୂଜା ହୁଏ।' },
+  { name: 'ମଇଲମ', startH: '06', startM: '00', startP: 'AM', endH: '06', endM: '30', endP: 'AM', details: 'ମଙ୍ଗଳ ଆରତି ପରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କୁ ବିଶ୍ରାମ ଦିଆଯାଏ। ଏହି ସମୟରେ ସେବକମାନେ ଭଗବାନଙ୍କର ଶୃଙ୍ଗାର ଆଦିର ପ୍ରସ୍ତୁତି କରନ୍ତି।' },
+  { name: 'ଅବକାଶ', startH: '06', startM: '30', startP: 'AM', endH: '07', endM: '00', endP: 'AM', details: 'ଏହି ସମୟରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କୁ ସ୍ନାନ କରାଯାଏ। ଦନ୍ତଧାବନ, ଜଳପାନ ଓ ଅନ୍ୟାନ୍ୟ ଦିନଚର୍ଯ୍ୟା କାର୍ଯ୍ୟ ପ୍ରତୀକାତ୍ମକ ଭାବେ ସମ୍ପନ୍ନ କରାଯାଏ।' },
+  { name: 'ବେଶ ଲାଗି', startH: '07', startM: '15', startP: 'AM', endH: '07', endM: '30', endP: 'AM', details: 'ଏହି ସମୟରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କୁ ଭବ୍ୟ ବସ୍ତ୍ର ଓ ଅଳଙ୍କାର ପିନ୍ଧାଯାଏ।' },
+  { name: 'ରୋଷ ହୋମ', startH: '07', startM: '30', startP: 'AM', endH: '07', endM: '40', endP: 'AM', details: 'ଏହା ଏକ ବିଶେଷ ଯଜ୍ଞୀୟ କ୍ରିୟା ଯାହା ମନ୍ଦିର ଭିତରେ ସମ୍ପନ୍ନ ହୁଏ ଏବଂ ମନ୍ଦିର ପରିବେଶକୁ ଶୁଦ୍ଧ ଓ ପବିତ୍ର କରିଥାଏ।' },
+  { name: 'ସୂର୍ଯ୍ୟ ପୂଜା', startH: '07', startM: '40', startP: 'AM', endH: '07', endM: '50', endP: 'AM', details: 'ଏହି ସମୟରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥଙ୍କ ସମ୍ମୁଖରେ ସୂର୍ଯ୍ୟଦେବଙ୍କ ପୂଜା କରାଯାଏ।' },
+  { name: 'ଦ୍ୱାରପାଳ ପୂଜା', startH: '07', startM: '50', startP: 'AM', endH: '08', endM: '00', endP: 'AM', details: 'ଜୟ, ବିଜୟ ଏବଂ ମା\' ତୋରଣ ଲକ୍ଷ୍ମୀଙ୍କ ପରି ଦ୍ୱାରପାଳମାନଙ୍କର ପୂଜା କରାଯାଏ।' },
+  { name: 'ଗୋପାଳ ବଲ୍ଲଭ', startH: '08', startM: '00', startP: 'AM', endH: '09', endM: '00', endP: 'AM', details: 'ଭଗବାନ୍ ଶ୍ରୀଜଗନ୍ନାଥଙ୍କର ପ୍ରଭାତକାଳୀନ ଭୋଜନ ସେବା—ଫଳ, ଦୁଧ, ଦହି, ଲାଭା, ଖଜୁରି, ନଡିଆ, ଖୀର ଇତ୍ୟାଦି ଅର୍ପଣ କରାଯାଏ।' },
+  { name: 'ସକାଳ ଧୂପ', startH: '09', startM: '00', startP: 'AM', endH: '10', endM: '00', endP: 'AM', details: 'ଭଗବାନ୍ ଶ୍ରୀଜଗନ୍ନାଥଙ୍କ ଦିନର ମୁଖ୍ୟ ଭୋଗ ସେବା—ଚାଉଳ, ଡାଲି, ତରକାରୀ, ମିଠା ଇତ୍ୟାଦି ଅର୍ପଣ କରାଯାଏ।' },
+  { name: 'ଭୋଗ ମଣ୍ଡପ', startH: '11', startM: '00', startP: 'AM', endH: '12', endM: '00', endP: 'PM', details: 'ଭୋଗମଣ୍ଡପ ନାମକ ବିଶେଷ ସ୍ଥାନରେ ଭବ୍ୟ ଓ ବିସ୍ତୃତ ଭୋଗ ଅର୍ପଣ କରାଯାଏ।' },
+  { name: 'ମଧ୍ୟାହ୍ନ ଧୂପ', startH: '12', startM: '00', startP: 'PM', endH: '06', endM: '00', endP: 'PM', details: 'ଶ୍ରୀମନ୍ଦିରର ସବୁଠୁ ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ ଏବଂ ବ୍ୟାପକ ମଧ୍ୟାହ୍ନ ଭୋଗ ସେବା।' },
+  { name: 'ସନ୍ଧ୍ୟା ଆରତି', startH: '06', startM: '00', startP: 'PM', endH: '06', endM: '30', endP: 'PM', details: 'ଦୀପ, ଧୂପ, ଶଂଖ ଓ ଘଂଟା ଧ୍ୱନି ସହ ଭଗବାନଙ୍କ ସନ୍ଧ୍ୟା ଆରତି।' },
+  { name: 'ସନ୍ଧ୍ୟା ଧୂପ', startH: '06', startM: '30', startP: 'PM', endH: '08', endM: '00', endP: 'PM', details: 'ସନ୍ଧ୍ୟା ସମୟର ଭୋଗ ଅର୍ପଣ—ଭାତ, ଡାଲି, ତରକାରୀ ଓ ମିଠା।' },
+  { name: 'ମଇଲମ ଓ ଚନ୍ଦନ ଲାଗି', startH: '08', startM: '00', startP: 'PM', endH: '09', endM: '00', endP: 'PM', details: 'ପୋଷାକ ପରିବର୍ତ୍ତନ ଓ ଶୀତଳତା ପାଇଁ ଚନ୍ଦନ ଲେପ ଲାଗି।' },
+  { name: 'ବଡ଼ ସିଂହାର ବେଶ', startH: '09', startM: '00', startP: 'PM', endH: '10', endM: '30', endP: 'PM', details: 'ରତ୍ନ ଜଡିତ ବସ୍ତ୍ର, ଆଭୂଷଣ, ଫୁଲମାଳା ଓ ଚନ୍ଦନ ସହ ଭବ୍ୟ ଶୃଙ୍ଗାର।' },
+  { name: 'ବଡ଼ ସିଂହାର ଧୂପ', startH: '10', startM: '30', startP: 'PM', endH: '11', endM: '00', endP: 'PM', details: 'ଦିନର ଶେଷ ଭୋଗ ସେବା।' },
+  { name: 'ଖଟସେଜ ଲାଗି ଓ ପହୁଡ଼', startH: '11', startM: '00', startP: 'PM', endH: '11', endM: '30', endP: 'PM', details: 'ଶୟନ ବିଗ୍ରହଙ୍କ ଖଟସେଜ ଲାଗି ଓ ରାତ୍ରି ବିଶ୍ରାମ / ପହୁଡ଼।' },
+  { name: 'ମେକାପ ସର୍ପାଙ୍ଗ', startH: '07', startM: '00', startP: 'AM', endH: '07', endM: '15', endP: 'AM', details: 'ମେକାପ ସେବକଙ୍କ ଦ୍ୱାରା ସମ୍ପନ୍ନ ହେଉଥିବା ସର୍ପାଙ୍ଗ ନୀତି।' },
+  { name: 'ଭିତର ଶୋଧ', startH: '04', startM: '00', startP: 'AM', endH: '04', endM: '30', endP: 'AM', details: 'ଗର୍ଭଗୃହ ଓ ମନ୍ଦିର ଭିତରର ଶୋଧ ଓ ପରିଷ୍କାର ନୀତି।' }
 ];
 
+function buildInitialNiti() {
+  return NITI_CATALOG.slice(0, 4).map((item, i) => ({
+    id: 'n-' + (i + 1),
+    name: item.name,
+    customName: '',
+    isCustom: false,
+    status: i === 0 ? 'ଚାଲୁଅଛି' : 'ଅପେକ୍ଷାରତ',
+    startH: item.startH,
+    startM: item.startM,
+    startP: item.startP,
+    endH: item.endH,
+    endM: item.endM,
+    endP: item.endP,
+    photo: '',
+    photoName: '',
+    details: item.details
+  }));
+}
+
 const DEFAULT_STATE = {
-  niti: [
-    {
-      id: 'n-1',
-      boxNo: 1,
-      name: FRONTEND_NITI_CATALOG[0].name,
-      customName: '',
-      isCustom: false,
-      status: 'ଚାଲୁଅଛି',
-      hour: '04',
-      minute: '30',
-      period: 'AM',
-      photo: '',
-      photoName: '',
-      details: FRONTEND_NITI_CATALOG[0].details
-    },
-    {
-      id: 'n-2',
-      boxNo: 2,
-      name: FRONTEND_NITI_CATALOG[1].name,
-      customName: '',
-      isCustom: false,
-      status: 'ଆଗାମୀ',
-      hour: '05',
-      minute: '30',
-      period: 'AM',
-      photo: '',
-      photoName: '',
-      details: FRONTEND_NITI_CATALOG[1].details
-    }
-  ],
+  niti: buildInitialNiti(),
   home: { mode: 'normal', language: 'or', photo: '', photoName: '', details: '' },
   besha: { name: 'ରାଜାଧିରାଜ ବେଶ', hour: '06', minute: '30', period: 'AM', photo: '', photoName: '', details: '' },
   sebaka: { group: 'ପୁଷ୍ପାଳକ', hour: '05', minute: '00', period: 'AM', photo: '', photoName: '', details: '' },
@@ -605,50 +683,66 @@ const DEFAULT_STATE = {
   chatbot: { topic: 'ନୀତି ସମୟ', photo: '', photoName: '', details: '' }
 };
 
-function syncSequentialNumbers(items, startIndex = 0, startNo = 1) {
-  let currentNo = Math.max(1, Number(startNo) || 1);
-  for (let i = 0; i < items.length; i++) {
-    if (i < startIndex) {
-      items[i].boxNo = i + 1;
-    } else {
-      items[i].boxNo = currentNo++;
+function applyAutoStatuses(list, changedIdx, chosenStatus) {
+  const n = list.length;
+  if (changedIdx < 0 || changedIdx >= n) return;
+
+  if (chosenStatus === 'ଚାଲୁଅଛି') {
+    for (let i = 0; i < changedIdx; i++) list[i].status = 'ସମ୍ପୂର୍ଣ୍ଣ';
+    list[changedIdx].status = 'ଚାଲୁଅଛି';
+    if (changedIdx + 1 < n) {
+      list[changedIdx + 1].status = 'ଆଗାମୀ';
+      for (let i = changedIdx + 2; i < n; i++) list[i].status = 'ଅପେକ୍ଷାରତ';
     }
+  } else if (chosenStatus === 'ଆଗାମୀ') {
+    if (changedIdx === 0) {
+      list[0].status = 'ଆଗାମୀ';
+      for (let i = 1; i < n; i++) list[i].status = 'ଅପେକ୍ଷାରତ';
+    } else {
+      for (let i = 0; i < changedIdx - 1; i++) list[i].status = 'ସମ୍ପୂର୍ଣ୍ଣ';
+      list[changedIdx - 1].status = 'ଚାଲୁଅଛି';
+      list[changedIdx].status = 'ଆଗାମୀ';
+      for (let i = changedIdx + 1; i < n; i++) list[i].status = 'ଅପେକ୍ଷାରତ';
+    }
+  } else if (chosenStatus === 'ସମ୍ପୂର୍ଣ୍ଣ') {
+    for (let i = 0; i <= changedIdx; i++) list[i].status = 'ସମ୍ପୂର୍ଣ୍ଣ';
+    if (changedIdx + 1 < n) {
+      list[changedIdx + 1].status = 'ଚାଲୁଅଛି';
+      if (changedIdx + 2 < n) {
+        list[changedIdx + 2].status = 'ଆଗାମୀ';
+        for (let i = changedIdx + 3; i < n; i++) list[i].status = 'ଅପେକ୍ଷାରତ';
+      }
+    }
+  } else if (chosenStatus === 'ଅପେକ୍ଷାରତ') {
+    list[changedIdx].status = 'ଅପେକ୍ଷାରତ';
+    for (let i = changedIdx + 1; i < n; i++) list[i].status = 'ଅପେକ୍ଷାରତ';
   }
 }
 
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) {
-      const fresh = structuredClone(DEFAULT_STATE);
-      syncSequentialNumbers(fresh.niti);
-      return fresh;
-    }
-    const parsed = JSON.parse(raw);
-    const mergedNiti = Array.isArray(parsed.niti) && parsed.niti.length
-      ? parsed.niti
-      : structuredClone(DEFAULT_STATE.niti);
-    syncSequentialNumbers(mergedNiti);
+    if (!raw) return structuredClone(DEFAULT_STATE);
+    const p = JSON.parse(raw);
     return {
       ...structuredClone(DEFAULT_STATE),
-      ...parsed,
-      niti: mergedNiti,
-      home: { ...DEFAULT_STATE.home, ...(parsed.home || {}) },
-      besha: { ...DEFAULT_STATE.besha, ...(parsed.besha || {}) },
-      sebaka: { ...DEFAULT_STATE.sebaka, ...(parsed.sebaka || {}) },
-      tathya: { ...DEFAULT_STATE.tathya, ...(parsed.tathya || {}) },
-      chatbot: { ...DEFAULT_STATE.chatbot, ...(parsed.chatbot || {}) }
+      ...p,
+      niti: Array.isArray(p.niti) && p.niti.length ? p.niti : structuredClone(DEFAULT_STATE.niti),
+      home: { ...DEFAULT_STATE.home, ...(p.home || {}) },
+      besha: { ...DEFAULT_STATE.besha, ...(p.besha || {}) },
+      sebaka: { ...DEFAULT_STATE.sebaka, ...(p.sebaka || {}) },
+      tathya: { ...DEFAULT_STATE.tathya, ...(p.tathya || {}) },
+      chatbot: { ...DEFAULT_STATE.chatbot, ...(p.chatbot || {}) }
     };
   } catch (e) {
-    const fallback = structuredClone(DEFAULT_STATE);
-    syncSequentialNumbers(fallback.niti);
-    return fallback;
+    return structuredClone(DEFAULT_STATE);
   }
 }
 
 let state = loadState();
+let activeEditIndex = 0;
 
-function persistLocal() {
+function persist() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
 
@@ -659,8 +753,8 @@ function notify(msg) {
   setTimeout(() => el.classList.remove('show'), 2000);
 }
 
-async function savePortalState() {
-  persistLocal();
+async function saveAll() {
+  persist();
   if (API_CONFIG.enabled) {
     try {
       const res = await fetch(API_CONFIG.saveUrl, {
@@ -669,7 +763,7 @@ async function savePortalState() {
         body: JSON.stringify(state)
       });
       if (res.ok) {
-        notify('Saved to backend & local');
+        notify('Saved to backend');
         return;
       }
     } catch (e) {}
@@ -678,285 +772,326 @@ async function savePortalState() {
 }
 
 function copyJson() {
-  const payload = JSON.stringify(state, null, 2);
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(payload).then(() => notify('JSON copied'));
+    navigator.clipboard.writeText(JSON.stringify(state, null, 2)).then(() => notify('JSON copied'));
   }
 }
 
-function openTab(tabName) {
-  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
-  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tabName));
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
 }
 
-function createNewNitiItem(boxNo = 1) {
-  const first = FRONTEND_NITI_CATALOG[0] || { name: 'ଦ୍ୱାରଫିଟା', details: '' };
-  return {
-    id: 'n-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
-    boxNo,
-    name: first.name,
+function openBoxForEdit(idx) {
+  activeEditIndex = idx;
+  renderTimeline();
+}
+
+function closeBoxEdit(ev, idx) {
+  ev.stopPropagation();
+  if (activeEditIndex === idx) {
+    activeEditIndex = null;
+    renderTimeline();
+  }
+}
+
+function addNiti() {
+  const base = NITI_CATALOG[state.niti.length % NITI_CATALOG.length] || NITI_CATALOG[0];
+  state.niti.push({
+    id: 'n-' + Date.now(),
+    name: base.name,
     customName: '',
     isCustom: false,
     status: 'ଅପେକ୍ଷାରତ',
-    hour: '06',
-    minute: '00',
-    period: 'AM',
+    startH: base.startH,
+    startM: base.startM,
+    startP: base.startP,
+    endH: base.endH,
+    endM: base.endM,
+    endP: base.endP,
     photo: '',
     photoName: '',
-    details: first.details
-  };
+    details: base.details
+  });
+  activeEditIndex = state.niti.length - 1;
+  persist();
+  renderTimeline();
 }
 
-function insertNitiAt(index) {
-  const safeIndex = Math.max(0, Math.min(index, state.niti.length));
-  const prevNo = safeIndex > 0 ? (Number(state.niti[safeIndex - 1].boxNo) || safeIndex) : 0;
-  const newItem = createNewNitiItem(prevNo + 1);
-  state.niti.splice(safeIndex, 0, newItem);
-  syncSequentialNumbers(state.niti, safeIndex, prevNo + 1);
-  persistLocal();
-  renderNiti();
+function onStatusSelect(idx, val) {
+  applyAutoStatuses(state.niti, idx, val);
+  persist();
+  renderTimeline();
 }
 
-function deleteNitiAt(index) {
-  if (index < 0 || index >= state.niti.length) return;
-  const removedNo = Number(state.niti[index].boxNo) || (index + 1);
-  state.niti.splice(index, 1);
-  syncSequentialNumbers(state.niti, index, removedNo);
-  persistLocal();
-  renderNiti();
-}
-
-function onBoxNumberChange(index, rawValue) {
-  const parsed = parseInt(rawValue, 10);
-  const startNo = Number.isNaN(parsed) || parsed < 1 ? 1 : parsed;
-  syncSequentialNumbers(state.niti, index, startNo);
-  persistLocal();
-  renderNiti();
-}
-
-function onSelectNitiName(index, value) {
-  const row = state.niti[index];
-  if (value === '__CUSTOM__') {
+function onNameSelect(idx, val) {
+  const row = state.niti[idx];
+  if (val === '__CUSTOM__') {
     row.isCustom = true;
     row.customName = row.customName || '';
   } else {
     row.isCustom = false;
-    row.name = value;
-    const found = FRONTEND_NITI_CATALOG.find(c => c.name === value);
-    if (found && found.details) {
+    row.name = val;
+    const found = NITI_CATALOG.find(c => c.name === val);
+    if (found) {
       row.details = found.details;
+      row.startH = found.startH;
+      row.startM = found.startM;
+      row.startP = found.startP;
+      row.endH = found.endH;
+      row.endM = found.endM;
+      row.endP = found.endP;
     }
   }
-  persistLocal();
-  renderNiti();
+  persist();
+  renderTimeline();
 }
 
-function onCustomNameInput(index, value) {
-  const row = state.niti[index];
-  row.customName = value;
-  row.name = value.trim();
-  persistLocal();
+function onCustomInput(idx, val) {
+  state.niti[idx].customName = val;
+  state.niti[idx].name = val.trim();
+  persist();
 }
 
-function onNitiField(index, key, value) {
-  state.niti[index][key] = value;
-  persistLocal();
+function onFieldChange(idx, key, val) {
+  state.niti[idx][key] = val;
+  persist();
 }
 
-async function uploadPhotoFile(file) {
+async function readUpload(file) {
   if (!file) return null;
   const dataUrl = await new Promise(resolve => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result);
-    reader.readAsDataURL(file);
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.readAsDataURL(file);
   });
-
   if (API_CONFIG.enabled) {
     try {
-      const formData = new FormData();
-      formData.append('photo', file);
-      const res = await fetch(API_CONFIG.uploadUrl, { method: 'POST', body: formData });
+      const fd = new FormData();
+      fd.append('photo', file);
+      const res = await fetch(API_CONFIG.uploadUrl, { method: 'POST', body: fd });
       if (res.ok) {
-        const data = await res.json();
-        if (data && data.url) {
-          return { url: data.url, name: file.name };
-        }
+        const d = await res.json();
+        if (d && d.url) return { url: d.url, name: file.name };
       }
     } catch (e) {}
   }
   return { url: dataUrl, name: file.name };
 }
 
-async function handleNitiPhoto(index, inputEl) {
+async function onNitiPhoto(idx, inputEl) {
   const file = inputEl.files && inputEl.files[0];
-  const uploaded = await uploadPhotoFile(file);
-  if (!uploaded) return;
-  state.niti[index].photo = uploaded.url;
-  state.niti[index].photoName = uploaded.name;
-  persistLocal();
-  renderNiti();
+  const up = await readUpload(file);
+  if (!up) return;
+  state.niti[idx].photo = up.url;
+  state.niti[idx].photoName = up.name;
+  persist();
+  renderTimeline();
 }
 
-async function handleSectionPhoto(section, inputEl) {
+async function onSecPhoto(sec, inputEl) {
   const file = inputEl.files && inputEl.files[0];
-  const uploaded = await uploadPhotoFile(file);
-  if (!uploaded) return;
-  state[section].photo = uploaded.url;
-  state[section].photoName = uploaded.name;
-  persistLocal();
+  const up = await readUpload(file);
+  if (!up) return;
+  state[sec].photo = up.url;
+  state[sec].photoName = up.name;
+  persist();
   renderSections();
 }
 
-function setSection(section, key, value) {
-  state[section][key] = value;
-  persistLocal();
+function setSec(sec, key, val) {
+  state[sec][key] = val;
+  persist();
 }
 
-function setSectionTime(section, part, value) {
-  state[section][part] = value;
-  persistLocal();
+function setSecTime(sec, part, val) {
+  state[sec][part] = val;
+  persist();
 }
 
-function buildOptions(list, selected) {
-  return list.map(v => `<option value="${esc(v)}" ${v === selected ? 'selected' : ''}>${esc(v)}</option>`).join('');
+function opts(list, sel) {
+  return list.map(v => `<option value="${esc(v)}" ${v === sel ? 'selected' : ''}>${esc(v)}</option>`).join('');
 }
 
-function makeInsertBar(posIndex) {
-  return `
-    <div class="insert-slot">
-      <button type="button" class="plus-btn" onclick="insertNitiAt(${posIndex})" title="Add box">+</button>
-    </div>
-  `;
+function circleClass(st) {
+  if (st === 'ଚାଲୁଅଛି') return 'c-chaluachhi';
+  if (st === 'ସମ୍ପୂର୍ଣ୍ଣ') return 'c-sampurna';
+  if (st === 'ଆଗାମୀ') return 'c-agami';
+  return 'c-apekhyarata';
 }
 
-function renderNiti() {
-  const container = document.getElementById('nitiContainer');
-  let html = makeInsertBar(0);
+function pillClass(st) {
+  if (st === 'ଚାଲୁଅଛି') return 's-chaluachhi';
+  if (st === 'ସମ୍ପୂର୍ଣ୍ଣ') return 's-sampurna';
+  if (st === 'ଆଗାମୀ') return 's-agami';
+  return 's-apekhyarata';
+}
+
+function fmtTime(h, m, p) {
+  return `${h || '--'}:${m || '--'} ${p || ''}`.trim();
+}
+
+function renderTimeline() {
+  const container = document.getElementById('timelineContainer');
+  container.innerHTML = '';
 
   state.niti.forEach((row, idx) => {
-    const catalogOpts = FRONTEND_NITI_CATALOG
+    const isEditing = activeEditIndex === idx;
+    const displayName = (row.isCustom ? row.customName : row.name) || 'ନୀତି';
+    const startStr = fmtTime(row.startH, row.startM, row.startP);
+    const endStr = fmtTime(row.endH, row.endM, row.endP);
+
+    const catOptions = NITI_CATALOG
       .map(c => `<option value="${esc(c.name)}" ${!row.isCustom && row.name === c.name ? 'selected' : ''}>${esc(c.name)}</option>`)
       .join('');
 
-    html += `
-      <div class="niti-card">
-        <div class="card-head">
-          <div class="num-box">
-            <span>#</span>
-            <input type="number" min="1" value="${esc(row.boxNo ?? (idx + 1))}" onchange="onBoxNumberChange(${idx}, this.value)">
-          </div>
-          <button type="button" class="del-btn" onclick="deleteNitiAt(${idx})" title="Delete">✕</button>
+    const rowEl = document.createElement('div');
+    rowEl.className = 'timeline-row';
+
+    const hasLine = idx < state.niti.length - 1;
+    rowEl.innerHTML = `
+      <div class="step-col">
+        <span class="step-circle ${circleClass(row.status)}">${idx + 1}</span>
+        ${hasLine ? `<span class="step-line"></span>` : ''}
+      </div>
+
+      <div class="niti-box ${row.status === 'ଚାଲୁଅଛି' ? 'active-state' : ''} ${isEditing ? 'editing' : ''}" onclick="openBoxForEdit(${idx})">
+        <div class="box-head">
+          <div class="niti-title">${esc(displayName)}</div>
+          <span class="status-pill ${pillClass(row.status)}">${esc(row.status)}</span>
         </div>
 
-        <div class="row-3">
-          <div class="field">
-            <label>ନୀତି ନାମ</label>
-            <select onchange="onSelectNitiName(${idx}, this.value)">
-              ${catalogOpts}
-              <option value="__CUSTOM__" ${row.isCustom ? 'selected' : ''}>+ ନୂଆ ନୀତି (Custom)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>Status</label>
-            <select onchange="onNitiField(${idx}, 'status', this.value)">
-              ${buildOptions(STATUS_OPTIONS, row.status)}
-            </select>
-          </div>
-          <div class="field">
-            <label>Timing (Hour : Minute AM/PM)</label>
-            <div class="time-picker">
-              <select onchange="onNitiField(${idx}, 'hour', this.value)">${buildOptions(HOURS, row.hour)}</select>
-              <select onchange="onNitiField(${idx}, 'minute', this.value)">${buildOptions(MINUTES, row.minute)}</select>
-              <select onchange="onNitiField(${idx}, 'period', this.value)">${buildOptions(['AM', 'PM'], row.period)}</select>
+        <div class="time-meta">
+          <span>ଆରମ୍ଭ ସମୟ: ${esc(startStr)}</span>
+          <span>ସମାପନ ସମୟ: ${esc(endStr)}</span>
+        </div>
+
+        ${isEditing ? `
+          <div class="editor-area" onclick="event.stopPropagation()">
+            <div class="grid-3">
+              <div class="field">
+                <label>ନୀତି ନାମ</label>
+                <select onchange="onNameSelect(${idx}, this.value)">
+                  ${catOptions}
+                  <option value="__CUSTOM__" ${row.isCustom ? 'selected' : ''}>+ Custom</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Status</label>
+                <select onchange="onStatusSelect(${idx}, this.value)">
+                  ${opts(STATUSES, row.status)}
+                </select>
+              </div>
+              <div class="field">
+                <label>Photo</label>
+                <div class="photo-row">
+                  <label class="upload-btn">
+                    Upload Photo
+                    <input type="file" accept="image/*" onchange="onNitiPhoto(${idx}, this)">
+                  </label>
+                  ${row.photo ? `<img class="thumb" src="${esc(row.photo)}" alt="">` : `<span class="thumb"></span>`}
+                  <span class="file-label">${esc(row.photoName || 'No photo')}</span>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
 
-        ${row.isCustom ? `
-          <div class="row-2">
-            <div class="field">
-              <label>Custom Niti Name</label>
-              <input type="text" value="${esc(row.customName)}" placeholder="ନୂଆ ନୀତି ନାମ ଲେଖନ୍ତୁ" oninput="onCustomNameInput(${idx}, this.value)">
+            ${row.isCustom ? `
+              <div class="grid-2">
+                <div class="field">
+                  <label>Custom Niti Name</label>
+                  <input type="text" value="${esc(row.customName)}" placeholder="ନୂଆ ନୀତି ନାମ" oninput="onCustomInput(${idx}, this.value)">
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="grid-2">
+              <div class="field">
+                <label>ଆରମ୍ଭ ସମୟ (12h)</label>
+                <div class="hm-picker">
+                  <select onchange="onFieldChange(${idx}, 'startH', this.value)">${opts(HOURS, row.startH)}</select>
+                  <select onchange="onFieldChange(${idx}, 'startM', this.value)">${opts(MINUTES, row.startM)}</select>
+                  <select onchange="onFieldChange(${idx}, 'startP', this.value)">${opts(['AM', 'PM'], row.startP)}</select>
+                </div>
+              </div>
+              <div class="field">
+                <label>ସମାପନ ସମୟ (12h)</label>
+                <div class="hm-picker">
+                  <select onchange="onFieldChange(${idx}, 'endH', this.value)">${opts(HOURS, row.endH)}</select>
+                  <select onchange="onFieldChange(${idx}, 'endM', this.value)">${opts(MINUTES, row.endM)}</select>
+                  <select onchange="onFieldChange(${idx}, 'endP', this.value)">${opts(['AM', 'PM'], row.endP)}</select>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label>Details</label>
+                <textarea oninput="onFieldChange(${idx}, 'details', this.value)">${esc(row.details)}</textarea>
+              </div>
+            </div>
+
+            <div class="editor-foot">
+              <button type="button" class="btn btn-maroon" onclick="closeBoxEdit(event, ${idx})">Done</button>
             </div>
           </div>
         ` : ''}
-
-        <div class="row-2">
-          <div class="field">
-            <label>Photo</label>
-            <div class="photo-box">
-              <label class="file-trigger">
-                Upload Photo
-                <input type="file" accept="image/*" onchange="handleNitiPhoto(${idx}, this)">
-              </label>
-              ${row.photo ? `<img class="thumb" src="${esc(row.photo)}" alt="">` : `<span class="thumb"></span>`}
-              <span class="file-name">${esc(row.photoName || 'No photo')}</span>
-            </div>
-          </div>
-          <div class="field">
-            <label>Details</label>
-            <textarea oninput="onNitiField(${idx}, 'details', this.value)">${esc(row.details)}</textarea>
-          </div>
-        </div>
       </div>
-      ${makeInsertBar(idx + 1)}
     `;
+    container.appendChild(rowEl);
   });
-
-  container.innerHTML = html;
 }
 
-function populateTimeSelects(prefix, data) {
-  const hEl = document.getElementById(prefix + 'Hour');
-  const mEl = document.getElementById(prefix + 'Min');
-  const pEl = document.getElementById(prefix + 'Period');
-  if (hEl) hEl.innerHTML = buildOptions(HOURS, data.hour || '06');
-  if (mEl) mEl.innerHTML = buildOptions(MINUTES, data.minute || '00');
-  if (pEl) pEl.value = data.period || 'AM';
+function setHm(prefix, data) {
+  const h = document.getElementById(prefix + 'H');
+  const m = document.getElementById(prefix + 'M');
+  const p = document.getElementById(prefix + 'P');
+  if (h) h.innerHTML = opts(HOURS, data.hour || '06');
+  if (m) m.innerHTML = opts(MINUTES, data.minute || '00');
+  if (p) p.value = data.period || 'AM';
 }
 
-function setSectionThumb(prefix, data) {
+function setThumb(prefix, data) {
   const img = document.getElementById(prefix + 'Thumb');
-  const name = document.getElementById(prefix + 'FileName');
+  const lbl = document.getElementById(prefix + 'File');
   if (img) img.src = data.photo || '';
-  if (name) name.textContent = data.photoName || 'No photo';
+  if (lbl) lbl.textContent = data.photoName || 'No photo';
 }
 
 function renderSections() {
   document.getElementById('homeMode').value = state.home.mode;
   document.getElementById('homeLang').value = state.home.language;
   document.getElementById('homeDetails').value = state.home.details;
-  setSectionThumb('home', state.home);
+  setThumb('home', state.home);
 
   document.getElementById('beshaName').value = state.besha.name;
   document.getElementById('beshaDetails').value = state.besha.details;
-  populateTimeSelects('besha', state.besha);
-  setSectionThumb('besha', state.besha);
+  setHm('besha', state.besha);
+  setThumb('besha', state.besha);
 
   document.getElementById('sebakaGroup').value = state.sebaka.group;
   document.getElementById('sebakaDetails').value = state.sebaka.details;
-  populateTimeSelects('sebaka', state.sebaka);
-  setSectionThumb('sebaka', state.sebaka);
+  setHm('sebaka', state.sebaka);
+  setThumb('sebaka', state.sebaka);
 
-  document.getElementById('tathyaCategory').value = state.tathya.category;
+  document.getElementById('tathyaCat').value = state.tathya.category;
   document.getElementById('tathyaDetails').value = state.tathya.details;
-  populateTimeSelects('tathya', state.tathya);
-  setSectionThumb('tathya', state.tathya);
+  setHm('tathya', state.tathya);
+  setThumb('tathya', state.tathya);
 
   document.getElementById('botTopic').value = state.chatbot.topic;
   document.getElementById('botDetails').value = state.chatbot.details;
-  setSectionThumb('bot', state.chatbot);
+  setThumb('bot', state.chatbot);
 }
 
-function esc(str) {
-  return String(str ?? '')
+function esc(v) {
+  return String(v ?? '')
     .replace(/&/g, '&amp;')
     .replace(/"/g, '&quot;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
 }
 
-renderNiti();
+renderTimeline();
 renderSections();
 </script>
 </body>
