@@ -1800,12 +1800,22 @@
         ? "ଦର୍ଶନ ବନ୍ଦ ଅଛି"
         : `ଦର୍ଶନ ଚାଲୁଅଛି • ${state.darshana.type === "bhitara" ? "ଭିତର କାଠ" : "ବାହାର କାଠ"}`;
 
+      const nitiStatus = liveNiti?.status || "ଅପେକ୍ଷାରତ";
+      const mahaStatus = liveMaha?.status || "ଅପେକ୍ଷାରତ";
+      const nitiMeta = getStatusMeta(nitiStatus);
+      const mahaMeta = getStatusMeta(mahaStatus);
+      const dsBadgeText = state.darshana.status === "closed" ? "ଦର୍ଶନ ବନ୍ଦ ଅଛି" : "ଦର୍ଶନ ଚାଲୁଅଛି";
+      const dsBadgeClass = state.darshana.status === "closed" ? "pill-upcoming" : "pill-live";
+      const hasNoticePhoto = Boolean(state.notice.photo);
+      const noticeBadgeClass = hasNoticePhoto ? "pill-live" : "pill-upcoming";
+      const noticeBadgeText = hasNoticePhoto ? "✓" : "-";
+
       const grid = document.getElementById("homeOverviewGrid");
       grid.innerHTML = `
         <button type="button" class="home-summary-card" onclick="switchTab('niti')">
           <div class="home-card-top">
             <span class="home-card-title">ଆଜିର ନୀତି</span>
-            <span class="niti-pill pill-live">${esc(liveNiti?.status || "")}</span>
+            <span class="niti-pill ${nitiMeta.pillClass}">${esc(nitiStatus)}</span>
           </div>
           <div class="home-card-sub">${esc(liveNiti?.title || "")}</div>
         </button>
@@ -1813,7 +1823,7 @@
         <button type="button" class="home-summary-card" onclick="switchTab('mahaprasada')">
           <div class="home-card-top">
             <span class="home-card-title">ମହାପ୍ରସାଦ</span>
-            <span class="niti-pill pill-upcoming">${esc(liveMaha?.status || "")}</span>
+            <span class="niti-pill ${mahaMeta.pillClass}">${esc(mahaStatus)}</span>
           </div>
           <div class="home-card-sub">${esc(liveMaha?.title || "")}</div>
         </button>
@@ -1821,7 +1831,7 @@
         <button type="button" class="home-summary-card" onclick="switchTab('darshana')">
           <div class="home-card-top">
             <span class="home-card-title">ଦର୍ଶନ</span>
-            <span class="niti-pill pill-done">${esc(state.darshana.status === "closed" ? "ବନ୍ଦ" : "ଚାଲୁ")}</span>
+            <span class="niti-pill ${dsBadgeClass}">${esc(dsBadgeText)}</span>
           </div>
           <div class="home-card-sub">${esc(dsText)}</div>
         </button>
@@ -1829,7 +1839,7 @@
         <button type="button" class="home-summary-card" onclick="switchTab('notice')">
           <div class="home-card-top">
             <span class="home-card-title">ସୂଚନା</span>
-            <span class="niti-pill pill-pending">${state.notice.photo ? "✓" : "-"}</span>
+            <span class="niti-pill ${noticeBadgeClass}">${esc(noticeBadgeText)}</span>
           </div>
           <div class="home-card-sub">${esc(state.notice.photoName || "ସୂଚନା")}</div>
         </button>
