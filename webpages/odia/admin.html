@@ -675,6 +675,10 @@
       transition: background-color 0.2s ease, color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
     }
 
+    .main-save-btn i {
+      font-size: 15px;
+    }
+
     .main-save-btn:hover,
     .main-save-btn:focus-visible {
       background: var(--maroon-deep);
@@ -1166,7 +1170,7 @@
 
     <div class="save-only-wrap">
       <button type="button" class="main-save-btn" onclick="saveAll()">
-        <span>💾</span>
+        <i class="fa-solid fa-floppy-disk"></i>
         <span>ସେଭ୍</span>
       </button>
     </div>
@@ -1202,7 +1206,7 @@
   </footer>
 
   <script>
-    const STORAGE_KEY = "sri_mandira_admin_odia_v4";
+    const STORAGE_KEY = "sri_mandira_admin_odia_v5";
     const API_CONFIG = {
       saveUrl: "/api/portal/save",
       uploadUrl: "/api/upload/photo",
