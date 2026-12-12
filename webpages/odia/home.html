@@ -99,13 +99,17 @@
       padding: 0;
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 16px;
     }
 
-    .right-section li a {
+    .right-section li a,
+    .right-section li button.nav-tab-btn {
+      background: transparent;
+      border: none;
       color: var(--gold-bright);
-      font-size: 16.5px;
+      font-size: 15px;
       font-weight: bold;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
       text-decoration: none;
       display: flex;
       flex-direction: column;
@@ -113,120 +117,34 @@
       text-align: center;
       line-height: 1.25;
       white-space: nowrap;
-      transition: color 0.22s ease, transform 0.2s ease;
+      cursor: pointer;
+      padding: 4px 6px;
+      transition: color 0.2s ease, transform 0.2s ease;
     }
 
     .right-section li a i,
-    .right-section li a span {
+    .right-section li a span,
+    .right-section li button.nav-tab-btn i,
+    .right-section li button.nav-tab-btn span {
       color: inherit;
-      transition: color 0.22s ease;
+      transition: color 0.2s ease;
     }
 
-    .right-section li a i {
-      font-size: 18px;
+    .right-section li a i,
+    .right-section li button.nav-tab-btn i {
+      font-size: 16.5px;
       margin-bottom: 4px;
     }
 
     .right-section li a:hover,
-    .right-section li a:focus-visible {
+    .right-section li a:active,
+    .right-section li a:focus-visible,
+    .right-section li button.nav-tab-btn:hover,
+    .right-section li button.nav-tab-btn:active,
+    .right-section li button.nav-tab-btn:focus-visible {
       color: #FFFFFF;
-      transform: translateY(-2px);
-    }
-
-    .lang-btn {
-      background: transparent;
-      border: none;
-      color: var(--gold-bright);
-      font-size: 16.5px;
-      font-weight: bold;
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      line-height: 1.25;
-      white-space: nowrap;
-      padding: 0;
-      gap: 0;
-      transition: color 0.22s ease, transform 0.2s ease;
-    }
-
-    .lang-btn i,
-    .lang-btn span {
-      color: inherit;
-      transition: color 0.22s ease;
-    }
-
-    .lang-btn i {
-      font-size: 18px;
-      margin-bottom: 4px;
-    }
-
-    .lang-btn:hover,
-    .lang-btn:focus-visible {
-      color: #FFFFFF;
-      transform: translateY(-2px);
-    }
-
-    .lang-popup {
-      position: fixed;
-      left: 50%;
-      bottom: 0;
-      transform: translate(-50%, 200vh);
-      width: calc(100% - 32px);
-      max-width: 360px;
-      background: linear-gradient(160deg, var(--maroon-deep) 0%, var(--maroon) 100%);
-      border: 1.5px solid var(--gold-bright);
-      border-bottom: none;
-      border-radius: 18px 18px 0 0;
-      box-shadow: 0 -10px 30px rgba(24, 3, 3, 0.36);
-      padding: 18px 20px calc(18px + env(safe-area-inset-bottom));
-      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      z-index: 9999;
-    }
-
-    .lang-popup.show {
-      transform: translate(-50%, 0);
-    }
-
-    .popup-content {
-      text-align: center;
-    }
-
-    .popup-content h3 {
-      margin: 0 0 12px;
-      color: var(--gold-bright);
-      font-size: 18.5px;
-    }
-
-    .popup-options {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .popup-options button {
-      background-color: var(--surface-white);
-      color: var(--maroon-deep);
-      border: 1px solid var(--gold-bright);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 15.5px;
-      font-weight: bold;
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .popup-options button:hover,
-    .popup-options button:active,
-    .popup-options button:focus-visible,
-    .popup-options button.is-pressed {
-      background-color: var(--gold-bright);
-      color: var(--maroon-deep);
-      transform: scale(0.98);
-      box-shadow: 0 4px 12px rgba(255, 212, 59, 0.28);
+      transform: scale(1.06);
+      outline: none;
     }
 
     #menu-toggle {
@@ -882,23 +800,147 @@
       transition: transform 0.25s ease;
     }
 
+    .modal-backdrop,
     .card-popup-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(31, 26, 28, 0.58);
+      background: rgba(31, 26, 28, 0.60);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 18px;
-      z-index: 2000;
+      padding: 16px;
+      z-index: 2100;
       opacity: 0;
       transition: opacity 0.25s ease;
     }
 
+    .modal-backdrop.show,
     .card-popup-backdrop.show {
       display: flex;
       opacity: 1;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 380px;
+      background: var(--surface-white);
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 44px rgba(31, 26, 28, 0.28);
+    }
+
+    .modal-header {
+      background: linear-gradient(90deg, var(--maroon-deep), var(--maroon));
+      color: #FFFFFF;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid var(--gold);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 212, 59, 0.55);
+      color: #FFFFFF;
+      font-size: 18px;
+      cursor: pointer;
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.25s ease;
+    }
+
+    .modal-close:hover,
+    .modal-close:active,
+    .modal-close:focus-visible {
+      color: var(--maroon-deep);
+      background: var(--gold-bright);
+      border-color: var(--gold-bright);
+      transform: rotate(90deg);
+      outline: none;
+    }
+
+    .modal-body {
+      padding: 16px;
+      background: var(--bg-clean);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lang-option-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-hairline);
+      background: var(--surface-white);
+      color: var(--ink-primary);
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      font-size: 15px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .lang-option-btn .lang-check {
+      display: none;
+      font-weight: bold;
+    }
+
+    .lang-option-btn.selected {
+      background: var(--surface-gold-light);
+      border-color: var(--maroon);
+      color: var(--maroon);
+    }
+
+    .lang-option-btn.selected .lang-check {
+      display: inline;
+    }
+
+    .modal-footer {
+      padding: 12px 16px;
+      background: var(--surface-white);
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .action-btn {
+      background: var(--maroon);
+      color: #FFFFFF;
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 8px 18px;
+      font-size: 14px;
+      font-weight: bold;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .action-btn:hover,
+    .action-btn:focus-visible {
+      background: var(--maroon-deep);
+      color: var(--gold-bright);
+      outline: none;
+    }
+
+    .action-btn.soft {
+      background: var(--surface-gold-light);
+      color: var(--maroon);
+      border-color: var(--border-gold-soft);
     }
 
     .card-popup-box {
@@ -1196,14 +1238,14 @@
       .right-section {
         flex-direction: column;
         align-items: flex-start;
-        background: linear-gradient(180deg, var(--nav-bg-start) 0%, var(--nav-bg-mid) 100%);
+        background: var(--nav-bg-start);
         border-left: 1.5px solid var(--gold-bright);
         border-bottom: 1.5px solid var(--gold-bright);
         position: fixed;
         top: 74px;
         right: -100%;
         width: max-content;
-        min-width: 190px;
+        min-width: 195px;
         max-width: 82vw;
         max-height: calc(100dvh - 74px);
         overflow-y: auto;
@@ -1214,7 +1256,7 @@
         border-bottom-left-radius: 18px;
         z-index: 999;
         transition: right 0.3s ease;
-        box-shadow: -4px 8px 22px rgba(24, 3, 3, 0.36);
+        box-shadow: -4px 8px 20px rgba(24, 3, 3, 0.32);
       }
 
       #menu-toggle:checked ~ .right-section {
@@ -1230,46 +1272,18 @@
         width: 100%;
       }
 
-      .right-section li a {
-        flex-direction: row;
-        gap: 12px;
-        font-size: 16px;
-        padding: 8px 10px;
-        border-radius: 10px;
-        text-align: left;
-      }
-
-      .right-section li a:hover,
-      .right-section li a:focus-visible {
-        background: rgba(255, 212, 59, 0.12);
-        color: #FFFFFF;
-        transform: none;
-      }
-
-      .right-section li a i {
-        margin-bottom: 0;
-        width: 22px;
-        text-align: center;
-      }
-
-      .lang-btn {
+      .right-section li a,
+      .right-section li button.nav-tab-btn {
         width: 100%;
         flex-direction: row;
         gap: 12px;
         font-size: 16px;
-        padding: 8px 10px;
-        border-radius: 10px;
+        padding: 8px 6px;
         text-align: left;
       }
 
-      .lang-btn:hover,
-      .lang-btn:focus-visible {
-        background: rgba(255, 212, 59, 0.12);
-        color: #FFFFFF;
-        transform: none;
-      }
-
-      .lang-btn i {
+      .right-section li a i,
+      .right-section li button.nav-tab-btn i {
         margin-bottom: 0;
         width: 22px;
         text-align: center;
@@ -1494,22 +1508,6 @@
       .right-section {
         top: 66px;
         max-height: calc(100dvh - 66px);
-      }
-
-      .lang-popup {
-        width: calc(100% - 24px);
-        max-width: 310px;
-        padding: 15px 16px calc(15px + env(safe-area-inset-bottom));
-      }
-
-      .popup-content h3 {
-        font-size: 17.5px;
-        margin-bottom: 10px;
-      }
-
-      .popup-options button {
-        font-size: 14px;
-        padding: 9px 12px;
       }
 
       .card-popup-backdrop {
@@ -1756,16 +1754,33 @@
       <li><a href="web16.html"><i class="fa fa-comments"></i><span>ଚାଟ୍ ବୋଟ୍</span></a></li>
       <li><a href="web23.html"><i class="fa fa-spa"></i><span>ସେବକ</span></a></li>
       <li><a href="web22.html"><i class="fa fa-dove"></i><span>ବେଶ</span></a></li>
-      <li><a href="#" id="lang-btn" class="lang-btn"><i class="fa fa-globe"></i><span>ଭାଷା</span></a></li>
+      <li><button type="button" class="nav-tab-btn" id="lang-btn" onclick="openLangModal()"><i class="fa fa-globe"></i><span>ଭାଷା</span></button></li>
     </ul>
   </nav>
 
-  <div class="lang-popup" id="lang-popup">
-    <div class="popup-content">
-      <h3>🌺 ଭାଷା ବଦଳାନ୍ତୁ</h3>
-      <div class="popup-options">
-        <button type="button" class="lang-option-btn" data-url="web7.html">हिंदी</button>
-        <button type="button" class="lang-option-btn" data-url="web6.html">English</button>
+  <div class="modal-backdrop" id="langModal" onclick="closeLangModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="modal-title">ଭାଷା ବାଛନ୍ତୁ</h3>
+        <button type="button" class="modal-close" onclick="closeLangModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <button type="button" class="lang-option-btn selected" data-url="index.html" onclick="pickLangOption(this)">
+          <span>ଓଡ଼ିଆ</span>
+          <span class="lang-check">✓</span>
+        </button>
+        <button type="button" class="lang-option-btn" data-url="web7.html" onclick="pickLangOption(this)">
+          <span>हिन्दी</span>
+          <span class="lang-check">✓</span>
+        </button>
+        <button type="button" class="lang-option-btn" data-url="web6.html" onclick="pickLangOption(this)">
+          <span>English</span>
+          <span class="lang-check">✓</span>
+        </button>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="action-btn soft" onclick="closeLangModal()">ବାତିଲ୍</button>
+        <button type="button" class="action-btn" onclick="applyLangModal()">ନିଶ୍ଚିତ</button>
       </div>
     </div>
   </div>
@@ -1948,11 +1963,12 @@
     };
 
     let darshanaState = {
-      status: "ଚାଲୁଅଛି",
-      type: "ଭିତର କାଠ"
+      status: "open",
+      type: "bahara"
     };
 
     let noticePhotoUrl = "";
+    let selectedLangUrl = "index.html";
 
     function loadDashboardState() {
       try {
@@ -1962,8 +1978,8 @@
 
         if (parsed.darshana && typeof parsed.darshana === "object") {
           darshanaState = {
-            status: parsed.darshana.status || "ଚାଲୁଅଛି",
-            type: parsed.darshana.type || "ଭିତର କାଠ"
+            status: parsed.darshana.status === "closed" ? "closed" : "open",
+            type: parsed.darshana.type === "bhitara" ? "bhitara" : "bahara"
           };
         }
 
@@ -1979,12 +1995,12 @@
       const labelEl = document.getElementById("darshanActionLabel");
       if (!labelEl) return;
 
-      if (darshanaState.status === "ବନ୍ଦ ଅଛି") {
+      if (darshanaState.status === "closed") {
         labelEl.textContent = "ଦର୍ଶନ ବନ୍ଦ ଅଛି";
-      } else if (darshanaState.type === "ବାହାର କାଠ") {
-        labelEl.textContent = "ବାହାର କାଠ ଦର୍ଶନ";
-      } else {
+      } else if (darshanaState.type === "bhitara") {
         labelEl.textContent = "ଭିତର କାଠ ଦର୍ଶନ";
+      } else {
+        labelEl.textContent = "ବାହାର କାଠ ଦର୍ଶନ";
       }
     }
 
@@ -2111,33 +2127,37 @@
       }
     }, 1000);
 
-    const langBtn = document.getElementById("lang-btn");
-    const popup = document.getElementById("lang-popup");
+    const langModal = document.getElementById("langModal");
     const menuToggle = document.getElementById("menu-toggle");
 
-    langBtn.addEventListener("click", function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      popup.classList.toggle("show");
-    });
+    function openLangModal() {
+      if (document.activeElement) document.activeElement.blur();
+      if (menuToggle) menuToggle.checked = false;
+      langModal.classList.add("show");
+    }
 
-    window.addEventListener("click", function (e) {
-      if (!popup.contains(e.target) && !langBtn.contains(e.target)) {
-        popup.classList.remove("show");
-      }
-    });
-
-    document.querySelectorAll(".lang-option-btn").forEach((btn) => {
-      btn.addEventListener("click", function () {
-        const targetUrl = this.getAttribute("data-url");
-        this.classList.add("is-pressed");
-        setTimeout(() => {
-          window.location.href = targetUrl;
-        }, 140);
+    function pickLangOption(btn) {
+      document.querySelectorAll("#langModal .lang-option-btn").forEach((b) => {
+        b.classList.toggle("selected", b === btn);
       });
-    });
+      selectedLangUrl = btn.getAttribute("data-url") || "index.html";
+    }
 
-    document.querySelectorAll(".right-section li a:not(#lang-btn)").forEach((link) => {
+    function closeLangModal(ev) {
+      if (!ev || ev.target.id === "langModal") {
+        langModal.classList.remove("show");
+      }
+    }
+
+    function applyLangModal() {
+      const targetUrl = selectedLangUrl;
+      langModal.classList.remove("show");
+      if (targetUrl) {
+        window.location.href = targetUrl;
+      }
+    }
+
+    document.querySelectorAll(".right-section li a").forEach((link) => {
       link.addEventListener("click", function () {
         if (menuToggle) menuToggle.checked = false;
       });
@@ -2335,8 +2355,8 @@
         if (cardBackdrop.classList.contains("show")) {
           closeCardPopup();
         }
-        if (popup.classList.contains("show")) {
-          popup.classList.remove("show");
+        if (langModal.classList.contains("show")) {
+          langModal.classList.remove("show");
         }
       }
     });
