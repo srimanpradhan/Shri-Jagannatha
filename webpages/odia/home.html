@@ -20,6 +20,9 @@
       --nav-bg-end: #380707;
       --red-notice-start: #7A1515;
       --red-notice-end: #B91C1C;
+      --live-green: #1E8E3E;
+      --upcoming-red: #D91B24;
+      --status-purple: #3B185F;
       --gold: #E5A910;
       --gold-bright: #FFD43B;
       --ink-primary: #1F1A1C;
@@ -45,9 +48,6 @@
       scroll-behavior: smooth;
     }
 
-    /* =======================
-       1. Navbar (Rich Temple Maroon-Burgundy & Golden Menu)
-    ======================= */
     .golden-navbar {
       position: fixed;
       top: 0;
@@ -271,9 +271,6 @@
       stroke-dashoffset: -32.42;
     }
 
-    /* =======================
-       2. Shrimandir Photo Banner
-    ======================= */
     .temple-banner {
       margin-top: 74px;
       width: 100%;
@@ -292,9 +289,6 @@
       display: block;
     }
 
-    /* =======================
-       3. Notice Board (Red-Like Header)
-    ======================= */
     .notice-container {
       max-width: 1040px;
       width: 100%;
@@ -359,9 +353,6 @@
       word-break: break-word;
     }
 
-    /* =======================
-       4. Crisp App-Style Content (Bigger App Buttons + Original Symbols)
-    ======================= */
     .app-content-wrapper {
       max-width: 1040px;
       width: 100%;
@@ -398,7 +389,6 @@
       border-radius: 999px;
     }
 
-    /* Horizontal Slide Track */
     .slide-track {
       display: flex;
       flex-direction: row;
@@ -424,7 +414,6 @@
       background: transparent;
     }
 
-    /* Niti Slide Cards */
     .niti-slide-card {
       flex: 0 0 calc(33.333% - 10px);
       min-width: 285px;
@@ -437,7 +426,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       text-decoration: none;
       color: var(--ink-primary);
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
@@ -452,56 +441,98 @@
     .niti-top-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      justify-content: flex-end;
+      min-height: 24px;
     }
 
-    .niti-stage-label {
-      font-size: 12.5px;
-      font-weight: bold;
-      color: var(--maroon);
-      letter-spacing: 0.2px;
-    }
-
-    .niti-badge {
-      background: var(--maroon);
+    .niti-badge-live {
+      background: var(--live-green);
       color: #FFFFFF;
       font-size: 12px;
       font-weight: bold;
-      padding: 3px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
       white-space: nowrap;
     }
 
+    .niti-badge-upcoming {
+      background: var(--upcoming-red);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .niti-main-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .niti-title-wrap {
+      min-width: 0;
+      flex: 1;
+    }
+
     .niti-title {
       margin: 0;
-      font-size: 17.5px;
+      font-size: 18px;
       font-weight: bold;
       color: var(--ink-primary);
-      line-height: 1.42;
+      line-height: 1.38;
+      overflow-wrap: break-word;
+    }
+
+    .niti-title-line {
+      width: 68px;
+      height: 2px;
+      background: var(--upcoming-red);
+      margin-top: 6px;
+      border-radius: 999px;
+    }
+
+    .niti-arrow {
+      color: var(--ink-primary);
+      font-size: 20px;
+      font-weight: bold;
+      flex-shrink: 0;
+      line-height: 1;
     }
 
     .niti-meta-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
-      font-size: 13px;
+      font-size: 13.5px;
+      color: var(--ink-primary);
+      font-weight: bold;
+    }
+
+    .niti-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .niti-meta-item i {
       color: var(--ink-secondary);
     }
 
     .niti-status-pill {
-      background: var(--surface-gold-light);
-      color: var(--maroon);
-      border: 1px solid var(--border-gold-soft);
+      background: var(--status-purple);
+      color: #FFFFFF;
       border-radius: 999px;
-      padding: 2px 10px;
+      padding: 3px 12px;
       font-size: 12px;
       font-weight: bold;
+      white-space: nowrap;
     }
 
-    /* Row 1: Larger App-Style Square Buttons in One Row */
     .square-actions-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -557,7 +588,6 @@
       overflow-wrap: break-word;
     }
 
-    /* Row 2: Bigger Full-Width Rectangle + Row 3 & 4: Bigger 2x2 Grid */
     .utility-rects-wrap {
       display: flex;
       flex-direction: column;
@@ -653,7 +683,6 @@
       flex-shrink: 0;
     }
 
-    /* Crisp White Section Container for Nearby Places & Devotee Essentials */
     .clean-surface-group {
       background: var(--surface-white);
       border: 1px solid var(--border-hairline);
@@ -727,7 +756,6 @@
       color: var(--ink-primary);
     }
 
-    /* Bubble Buttons + Show More Toggle */
     .bubble-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -820,9 +848,6 @@
       transition: transform 0.25s ease;
     }
 
-    /* =======================
-       5. Large Popup Modal
-    ======================= */
     .card-popup-backdrop {
       position: fixed;
       inset: 0;
@@ -1055,9 +1080,6 @@
       transform: scale(0.97);
     }
 
-    /* =======================
-       6. Footer (Matched to Header Gradient & Golden Accent)
-    ======================= */
     .temple-footer {
       background: linear-gradient(100deg, var(--nav-bg-start) 0%, var(--nav-bg-mid) 52%, var(--nav-bg-end) 100%);
       color: var(--gold-bright);
@@ -1098,9 +1120,6 @@
       color: #FFFFFF;
     }
 
-    /* =======================
-       7. Floating Chat Icon
-    ======================= */
     #chatIcon {
       position: fixed;
       bottom: calc(22px + env(safe-area-inset-bottom));
@@ -1133,9 +1152,6 @@
       100% { box-shadow: 0 0 0 0 rgba(229, 169, 16, 0); }
     }
 
-    /* =======================
-       Responsive Design (Portrait, Landscape & Desktop Sync)
-    ======================= */
     @media (max-width: 1056px) {
       .hamburger {
         display: flex;
@@ -1216,7 +1232,6 @@
       }
     }
 
-    /* Mobile Landscape Mode: Balanced, Cohesive & Natural Proportions */
     @media (orientation: landscape) and (max-width: 960px) {
       .golden-navbar {
         height: 58px;
@@ -1277,7 +1292,7 @@
         flex: 0 0 calc(50% - 7px);
         min-width: 260px;
         padding: 14px 15px;
-        gap: 9px;
+        gap: 10px;
       }
 
       .niti-title {
@@ -1521,7 +1536,6 @@
         min-width: 250px;
       }
 
-      /* Bigger 4 square buttons in 1 single row on mobile */
       .square-actions-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 8px;
@@ -1546,7 +1560,6 @@
         line-height: 1.22;
       }
 
-      /* Bigger Bhakta Nibasa full-width + bottom 4 cards in 2x2 grid on mobile */
       .rect-card-full {
         min-height: 82px;
         padding: 16px 15px;
@@ -1636,12 +1649,10 @@
         padding: 12px;
       }
     }
-    
   </style>
 </head>
 
 <body>
-  <!-- 1. Navbar -->
   <nav class="golden-navbar">
     <div class="left-section">
       <img src="jaga3.png" alt="Jagannath Logo" class="logo">
@@ -1677,12 +1688,10 @@
     </div>
   </div>
 
-  <!-- 2. Shrimandir Photo -->
   <section class="temple-banner">
     <img src="../../images/srimandir.jpg" alt="ଶ୍ରୀ ମନ୍ଦିର, ପୁରୀ">
   </section>
 
-  <!-- 3. Notice Board -->
   <section class="notice-container">
     <div class="notice-board">
       <div class="notice-header">
@@ -1697,51 +1706,12 @@
     </div>
   </section>
 
-  <!-- 4. Crisp App-Style Content -->
   <main class="app-content-wrapper">
-    <!-- Horizontal Slide Niti Boxes: Current Niti, Next Niti, Whole Niti -->
     <section class="section-block" aria-label="ନୀତି ବିବରଣୀ">
       <h2 class="section-heading">ନୀତି</h2>
-      <div class="slide-track">
-        <a href="web13.html" class="niti-slide-card">
-          <div class="niti-top-row">
-            <span class="niti-stage-label">ବର୍ତ୍ତମାନ ନୀତି</span>
-            <span class="niti-badge">ଚାଲୁ</span>
-          </div>
-          <h3 class="niti-title">ଦୈନିକ ନୀତିକାନ୍ତି ବିବରଣୀ</h3>
-          <div class="niti-meta-row">
-            <span><i class="fa-regular fa-calendar"></i> 11 Dec 2026</span>
-            <span class="niti-status-pill">ନିତ୍ୟ ସେବା</span>
-          </div>
-        </a>
-
-        <a href="web13.html" class="niti-slide-card">
-          <div class="niti-top-row">
-            <span class="niti-stage-label">ପରବର୍ତ୍ତୀ ନୀତି</span>
-            <span class="niti-badge">ଆଗାମୀ</span>
-          </div>
-          <h3 class="niti-title">ସନ୍ଧ୍ୟା ଧୂପ ପ୍ରସାଦ ବାହାରି ପାଣି ପଡ଼ିଲା</h3>
-          <div class="niti-meta-row">
-            <span><i class="fa-regular fa-calendar"></i> 11 Dec 2026</span>
-            <span class="niti-status-pill">ଆରମ୍ଭ ହୋଇନାହିଁ</span>
-          </div>
-        </a>
-
-        <a href="web13.html" class="niti-slide-card">
-          <div class="niti-top-row">
-            <span class="niti-stage-label">ସମ୍ପୂର୍ଣ୍ଣ ନୀତି</span>
-            <span class="niti-badge">ସମ୍ପୂର୍ଣ୍ଣ</span>
-          </div>
-          <h3 class="niti-title">ଦ୍ୱାରଫିଟା ଠାରୁ ପହୁଡ଼ ପର୍ଯ୍ୟନ୍ତ ନୀତି</h3>
-          <div class="niti-meta-row">
-            <span><i class="fa-regular fa-calendar"></i> ଦୈନିକ</span>
-            <span class="niti-status-pill">ସବୁ ନୀତି ଦେଖନ୍ତୁ</span>
-          </div>
-        </a>
-      </div>
+      <div class="slide-track" id="nitiSlideTrack"></div>
     </section>
 
-    <!-- Row 1: 4 Bigger Square Buttons in One Row -->
     <section class="section-block" aria-label="ମୁଖ୍ୟ ବିକଳ୍ପ">
       <div class="square-actions-grid">
         <a href="web5.html" class="square-action-btn">
@@ -1766,7 +1736,6 @@
       </div>
     </section>
 
-    <!-- Row 2: Bigger Full-Width Rectangle (Bhakta Nibasa) + Row 3 & 4: Bigger 2x2 Grid -->
     <section class="section-block" aria-label="ତୀର୍ଥଯାତ୍ରୀ ସୁବିଧା">
       <div class="utility-rects-wrap">
         <a href="https://stayatpurijagannatha.in/" target="_blank" rel="noopener noreferrer" class="rect-card-full">
@@ -1813,7 +1782,6 @@
       </div>
     </section>
 
-    <!-- Nearby Sacred Places: Tabs + Horizontal Slide Images -->
     <section class="section-block clean-surface-group" aria-label="ନିକଟସ୍ଥ ଧାର୍ମିକ ସ୍ଥଳ">
       <h2 class="section-heading">ନିକଟସ୍ଥ ଧାର୍ମିକ ସ୍ଥଳ</h2>
       <div class="app-tab-bar" role="tablist">
@@ -1823,7 +1791,6 @@
       <div class="slide-track" id="nearbySlideTrack"></div>
     </section>
 
-    <!-- Devotee Essentials: Bubble Buttons + Show More -->
     <section class="section-block clean-surface-group" aria-label="ଯାତ୍ରୀ ତଥା ଭକ୍ତମାନଙ୍କ ଆବଶ୍ୟକତା">
       <h2 class="section-heading">ଯାତ୍ରୀ ତଥା ଭକ୍ତମାନଙ୍କ ଆବଶ୍ୟକତା</h2>
       <div class="bubble-grid" id="essentialsBubbleGrid"></div>
@@ -1835,7 +1802,6 @@
     </section>
   </main>
 
-  <!-- Large Popup for Suchana Phalaka, Dana, and Jatri Suchana -->
   <div class="card-popup-backdrop" id="cardPopupBackdrop" role="dialog" aria-modal="true" aria-labelledby="cardPopupTitle">
     <div class="card-popup-box">
       <div class="card-popup-header">
@@ -1854,7 +1820,6 @@
     </div>
   </div>
 
-  <!-- 5. Footer -->
   <footer id="footer" class="temple-footer">
     <div class="footer-title">ଜୟ ଜଗନ୍ନାଥ 🙏</div>
     <div class="footer-disclaimer">
@@ -1862,17 +1827,160 @@
     </div>
   </footer>
 
-  <!-- Floating Chatbot Icon -->
   <a id="chatIcon" href="web16.html" title="ଚାଟ୍ ବୋଟ୍">💬</a>
 
   <script>
-    /* ======================================================
-       NOTICE PHOTO PATH:
-       Photo successfully load hele hi refresh/load re popup asiba.
-       Photo na thile ba load na hele direct web page show haba.
-    ====================================================== */
     const NOTICE_BOARD_PHOTO = "../../images/notice.jpg";
     let isNoticePhotoLoaded = false;
+
+    const liveNitiConfig = {
+      current: {
+        badge: "ଚାଲୁଅଛି",
+        badgeType: "live",
+        title: "ଭିତର ଶୋଧ",
+        startTimeLabel: "06:32 AM",
+        startedAtMs: null,
+        fallbackDuration: "00:33:32",
+        link: "web13.html"
+      },
+      next: {
+        badge: "ଆଗାମୀ",
+        badgeType: "upcoming",
+        title: "ମଙ୍ଗଳ ଆଳତି",
+        dateLabel: "12 Dec 2026",
+        statusText: "ଆରମ୍ଭ ହୋଇନାହିଁ",
+        link: "web13.html"
+      },
+      special: {
+        enabled: false,
+        badge: "ବିଶେଷ ନୀତି",
+        badgeType: "upcoming",
+        title: "",
+        dateLabel: "",
+        statusText: "",
+        link: "web13.html"
+      },
+      complete: {
+        title: "ସମ୍ପୂର୍ଣ୍ଣ ନୀତିକାନ୍ତି",
+        link: "web13.html"
+      }
+    };
+
+    const nitiSlideTrack = document.getElementById("nitiSlideTrack");
+
+    function formatElapsed(ms) {
+      const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+      const hours = String(Math.floor(totalSeconds / 3600)).padStart(2, "0");
+      const minutes = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
+      const seconds = String(totalSeconds % 60).padStart(2, "0");
+      return `${hours}:${minutes}:${seconds}`;
+    }
+
+    function getCurrentElapsedText() {
+      const startMs = Number(liveNitiConfig.current.startedAtMs);
+      if (Number.isFinite(startMs) && startMs > 0) {
+        return formatElapsed(Date.now() - startMs);
+      }
+      return liveNitiConfig.current.fallbackDuration || "00:33:32";
+    }
+
+    function renderNitiSlides() {
+      const cards = [];
+      const cur = liveNitiConfig.current;
+      const nxt = liveNitiConfig.next;
+      const spc = liveNitiConfig.special;
+      const cmp = liveNitiConfig.complete;
+
+      if (cur && cur.title) {
+        const curBadgeClass = cur.badgeType === "upcoming" ? "niti-badge-upcoming" : "niti-badge-live";
+        cards.push(`
+          <a href="${cur.link || "web13.html"}" class="niti-slide-card">
+            <div class="niti-top-row">
+              <span class="${curBadgeClass}">${cur.badge || "ଚାଲୁଅଛି"}</span>
+            </div>
+            <div class="niti-main-row">
+              <div class="niti-title-wrap">
+                <h3 class="niti-title">${cur.title}</h3>
+                <div class="niti-title-line"></div>
+              </div>
+              <span class="niti-arrow" aria-hidden="true">&gt;</span>
+            </div>
+            <div class="niti-meta-row">
+              <span class="niti-meta-item"><i class="fa-regular fa-calendar"></i> ${cur.startTimeLabel || ""}</span>
+              <span class="niti-meta-item" id="liveElapsedTimer"><i class="fa-regular fa-clock"></i> ${getCurrentElapsedText()}</span>
+            </div>
+          </a>
+        `);
+      }
+
+      if (spc && spc.enabled && spc.title) {
+        const spcBadgeClass = spc.badgeType === "live" ? "niti-badge-live" : "niti-badge-upcoming";
+        cards.push(`
+          <a href="${spc.link || "web13.html"}" class="niti-slide-card">
+            <div class="niti-top-row">
+              <span class="${spcBadgeClass}">${spc.badge || "ବିଶେଷ ନୀତି"}</span>
+            </div>
+            <div class="niti-main-row">
+              <div class="niti-title-wrap">
+                <h3 class="niti-title">${spc.title}</h3>
+                <div class="niti-title-line"></div>
+              </div>
+              <span class="niti-arrow" aria-hidden="true">&gt;</span>
+            </div>
+            <div class="niti-meta-row">
+              <span class="niti-meta-item"><i class="fa-regular fa-calendar"></i> ${spc.dateLabel || ""}</span>
+              ${spc.statusText ? `<span class="niti-status-pill">${spc.statusText}</span>` : ""}
+            </div>
+          </a>
+        `);
+      }
+
+      if (nxt && nxt.title) {
+        const nxtBadgeClass = nxt.badgeType === "live" ? "niti-badge-live" : "niti-badge-upcoming";
+        cards.push(`
+          <a href="${nxt.link || "web13.html"}" class="niti-slide-card">
+            <div class="niti-top-row">
+              <span class="${nxtBadgeClass}">${nxt.badge || "ଆଗାମୀ"}</span>
+            </div>
+            <div class="niti-main-row">
+              <div class="niti-title-wrap">
+                <h3 class="niti-title">${nxt.title}</h3>
+                <div class="niti-title-line"></div>
+              </div>
+              <span class="niti-arrow" aria-hidden="true">&gt;</span>
+            </div>
+            <div class="niti-meta-row">
+              <span class="niti-meta-item"><i class="fa-regular fa-calendar"></i> ${nxt.dateLabel || ""}</span>
+              ${nxt.statusText ? `<span class="niti-status-pill">${nxt.statusText}</span>` : ""}
+            </div>
+          </a>
+        `);
+      }
+
+      if (cmp && cmp.title) {
+        cards.push(`
+          <a href="${cmp.link || "web13.html"}" class="niti-slide-card">
+            <div class="niti-top-row"></div>
+            <div class="niti-main-row">
+              <div class="niti-title-wrap">
+                <h3 class="niti-title">${cmp.title}</h3>
+              </div>
+              <span class="niti-arrow" aria-hidden="true">&gt;</span>
+            </div>
+            <div class="niti-meta-row"></div>
+          </a>
+        `);
+      }
+
+      nitiSlideTrack.innerHTML = cards.join("");
+    }
+
+    setInterval(() => {
+      const timerEl = document.getElementById("liveElapsedTimer");
+      if (timerEl) {
+        timerEl.innerHTML = `<i class="fa-regular fa-clock"></i> ${getCurrentElapsedText()}`;
+      }
+    }, 1000);
 
     const langBtn = document.getElementById("lang-btn");
     const popup = document.getElementById("lang-popup");
@@ -2093,6 +2201,7 @@
     });
 
     window.addEventListener("DOMContentLoaded", function () {
+      renderNitiSlides();
       renderNearbySlides("temples");
       renderEssentialsBubbles();
 
