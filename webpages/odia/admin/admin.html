@@ -78,12 +78,11 @@
       border-radius: 50%;
       box-shadow: 0 0 12px rgba(255, 212, 59, 0.4);
       object-fit: cover;
-      background: var(--maroon-deep);
     }
 
     .left-section .logo-text {
       color: var(--gold-bright);
-      font-size: clamp(19px, 2.2vw, 24px);
+      font-size: clamp(20px, 2.3vw, 25px);
       font-weight: bold;
       letter-spacing: 0.2px;
       line-height: 1.2;
@@ -98,17 +97,18 @@
       padding: 0;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 16px;
     }
 
-    .right-section li button.nav-tab-btn,
-    .right-section li button.lang-nav-btn {
+    .right-section li a,
+    .right-section li button.nav-tab-btn {
       background: transparent;
       border: none;
       color: var(--gold-bright);
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: bold;
       font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      text-decoration: none;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -116,29 +116,32 @@
       line-height: 1.25;
       white-space: nowrap;
       cursor: pointer;
-      padding: 5px 8px;
+      padding: 4px 6px;
       border-radius: 8px;
       transition: color 0.22s ease, transform 0.2s ease, background-color 0.2s ease;
     }
 
-    .right-section li button.lang-nav-btn {
-      background: rgba(255, 212, 59, 0.14);
-      border: 1px solid rgba(255, 212, 59, 0.45);
-    }
-
+    .right-section li a i,
+    .right-section li a span,
     .right-section li button.nav-tab-btn i,
-    .right-section li button.lang-nav-btn i {
-      font-size: 16px;
-      margin-bottom: 3px;
+    .right-section li button.nav-tab-btn span {
+      color: inherit;
+      transition: color 0.22s ease;
     }
 
+    .right-section li a i,
+    .right-section li button.nav-tab-btn i {
+      font-size: 16.5px;
+      margin-bottom: 4px;
+    }
+
+    .right-section li a:hover,
+    .right-section li a:focus-visible,
     .right-section li button.nav-tab-btn:hover,
     .right-section li button.nav-tab-btn:focus-visible,
-    .right-section li button.nav-tab-btn.active,
-    .right-section li button.lang-nav-btn:hover,
-    .right-section li button.lang-nav-btn:focus-visible {
+    .right-section li button.nav-tab-btn.active {
       color: #FFFFFF;
-      background: rgba(255, 212, 59, 0.22);
+      background: rgba(255, 212, 59, 0.14);
       transform: translateY(-2px);
       outline: none;
     }
@@ -265,13 +268,6 @@
       line-height: 1.45;
     }
 
-    .head-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
     .add-niti-btn {
       background: var(--maroon);
       color: #FFFFFF;
@@ -294,12 +290,6 @@
       outline: none;
     }
 
-    .add-niti-btn.soft-btn {
-      background: var(--surface-gold-light);
-      color: var(--maroon);
-      border-color: var(--border-gold-soft);
-    }
-
     .panel {
       display: none;
     }
@@ -311,188 +301,53 @@
     .overview-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
+      gap: 12px;
     }
 
-    .snap-card {
+    .home-summary-card {
       background: var(--surface-tint);
       border: 1px solid var(--border-hairline);
-      border-radius: 16px;
-      padding: 15px 16px;
-      box-shadow: var(--shadow-soft);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      border-radius: 15px;
+      padding: 14px 16px;
       text-align: left;
       font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
       cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .snap-card:hover,
-    .snap-card:focus-visible {
+    .home-summary-card:hover,
+    .home-summary-card:focus-visible {
       transform: translateY(-2px);
-      border-color: var(--gold);
+      border-color: var(--maroon);
       box-shadow: var(--shadow-lift);
       outline: none;
     }
 
-    .snap-top {
+    .home-card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
 
-    .snap-label {
-      font-size: 13.5px;
-      font-weight: bold;
-      color: var(--ink-secondary);
-    }
-
-    .snap-value {
-      font-size: 17px;
-      font-weight: bold;
-      color: var(--maroon);
-    }
-
-    .snap-sub {
-      font-size: 13px;
-      color: var(--ink-secondary);
-      line-height: 1.35;
-    }
-
-    .quick-tiles {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .quick-tile-btn {
-      background: var(--surface-white);
-      border: 1px solid var(--border-hairline);
-      border-radius: 14px;
-      padding: 13px 14px;
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      font-size: 15px;
-      font-weight: bold;
-      color: var(--ink-primary);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      cursor: pointer;
-      box-shadow: var(--shadow-soft);
-      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .quick-tile-btn:hover,
-    .quick-tile-btn:focus-visible {
-      transform: translateY(-2px);
-      border-color: var(--maroon);
-      background: var(--surface-gold-light);
-      color: var(--maroon);
-      outline: none;
-    }
-
-    .accordion-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .acc-card {
-      background: var(--surface-white);
-      border: 1px solid var(--border-hairline);
-      border-radius: 16px;
-      box-shadow: var(--shadow-soft);
-      overflow: hidden;
-    }
-
-    .acc-card.open {
-      border-color: var(--maroon);
-      box-shadow: var(--shadow-lift);
-    }
-
-    .acc-trigger {
-      width: 100%;
-      background: transparent;
-      border: none;
-      padding: 15px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      text-align: left;
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      cursor: pointer;
-    }
-
-    .acc-trigger-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .acc-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--surface-gold-light);
-      border: 1px solid var(--border-gold-soft);
-      color: var(--maroon);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 15px;
-      flex-shrink: 0;
-    }
-
-    .acc-title-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .acc-title {
-      font-size: 17px;
-      font-weight: bold;
-      color: var(--ink-primary);
-    }
-
-    .acc-meta {
-      font-size: 13px;
-      color: var(--ink-secondary);
-    }
-
-    .acc-trigger-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
-    .acc-chevron {
-      color: var(--maroon);
+    .home-card-title {
       font-size: 14px;
-      transition: transform 0.2s ease;
+      font-weight: bold;
+      color: var(--ink-secondary);
     }
 
-    .acc-card.open .acc-chevron {
-      transform: rotate(180deg);
+    .home-card-main {
+      font-size: 17px;
+      font-weight: bold;
+      color: var(--maroon);
     }
 
-    .acc-body {
-      display: none;
-      padding: 0 18px 18px;
-      border-top: 1px dashed var(--border-hairline);
-    }
-
-    .acc-card.open .acc-body {
-      display: block;
-      padding-top: 16px;
+    .home-card-sub {
+      font-size: 13px;
+      color: var(--ink-secondary);
     }
 
     .timeline-card {
@@ -612,6 +467,12 @@
       outline: none;
     }
 
+    .timeline-row.is-live .niti-item-box:hover,
+    .timeline-row.is-live .niti-item-box:focus-visible {
+      border-color: var(--live-green);
+      box-shadow: 0 10px 24px rgba(30, 142, 62, 0.18);
+    }
+
     .niti-item-top {
       display: flex;
       align-items: center;
@@ -727,15 +588,15 @@
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 10px;
     }
 
     .field label {
       display: block;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: bold;
       color: var(--ink-secondary);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .field select,
@@ -743,7 +604,7 @@
     .field input[type="number"],
     .field textarea {
       width: 100%;
-      padding: 9px 11px;
+      padding: 8px 10px;
       border: 1px solid var(--border-hairline);
       border-radius: 10px;
       background: var(--surface-white);
@@ -757,7 +618,7 @@
     }
 
     .field textarea {
-      min-height: 72px;
+      min-height: 68px;
       resize: vertical;
     }
 
@@ -814,7 +675,6 @@
       display: flex;
       justify-content: flex-end;
       gap: 8px;
-      margin-top: 8px;
     }
 
     .action-btn {
@@ -843,35 +703,6 @@
       border-color: var(--border-gold-soft);
     }
 
-    .toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--surface-tint);
-      border: 1px solid var(--border-hairline);
-      border-radius: 12px;
-      padding: 11px 14px;
-      margin-bottom: 12px;
-    }
-
-    .toggle-row span {
-      font-size: 14.5px;
-      font-weight: bold;
-      color: var(--ink-primary);
-    }
-
-    .sync-preview {
-      margin-top: 12px;
-      background: var(--surface-tint);
-      border: 1px dashed var(--border-gold-soft);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 13.5px;
-      color: var(--ink-secondary);
-      line-height: 1.5;
-    }
-
     .save-only-wrap {
       display: flex;
       justify-content: flex-end;
@@ -896,6 +727,10 @@
       transition: background-color 0.2s ease, color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
     }
 
+    .main-save-btn i {
+      font-size: 15px;
+    }
+
     .main-save-btn:hover,
     .main-save-btn:focus-visible {
       background: var(--maroon-deep);
@@ -903,6 +738,10 @@
       transform: translateY(-1px);
       box-shadow: 0 6px 16px rgba(76, 9, 9, 0.24);
       outline: none;
+    }
+
+    .main-save-btn:active {
+      transform: scale(0.98);
     }
 
     .modal-backdrop {
@@ -923,7 +762,7 @@
 
     .modal-box {
       width: 100%;
-      max-width: 390px;
+      max-width: 380px;
       background: var(--surface-white);
       border: 1.5px solid var(--gold);
       border-radius: 18px;
@@ -966,9 +805,9 @@
       gap: 10px;
     }
 
-    .lang-choice-btn {
+    .lang-option-btn {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px 14px;
       border-radius: 12px;
       border: 1px solid var(--border-hairline);
       background: var(--surface-white);
@@ -982,7 +821,7 @@
       cursor: pointer;
     }
 
-    .lang-choice-btn.active {
+    .lang-option-btn.selected {
       background: var(--surface-gold-light);
       border-color: var(--maroon);
       color: var(--maroon);
@@ -1002,14 +841,14 @@
       left: 50%;
       bottom: 24px;
       transform: translate(-50%, 10px);
-      background: #22252A;
+      background: #2C2C2E;
       color: #FFFFFF;
-      border: 1px solid rgba(255, 212, 59, 0.45);
-      padding: 10px 18px;
-      border-radius: 10px;
+      border: 1px solid #3F3F43;
+      padding: 10px 20px;
+      border-radius: 12px;
       font-weight: bold;
       font-size: 14px;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.22s ease, transform 0.22s ease;
@@ -1061,14 +900,16 @@
         top: 74px;
         right: -100%;
         width: max-content;
-        min-width: 205px;
+        min-width: 195px;
         max-width: 82vw;
         max-height: calc(100dvh - 74px);
         overflow-y: auto;
         padding: 18px 20px calc(24px + env(safe-area-inset-bottom));
         gap: 10px;
-        box-shadow: -8px 12px 24px rgba(0, 0, 0, 0.45);
-        transition: right 0.35s ease;
+        border-bottom-left-radius: 18px;
+        z-index: 999;
+        transition: right 0.3s ease;
+        box-shadow: -4px 8px 20px rgba(24, 3, 3, 0.32);
       }
 
       #menu-toggle:checked ~ .right-section {
@@ -1079,36 +920,27 @@
         width: 100%;
       }
 
-      .right-section li button.nav-tab-btn,
-      .right-section li button.lang-nav-btn {
+      .right-section li a,
+      .right-section li button.nav-tab-btn {
         width: 100%;
         flex-direction: row;
-        justify-content: flex-start;
-        gap: 10px;
-        padding: 9px 12px;
-        font-size: 15.5px;
+        gap: 12px;
+        font-size: 16px;
+        padding: 8px 6px;
+        text-align: left;
       }
 
-      .right-section li button.nav-tab-btn i,
-      .right-section li button.lang-nav-btn i {
+      .right-section li a i,
+      .right-section li button.nav-tab-btn i {
         margin-bottom: 0;
-        width: 18px;
+        width: 22px;
         text-align: center;
       }
     }
 
-    @media (max-width: 680px) {
-      .overview-grid,
-      .quick-tiles,
-      .grid-2,
-      .grid-3 {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 600px) {
+    @media (max-width: 560px) {
       .golden-navbar {
-        height: 68px;
+        height: 66px;
         padding: 8px 14px;
       }
 
@@ -1117,18 +949,48 @@
         height: 40px;
       }
 
-      .page-shell {
-        margin-top: 68px;
-        padding: 16px 12px 0;
+      .left-section .logo-text {
+        font-size: 20px;
       }
 
       .right-section {
-        top: 68px;
-        max-height: calc(100dvh - 68px);
+        top: 66px;
+        max-height: calc(100dvh - 66px);
+      }
+
+      .page-shell {
+        margin: 66px auto 38px;
+        padding: 14px 12px 0;
+      }
+
+      .page-head-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 14px;
+      }
+
+      .page-title-group {
+        text-align: left;
+        width: 100%;
+      }
+
+      .page-title::after {
+        margin: 6px 0 0;
+      }
+
+      .overview-grid,
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-card {
+        padding: 14px 12px;
+        border-radius: 16px;
       }
 
       .timeline-row {
-        grid-template-columns: 32px minmax(0, 1fr) 28px;
+        grid-template-columns: 32px minmax(0, 1fr) 30px;
         gap: 8px;
       }
 
@@ -1138,979 +1000,875 @@
         font-size: 13px;
       }
 
-      .right-status-icon {
-        width: 26px;
-        height: 26px;
-        font-size: 12px;
+      .niti-item-box {
+        padding: 12px 13px;
+      }
+
+      .niti-item-title {
+        font-size: 16.5px;
+      }
+
+      .main-save-btn {
+        padding: 10px 20px;
+        font-size: 15px;
       }
     }
   </style>
 </head>
 <body>
-  <nav class="golden-navbar" aria-label="Dashboard Navigation">
+  <nav class="golden-navbar">
     <div class="left-section">
-      <img class="logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%234C0909'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23FFD43B'/%3E%3Ccircle cx='27' cy='30' r='3' fill='%231F1A1C'/%3E%3Ccircle cx='37' cy='30' r='3' fill='%231F1A1C'/%3E%3C/svg%3E" alt="ଶ୍ରୀଜଗନ୍ନାଥ">
-      <span class="logo-text">ଶ୍ରୀଜଗନ୍ନାଥ ଆଡମିନ୍</span>
+      <img src="jaga3.png" alt="ଜଗନ୍ନାଥ ଲୋଗୋ" class="logo">
+      <span class="logo-text">ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ</span>
     </div>
 
-    <input type="checkbox" id="menu-toggle" aria-label="Toggle Menu">
-    <label for="menu-toggle" class="hamburger" aria-label="Menu">
+    <input type="checkbox" id="menu-toggle">
+    <label class="hamburger" for="menu-toggle" aria-label="ମେନୁ ଖୋଲନ୍ତୁ">
       <svg viewBox="0 0 32 32">
         <path class="line line-top-bottom" d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"></path>
         <path class="line" d="M7 16 27 16"></path>
       </svg>
     </label>
 
-    <ul class="right-section" id="navMenu">
-      <li><button type="button" class="nav-tab-btn active" data-tab="overview"><i class="fa-solid fa-gauge-high"></i><span>ମୁଖ୍ୟ</span></button></li>
-      <li><button type="button" class="nav-tab-btn" data-tab="niti"><i class="fa-solid fa-clock-rotate-left"></i><span>ଆଜିର ନୀତି</span></button></li>
-      <li><button type="button" class="nav-tab-btn" data-tab="mahaprasada"><i class="fa-solid fa-utensils"></i><span>ମହାପ୍ରସାଦ</span></button></li>
-      <li><button type="button" class="nav-tab-btn" data-tab="darshana"><i class="fa-solid fa-gopuram"></i><span>ଦର୍ଶନ</span></button></li>
-      <li><button type="button" class="nav-tab-btn" data-tab="notice"><i class="fa-solid fa-bullhorn"></i><span>ସୂଚନା</span></button></li>
-      <li><button type="button" class="nav-tab-btn" data-tab="chatbot"><i class="fa-solid fa-robot"></i><span>ଚାଟ୍ ବୋଟ୍</span></button></li>
-      <li><button type="button" class="lang-nav-btn" id="openLangBtn"><i class="fa-solid fa-language"></i><span id="langBadgeText">ଓଡ଼ିଆ</span></button></li>
+    <ul class="right-section">
+      <li><button type="button" class="nav-tab-btn active" data-tab="home" onclick="switchTab('home')"><i class="fa fa-home"></i><span>ମୁଖ୍ୟ</span></button></li>
+      <li><button type="button" class="nav-tab-btn" data-tab="niti" onclick="switchTab('niti')"><i class="fa fa-bell"></i><span>ଆଜିର ନୀତି</span></button></li>
+      <li><button type="button" class="nav-tab-btn" data-tab="mahaprasada" onclick="switchTab('mahaprasada')"><i class="fa fa-utensils"></i><span>ମହାପ୍ରସାଦ</span></button></li>
+      <li><button type="button" class="nav-tab-btn" data-tab="darshana" onclick="switchTab('darshana')"><i class="fa fa-gopuram"></i><span>ଦର୍ଶନ</span></button></li>
+      <li><button type="button" class="nav-tab-btn" data-tab="notice" onclick="switchTab('notice')"><i class="fa fa-bullhorn"></i><span>ସୂଚନା</span></button></li>
+      <li><button type="button" class="nav-tab-btn" data-tab="chatbot" onclick="switchTab('chatbot')"><i class="fa fa-comments"></i><span>ଚାଟ୍ ବୋଟ୍</span></button></li>
+      <li><button type="button" class="nav-tab-btn" onclick="openLangModal()"><i class="fa fa-language"></i><span id="navLangLabel">ଓଡ଼ିଆ</span></button></li>
     </ul>
   </nav>
 
   <main class="page-shell">
     <section class="page-head-card">
-      <a class="back-home-link" href="index.html">
-        <i class="fa-solid fa-arrow-left"></i>
-        <span>ମୁଖ୍ୟ ପୃଷ୍ଠା</span>
-      </a>
-
+      <a href="niti.html" class="back-home-link"><i class="fa-solid fa-arrow-left"></i><span>ଆଜିର ନୀତି ପୃଷ୍ଠା</span></a>
       <div class="page-title-group">
-        <h1 class="page-title" id="sectionHeading">ମୁଖ୍ୟ ଡ୍ୟାସବୋର୍ଡ୍</h1>
-        <p class="list-sub-text" id="sectionSubtext">ଆଜିର ନୀତି, ବେଶ, ମହାପ୍ରସାଦ, ଦର୍ଶନ, ସୂଚନା ଓ ଚାଟ୍ ବୋଟ୍ ନିୟନ୍ତ୍ରଣ</p>
+        <h1 class="page-title">ଆଡମିନ୍ ଡ୍ୟାସବୋର୍ଡ୍</h1>
+        <p class="list-sub-text">ଯେକୌଣସି ବାକ୍ସକୁ କ୍ଲିକ୍ କରି ଏଡିଟ୍ କରନ୍ତୁ; ସେଭ୍ କଲେ ମୁଖ୍ୟ ପୋର୍ଟାଲ୍ ସହିତ ସିଙ୍କ୍ ହେବ।</p>
       </div>
+      <button type="button" class="add-niti-btn" onclick="openAddNitiModal()">+ ନୀତି ଯୋଡ଼ନ୍ତୁ</button>
+    </section>
 
-      <div class="head-actions">
-        <button type="button" class="add-niti-btn soft-btn" id="collapseAllBtn">
-          <i class="fa-solid fa-compress"></i> ସବୁ ବନ୍ଦ କରନ୍ତୁ
-        </button>
-        <button type="button" class="add-niti-btn" id="openAddModalBtn">
-          <i class="fa-solid fa-plus"></i> ନୀତି ଯୋଡ଼ନ୍ତୁ
-        </button>
+    <section id="panel-home" class="panel active">
+      <div class="timeline-card">
+        <div class="overview-grid" id="homeOverviewGrid"></div>
       </div>
     </section>
 
-    <section class="panel active" id="panel-overview">
-      <div class="timeline-card">
-        <div class="overview-grid" id="overviewCards"></div>
-        <div class="quick-tiles" id="overviewQuickTiles"></div>
-      </div>
-    </section>
-
-    <section class="panel" id="panel-niti">
-      <div class="timeline-card">
+    <section id="panel-niti" class="panel">
+      <div class="timeline-card" aria-label="ନୀତିକାନ୍ତି ତାଲିକା">
         <div class="timeline-list" id="nitiTimelineList"></div>
       </div>
     </section>
 
-    <section class="panel" id="panel-mahaprasada">
-      <div class="accordion-stack" id="mahaprasadaAccordion"></div>
+    <section id="panel-mahaprasada" class="panel">
+      <div class="timeline-card">
+        <div class="grid-2">
+          <div class="field">
+            <label>ମହାପ୍ରସାଦ ସ୍ଥିତି</label>
+            <select id="mpStatus" onchange="setSec('mahaprasada', 'status', this.value)">
+              <option value="preparing">ବାହାରି ନାହିଁ / ପ୍ରସ୍ତୁତ ହେଉଛି</option>
+              <option value="available">ବାହାରିଲାଣି</option>
+              <option value="ended">ଶେଷ ହେଲାଣି</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>ସମୟ</label>
+            <input type="text" id="mpTiming" placeholder="ଉଦାହରଣ: 11:30 AM" oninput="setSec('mahaprasada', 'timing', this.value)">
+          </div>
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <label>ନୋଟ୍ / ବିବରଣୀ</label>
+          <textarea id="mpNote" oninput="setSec('mahaprasada', 'note', this.value)"></textarea>
+        </div>
+      </div>
     </section>
 
-    <section class="panel" id="panel-darshana">
-      <div class="accordion-stack" id="darshanaAccordion"></div>
+    <section id="panel-darshana" class="panel">
+      <div class="timeline-card">
+        <div class="grid-2">
+          <div class="field">
+            <label>ଦର୍ଶନ ସ୍ଥିତି</label>
+            <select id="dsStatus" onchange="setSec('darshana', 'status', this.value)">
+              <option value="open">ଚାଲୁଛି</option>
+              <option value="closed">ବନ୍ଦ ଅଛି</option>
+              <option value="special">ବିଶେଷ / ଭିଡ଼ ସୂଚନା</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>ଦର୍ଶନ ସମୟ</label>
+            <input type="text" id="dsTiming" placeholder="ଉଦାହରଣ: 06:00 AM - 10:00 PM" oninput="setSec('darshana', 'timing', this.value)">
+          </div>
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <label>ଭିଡ଼ / ପ୍ରବେଶ ସୂଚନା</label>
+          <textarea id="dsNote" oninput="setSec('darshana', 'note', this.value)"></textarea>
+        </div>
+      </div>
     </section>
 
-    <section class="panel" id="panel-notice">
-      <div class="accordion-stack" id="noticeAccordion"></div>
+    <section id="panel-notice" class="panel">
+      <div class="timeline-card">
+        <div class="grid-2">
+          <div class="field">
+            <label>ସୂଚନା ସ୍ଥିତି</label>
+            <select id="ntActive" onchange="setSec('notice', 'active', this.value === 'true')">
+              <option value="true">ସକ୍ରିୟ</option>
+              <option value="false">ବନ୍ଦ ଅଛି</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>ସୂଚନା ଶୀର୍ଷକ</label>
+            <input type="text" id="ntTitle" oninput="setSec('notice', 'title', this.value)">
+          </div>
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <label>ସୂଚନା ବାର୍ତ୍ତା</label>
+          <textarea id="ntText" oninput="setSec('notice', 'text', this.value)"></textarea>
+        </div>
+      </div>
     </section>
 
-    <section class="panel" id="panel-chatbot">
-      <div class="accordion-stack" id="chatbotAccordion"></div>
+    <section id="panel-chatbot" class="panel">
+      <div class="timeline-card">
+        <div class="field">
+          <label>ଚାଟ୍ ବୋଟ୍ ବିଶେଷ ନୋଟ୍</label>
+          <textarea id="botSpecialNote" oninput="setSec('chatbot', 'specialNote', this.value)"></textarea>
+        </div>
+      </div>
     </section>
 
     <div class="save-only-wrap">
-      <button type="button" class="main-save-btn" id="mainSaveBtn">
+      <button type="button" class="main-save-btn" onclick="saveAll()">
         <i class="fa-solid fa-floppy-disk"></i>
         <span>ସେଭ୍</span>
       </button>
     </div>
   </main>
 
-  <footer class="temple-footer">
-    <div class="footer-title">ଶ୍ରୀଜଗନ୍ନାଥ ଆଡମିନ୍ ଡ୍ୟାସବୋର୍ଡ୍</div>
-    <p class="footer-disclaimer">
-      ଲାଇଭ୍ ନୀତି, ବେଶ, ମହାପ୍ରସାଦ, ଦର୍ଶନ, ସୂଚନା ଓ ଚାଟ୍ ବୋଟ୍ ତଥ୍ୟ ସ୍ଥାନୀୟ ବ୍ରାଉଜର୍ ଷ୍ଟୋରେଜ୍ ମାଧ୍ୟମରେ ମୁଖ୍ୟ ପୋର୍ଟାଲ୍ ସହିତ ସମନ୍ୱିତ ହୁଏ।
-    </p>
-  </footer>
-
-  <div class="modal-backdrop" id="langModalBackdrop" aria-hidden="true">
-    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="langModalTitle">
+  <div class="modal-backdrop" id="langModal" onclick="closeLangModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
       <div class="modal-header">
-        <h2 class="modal-title" id="langModalTitle">ଭାଷା ବାଛନ୍ତୁ</h2>
-        <button type="button" class="modal-close" id="closeLangModalBtn" aria-label="Close">&times;</button>
+        <h3 class="modal-title">ଭାଷା ବାଛନ୍ତୁ</h3>
+        <button type="button" class="modal-close" onclick="closeLangModal()">&times;</button>
       </div>
       <div class="modal-body">
-        <button type="button" class="lang-choice-btn" data-lang="or">
+        <button type="button" class="lang-option-btn" data-lang="or" onclick="pickLang('or')">
           <span>ଓଡ଼ିଆ (Odia)</span>
           <i class="fa-solid fa-check"></i>
         </button>
-        <button type="button" class="lang-choice-btn" data-lang="hi">
+        <button type="button" class="lang-option-btn" data-lang="hi" onclick="pickLang('hi')">
           <span>हिन्दी (Hindi)</span>
           <i class="fa-solid fa-check"></i>
         </button>
-        <button type="button" class="lang-choice-btn" data-lang="en">
+        <button type="button" class="lang-option-btn" data-lang="en" onclick="pickLang('en')">
           <span>English</span>
           <i class="fa-solid fa-check"></i>
         </button>
       </div>
       <div class="modal-footer">
-        <button type="button" class="action-btn soft" id="cancelLangBtn">ବାତିଲ୍</button>
-        <button type="button" class="action-btn" id="applyLangBtn">ନିଶ୍ଚିତ କରନ୍ତୁ</button>
+        <button type="button" class="action-btn soft" onclick="closeLangModal()">ବାତିଲ୍</button>
+        <button type="button" class="action-btn" onclick="applyLangModal()">ନିଶ୍ଚିତ</button>
       </div>
     </div>
   </div>
 
-  <div class="modal-backdrop" id="addModalBackdrop" aria-hidden="true">
-    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+  <div class="modal-backdrop" id="addNitiModal" onclick="closeAddModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
       <div class="modal-header">
-        <h2 class="modal-title" id="addModalTitle">ନୂଆ ନୀତି ଯୋଡ଼ନ୍ତୁ</h2>
-        <button type="button" class="modal-close" id="closeAddModalBtn" aria-label="Close">&times;</button>
+        <h3 class="modal-title">କେଉଁ ନମ୍ବରରେ ନୀତି ଯୋଡ଼ିବେ?</h3>
+        <button type="button" class="modal-close" onclick="closeAddModal()">&times;</button>
       </div>
       <div class="modal-body">
         <div class="field">
-          <label for="newNitiTitle">ନୀତି / ବେଶ ନାମ</label>
-          <input type="text" id="newNitiTitle" placeholder="ଉଦାହରଣ: ସନ୍ଧ୍ୟା ଆଳତି">
-        </div>
-        <div class="field">
-          <label for="newNitiStatus">ସ୍ଥିତି</label>
-          <select id="newNitiStatus">
-            <option value="done">ସମ୍ପୂର୍ଣ୍ଣ</option>
-            <option value="live">ଚାଲୁଅଛି</option>
-            <option value="upcoming" selected>ଆଗାମୀ</option>
-            <option value="pending">ଅପେକ୍ଷାରତ</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>ଆରମ୍ଭ ସମୟ</label>
-          <div class="hm-picker" id="newStartPicker"></div>
-        </div>
-        <div class="field">
-          <label>ଶେଷ ସମୟ</label>
-          <div class="hm-picker" id="newEndPicker"></div>
-        </div>
-        <div class="field">
-          <label for="newNitiInfo">ବେଶ / ନୀତି ବିବରଣୀ</label>
-          <textarea id="newNitiInfo" placeholder="ବିବରଣୀ ଲେଖନ୍ତୁ..."></textarea>
+          <label>ନୀତି ନମ୍ବର</label>
+          <select id="insertPositionSelect" onchange="onModalPosSelect(this.value)"></select>
+          <input type="number" id="insertCustomPosInput" min="1" placeholder="କଷ୍ଟମ୍ ନମ୍ବର ଲେଖନ୍ତୁ (ଯଥା: ୨୧)" style="display:none;" oninput="onModalCustomPosInput(this.value)">
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="action-btn soft" id="cancelAddModalBtn">ବାତିଲ୍</button>
-        <button type="button" class="action-btn" id="confirmAddNitiBtn">ଯୋଡ଼ନ୍ତୁ</button>
+        <button type="button" class="action-btn soft" onclick="closeAddModal()">ବାତିଲ୍</button>
+        <button type="button" class="action-btn" onclick="confirmAddNiti()">ଯୋଡ଼ନ୍ତୁ</button>
       </div>
     </div>
   </div>
 
-  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast"></div>
+
+  <footer class="temple-footer">
+    <div class="footer-title">ଜୟ ଜଗନ୍ନାଥ 🙏</div>
+    <div class="footer-disclaimer">
+      ଏହି ପୃଷ୍ଠା କେବଳ ସୂଚନା ଓ ଭକ୍ତି ଉଦ୍ଦେଶ୍ୟରେ ପ୍ରସ୍ତୁତ; ନୀତି ସ୍ଥିତି ଓ ସମୟ ଡ୍ୟାସବୋର୍ଡ୍ ଅନୁଯାୟୀ ନିୟନ୍ତ୍ରିତ।
+    </div>
+  </footer>
 
   <script>
-    const STORAGE_KEY = 'sri_mandira_portal_data_v1';
-
-    const STATUS_META = {
-      done: { label: 'ସମ୍ପୂର୍ଣ୍ଣ', pillClass: 'pill-done', rowClass: 'is-done', icon: 'fa-check' },
-      live: { label: 'ଚାଲୁଅଛି', pillClass: 'pill-live', rowClass: 'is-live', icon: 'fa-circle-play' },
-      upcoming: { label: 'ଆଗାମୀ', pillClass: 'pill-upcoming', rowClass: 'is-upcoming', icon: 'fa-hourglass-half' },
-      pending: { label: 'ଅପେକ୍ଷାରତ', pillClass: 'pill-pending', rowClass: 'is-pending', icon: 'fa-clock' }
+    const STORAGE_KEY = "sri_mandira_portal_data_v1";
+    const API_CONFIG = {
+      saveUrl: "/api/portal/save",
+      uploadUrl: "/api/upload/photo",
+      enabled: false
     };
 
-    const SECTION_META = {
-      overview: {
-        title: 'ମୁଖ୍ୟ ଡ୍ୟାସବୋର୍ଡ୍',
-        sub: 'ଆଜିର ନୀତି, ବେଶ, ମହାପ୍ରସାଦ, ଦର୍ଶନ, ସୂଚନା ଓ ଚାଟ୍ ବୋଟ୍ ନିୟନ୍ତ୍ରଣ'
-      },
-      niti: {
-        title: 'ଆଜିର ନୀତି ଓ ବେଶ',
-        sub: 'କାର୍ଡ ଉପରେ କ୍ଲିକ୍ କରି ସ୍ଥିତି, ସମୟ, କ୍ରମ ନମ୍ବର ଓ ବେଶ ବିବରଣୀ ବଦଳାନ୍ତୁ'
-      },
-      mahaprasada: {
-        title: 'ମହାପ୍ରସାଦ ସ୍ଥିତି',
-        sub: 'ମହାପ୍ରସାଦ ବାହାରିଲା କି ନାହିଁ, ପ୍ରସ୍ତୁତି ଓ ସମୟ ଅପଡେଟ୍ କରନ୍ତୁ'
-      },
-      darshana: {
-        title: 'ଦର୍ଶନ ସ୍ଥିତି',
-        sub: 'ଦର୍ଶନ ଚାଲୁଛି କି ବନ୍ଦ ଅଛି ଓ ଭିଡ଼ ସୂଚନା ପରିଚାଳନା କରନ୍ତୁ'
-      },
-      notice: {
-        title: 'ସୂଚନା / ଆଲର୍ଟ',
-        sub: 'ଭକ୍ତମାନଙ୍କ ପାଇଁ ଜରୁରୀ ସୂଚନା ସକ୍ରିୟ ବା ବନ୍ଦ କରନ୍ତୁ'
-      },
-      chatbot: {
-        title: 'ଚାଟ୍ ବୋଟ୍ ସମନ୍ୱୟ',
-        sub: 'ଲାଇଭ୍ ତଥ୍ୟ ସହିତ ଚାଟ୍ ବୋଟ୍ ଉତ୍ତର ଓ ବିଶେଷ ନୋଟ୍ ସେଟ୍ କରନ୍ତୁ'
+    const ODIA_DIGITS = ["୦","୧","୨","୩","୪","୫","୬","୭","୮","୯"];
+    function toOdiaNum(val) {
+      return String(val ?? "").replace(/\d/g, (d) => ODIA_DIGITS[Number(d)]);
+    }
+
+    const LANG_NAMES = { or: "ଓଡ଼ିଆ", hi: "हिन्दी", en: "English" };
+    const STATUSES = ["ସମ୍ପୂର୍ଣ୍ଣ", "ଚାଲୁଅଛି", "ଆଗାମୀ", "ଅପେକ୍ଷାରତ"];
+    const HOURS = ["01","02","03","04","05","06","07","08","09","10","11","12"];
+    const MINUTES = ["00","05","10","15","20","25","30","35","40","45","50","55"];
+
+    const NITI_CATALOG = [
+      { title: "ଦ୍ୱାରଫିଟା", startH: "04", startM: "30", startP: "AM", endH: "05", endM: "30", endP: "AM", info: "ଶ୍ରୀମନ୍ଦିରର ମୁଖ୍ୟ ଦ୍ୱାର ଖୋଲାଯାଏ। ପୁଜାରୀମାନେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କ ଦର୍ଶନ ପାଇଁ ଦ୍ୱାର ଖୋଲନ୍ତି।" },
+      { title: "ମଙ୍ଗଳ ଆଳତି", startH: "05", startM: "30", startP: "AM", endH: "06", endM: "00", endP: "AM", info: "ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କ ମଙ୍ଗଳ ଆଳତି କରାଯାଏ।" },
+      { title: "ମଇଲମ", startH: "06", startM: "00", startP: "AM", endH: "06", endM: "30", endP: "AM", info: "ମଙ୍ଗଳ ଆଳତି ପରେ ଭଗବାନଙ୍କର ଶୃଙ୍ଗାର ଓ ବେଶ ପ୍ରସ୍ତୁତି ହୁଏ।" },
+      { title: "ଅବକାଶ", startH: "06", startM: "30", startP: "AM", endH: "07", endM: "00", endP: "AM", info: "ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କୁ ସ୍ନାନ ଓ ଦିନଚର୍ଯ୍ୟା ସେବା ସମ୍ପନ୍ନ ହୁଏ।" },
+      { title: "ବେଶ ଲାଗି", startH: "07", startM: "15", startP: "AM", endH: "07", endM: "30", endP: "AM", info: "ଭଗବାନଙ୍କୁ ବସ୍ତ୍ର, ଫୁଲମାଳା ଓ ଅଳଙ୍କାର ଲାଗି କରାଯାଏ।" },
+      { title: "ରୋଷ ହୋମ", startH: "07", startM: "30", startP: "AM", endH: "07", endM: "40", endP: "AM", info: "ମନ୍ଦିର ରୋଷଶାଳାରେ ପବିତ୍ର ହୋମ ନୀତି ହୁଏ।" },
+      { title: "ସୂର୍ଯ୍ୟ ପୂଜା", startH: "07", startM: "40", startP: "AM", endH: "07", endM: "50", endP: "AM", info: "ସୂର୍ଯ୍ୟଦେବଙ୍କ ପୂଜା କରାଯାଏ।" },
+      { title: "ଦ୍ୱାରପାଳ ପୂଜା", startH: "07", startM: "50", startP: "AM", endH: "08", endM: "00", endP: "AM", info: "ଦ୍ୱାରପାଳମାନଙ୍କ ପୂଜା ସମ୍ପନ୍ନ ହୁଏ।" },
+      { title: "ଗୋପାଳ ବଲ୍ଲଭ", startH: "08", startM: "00", startP: "AM", endH: "09", endM: "00", endP: "AM", info: "ପ୍ରଭାତକାଳୀନ ଭୋଗ ଅର୍ପଣ କରାଯାଏ।" },
+      { title: "ସକାଳ ଧୂପ", startH: "09", startM: "00", startP: "AM", endH: "10", endM: "00", endP: "AM", info: "ଦିନର ମୁଖ୍ୟ ସକାଳ ଭୋଗ ସେବା।" },
+      { title: "ଭୋଗ ମଣ୍ଡପ", startH: "11", startM: "00", startP: "AM", endH: "12", endM: "00", endP: "PM", info: "ଭୋଗମଣ୍ଡପରେ ଭୋଗ ଅର୍ପଣ ହୁଏ।" },
+      { title: "ମଧ୍ୟାହ୍ନ ଧୂପ", startH: "12", startM: "00", startP: "PM", endH: "06", endM: "00", endP: "PM", info: "ମଧ୍ୟାହ୍ନ ଭୋଗ ସେବା ଅନୁଷ୍ଠିତ ହୁଏ।" },
+      { title: "ସନ୍ଧ୍ୟା ଆଳତି", startH: "06", startM: "00", startP: "PM", endH: "06", endM: "30", endP: "PM", info: "ସନ୍ଧ୍ୟା ଆଳତି କରାଯାଏ।" },
+      { title: "ସନ୍ଧ୍ୟା ଧୂପ", startH: "06", startM: "30", startP: "PM", endH: "08", endM: "00", endP: "PM", info: "ସନ୍ଧ୍ୟା ଭୋଗ ଅର୍ପଣ କରାଯାଏ।" },
+      { title: "ମଇଲମ ଓ ଚନ୍ଦନ ଲାଗି", startH: "08", startM: "00", startP: "PM", endH: "09", endM: "00", endP: "PM", info: "ଚନ୍ଦନ ଲେପ ଲାଗି ହୁଏ।" },
+      { title: "ବଡ଼ ସିଂହାର ବେଶ", startH: "09", startM: "00", startP: "PM", endH: "10", endM: "30", endP: "PM", info: "ବଡ଼ ସିଂହାର ବେଶ ଓ ଶୃଙ୍ଗାର ହୁଏ।" },
+      { title: "ବଡ଼ ସିଂହାର ଧୂପ", startH: "10", startM: "30", startP: "PM", endH: "11", endM: "00", endP: "PM", info: "ରାତ୍ରି ଭୋଗ ସେବା।" },
+      { title: "ଖଟସେଜ ଲାଗି ଓ ପହୁଡ଼", startH: "11", startM: "00", startP: "PM", endH: "11", endM: "30", endP: "PM", info: "ଖଟସେଜ ଲାଗି ଓ ପହୁଡ଼ ନୀତି।" }
+    ];
+
+    function renumberCascade(list, fromIdx = 0, startNo = 1) {
+      let no = Math.max(1, Number(startNo) || 1);
+      for (let i = 0; i < list.length; i++) {
+        list[i].no = i < fromIdx ? (i + 1) : (no++);
       }
-    };
+    }
 
-    const LANG_LABELS = {
-      or: 'ଓଡ଼ିଆ',
-      hi: 'हिन्दी',
-      en: 'English'
-    };
+    function buildInitialNiti() {
+      const arr = NITI_CATALOG.map((item, idx) => ({
+        id: "n-" + (idx + 1),
+        no: idx + 1,
+        customNoMode: false,
+        title: item.title,
+        customTitle: "",
+        isCustom: false,
+        status: idx === 0 ? "ଚାଲୁଅଛି" : "ଅପେକ୍ଷାରତ",
+        startH: item.startH,
+        startM: item.startM,
+        startP: item.startP,
+        endH: item.endH,
+        endM: item.endM,
+        endP: item.endP,
+        photo: "../../images/srimandir.jpg",
+        photoName: "srimandir.jpg",
+        info: item.info
+      }));
+      renumberCascade(arr);
+      return arr;
+    }
 
-    const DEFAULT_DATA = {
-      language: 'or',
-      nitiList: [
-        {
-          id: 1,
-          title: 'ମଙ୍ଗଳ ଆଳତି ଓ ଅବକାଶ (ବଡ଼ସିଂହାର / ଦୈନିକ ବେଶ)',
-          status: 'done',
-          startTime: '05:00 AM',
-          endTime: '06:30 AM',
-          photo: '',
-          info: 'ପ୍ରାତଃ ମଙ୍ଗଳ ଆଳତି, ଅବକାଶ ନୀତି ଓ ଦୈନିକ ବେଶ ସମ୍ପନ୍ନ ହୋଇଛି।'
-        },
-        {
-          id: 2,
-          title: 'ସକାଳ ଧୂପ ଓ ଭୋଗ ମଣ୍ଡପ',
-          status: 'live',
-          startTime: '10:00 AM',
-          endTime: '11:30 AM',
-          photo: '',
-          info: 'ସକାଳ ଧୂପ ଓ ଭୋଗ ନୀତି ଚାଲୁଅଛି।'
-        },
-        {
-          id: 3,
-          title: 'ମଧ୍ୟାହ୍ନ ଧୂପ ଓ ସନ୍ଧ୍ୟା ଆଳତି',
-          status: 'upcoming',
-          startTime: '12:30 PM',
-          endTime: '06:30 PM',
-          photo: '',
-          info: 'ମଧ୍ୟାହ୍ନ ଧୂପ ପରେ ସନ୍ଧ୍ୟା ଆଳତି ଓ ବେଶ ନୀତି ଅନୁଷ୍ଠିତ ହେବ।'
-        }
-      ],
+    const DEFAULT_STATE = {
+      language: "or",
+      niti: buildInitialNiti(),
       mahaprasada: {
-        status: 'preparing',
-        timing: '11:30 AM',
-        note: 'ଆନନ୍ଦ ବଜାରରେ ମହାପ୍ରସାଦ ପ୍ରସ୍ତୁତି ଚାଲିଛି।'
+        status: "preparing",
+        timing: "11:30 AM",
+        note: "ଆନନ୍ଦ ବଜାରରେ ମହାପ୍ରସାଦ ପ୍ରସ୍ତୁତି ଚାଲିଛି।"
       },
       darshana: {
-        status: 'open',
-        timing: '06:00 AM - 10:00 PM',
-        crowdNote: 'ସାଧାରଣ ଦର୍ଶନ ସୁରୁଖୁରୁରେ ଚାଲିଛି।'
+        status: "open",
+        timing: "06:00 AM - 10:00 PM",
+        note: "ସାଧାରଣ ଦର୍ଶନ ଚାଲୁଛି।"
       },
       notice: {
         active: true,
-        text: 'ଶୃଙ୍ଖଳିତ ଦର୍ଶନ ଓ ନୀତି ପାଳନ ପାଇଁ ଭକ୍ତମାନଙ୍କୁ ଅନୁରୋଧ।'
+        title: "ଜରୁରୀ ସୂଚନା",
+        text: "ଶୃଙ୍ଖଳିତ ଦର୍ଶନ ଓ ନୀତି ପାଳନ ପାଇଁ ଭକ୍ତମାନଙ୍କୁ ଅନୁରୋଧ।"
       },
       chatbot: {
-        specialNote: 'ନୀତି ସମୟ ଅନୁଯାୟୀ ଦର୍ଶନ ଓ ମହାପ୍ରସାଦ ସ୍ଥିତି ପରିବର୍ତ୍ତନ ହୋଇପାରେ।'
+        specialNote: "ନୀତି ସମୟ ଅନୁଯାୟୀ ଦର୍ଶନ ଓ ମହାପ୍ରସାଦ ସ୍ଥିତି ବଦଳିପାରେ।"
       }
     };
 
-    let state = loadState();
-    let activeTab = 'overview';
-    let editingNitiId = null;
-    let pendingLang = state.language;
-    let openAccordions = {
-      mp_status: true,
-      mp_note: false,
-      ds_status: true,
-      ds_note: false,
-      nt_alert: true,
-      cb_sync: true,
-      cb_note: false
-    };
-
-    function cloneDefault() {
-      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    function applyAutoStatuses(list, changedIdx, chosenStatus) {
+      const n = list.length;
+      if (changedIdx < 0 || changedIdx >= n) return;
+      if (chosenStatus === "ଚାଲୁଅଛି") {
+        for (let i = 0; i < changedIdx; i++) list[i].status = "ସମ୍ପୂର୍ଣ୍ଣ";
+        list[changedIdx].status = "ଚାଲୁଅଛି";
+        if (changedIdx + 1 < n) {
+          list[changedIdx + 1].status = "ଆଗାମୀ";
+          for (let i = changedIdx + 2; i < n; i++) list[i].status = "ଅପେକ୍ଷାରତ";
+        }
+      } else if (chosenStatus === "ଆଗାମୀ") {
+        if (changedIdx === 0) {
+          list[0].status = "ଆଗାମୀ";
+          for (let i = 1; i < n; i++) list[i].status = "ଅପେକ୍ଷାରତ";
+        } else {
+          for (let i = 0; i < changedIdx - 1; i++) list[i].status = "ସମ୍ପୂର୍ଣ୍ଣ";
+          list[changedIdx - 1].status = "ଚାଲୁଅଛି";
+          list[changedIdx].status = "ଆଗାମୀ";
+          for (let i = changedIdx + 1; i < n; i++) list[i].status = "ଅପେକ୍ଷାରତ";
+        }
+      } else if (chosenStatus === "ସମ୍ପୂର୍ଣ୍ଣ") {
+        for (let i = 0; i <= changedIdx; i++) list[i].status = "ସମ୍ପୂର୍ଣ୍ଣ";
+        if (changedIdx + 1 < n) {
+          list[changedIdx + 1].status = "ଚାଲୁଅଛି";
+          if (changedIdx + 2 < n) {
+            list[changedIdx + 2].status = "ଆଗାମୀ";
+            for (let i = changedIdx + 3; i < n; i++) list[i].status = "ଅପେକ୍ଷାରତ";
+          }
+        }
+      } else {
+        for (let i = changedIdx; i < n; i++) list[i].status = "ଅପେକ୍ଷାରତ";
+      }
     }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return cloneDefault();
-        const parsed = JSON.parse(raw);
-        const base = cloneDefault();
+        if (!raw) {
+          const fresh = structuredClone(DEFAULT_STATE);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+          return fresh;
+        }
+        const p = JSON.parse(raw);
+        const nitiArr = Array.isArray(p.niti) && p.niti.length ? p.niti : structuredClone(DEFAULT_STATE.niti);
+        renumberCascade(nitiArr);
         return {
-          ...base,
-          ...parsed,
-          nitiList: Array.isArray(parsed.nitiList) && parsed.nitiList.length ? parsed.nitiList : base.nitiList,
-          mahaprasada: { ...base.mahaprasada, ...(parsed.mahaprasada || {}) },
-          darshana: { ...base.darshana, ...(parsed.darshana || {}) },
-          notice: { ...base.notice, ...(parsed.notice || {}) },
-          chatbot: { ...base.chatbot, ...(parsed.chatbot || {}) }
+          ...structuredClone(DEFAULT_STATE),
+          ...p,
+          language: p.language || "or",
+          niti: nitiArr,
+          mahaprasada: { ...DEFAULT_STATE.mahaprasada, ...(p.mahaprasada || {}) },
+          darshana: { ...DEFAULT_STATE.darshana, ...(p.darshana || {}) },
+          notice: { ...DEFAULT_STATE.notice, ...(p.notice || {}) },
+          chatbot: { ...DEFAULT_STATE.chatbot, ...(p.chatbot || {}) }
         };
-      } catch {
-        return cloneDefault();
+      } catch (_) {
+        return structuredClone(DEFAULT_STATE);
       }
     }
 
-    function saveStateToStorage() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      showToast('Saved');
+    let state = loadState();
+    let activeEditIndex = null;
+    let modalChosenPos = state.niti.length + 1;
+    let draftLang = state.language || "or";
+    let toastTimer = null;
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
     }
 
-    function showToast(msg) {
-      const toast = document.getElementById('toastBox');
-      toast.textContent = msg;
-      toast.classList.add('show');
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => toast.classList.remove('show'), 1900);
+    function notify(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
     }
 
-    function parseTimeParts(timeStr) {
-      const m = String(timeStr || '09:00 AM').trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
-      if (!m) return { h: '09', min: '00', ap: 'AM' };
-      return {
-        h: String(Math.min(12, Math.max(1, parseInt(m[1], 10)))).padStart(2, '0'),
-        min: String(Math.min(59, Math.max(0, parseInt(m[2], 10)))).padStart(2, '0'),
-        ap: m[3].toUpperCase()
-      };
-    }
-
-    function buildTimePicker(container, timeStr, idPrefix) {
-      const { h, min, ap } = parseTimeParts(timeStr);
-      const hours = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0'));
-      const mins = Array.from({ length: 60 }, (_, i) => String(i).padStart(2, '0'));
-      container.innerHTML = `
-        <select class="tp-h" id="${idPrefix}_h" aria-label="Hour">
-          ${hours.map(v => `<option value="${v}" ${v === h ? 'selected' : ''}>${v}</option>`).join('')}
-        </select>
-        <select class="tp-m" id="${idPrefix}_m" aria-label="Minute">
-          ${mins.map(v => `<option value="${v}" ${v === min ? 'selected' : ''}>${v}</option>`).join('')}
-        </select>
-        <select class="tp-p" id="${idPrefix}_p" aria-label="AM or PM">
-          <option value="AM" ${ap === 'AM' ? 'selected' : ''}>AM</option>
-          <option value="PM" ${ap === 'PM' ? 'selected' : ''}>PM</option>
-        </select>
-      `;
-    }
-
-    function readTimePicker(container) {
-      const h = container.querySelector('.tp-h')?.value || '09';
-      const m = container.querySelector('.tp-m')?.value || '00';
-      const p = container.querySelector('.tp-p')?.value || 'AM';
-      return `${h}:${m} ${p}`;
-    }
-
-    function cascadeNitiStatuses(changedIndex, newStatus) {
-      const list = state.nitiList;
-      if (newStatus === 'live') {
-        for (let i = 0; i < changedIndex; i++) list[i].status = 'done';
-        list[changedIndex].status = 'live';
-        for (let i = changedIndex + 1; i < list.length; i++) list[i].status = 'upcoming';
-      } else if (newStatus === 'done') {
-        for (let i = 0; i <= changedIndex; i++) list[i].status = 'done';
-        if (changedIndex + 1 < list.length && list[changedIndex + 1].status === 'done') {
-          list[changedIndex + 1].status = 'live';
-        }
-      } else if (newStatus === 'upcoming') {
-        list[changedIndex].status = 'upcoming';
-        for (let i = changedIndex + 1; i < list.length; i++) {
-          if (list[i].status === 'done' || list[i].status === 'live') {
-            list[i].status = 'upcoming';
+    async function saveAll() {
+      persist();
+      if (API_CONFIG.enabled) {
+        try {
+          const res = await fetch(API_CONFIG.saveUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json; charset=UTF-8" },
+            body: JSON.stringify(state)
+          });
+          if (res.ok) {
+            notify("Saved");
+            return;
           }
-        }
-      } else {
-        list[changedIndex].status = newStatus;
+        } catch (_) {}
       }
+      notify("Saved");
     }
 
-    function reorderNiti(fromIndex, targetOneBased) {
-      const total = state.nitiList.length;
-      const clamped = Math.min(total, Math.max(1, parseInt(targetOneBased, 10) || (fromIndex + 1)));
-      const toIndex = clamped - 1;
-      if (fromIndex === toIndex) return;
-      const [moved] = state.nitiList.splice(fromIndex, 1);
-      state.nitiList.splice(toIndex, 0, moved);
-    }
-
-    function getMahaprasadaLabel(status) {
-      if (status === 'available') return 'ବାହାରିଲାଣି';
-      if (status === 'ended') return 'ଶେଷ ହେଲାଣି';
-      return 'ବାହାରି ନାହିଁ / ପ୍ରସ୍ତୁତ ହେଉଛି';
-    }
-
-    function getDarshanaLabel(status) {
-      if (status === 'closed') return 'ବନ୍ଦ ଅଛି';
-      if (status === 'special') return 'ବିଶେଷ / ଭିଡ଼ ସୂଚନା';
-      return 'ଚାଲୁଛି';
-    }
-
-    function switchTab(tabKey) {
-      activeTab = tabKey;
-      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tabKey);
-      });
-      document.querySelectorAll('.panel').forEach(panel => {
-        panel.classList.toggle('active', panel.id === `panel-${tabKey}`);
-      });
-      const meta = SECTION_META[tabKey] || SECTION_META.overview;
-      document.getElementById('sectionHeading').textContent = meta.title;
-      document.getElementById('sectionSubtext').textContent = meta.sub;
-      const toggle = document.getElementById('menu-toggle');
-      if (toggle) toggle.checked = false;
+    function switchTab(name) {
+      document.querySelectorAll(".nav-tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+      document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === "panel-" + name));
+      const menuToggle = document.getElementById("menu-toggle");
+      if (menuToggle) menuToggle.checked = false;
       renderAll();
     }
 
-    function renderOverview() {
-      const liveNiti = state.nitiList.find(n => n.status === 'live');
-      const nextNiti = state.nitiList.find(n => n.status === 'upcoming');
-      const cardsEl = document.getElementById('overviewCards');
-      const tilesEl = document.getElementById('overviewQuickTiles');
+    function openLangModal() {
+      draftLang = state.language || "or";
+      document.querySelectorAll(".lang-option-btn").forEach((b) => {
+        b.classList.toggle("selected", b.dataset.lang === draftLang);
+      });
+      document.getElementById("langModal").classList.add("show");
+    }
 
-      cardsEl.innerHTML = `
-        <button type="button" class="snap-card" data-jump="niti">
-          <div class="snap-top">
-            <span class="snap-label">ଆଜିର ନୀତି / ବେଶ</span>
-            <span class="niti-pill pill-live">${liveNiti ? 'ଚାଲୁଅଛି' : 'ଅପଡେଟ୍'}</span>
+    function pickLang(code) {
+      draftLang = code;
+      document.querySelectorAll(".lang-option-btn").forEach((b) => {
+        b.classList.toggle("selected", b.dataset.lang === draftLang);
+      });
+    }
+
+    function closeLangModal(ev) {
+      if (!ev || ev.target.id === "langModal") {
+        document.getElementById("langModal").classList.remove("show");
+      }
+    }
+
+    function applyLangModal() {
+      state.language = draftLang;
+      persist();
+      closeLangModal();
+      renderAll();
+    }
+
+    function openBoxForEdit(idx) {
+      if (activeEditIndex !== idx) {
+        activeEditIndex = idx;
+        renderNitiTimeline();
+      }
+    }
+
+    function closeBoxEdit(ev, idx) {
+      ev.stopPropagation();
+      persist();
+      if (activeEditIndex === idx) {
+        activeEditIndex = null;
+        renderNitiTimeline();
+      }
+    }
+
+    function openAddNitiModal() {
+      const sel = document.getElementById("insertPositionSelect");
+      const customInp = document.getElementById("insertCustomPosInput");
+      const defaultPos = state.niti.length + 1;
+      modalChosenPos = defaultPos;
+      const limit = Math.max(20, defaultPos);
+      let html = "";
+      for (let i = 1; i <= limit; i++) {
+        html += `<option value="${i}" ${i === defaultPos ? "selected" : ""}>${esc(toOdiaNum(i))}</option>`;
+      }
+      html += `<option value="__CUSTOM_NO__">+ କଷ୍ଟମ୍ ନମ୍ବର</option>`;
+      sel.innerHTML = html;
+      customInp.style.display = "none";
+      customInp.value = "";
+      document.getElementById("addNitiModal").classList.add("show");
+    }
+
+    function onModalPosSelect(val) {
+      const customInp = document.getElementById("insertCustomPosInput");
+      if (val === "__CUSTOM_NO__") {
+        customInp.style.display = "block";
+        customInp.focus();
+      } else {
+        customInp.style.display = "none";
+        modalChosenPos = Math.max(1, parseInt(val, 10) || 1);
+      }
+    }
+
+    function onModalCustomPosInput(val) {
+      const num = parseInt(val, 10);
+      if (!Number.isNaN(num) && num >= 1) {
+        modalChosenPos = num;
+      }
+    }
+
+    function closeAddModal(ev) {
+      if (!ev || ev.target.id === "addNitiModal") {
+        document.getElementById("addNitiModal").classList.remove("show");
+      }
+    }
+
+    function confirmAddNiti() {
+      const customInp = document.getElementById("insertCustomPosInput");
+      const selVal = document.getElementById("insertPositionSelect").value;
+      let chosenPos = modalChosenPos;
+      if (selVal === "__CUSTOM_NO__") {
+        chosenPos = Math.max(1, parseInt(customInp.value, 10) || (state.niti.length + 1));
+      } else {
+        chosenPos = Math.max(1, parseInt(selVal, 10) || (state.niti.length + 1));
+      }
+
+      const insertIdx = Math.min(chosenPos - 1, state.niti.length);
+      const base = NITI_CATALOG[insertIdx % NITI_CATALOG.length] || NITI_CATALOG[0];
+
+      const newItem = {
+        id: "n-" + Date.now(),
+        no: chosenPos,
+        customNoMode: false,
+        title: base.title,
+        customTitle: "",
+        isCustom: false,
+        status: "ଅପେକ୍ଷାରତ",
+        startH: base.startH,
+        startM: base.startM,
+        startP: base.startP,
+        endH: base.endH,
+        endM: base.endM,
+        endP: base.endP,
+        photo: "../../images/srimandir.jpg",
+        photoName: "srimandir.jpg",
+        info: base.info
+      };
+
+      state.niti.splice(insertIdx, 0, newItem);
+      renumberCascade(state.niti, insertIdx, chosenPos);
+      activeEditIndex = insertIdx;
+      persist();
+      closeAddModal();
+      renderNitiTimeline();
+    }
+
+    function onNumberOptionChange(idx, val) {
+      const row = state.niti[idx];
+      if (val === "__CUSTOM_NO__") {
+        row.customNoMode = true;
+        persist();
+        renderNitiTimeline();
+        return;
+      }
+      row.customNoMode = false;
+      const targetNo = Math.max(1, parseInt(val, 10) || 1);
+      renumberCascade(state.niti, idx, targetNo);
+      persist();
+      renderNitiTimeline();
+    }
+
+    function onCustomNumberInput(idx, val) {
+      const num = parseInt(val, 10);
+      if (Number.isNaN(num) || num < 1) return;
+      renumberCascade(state.niti, idx, num);
+      persist();
+      renderNitiTimeline();
+    }
+
+    function onStatusSelect(idx, val) {
+      applyAutoStatuses(state.niti, idx, val);
+      persist();
+      renderNitiTimeline();
+    }
+
+    function onNameSelect(idx, val) {
+      const row = state.niti[idx];
+      if (val === "__CUSTOM__") {
+        row.isCustom = true;
+        row.customTitle = row.customTitle || "";
+      } else {
+        row.isCustom = false;
+        row.title = val;
+        const found = NITI_CATALOG.find((c) => c.title === val);
+        if (found) {
+          row.info = found.info;
+          row.startH = found.startH;
+          row.startM = found.startM;
+          row.startP = found.startP;
+          row.endH = found.endH;
+          row.endM = found.endM;
+          row.endP = found.endP;
+        }
+      }
+      persist();
+      renderNitiTimeline();
+    }
+
+    function onCustomInput(idx, val) {
+      state.niti[idx].customTitle = val;
+      state.niti[idx].title = val.trim();
+      persist();
+    }
+
+    function onFieldChange(idx, key, val) {
+      state.niti[idx][key] = val;
+      persist();
+    }
+
+    async function readUpload(file) {
+      if (!file) return null;
+      const dataUrl = await new Promise((resolve) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.readAsDataURL(file);
+      });
+      if (API_CONFIG.enabled) {
+        try {
+          const fd = new FormData();
+          fd.append("photo", file);
+          const res = await fetch(API_CONFIG.uploadUrl, { method: "POST", body: fd });
+          if (res.ok) {
+            const d = await res.json();
+            if (d && d.url) return { url: d.url, name: file.name };
+          }
+        } catch (_) {}
+      }
+      return { url: dataUrl, name: file.name };
+    }
+
+    async function onNitiPhoto(idx, inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      const up = await readUpload(file);
+      if (!up) return;
+      state.niti[idx].photo = up.url;
+      state.niti[idx].photoName = up.name;
+      persist();
+      renderNitiTimeline();
+    }
+
+    function setSec(sec, key, val) {
+      state[sec][key] = val;
+      persist();
+    }
+
+    function opts(list, sel, odiaDigits = false) {
+      return list.map((v) => {
+        const label = odiaDigits ? toOdiaNum(v) : v;
+        return `<option value="${esc(v)}" ${String(v) === String(sel) ? "selected" : ""}>${esc(label)}</option>`;
+      }).join("");
+    }
+
+    function numberOptions20(currentNo, customNoMode) {
+      const maxOption = Math.max(20, Number(currentNo) || 1);
+      let html = "";
+      for (let n = 1; n <= maxOption; n++) {
+        const isSel = !customNoMode && Number(currentNo) === n;
+        html += `<option value="${n}" ${isSel ? "selected" : ""}>${esc(toOdiaNum(n))}</option>`;
+      }
+      html += `<option value="__CUSTOM_NO__" ${customNoMode ? "selected" : ""}>+ କଷ୍ଟମ୍ ନମ୍ବର</option>`;
+      return html;
+    }
+
+    function getStatusMeta(status) {
+      if (status === "ଚାଲୁଅଛି") {
+        return { rowClass: "is-live", pillClass: "pill-live", iconClass: "fa-solid fa-play" };
+      }
+      if (status === "ଆଗାମୀ") {
+        return { rowClass: "", pillClass: "pill-upcoming", iconClass: "fa-regular fa-clock" };
+      }
+      if (status === "ସମ୍ପୂର୍ଣ୍ଣ") {
+        return { rowClass: "is-done", pillClass: "pill-done", iconClass: "fa-solid fa-check" };
+      }
+      return { rowClass: "", pillClass: "pill-pending", iconClass: "fa-solid fa-check" };
+    }
+
+    function fmtTime(h, m, p) {
+      return `${toOdiaNum(h || "--")}:${toOdiaNum(m || "--")} ${p || ""}`.trim();
+    }
+
+    function getMpText(st) {
+      if (st === "available") return "ବାହାରିଲାଣି";
+      if (st === "ended") return "ଶେଷ ହେଲାଣି";
+      return "ବାହାରି ନାହିଁ / ପ୍ରସ୍ତୁତ ହେଉଛି";
+    }
+
+    function getDsText(st) {
+      if (st === "closed") return "ବନ୍ଦ ଅଛି";
+      if (st === "special") return "ବିଶେଷ / ଭିଡ଼ ସୂଚନା";
+      return "ଚାଲୁଛି";
+    }
+
+    function renderHomeOverview() {
+      const liveNiti = state.niti.find((n) => n.status === "ଚାଲୁଅଛି") || state.niti[0];
+      const grid = document.getElementById("homeOverviewGrid");
+      grid.innerHTML = `
+        <button type="button" class="home-summary-card" onclick="switchTab('niti')">
+          <div class="home-card-top">
+            <span class="home-card-title">ଆଜିର ନୀତି</span>
+            <span class="niti-pill pill-live">${esc(liveNiti?.status || "ଅପଡେଟ୍")}</span>
           </div>
-          <div class="snap-value">${liveNiti ? liveNiti.title : state.nitiList[0]?.title || ''}</div>
-          <div class="snap-sub">ଆଗାମୀ: ${nextNiti ? nextNiti.title : 'ନିର୍ଦ୍ଧାରିତ'}</div>
+          <div class="home-card-main">${esc(liveNiti?.title || "")}</div>
+          <div class="home-card-sub">${esc(fmtTime(liveNiti?.startH, liveNiti?.startM, liveNiti?.startP))} - ${esc(fmtTime(liveNiti?.endH, liveNiti?.endM, liveNiti?.endP))}</div>
         </button>
 
-        <button type="button" class="snap-card" data-jump="mahaprasada">
-          <div class="snap-top">
-            <span class="snap-label">ମହାପ୍ରସାଦ</span>
-            <span class="niti-pill pill-upcoming">${getMahaprasadaLabel(state.mahaprasada.status)}</span>
+        <button type="button" class="home-summary-card" onclick="switchTab('mahaprasada')">
+          <div class="home-card-top">
+            <span class="home-card-title">ମହାପ୍ରସାଦ</span>
+            <span class="niti-pill pill-upcoming">${esc(getMpText(state.mahaprasada.status))}</span>
           </div>
-          <div class="snap-value">${state.mahaprasada.timing || '--'}</div>
-          <div class="snap-sub">${state.mahaprasada.note || ''}</div>
+          <div class="home-card-main">${esc(state.mahaprasada.timing || "--")}</div>
+          <div class="home-card-sub">${esc(state.mahaprasada.note || "")}</div>
         </button>
 
-        <button type="button" class="snap-card" data-jump="darshana">
-          <div class="snap-top">
-            <span class="snap-label">ଦର୍ଶନ ସ୍ଥିତି</span>
-            <span class="niti-pill pill-done">${getDarshanaLabel(state.darshana.status)}</span>
+        <button type="button" class="home-summary-card" onclick="switchTab('darshana')">
+          <div class="home-card-top">
+            <span class="home-card-title">ଦର୍ଶନ</span>
+            <span class="niti-pill pill-done">${esc(getDsText(state.darshana.status))}</span>
           </div>
-          <div class="snap-value">${state.darshana.timing || '--'}</div>
-          <div class="snap-sub">${state.darshana.crowdNote || ''}</div>
+          <div class="home-card-main">${esc(state.darshana.timing || "--")}</div>
+          <div class="home-card-sub">${esc(state.darshana.note || "")}</div>
         </button>
 
-        <button type="button" class="snap-card" data-jump="notice">
-          <div class="snap-top">
-            <span class="snap-label">ସୂଚନା ଓ ଭାଷା</span>
-            <span class="niti-pill pill-pending">${state.notice.active ? 'ସକ୍ରିୟ' : 'ବନ୍ଦ'}</span>
+        <button type="button" class="home-summary-card" onclick="switchTab('notice')">
+          <div class="home-card-top">
+            <span class="home-card-title">ସୂଚନା ଓ ଭାଷା</span>
+            <span class="niti-pill pill-pending">${state.notice.active ? "ସକ୍ରିୟ" : "ବନ୍ଦ"}</span>
           </div>
-          <div class="snap-value">ଭାଷା: ${LANG_LABELS[state.language] || 'ଓଡ଼ିଆ'}</div>
-          <div class="snap-sub">${state.notice.text || ''}</div>
+          <div class="home-card-main">ଭାଷା: ${esc(LANG_NAMES[state.language] || "ଓଡ଼ିଆ")}</div>
+          <div class="home-card-sub">${esc(state.notice.text || "")}</div>
         </button>
       `;
-
-      const quickSections = [
-        { key: 'niti', label: 'ଆଜିର ନୀତି', icon: 'fa-clock-rotate-left' },
-        { key: 'mahaprasada', label: 'ମହାପ୍ରସାଦ', icon: 'fa-utensils' },
-        { key: 'darshana', label: 'ଦର୍ଶନ', icon: 'fa-gopuram' },
-        { key: 'notice', label: 'ସୂଚନା', icon: 'fa-bullhorn' },
-        { key: 'chatbot', label: 'ଚାଟ୍ ବୋଟ୍', icon: 'fa-robot' },
-        { key: 'lang', label: `ଭାଷା (${LANG_LABELS[state.language]})`, icon: 'fa-language' }
-      ];
-
-      tilesEl.innerHTML = quickSections.map(item => `
-        <button type="button" class="quick-tile-btn" data-quick="${item.key}">
-          <span><i class="fa-solid ${item.icon}"></i> ${item.label}</span>
-          <i class="fa-solid fa-chevron-right"></i>
-        </button>
-      `).join('');
-
-      cardsEl.querySelectorAll('[data-jump]').forEach(el => {
-        el.addEventListener('click', () => switchTab(el.dataset.jump));
-      });
-
-      tilesEl.querySelectorAll('[data-quick]').forEach(el => {
-        el.addEventListener('click', () => {
-          if (el.dataset.quick === 'lang') openLangModal();
-          else switchTab(el.dataset.quick);
-        });
-      });
     }
 
     function renderNitiTimeline() {
-      const listEl = document.getElementById('nitiTimelineList');
-      listEl.innerHTML = '';
+      const timelineListEl = document.getElementById("nitiTimelineList");
+      timelineListEl.innerHTML = state.niti.map((item, idx) => {
+        const isEditing = activeEditIndex === idx;
+        const meta = getStatusMeta(item.status);
+        const displayNo = item.no ?? (idx + 1);
+        const displayTitle = (item.isCustom ? item.customTitle : item.title) || "ନୀତି";
+        const startStr = fmtTime(item.startH, item.startM, item.startP);
+        const endStr = fmtTime(item.endH, item.endM, item.endP);
 
-      state.nitiList.forEach((item, idx) => {
-        const meta = STATUS_META[item.status] || STATUS_META.upcoming;
-        const isEditing = editingNitiId === item.id;
+        const catOptions = NITI_CATALOG
+          .map((c) => `<option value="${esc(c.title)}" ${!item.isCustom && item.title === c.title ? "selected" : ""}>${esc(c.title)}</option>`)
+          .join("");
 
-        const row = document.createElement('div');
-        row.className = `timeline-row ${meta.rowClass}`;
-
-        const nodeCol = document.createElement('div');
-        nodeCol.className = 'node-col';
-        nodeCol.innerHTML = `<div class="step-badge">${idx + 1}</div>`;
-
-        const box = document.createElement('div');
-        box.className = `niti-item-box ${isEditing ? 'is-editing' : ''}`;
-        box.tabIndex = 0;
-
-        const top = document.createElement('div');
-        top.className = 'niti-item-top';
-        top.innerHTML = `
-          <h2 class="niti-item-title">${item.title}</h2>
-          <span class="niti-pill ${meta.pillClass}">${meta.label}</span>
-        `;
-
-        const timeLine = document.createElement('div');
-        timeLine.className = 'niti-time-line';
-        timeLine.innerHTML = `
-          <span><i class="fa-regular fa-clock"></i> ${item.startTime} - ${item.endTime}</span>
-          <span><i class="fa-solid fa-pen-to-square"></i> ${isEditing ? 'ଏଡିଟ୍ ଚାଲୁଛି' : 'ଏଡିଟ୍ ପାଇଁ କ୍ଲିକ୍ କରନ୍ତୁ'}</span>
-        `;
-
-        box.appendChild(top);
-        box.appendChild(timeLine);
-
-        if (!isEditing) {
-          const openHandler = (e) => {
-            if (e.target.closest('.admin-editor-box')) return;
-            editingNitiId = item.id;
-            renderNitiTimeline();
-          };
-          box.addEventListener('click', openHandler);
-          box.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              openHandler(e);
-            }
-          });
-        } else {
-          const editor = document.createElement('div');
-          editor.className = 'admin-editor-box';
-          editor.innerHTML = `
-            <div class="grid-3">
-              <div class="field">
-                <label>ସ୍ଥିତି</label>
-                <select class="ed-status">
-                  <option value="done" ${item.status === 'done' ? 'selected' : ''}>ସମ୍ପୂର୍ଣ୍ଣ</option>
-                  <option value="live" ${item.status === 'live' ? 'selected' : ''}>ଚାଲୁଅଛି</option>
-                  <option value="upcoming" ${item.status === 'upcoming' ? 'selected' : ''}>ଆଗାମୀ</option>
-                  <option value="pending" ${item.status === 'pending' ? 'selected' : ''}>ଅପେକ୍ଷାରତ</option>
-                </select>
-              </div>
-              <div class="field">
-                <label>ଆରମ୍ଭ ସମୟ</label>
-                <div class="hm-picker ed-start-picker"></div>
-              </div>
-              <div class="field">
-                <label>ଶେଷ ସମୟ</label>
-                <div class="hm-picker ed-end-picker"></div>
-              </div>
+        return `
+          <div class="timeline-row ${meta.rowClass}">
+            <div class="node-col">
+              <span class="step-badge">${esc(toOdiaNum(displayNo))}</span>
             </div>
-            <div class="grid-2">
-              <div class="field">
-                <label>କ୍ରମ ନମ୍ବର</label>
-                <select class="ed-order-select">
-                  ${state.nitiList.map((_, i) => `<option value="${i + 1}" ${i === idx ? 'selected' : ''}>ନୀତି #${i + 1}</option>`).join('')}
-                </select>
-                <input type="number" class="ed-order-num" min="1" max="${state.nitiList.length}" value="${idx + 1}">
+
+            <div class="niti-item-box ${isEditing ? "is-editing" : ""}" onclick="openBoxForEdit(${idx})">
+              <div class="niti-item-top">
+                <h3 class="niti-item-title">${esc(displayTitle)}</h3>
+                <span class="niti-pill ${meta.pillClass}">${esc(item.status)}</span>
               </div>
-              <div class="field">
-                <label>ବେଶ / ନୀତି ଫଟୋ</label>
-                <div class="photo-row">
-                  <label class="upload-btn">
-                    <i class="fa-solid fa-image"></i> ଫଟୋ
-                    <input type="file" accept="image/*" class="ed-photo-input">
-                  </label>
-                  <img class="thumb ed-thumb" src="${item.photo || ''}" alt="" style="${item.photo ? '' : 'display:none'}">
-                  <span class="file-label ed-file-name">${item.photo ? 'ଚିତ୍ର ଯୋଡ଼ାଯାଇଛି' : 'କୌଣସି ଫଟୋ ନାହିଁ'}</span>
+
+              <div class="niti-time-line">
+                <span><i class="fa-regular fa-clock"></i> ଆରମ୍ଭ ସମୟ: ${esc(startStr)}</span>
+                <span><i class="fa-regular fa-hourglass-half"></i> ସମାପନ ସମୟ: ${esc(endStr)}</span>
+              </div>
+
+              ${isEditing ? `
+                <div class="admin-editor-box" onclick="event.stopPropagation()">
+                  <div class="grid-3">
+                    <div class="field">
+                      <label>ନୀତି ନମ୍ବର</label>
+                      <select onchange="onNumberOptionChange(${idx}, this.value)">
+                        ${numberOptions20(displayNo, Boolean(item.customNoMode))}
+                      </select>
+                      ${item.customNoMode ? `
+                        <input type="number" min="1" value="${esc(displayNo)}" placeholder="ନମ୍ବର ଲେଖନ୍ତୁ" oninput="onCustomNumberInput(${idx}, this.value)">
+                      ` : ""}
+                    </div>
+                    <div class="field">
+                      <label>ନୀତି ନାମ</label>
+                      <select onchange="onNameSelect(${idx}, this.value)">
+                        ${catOptions}
+                        <option value="__CUSTOM__" ${item.isCustom ? "selected" : ""}>+ ନୂଆ ନୀତି</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label>ସ୍ଥିତି</label>
+                      <select onchange="onStatusSelect(${idx}, this.value)">
+                        ${opts(STATUSES, item.status)}
+                      </select>
+                    </div>
+                  </div>
+
+                  ${item.isCustom ? `
+                    <div class="field">
+                      <label>ନୂଆ ନୀତି ନାମ</label>
+                      <input type="text" value="${esc(item.customTitle)}" placeholder="ନୂଆ ନୀତି ନାମ ଲେଖନ୍ତୁ" oninput="onCustomInput(${idx}, this.value)">
+                    </div>
+                  ` : ""}
+
+                  <div class="grid-2">
+                    <div class="field">
+                      <label>ଆରମ୍ଭ ସମୟ (୧୨ ଘଣ୍ଟିଆ)</label>
+                      <div class="hm-picker">
+                        <select onchange="onFieldChange(${idx}, 'startH', this.value)">${opts(HOURS, item.startH, true)}</select>
+                        <select onchange="onFieldChange(${idx}, 'startM', this.value)">${opts(MINUTES, item.startM, true)}</select>
+                        <select onchange="onFieldChange(${idx}, 'startP', this.value)">${opts(["AM", "PM"], item.startP)}</select>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label>ସମାପନ ସମୟ (୧୨ ଘଣ୍ଟିଆ)</label>
+                      <div class="hm-picker">
+                        <select onchange="onFieldChange(${idx}, 'endH', this.value)">${opts(HOURS, item.endH, true)}</select>
+                        <select onchange="onFieldChange(${idx}, 'endM', this.value)">${opts(MINUTES, item.endM, true)}</select>
+                        <select onchange="onFieldChange(${idx}, 'endP', this.value)">${opts(["AM", "PM"], item.endP)}</select>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="grid-2">
+                    <div class="field">
+                      <label>ଫଟୋ</label>
+                      <div class="photo-row">
+                        <label class="upload-btn">
+                          <i class="fa fa-upload"></i> ଫଟୋ ଅପଲୋଡ୍
+                          <input type="file" accept="image/*" onchange="onNitiPhoto(${idx}, this)">
+                        </label>
+                        ${item.photo ? `<img class="thumb" src="${esc(item.photo)}" alt="">` : `<span class="thumb"></span>`}
+                        <span class="file-label">${esc(item.photoName || "ଫଟୋ ନାହିଁ")}</span>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label>ବିବରଣୀ</label>
+                      <textarea oninput="onFieldChange(${idx}, 'info', this.value)">${esc(item.info)}</textarea>
+                    </div>
+                  </div>
+
+                  <div class="editor-actions">
+                    <button type="button" class="action-btn" onclick="closeBoxEdit(event, ${idx})">ସମ୍ପୂର୍ଣ୍ଣ</button>
+                  </div>
                 </div>
-              </div>
+              ` : ""}
             </div>
-            <div class="field">
-              <label>ବେଶ / ନୀତି ବିବରଣୀ</label>
-              <textarea class="ed-info">${item.info || ''}</textarea>
+
+            <div class="right-mark-col">
+              <span class="right-status-icon"><i class="${meta.iconClass}"></i></span>
             </div>
-            <div class="editor-actions">
-              <button type="button" class="action-btn soft ed-cancel-btn">ବନ୍ଦ କରନ୍ତୁ</button>
-              <button type="button" class="action-btn ed-apply-btn">ଅପଡେଟ୍</button>
-            </div>
-          `;
-
-          buildTimePicker(editor.querySelector('.ed-start-picker'), item.startTime, `s_${item.id}`);
-          buildTimePicker(editor.querySelector('.ed-end-picker'), item.endTime, `e_${item.id}`);
-
-          const orderSelect = editor.querySelector('.ed-order-select');
-          const orderNum = editor.querySelector('.ed-order-num');
-          orderSelect.addEventListener('change', () => { orderNum.value = orderSelect.value; });
-          orderNum.addEventListener('input', () => {
-            const v = Math.min(state.nitiList.length, Math.max(1, parseInt(orderNum.value, 10) || 1));
-            orderSelect.value = String(v);
-          });
-
-          const fileInput = editor.querySelector('.ed-photo-input');
-          const thumb = editor.querySelector('.ed-thumb');
-          const fileLabel = editor.querySelector('.ed-file-name');
-          let tempPhoto = item.photo || '';
-          fileInput.addEventListener('change', (ev) => {
-            const file = ev.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-              tempPhoto = String(reader.result || '');
-              thumb.src = tempPhoto;
-              thumb.style.display = 'inline-block';
-              fileLabel.textContent = file.name;
-            };
-            reader.readAsDataURL(file);
-          });
-
-          editor.querySelector('.ed-cancel-btn').addEventListener('click', (ev) => {
-            ev.stopPropagation();
-            editingNitiId = null;
-            renderNitiTimeline();
-          });
-
-          editor.querySelector('.ed-apply-btn').addEventListener('click', (ev) => {
-            ev.stopPropagation();
-            const currentIdx = state.nitiList.findIndex(n => n.id === item.id);
-            if (currentIdx === -1) return;
-            const nextStatus = editor.querySelector('.ed-status').value;
-            const nextStart = readTimePicker(editor.querySelector('.ed-start-picker'));
-            const nextEnd = readTimePicker(editor.querySelector('.ed-end-picker'));
-            const nextInfo = editor.querySelector('.ed-info').value.trim();
-            const targetPos = parseInt(editor.querySelector('.ed-order-num').value, 10) || (currentIdx + 1);
-
-            state.nitiList[currentIdx].startTime = nextStart;
-            state.nitiList[currentIdx].endTime = nextEnd;
-            state.nitiList[currentIdx].info = nextInfo;
-            state.nitiList[currentIdx].photo = tempPhoto;
-
-            reorderNiti(currentIdx, targetPos);
-            const finalIdx = state.nitiList.findIndex(n => n.id === item.id);
-            cascadeNitiStatuses(finalIdx, nextStatus);
-
-            editingNitiId = null;
-            renderAll();
-          });
-
-          box.appendChild(editor);
-        }
-
-        const rightCol = document.createElement('div');
-        rightCol.className = 'right-mark-col';
-        rightCol.innerHTML = `<span class="right-status-icon"><i class="fa-solid ${meta.icon}"></i></span>`;
-
-        row.appendChild(nodeCol);
-        row.appendChild(box);
-        row.appendChild(rightCol);
-        listEl.appendChild(row);
-      });
+          </div>
+        `;
+      }).join("");
     }
 
-    function createAccordionCard({ id, icon, title, metaText, bodyHtml, onMount }) {
-      const isOpen = !!openAccordions[id];
-      const card = document.createElement('div');
-      card.className = `acc-card ${isOpen ? 'open' : ''}`;
-      card.innerHTML = `
-        <button type="button" class="acc-trigger" aria-expanded="${isOpen}">
-          <div class="acc-trigger-left">
-            <span class="acc-icon"><i class="fa-solid ${icon}"></i></span>
-            <div class="acc-title-wrap">
-              <span class="acc-title">${title}</span>
-              <span class="acc-meta">${metaText}</span>
-            </div>
-          </div>
-          <div class="acc-trigger-right">
-            <i class="fa-solid fa-chevron-down acc-chevron"></i>
-          </div>
-        </button>
-        <div class="acc-body">${bodyHtml}</div>
-      `;
+    function renderSections() {
+      document.getElementById("navLangLabel").textContent = LANG_NAMES[state.language] || "ଓଡ଼ିଆ";
+      document.getElementById("mpStatus").value = state.mahaprasada.status;
+      document.getElementById("mpTiming").value = state.mahaprasada.timing || "";
+      document.getElementById("mpNote").value = state.mahaprasada.note || "";
 
-      card.querySelector('.acc-trigger').addEventListener('click', () => {
-        openAccordions[id] = !openAccordions[id];
-        renderAll();
-      });
+      document.getElementById("dsStatus").value = state.darshana.status;
+      document.getElementById("dsTiming").value = state.darshana.timing || "";
+      document.getElementById("dsNote").value = state.darshana.note || "";
 
-      if (typeof onMount === 'function') {
-        onMount(card.querySelector('.acc-body'));
-      }
-      return card;
-    }
+      document.getElementById("ntActive").value = String(!!state.notice.active);
+      document.getElementById("ntTitle").value = state.notice.title || "";
+      document.getElementById("ntText").value = state.notice.text || "";
 
-    function renderMahaprasadaSection() {
-      const el = document.getElementById('mahaprasadaAccordion');
-      el.innerHTML = '';
-
-      el.appendChild(createAccordionCard({
-        id: 'mp_status',
-        icon: 'fa-utensils',
-        title: 'ମହାପ୍ରସାଦ ଉପଲବ୍ଧତା ଓ ସମୟ',
-        metaText: getMahaprasadaLabel(state.mahaprasada.status),
-        bodyHtml: `
-          <div class="grid-2">
-            <div class="field">
-              <label for="mpStatusSelect">ସ୍ଥିତି</label>
-              <select id="mpStatusSelect">
-                <option value="preparing" ${state.mahaprasada.status === 'preparing' ? 'selected' : ''}>ବାହାରି ନାହିଁ / ପ୍ରସ୍ତୁତ ହେଉଛି</option>
-                <option value="available" ${state.mahaprasada.status === 'available' ? 'selected' : ''}>ବାହାରିଲାଣି</option>
-                <option value="ended" ${state.mahaprasada.status === 'ended' ? 'selected' : ''}>ଶେଷ ହେଲାଣି</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="mpTimingInput">ସମୟ</label>
-              <input type="text" id="mpTimingInput" value="${state.mahaprasada.timing || ''}" placeholder="ଉଦାହରଣ: 11:30 AM">
-            </div>
-          </div>
-          <div class="editor-actions">
-            <button type="button" class="action-btn" id="mpApplyBtn">ଅପଡେଟ୍</button>
-          </div>
-        `,
-        onMount(body) {
-          body.querySelector('#mpApplyBtn').addEventListener('click', () => {
-            state.mahaprasada.status = body.querySelector('#mpStatusSelect').value;
-            state.mahaprasada.timing = body.querySelector('#mpTimingInput').value.trim();
-            renderAll();
-          });
-        }
-      }));
-
-      el.appendChild(createAccordionCard({
-        id: 'mp_note',
-        icon: 'fa-note-sticky',
-        title: 'ମହାପ୍ରସାଦ ବିଶେଷ ନୋଟ୍',
-        metaText: state.mahaprasada.note || 'ନୋଟ୍ ନାହିଁ',
-        bodyHtml: `
-          <div class="field">
-            <label for="mpNoteInput">ସୂଚନା / ନୋଟ୍</label>
-            <textarea id="mpNoteInput">${state.mahaprasada.note || ''}</textarea>
-          </div>
-          <div class="editor-actions">
-            <button type="button" class="action-btn" id="mpNoteApplyBtn">ଅପଡେଟ୍</button>
-          </div>
-        `,
-        onMount(body) {
-          body.querySelector('#mpNoteApplyBtn').addEventListener('click', () => {
-            state.mahaprasada.note = body.querySelector('#mpNoteInput').value.trim();
-            renderAll();
-          });
-        }
-      }));
-    }
-
-    function renderDarshanaSection() {
-      const el = document.getElementById('darshanaAccordion');
-      el.innerHTML = '';
-
-      el.appendChild(createAccordionCard({
-        id: 'ds_status',
-        icon: 'fa-gopuram',
-        title: 'ଦର୍ଶନ ସ୍ଥିତି ଓ ସମୟ',
-        metaText: getDarshanaLabel(state.darshana.status),
-        bodyHtml: `
-          <div class="grid-2">
-            <div class="field">
-              <label for="dsStatusSelect">ସ୍ଥିତି</label>
-              <select id="dsStatusSelect">
-                <option value="open" ${state.darshana.status === 'open' ? 'selected' : ''}>ଚାଲୁଛି</option>
-                <option value="closed" ${state.darshana.status === 'closed' ? 'selected' : ''}>ବନ୍ଦ ଅଛି</option>
-                <option value="special" ${state.darshana.status === 'special' ? 'selected' : ''}>ବିଶେଷ / ଭିଡ଼ ସୂଚନା</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="dsTimingInput">ଦର୍ଶନ ସମୟ</label>
-              <input type="text" id="dsTimingInput" value="${state.darshana.timing || ''}" placeholder="ଉଦାହରଣ: 06:00 AM - 10:00 PM">
-            </div>
-          </div>
-          <div class="editor-actions">
-            <button type="button" class="action-btn" id="dsApplyBtn">ଅପଡେଟ୍</button>
-          </div>
-        `,
-        onMount(body) {
-          body.querySelector('#dsApplyBtn').addEventListener('click', () => {
-            state.darshana.status = body.querySelector('#dsStatusSelect').value;
-            state.darshana.timing = body.querySelector('#dsTimingInput').value.trim();
-            renderAll();
-          });
-        }
-      }));
-
-      el.appendChild(createAccordionCard({
-        id: 'ds_note',
-        icon: 'fa-people-group',
-        title: 'ଭିଡ଼ ଓ ପ୍ରବେଶ ସୂଚନା',
-        metaText: state.darshana.crowdNote || 'ସୂଚନା ନାହିଁ',
-        bodyHtml: `
-          <div class="field">
-            <label for="dsCrowdInput">ଭିଡ଼ / ଦର୍ଶନ ବିବରଣୀ</label>
-            <textarea id="dsCrowdInput">${state.darshana.crowdNote || ''}</textarea>
-          </div>
-          <div class="editor-actions">
-            <button type="button" class="action-btn" id="dsNoteApplyBtn">ଅପଡେଟ୍</button>
-          </div>
-        `,
-        onMount(body) {
-          body.querySelector('#dsNoteApplyBtn').addEventListener('click', () => {
-            state.darshana.crowdNote = body.querySelector('#dsCrowdInput').value.trim();
-            renderAll();
-          });
-        }
-      }));
-    }
-
-    function renderNoticeSection() {
-      const el = document.getElementById('noticeAccordion');
-      el.innerHTML = '';
-
-      el.appendChild(createAccordionCard({
-        id: 'nt_alert',
-        icon: 'fa-bullhorn',
-        title: 'ଭକ୍ତ ସୂଚନା ବାର୍ତ୍ତା',
-        metaText: state.notice.active ? 'ସକ୍ରିୟ' : 'ବନ୍ଦ ଅଛି',
-        bodyHtml: `
-          <div class="toggle-row">
-            <span>ସୂଚନା ବାର୍ତ୍ତା ସକ୍ରିୟ ରଖନ୍ତୁ</span>
-            <input type="checkbox" id="noticeActiveToggle" ${state.notice.active ? 'checked' : ''}>
-          </div>
-          <div class="field">
-            <label for="noticeTextInput">ସୂଚନା ବାର୍ତ୍ତା</label>
-            <textarea id="noticeTextInput">${state.notice.text || ''}</textarea>
-          </div>
-          <div class="editor-actions">
-            <button type="button" class="action-btn" id="noticeApplyBtn">ଅପଡେଟ୍</button>
-          </div>
-        `,
-        onMount(body) {
-          body.querySelector('#noticeApplyBtn').addEventListener('click', () => {
-            state.notice.active = body.querySelector('#noticeActiveToggle').checked;
-            state.notice.text = body.querySelector('#noticeTextInput').value.trim();
-            renderAll();
-          });
-        }
-      }));
-    }
-
-    function renderChatbotSection() {
-      const el = document.getElementById('chatbotAccordion');
-      el.innerHTML = '';
-
-      const liveNiti = state.nitiList.find(n => n.status === 'live');
-      el.appendChild(createAccordionCard({
-        id: 'cb_sync',
-        icon: 'fa-rotate',
-        title: 'ଲାଇଭ୍ ତଥ୍ୟ ସହିତ ଚାଟ୍ ବୋଟ୍ ସଂଯୋଗ',
-        metaText: 'ସ୍ୱୟଂଚାଳିତ ସମନ୍ୱୟ',
-        bodyHtml: `
-          <div class="sync-preview">
-            <div><strong>ଚାଲୁଥିବା ନୀତି:</strong> ${liveNiti ? liveNiti.title : state.nitiList[0]?.title || ''}</div>
-            <div><strong>ମହାପ୍ରସାଦ:</strong> ${getMahaprasadaLabel(state.mahaprasada.status)} (${state.mahaprasada.timing || '--'})</div>
-            <div><strong>ଦର୍ଶନ:</strong> ${getDarshanaLabel(state.darshana.status)} (${state.darshana.timing || '--'})</div>
-            <div><strong>ସକ୍ରିୟ ସୂଚନା:</strong> ${state.notice.active ? state.notice.text : 'ବନ୍ଦ'}</div>
-          </div>
-        `
-      }));
-
-      el.appendChild(createAccordionCard({
-        id: 'cb_note',
-        icon: 'fa-robot',
-        title: 'ଚାଟ୍ ବୋଟ୍ ବିଶେଷ ନୋଟ୍',
-        metaText: state.chatbot.specialNote || 'ନୋଟ୍ ନାହିଁ',
-        bodyHtml: `
-          <div class="field">
-            <label for="cbSpecialInput">ଅତିରିକ୍ତ ଉତ୍ତର / ନୋଟ୍</label>
-            <textarea id="cbSpecialInput">${state.chatbot.specialNote || ''}</textarea>
-          </div>
-          <div class="editor-actions">
-            <button type="button" class="action-btn" id="cbApplyBtn">ଅପଡେଟ୍</button>
-          </div>
-        `,
-        onMount(body) {
-          body.querySelector('#cbApplyBtn').addEventListener('click', () => {
-            state.chatbot.specialNote = body.querySelector('#cbSpecialInput').value.trim();
-            renderAll();
-          });
-        }
-      }));
+      document.getElementById("botSpecialNote").value = state.chatbot.specialNote || "";
     }
 
     function renderAll() {
-      document.documentElement.lang = state.language || 'or';
-      document.getElementById('langBadgeText').textContent = LANG_LABELS[state.language] || 'ଓଡ଼ିଆ';
-      renderOverview();
+      renderHomeOverview();
       renderNitiTimeline();
-      renderMahaprasadaSection();
-      renderDarshanaSection();
-      renderNoticeSection();
-      renderChatbotSection();
+      renderSections();
     }
 
-    const langModal = document.getElementById('langModalBackdrop');
-    function openLangModal() {
-      pendingLang = state.language || 'or';
-      langModal.querySelectorAll('.lang-choice-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.lang === pendingLang);
-      });
-      langModal.classList.add('show');
-      langModal.setAttribute('aria-hidden', 'false');
+    function esc(v) {
+      return String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
     }
 
-    function closeLangModal() {
-      langModal.classList.remove('show');
-      langModal.setAttribute('aria-hidden', 'true');
-    }
-
-    langModal.querySelectorAll('.lang-choice-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        pendingLang = btn.dataset.lang;
-        langModal.querySelectorAll('.lang-choice-btn').forEach(b => {
-          b.classList.toggle('active', b.dataset.lang === pendingLang);
-        });
-      });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        closeAddModal();
+        closeLangModal();
+      }
     });
-
-    document.getElementById('openLangBtn').addEventListener('click', openLangModal);
-    document.getElementById('closeLangModalBtn').addEventListener('click', closeLangModal);
-    document.getElementById('cancelLangBtn').addEventListener('click', closeLangModal);
-    document.getElementById('applyLangBtn').addEventListener('click', () => {
-      state.language = pendingLang;
-      closeLangModal();
-      renderAll();
-    });
-
-    const addModal = document.getElementById('addModalBackdrop');
-    function openAddModal() {
-      document.getElementById('newNitiTitle').value = '';
-      document.getElementById('newNitiStatus').value = 'upcoming';
-      document.getElementById('newNitiInfo').value = '';
-      buildTimePicker(document.getElementById('newStartPicker'), '07:00 PM', 'ns');
-      buildTimePicker(document.getElementById('newEndPicker'), '08:00 PM', 'ne');
-      addModal.classList.add('show');
-      addModal.setAttribute('aria-hidden', 'false');
-    }
-
-    function closeAddModal() {
-      addModal.classList.remove('show');
-      addModal.setAttribute('aria-hidden', 'true');
-    }
-
-    document.getElementById('openAddModalBtn').addEventListener('click', () => {
-      if (activeTab !== 'niti') switchTab('niti');
-      openAddModal();
-    });
-
-    document.getElementById('closeAddModalBtn').addEventListener('click', closeAddModal);
-    document.getElementById('cancelAddModalBtn').addEventListener('click', closeAddModal);
-
-    document.getElementById('confirmAddNitiBtn').addEventListener('click', () => {
-      const title = document.getElementById('newNitiTitle').value.trim();
-      if (!title) return;
-      const status = document.getElementById('newNitiStatus').value;
-      const startTime = readTimePicker(document.getElementById('newStartPicker'));
-      const endTime = readTimePicker(document.getElementById('newEndPicker'));
-      const info = document.getElementById('newNitiInfo').value.trim();
-      const nextId = state.nitiList.reduce((m, n) => Math.max(m, n.id || 0), 0) + 1;
-
-      state.nitiList.push({ id: nextId, title, status, startTime, endTime, photo: '', info });
-      cascadeNitiStatuses(state.nitiList.length - 1, status);
-      closeAddModal();
-      renderAll();
-    });
-
-    document.getElementById('collapseAllBtn').addEventListener('click', () => {
-      editingNitiId = null;
-      Object.keys(openAccordions).forEach(k => { openAccordions[k] = false; });
-      renderAll();
-    });
-
-    document.querySelectorAll('.nav-tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-    });
-
-    document.getElementById('mainSaveBtn').addEventListener('click', saveStateToStorage);
 
     renderAll();
   </script>
