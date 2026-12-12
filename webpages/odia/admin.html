@@ -1,1074 +1,723 @@
 <!DOCTYPE html>
 <html lang="or">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>ଶ୍ରୀଜଗନ୍ନାଥ - ନୀତି ଡ୍ୟାସବୋର୍ଡ୍</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>
-    :root {
-      --bg-clean: #F9F9FB;
-      --surface-white: #FFFFFF;
-      --surface-gold-light: #FFF6DC;
-      --border-hairline: #E6E4EE;
-      --border-gold-soft: #F0D996;
-      --maroon: #7A1515;
-      --maroon-deep: #4C0909;
-      --nav-bg-start: #2E0505;
-      --nav-bg-mid: #610E0E;
-      --nav-bg-end: #380707;
-      --live-green: #1E8E3E;
-      --upcoming-red: #D91B24;
-      --status-purple: #3B185F;
-      --gold: #E5A910;
-      --gold-bright: #FFD43B;
-      --ink-primary: #1F1A1C;
-      --ink-secondary: #5E5356;
-      --shadow-soft: 0 2px 10px rgba(31, 26, 28, 0.05);
-      --shadow-lift: 0 8px 20px rgba(122, 21, 21, 0.10);
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      max-width: 100vw;
-      overflow-x: hidden;
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      background-color: var(--bg-clean);
-      color: var(--ink-primary);
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: linear-gradient(100deg, var(--nav-bg-start) 0%, var(--nav-bg-mid) 52%, var(--nav-bg-end) 100%);
-      border-bottom: 2px solid var(--gold-bright);
-      padding: 12px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      box-shadow: 0 6px 20px rgba(24, 3, 3, 0.24);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .brand img {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 2px solid var(--gold-bright);
-      object-fit: cover;
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      color: var(--gold-bright);
-      font-size: clamp(19px, 2.2vw, 24px);
-      font-weight: bold;
-      line-height: 1.2;
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 14px;
-      font-weight: bold;
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid var(--gold);
-      transition: transform 0.16s ease, background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .btn:hover,
-    .btn:focus-visible {
-      transform: translateY(-1px);
-      outline: none;
-    }
-
-    .btn-primary {
-      background: var(--gold-bright);
-      color: var(--maroon-deep);
-      border-color: var(--gold-bright);
-    }
-
-    .btn-primary:hover {
-      background: #FFFFFF;
-      color: var(--maroon-deep);
-    }
-
-    .btn-maroon {
-      background: var(--maroon);
-      color: #FFFFFF;
-    }
-
-    .btn-maroon:hover {
-      background: var(--maroon-deep);
-      color: var(--gold-bright);
-    }
-
-    .btn-soft {
-      background: var(--surface-gold-light);
-      color: var(--maroon);
-      border-color: var(--border-gold-soft);
-    }
-
-    .btn-soft:hover {
-      background: var(--maroon);
-      color: var(--gold-bright);
-    }
-
-    .btn-danger {
-      background: #FFF1F2;
-      color: #B42318;
-      border-color: #FECDD3;
-    }
-
-    .btn-danger:hover {
-      background: #B42318;
-      color: #FFFFFF;
-    }
-
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 13px;
-      border-radius: 8px;
-    }
-
-    .shell {
-      max-width: 1040px;
-      margin: 22px auto 48px;
-      padding: 0 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .card {
-      background: var(--surface-white);
-      border: 1px solid var(--border-hairline);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .card-title {
-      margin: 0;
-      color: var(--maroon);
-      font-size: 20px;
-      font-weight: bold;
-    }
-
-    .card-sub {
-      margin: 4px 0 0;
-      color: var(--ink-secondary);
-      font-size: 14px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .field.full {
-      grid-column: 1 / -1;
-    }
-
-    .field label {
-      font-size: 14px;
-      font-weight: bold;
-      color: var(--ink-primary);
-    }
-
-    .input,
-    .select,
-    .textarea {
-      width: 100%;
-      border: 1px solid var(--border-hairline);
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 14.5px;
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      color: var(--ink-primary);
-      background: #FFFFFF;
-    }
-
-    .input:focus,
-    .select:focus,
-    .textarea:focus {
-      border-color: var(--maroon);
-      outline: none;
-    }
-
-    .textarea {
-      min-height: 86px;
-      resize: vertical;
-      line-height: 1.5;
-    }
-
-    .photo-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .niti-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .niti-card {
-      border: 1px solid var(--border-hairline);
-      border-radius: 14px;
-      padding: 14px;
-      background: var(--surface-white);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .niti-card.is-live {
-      border: 2px solid var(--live-green);
-      background: #F6FCF8;
-    }
-
-    .niti-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .niti-name-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .pos-tag {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: var(--surface-gold-light);
-      border: 1px solid var(--border-gold-soft);
-      color: var(--maroon);
-      font-weight: bold;
-      font-size: 13.5px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .niti-card.is-live .pos-tag {
-      background: var(--live-green);
-      border-color: var(--live-green);
-      color: #FFFFFF;
-    }
-
-    .niti-title-text {
-      margin: 0;
-      font-size: 17.5px;
-      font-weight: bold;
-      color: var(--ink-primary);
-    }
-
-    .niti-controls {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      align-items: end;
-    }
-
-    .niti-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      padding-top: 8px;
-      border-top: 1px solid var(--border-hairline);
-    }
-
-    .move-group,
-    .crud-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .toast {
-      position: fixed;
-      right: 16px;
-      bottom: 18px;
-      z-index: 3000;
-      background: var(--maroon-deep);
-      color: var(--gold-bright);
-      border: 1.5px solid var(--gold-bright);
-      border-radius: 12px;
-      padding: 11px 16px;
-      font-size: 14.5px;
-      font-weight: bold;
-      box-shadow: 0 12px 26px rgba(24, 3, 3, 0.28);
-      opacity: 0;
-      transform: translateY(14px);
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(31, 26, 28, 0.62);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 2500;
-    }
-
-    .modal-backdrop.show {
-      display: flex;
-    }
-
-    .modal-box {
-      width: 100%;
-      max-width: 600px;
-      max-height: 88dvh;
-      display: flex;
-      flex-direction: column;
-      background: #FFFFFF;
-      border: 1.5px solid var(--gold);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 18px 40px rgba(31, 26, 28, 0.28);
-    }
-
-    .modal-head {
-      background: linear-gradient(90deg, var(--maroon-deep), var(--maroon));
-      color: #FFFFFF;
-      padding: 13px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1.5px solid var(--gold);
-    }
-
-    .modal-head h3 {
-      margin: 0;
-      font-size: 18px;
-    }
-
-    .modal-close {
-      background: transparent;
-      border: 1px solid rgba(255, 212, 59, 0.6);
-      color: #FFFFFF;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      font-size: 18px;
-      cursor: pointer;
-    }
-
-    .modal-body {
-      padding: 16px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      background: var(--bg-clean);
-    }
-
-    .preview-photo {
-      width: 100%;
-      max-height: 240px;
-      object-fit: cover;
-      border-radius: 12px;
-      border: 1px solid var(--border-hairline);
-    }
-
-    .preview-text {
-      margin: 0;
-      font-size: 15px;
-      line-height: 1.65;
-      white-space: pre-line;
-      color: var(--ink-primary);
-    }
-
-    .modal-foot {
-      padding: 12px 16px;
-      background: #FFFFFF;
-      border-top: 1px solid var(--border-hairline);
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    @media (max-width: 780px) {
-      .form-grid,
-      .niti-controls {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shri Mandira Admin Portal</title>
+<style>
+:root {
+  --maroon: #7A1515;
+  --maroon-dark: #520C0C;
+  --gold: #E5A910;
+  --gold-light: #FFF6DC;
+  --bg: #FAF5EA;
+  --card: #FFFFFF;
+  --text: #221614;
+  --muted: #6E5853;
+  --border: #E5D4B3;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: Cambria, Georgia, serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+header {
+  background: linear-gradient(135deg, var(--maroon-dark), var(--maroon));
+  color: #FFF;
+  padding: 18px 24px;
+  border-bottom: 4px solid var(--gold);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.brand h1 {
+  font-size: 1.45rem;
+  color: var(--gold);
+  letter-spacing: 0.4px;
+}
+.brand p {
+  font-size: 0.9rem;
+  color: #F7E8C8;
+}
+.top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+button, select, input, textarea {
+  font-family: Cambria, Georgia, serif;
+}
+.btn {
+  padding: 9px 14px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.92rem;
+  transition: 0.2s ease;
+}
+.btn-gold {
+  background: var(--gold);
+  color: var(--maroon-dark);
+}
+.btn-gold:hover {
+  background: #f0b722;
+}
+.btn-outline {
+  background: transparent;
+  color: #FFF;
+  border-color: var(--gold);
+}
+.btn-outline:hover {
+  background: rgba(229, 169, 16, 0.16);
+}
+.btn-maroon {
+  background: var(--maroon);
+  color: #FFF;
+}
+.btn-maroon:hover {
+  background: var(--maroon-dark);
+}
+.btn-light {
+  background: #F4ECE1;
+  color: var(--text);
+  border-color: var(--border);
+}
+.btn-danger {
+  background: #B91C1C;
+  color: #FFF;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: #EFE3C8;
+  padding: 10px 24px;
+  border-bottom: 1px solid var(--border);
+}
+.tab-btn {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #FFFDF8;
+  color: var(--maroon-dark);
+  font-weight: 700;
+  cursor: pointer;
+}
+.tab-btn.active {
+  background: var(--maroon);
+  color: var(--gold);
+  border-color: var(--maroon);
+}
+main {
+  max-width: 1160px;
+  margin: 22px auto;
+  padding: 0 18px 40px;
+}
+.panel {
+  display: none;
+}
+.panel.active {
+  display: block;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(122, 21, 21, 0.05);
+}
+.card-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.card-header h2 {
+  color: var(--maroon);
+  font-size: 1.2rem;
+}
+.rule-banner {
+  background: var(--gold-light);
+  border-left: 4px solid var(--gold);
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+.niti-item {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 12px;
+  background: #FFFEFA;
+}
+.niti-top {
+  display: grid;
+  grid-template-columns: 52px 1.4fr 1.2fr 1.2fr auto;
+  gap: 10px;
+  align-items: center;
+}
+.order-badge {
+  background: var(--maroon);
+  color: var(--gold);
+  font-weight: 700;
+  text-align: center;
+  padding: 6px;
+  border-radius: 6px;
+}
+.niti-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.field label {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+.field input, .field select, .field textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #CBB894;
+  border-radius: 6px;
+  background: #FFF;
+  color: var(--text);
+  font-size: 0.92rem;
+}
+.field textarea {
+  min-height: 64px;
+  resize: vertical;
+}
+.status-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.st-sampurna {
+  background: #DCFCE7;
+  color: #166534;
+}
+.st-chaluachhi {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+.st-agami {
+  background: #FEF3C7;
+  color: #92400E;
+}
+.st-apekhyarata {
+  background: #F1F5F9;
+  color: #334155;
+}
+.row-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--maroon-dark);
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: 11px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 999;
+}
+.toast.show {
+  opacity: 1;
+}
+@media (max-width: 780px) {
+  .niti-top {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <img src="jaga3.png" alt="Jagannath Logo">
-      <span class="brand-title">ଶ୍ରୀଜଗନ୍ନାଥ - ନୀତି ଡ୍ୟାସବୋର୍ଡ୍</span>
-    </div>
 
-    <div class="top-actions">
-      <a href="niti.html" class="btn btn-soft"><i class="fa-solid fa-eye"></i><span>ଆଜିର ନୀତି ଦେଖନ୍ତୁ</span></a>
-      <button type="button" id="saveAllBtn" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i><span>ସେଭ୍ କରନ୍ତୁ</span></button>
-      <button type="button" id="copyJsonBtn" class="btn btn-maroon"><i class="fa-regular fa-copy"></i><span>JSON କପି</span></button>
-      <button type="button" id="resetDefaultBtn" class="btn btn-danger"><i class="fa-solid fa-rotate-left"></i><span>ଡିଫଲ୍ଟ ରିସେଟ୍</span></button>
-    </div>
-  </header>
+<header>
+  <div class="brand">
+    <h1>ଶ୍ରୀ ମନ୍ଦିର — Master Admin Dashboard</h1>
+    <p>Niti Auto-Status, Timing, Portal Sections & JSON Backup</p>
+  </div>
+  <div class="top-actions">
+    <button class="btn btn-gold" onclick="saveAllData()">ସେଭ୍ କରନ୍ତୁ (Save)</button>
+    <button class="btn btn-outline" onclick="copyNitiJson()">JSON କପି</button>
+    <button class="btn btn-outline" onclick="resetDefaultData()">Reset Default</button>
+  </div>
+</header>
 
-  <main class="shell">
-    <section class="card">
-      <div class="card-head">
-        <div>
-          <h1 class="card-title">ନୂଆ / ଅତିରିକ୍ତ ନୀତି ଯୋଡ଼ନ୍ତୁ</h1>
-          <p class="card-sub">ମଝିରେ, ଉପରେ କିମ୍ବା ଶେଷରେ ନୂଆ ନୀତି ଯୋଡ଼ିପାରିବେ; ପୋଜିସନ୍ ଖାଲି ଛାଡ଼ିଲେ ଶେଷରେ ଯୋଡ଼ି ହେବ।</p>
-        </div>
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="niti" onclick="switchTab('niti')">ଦୈନିକ ନୀତି (Niti)</button>
+  <button class="tab-btn" data-tab="home" onclick="switchTab('home')">Home / General</button>
+  <button class="tab-btn" data-tab="besha" onclick="switchTab('besha')">ବେଶ (Besha)</button>
+  <button class="tab-btn" data-tab="sebaka" onclick="switchTab('sebaka')">ସେବକ (Sebaka)</button>
+  <button class="tab-btn" data-tab="tathya" onclick="switchTab('tathya')">ସମ୍ପୂର୍ଣ୍ଣ ତଥ୍ୟ</button>
+  <button class="tab-btn" data-tab="chatbot" onclick="switchTab('chatbot')">Chatbot</button>
+</nav>
+
+<main>
+  <section id="panel-niti" class="panel active">
+    <div class="card">
+      <div class="card-header">
+        <h2>ଦୈନିକ ନୀତି ପରିଚାଳନା (4-State Auto-Rule)</h2>
+        <button class="btn btn-maroon" onclick="addNitiItem()">+ ନୂଆ ନୀତି ଯୋଡ଼ନ୍ତୁ</button>
       </div>
+      <div class="rule-banner">
+        <strong>4-State Rule:</strong> ଗୋଟିଏ <strong>ଚାଲୁଅଛି</strong> ହେଲେ ତା' ପୂର୍ବ ସବୁ <strong>ସମ୍ପୂର୍ଣ୍ଣ</strong> ଓ ପର ବାକ୍ସ <strong>ଆଗାମୀ</strong> ହୁଏ; <strong>ଆଗାମୀ</strong> ର ପର ବାକି ସବୁ <strong>ଅପେକ୍ଷାରତ</strong> ରହେ। <strong>ଆଗାମୀ</strong> ବାଛିଲେ ତା' ପୂର୍ବ ବାକ୍ସ <strong>ଚାଲୁଅଛି</strong> ଓ ତା' ପୂର୍ବ ସବୁ <strong>ସମ୍ପୂର୍ଣ୍ଣ</strong> ହୁଏ।
+      </div>
+      <div id="nitiList"></div>
+    </div>
+  </section>
 
-      <form id="addNitiForm" class="form-grid">
+  <section id="panel-home" class="panel">
+    <div class="card">
+      <div class="card-header">
+        <h2>Home / General Portal Settings</h2>
+      </div>
+      <div class="niti-grid">
         <div class="field">
-          <label for="newTitle">ନୀତି ନାମ</label>
-          <input type="text" id="newTitle" class="input" placeholder="ଉଦାହରଣ: ସକାଳ ଆଳତି" required>
+          <label>Portal Banner Title</label>
+          <input type="text" id="homeTitle" oninput="updateSectionField('home', 'title', this.value)">
         </div>
-
         <div class="field">
-          <label for="newPosition">ପୋଜିସନ୍ / କ୍ରମିକ ନମ୍ବର</label>
-          <input type="number" id="newPosition" class="input" min="1" placeholder="ଶେଷରେ ଯୋଡ଼ିବା ପାଇଁ ଖାଲି ଛାଡ଼ନ୍ତୁ">
+          <label>Live Darshan / Temple Notice</label>
+          <input type="text" id="homeNotice" oninput="updateSectionField('home', 'notice', this.value)">
         </div>
-
         <div class="field">
-          <label for="newState">ସ୍ଥିତି (Status)</label>
-          <select id="newState" class="select">
-            <option value="pending">ଅପେକ୍ଷାରତ</option>
-            <option value="upcoming">ଆଗାମୀ</option>
-            <option value="live">ଚାଲୁଅଛି</option>
-            <option value="done">ସମ୍ପୂର୍ଣ୍ଣ</option>
+          <label>Default Language</label>
+          <select id="homeLang" onchange="updateSectionField('home', 'language', this.value)">
+            <option value="or">Odia (ଓଡ଼ିଆ)</option>
+            <option value="hi">Hindi (हिन्दी)</option>
+            <option value="en">English</option>
           </select>
         </div>
+      </div>
+    </div>
+  </section>
 
+  <section id="panel-besha" class="panel">
+    <div class="card">
+      <div class="card-header">
+        <h2>ବେଶ (Besha) Schedule & Details</h2>
+      </div>
+      <div class="niti-grid">
         <div class="field">
-          <label for="newStartTime">ଆରମ୍ଭ ସମୟ</label>
-          <input type="text" id="newStartTime" class="input" placeholder="--:--">
+          <label>Today's Besha Name</label>
+          <input type="text" id="beshaName" oninput="updateSectionField('besha', 'currentBesha', this.value)">
         </div>
-
         <div class="field">
-          <label for="newEndTime">ସମାପନ ସମୟ</label>
-          <input type="text" id="newEndTime" class="input" placeholder="--:--">
+          <label>Besha Timing</label>
+          <input type="text" id="beshaTime" oninput="updateSectionField('besha', 'timing', this.value)">
         </div>
-
         <div class="field">
-          <label for="newPhoto">ଫଟୋ ଲିଙ୍କ୍ / ପାଥ୍</label>
-          <div class="photo-row">
-            <input type="text" id="newPhoto" class="input" value="../../images/srimandir.jpg">
-            <label class="btn btn-soft btn-sm" for="newPhotoFile"><i class="fa-solid fa-upload"></i><span>ଫଟୋ</span></label>
-            <input type="file" id="newPhotoFile" accept="image/*" style="display:none;">
-          </div>
+          <label>Besha Description</label>
+          <textarea id="beshaDesc" oninput="updateSectionField('besha', 'description', this.value)"></textarea>
         </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="field full">
-          <label for="newInfo">ପପ୍-ଅପ୍ ବିବରଣୀ</label>
-          <textarea id="newInfo" class="textarea" placeholder="ନୀତି ବିଷୟରେ ବିବରଣୀ ଲେଖନ୍ତୁ..."></textarea>
+  <section id="panel-sebaka" class="panel">
+    <div class="card">
+      <div class="card-header">
+        <h2>ସେବକ (Sebaka) Information</h2>
+      </div>
+      <div class="niti-grid">
+        <div class="field">
+          <label>Primary Nijoga / Sebaka Group</label>
+          <input type="text" id="sebakaGroup" oninput="updateSectionField('sebaka', 'group', this.value)">
         </div>
-
-        <div class="field full">
-          <button type="submit" class="btn btn-maroon"><i class="fa-solid fa-plus"></i><span>ନୀତି ଯୋଡ଼ନ୍ତୁ</span></button>
+        <div class="field">
+          <label>Duty / Service Notes</label>
+          <textarea id="sebakaNotes" oninput="updateSectionField('sebaka', 'notes', this.value)"></textarea>
         </div>
-      </form>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <section class="card">
-      <div class="card-head">
+  <section id="panel-tathya" class="panel">
+    <div class="card">
+      <div class="card-header">
+        <h2>ସମ୍ପୂର୍ଣ୍ଣ ତଥ୍ୟ (Temple Facts & Timings)</h2>
+      </div>
+      <div class="niti-grid">
+        <div class="field">
+          <label>Temple Entry / Prasad Info</label>
+          <textarea id="tathyaInfo" oninput="updateSectionField('tathya', 'info', this.value)"></textarea>
+        </div>
+        <div class="field">
+          <label>Important Rules</label>
+          <textarea id="tathyaRules" oninput="updateSectionField('tathya', 'rules', this.value)"></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-chatbot" class="panel">
+    <div class="card">
+      <div class="card-header">
+        <h2>Chatbot Knowledge & Quick Replies</h2>
+      </div>
+      <div class="niti-grid">
+        <div class="field">
+          <label>Welcome Message</label>
+          <input type="text" id="botWelcome" oninput="updateSectionField('chatbot', 'welcome', this.value)">
+        </div>
+        <div class="field">
+          <label>Sample Q&A / Keywords</label>
+          <textarea id="botFaq" oninput="updateSectionField('chatbot', 'faq', this.value)"></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const STORAGE_KEY = 'sri_mandira_manual_niti_state_v1';
+const STATUSES = ['ସମ୍ପୂର୍ଣ୍ଣ', 'ଚାଲୁଅଛି', 'ଆଗାମୀ', 'ଅପେକ୍ଷାରତ'];
+
+const DEFAULT_NITI_ITEMS = [
+  {
+    id: 'niti-1',
+    title: 'ଦ୍ୱାର ଫିଟା',
+    timeMode: '12h',
+    slot: '05:00 AM',
+    customTime: '',
+    status: 'ସମ୍ପୂର୍ଣ୍ଣ',
+    photo: '../../images/niti/dwara-phita.jpg',
+    info: 'ପ୍ରାତଃ ସମୟରେ ମନ୍ଦିର ଦ୍ୱାର ଖୋଲିବା ନୀତି।'
+  },
+  {
+    id: 'niti-2',
+    title: 'ମଙ୍ଗଳ ଆଳତି',
+    timeMode: '12h',
+    slot: '05:30 AM',
+    customTime: '',
+    status: 'ଚାଲୁଅଛି',
+    photo: '../../images/niti/mangala-alati.jpg',
+    info: 'ପ୍ରଭୁଙ୍କ ପ୍ରାତଃ ମଙ୍ଗଳ ଆଳତି।'
+  },
+  {
+    id: 'niti-3',
+    title: 'ଅବକାଶ',
+    timeMode: '12h',
+    slot: '06:00 AM',
+    customTime: '',
+    status: 'ଆଗାମୀ',
+    photo: '../../images/niti/abakasha.jpg',
+    info: 'ଦନ୍ତଘଷା ଓ ଅବକାଶ ନୀତି।'
+  },
+  {
+    id: 'niti-4',
+    title: 'ସକାଳ ଧୂପ',
+    timeMode: '12h',
+    slot: '09:00 AM',
+    customTime: '',
+    status: 'ଅପେକ୍ଷାରତ',
+    photo: '../../images/niti/sakala-dhupa.jpg',
+    info: 'କେଶରୀ ବେଶ ଓ ସକାଳ ଧୂପ।'
+  }
+];
+
+const DEFAULT_STATE = {
+  niti: DEFAULT_NITI_ITEMS,
+  home: {
+    title: 'ଶ୍ରୀ ଜଗନ୍ନାଥ ମନ୍ଦିର ପୋର୍ଟାଲ',
+    notice: 'ଆଜିର ଦର୍ଶନ ଓ ନୀତି ସୂଚନା ଉପଲବ୍ଧ।',
+    language: 'or'
+  },
+  besha: {
+    currentBesha: 'ରାଜାଧିରାଜ / ଦୈନିକ ବେଶ',
+    timing: '06:30 AM - 08:00 AM',
+    description: 'ଦୈନିକ ଶୃଙ୍ଗାର ଓ ବେଶ ବିବରଣୀ।'
+  },
+  sebaka: {
+    group: 'ପୁଷ୍ପାଳକ ଓ ମେକାପ ସେବକ',
+    notes: 'ଦୈନିକ ନୀତି ଅନୁସାରେ ସେବା କାର୍ଯ୍ୟ।'
+  },
+  tathya: {
+    info: 'ମନ୍ଦିର ପ୍ରବେଶ, ଆନନ୍ଦ ବଜାର ଓ ଦର୍ଶନ ତଥ୍ୟ।',
+    rules: 'ମନ୍ଦିର ନିୟମାବଳୀ ଓ ପୋଷାକ ନିର୍ଦ୍ଦେଶ।'
+  },
+  chatbot: {
+    welcome: 'ଜୟ ଜଗନ୍ନାଥ! ମୁଁ ଆପଣଙ୍କୁ ନୀତି, ବେଶ ଓ ମନ୍ଦିର ତଥ୍ୟରେ ସାହାଯ୍ୟ କରିପାରେ।',
+    faq: 'ନୀତି ସମୟ | ବେଶ | ମହାପ୍ରସାଦ'
+  }
+};
+
+let state = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return structuredClone(DEFAULT_STATE);
+    const parsed = JSON.parse(raw);
+    return {
+      ...structuredClone(DEFAULT_STATE),
+      ...parsed,
+      niti: Array.isArray(parsed.niti) && parsed.niti.length ? parsed.niti : structuredClone(DEFAULT_NITI_ITEMS)
+    };
+  } catch (e) {
+    return structuredClone(DEFAULT_STATE);
+  }
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+function saveAllData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  showToast('Data saved to localStorage');
+}
+
+function resetDefaultData() {
+  state = structuredClone(DEFAULT_STATE);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  renderAll();
+  showToast('Reset to default data');
+}
+
+function switchTab(tabName) {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === tabName);
+  });
+  document.querySelectorAll('.panel').forEach(panel => {
+    panel.classList.toggle('active', panel.id === 'panel-' + tabName);
+  });
+}
+
+function applyFourStateRule(items, changedIndex, chosenStatus) {
+  const n = items.length;
+  if (n === 0 || changedIndex < 0 || changedIndex >= n) return;
+
+  if (chosenStatus === 'ଚାଲୁଅଛି') {
+    for (let i = 0; i < changedIndex; i++) items[i].status = 'ସମ୍ପୂର୍ଣ୍ଣ';
+    items[changedIndex].status = 'ଚାଲୁଅଛି';
+    if (changedIndex + 1 < n) {
+      items[changedIndex + 1].status = 'ଆଗାମୀ';
+      for (let i = changedIndex + 2; i < n; i++) items[i].status = 'ଅପେକ୍ଷାରତ';
+    }
+  } else if (chosenStatus === 'ଆଗାମୀ') {
+    if (changedIndex === 0) {
+      items[0].status = 'ଆଗାମୀ';
+      for (let i = 1; i < n; i++) items[i].status = 'ଅପେକ୍ଷାରତ';
+    } else {
+      for (let i = 0; i < changedIndex - 1; i++) items[i].status = 'ସମ୍ପୂର୍ଣ୍ଣ';
+      items[changedIndex - 1].status = 'ଚାଲୁଅଛି';
+      items[changedIndex].status = 'ଆଗାମୀ';
+      for (let i = changedIndex + 1; i < n; i++) items[i].status = 'ଅପେକ୍ଷାରତ';
+    }
+  } else if (chosenStatus === 'ସମ୍ପୂର୍ଣ୍ଣ') {
+    for (let i = 0; i <= changedIndex; i++) items[i].status = 'ସମ୍ପୂର୍ଣ୍ଣ';
+    if (changedIndex + 1 < n) {
+      items[changedIndex + 1].status = 'ଚାଲୁଅଛି';
+      if (changedIndex + 2 < n) {
+        items[changedIndex + 2].status = 'ଆଗାମୀ';
+        for (let i = changedIndex + 3; i < n; i++) items[i].status = 'ଅପେକ୍ଷାରତ';
+      }
+    }
+  } else if (chosenStatus === 'ଅପେକ୍ଷାରତ') {
+    items[changedIndex].status = 'ଅପେକ୍ଷାରତ';
+    for (let i = changedIndex + 1; i < n; i++) items[i].status = 'ଅପେକ୍ଷାରତ';
+  }
+}
+
+function handleStatusChange(index, newStatus) {
+  applyFourStateRule(state.niti, index, newStatus);
+  renderNiti();
+}
+
+function addNitiItem() {
+  const idx = state.niti.length + 1;
+  state.niti.push({
+    id: 'niti-' + Date.now(),
+    title: 'ନୂଆ ନୀତି ' + idx,
+    timeMode: '12h',
+    slot: '10:00 AM',
+    customTime: '',
+    status: 'ଅପେକ୍ଷାରତ',
+    photo: '',
+    info: ''
+  });
+  renderNiti();
+}
+
+function removeNitiItem(index) {
+  if (state.niti.length <= 1) return;
+  state.niti.splice(index, 1);
+  renderNiti();
+}
+
+function moveNitiItem(index, dir) {
+  const target = index + dir;
+  if (target < 0 || target >= state.niti.length) return;
+  const temp = state.niti[index];
+  state.niti[index] = state.niti[target];
+  state.niti[target] = temp;
+  renderNiti();
+}
+
+function updateNitiField(index, key, value) {
+  state.niti[index][key] = value;
+  if (key === 'timeMode') renderNiti();
+}
+
+function updateSectionField(section, key, value) {
+  state[section][key] = value;
+}
+
+function getStatusClass(status) {
+  if (status === 'ସମ୍ପୂର୍ଣ୍ଣ') return 'st-sampurna';
+  if (status === 'ଚାଲୁଅଛି') return 'st-chaluachhi';
+  if (status === 'ଆଗାମୀ') return 'st-agami';
+  return 'st-apekhyarata';
+}
+
+function renderNiti() {
+  const container = document.getElementById('nitiList');
+  container.innerHTML = '';
+
+  state.niti.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = 'niti-item';
+
+    const slots12 = ['05:00 AM', '05:30 AM', '06:00 AM', '09:00 AM', '12:00 PM', '06:30 PM', '09:00 PM', '11:00 PM'];
+    const slots24 = ['05:00', '05:30', '06:00', '09:00', '12:00', '18:30', '21:00', '23:00'];
+    const activeSlots = item.timeMode === '24h' ? slots24 : slots12;
+
+    const slotOptions = activeSlots.map(s =>
+      `<option value="${s}" ${item.slot === s ? 'selected' : ''}>${s}</option>`
+    ).join('');
+
+    const statusOptions = STATUSES.map(st =>
+      `<option value="${st}" ${item.status === st ? 'selected' : ''}>${st}</option>`
+    ).join('');
+
+    div.innerHTML = `
+      <div class="niti-top">
+        <div class="order-badge">#${idx + 1}</div>
+        <div class="field">
+          <label>ନୀତି ନାମ</label>
+          <input type="text" value="${escapeAttr(item.title)}" oninput="updateNitiField(${idx}, 'title', this.value)">
+        </div>
+        <div class="field">
+          <label>Status (Auto-Rule)</label>
+          <select onchange="handleStatusChange(${idx}, this.value)">${statusOptions}</select>
+        </div>
         <div>
-          <h2 class="card-title">ଦୈନିକ ନୀତି ତାଲିକା (<span id="nitiCount">0</span>)</h2>
-          <p class="card-sub">ପ୍ରତି ନୀତିର ସମୟ, ସ୍ଥିତି, କ୍ରମ, ଫଟୋ ଓ ବିବରଣୀ ଏଠାରୁ ବଦଳାନ୍ତୁ।</p>
+          <span class="status-pill ${getStatusClass(item.status)}">${item.status}</span>
+        </div>
+        <div class="row-actions">
+          <button class="btn btn-light" onclick="moveNitiItem(${idx}, -1)">↑</button>
+          <button class="btn btn-light" onclick="moveNitiItem(${idx}, 1)">↓</button>
+          <button class="btn btn-danger" onclick="removeNitiItem(${idx})">✕</button>
         </div>
       </div>
-
-      <div id="adminNitiList" class="niti-list"></div>
-    </section>
-  </main>
-
-  <div class="modal-backdrop" id="editModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3 id="editModalTitle">ନୀତି ଏଡିଟ୍ କରନ୍ତୁ</h3>
-        <button type="button" class="modal-close" id="editModalClose" aria-label="Close">&times;</button>
-      </div>
-      <div class="modal-body">
+      <div class="niti-grid">
         <div class="field">
-          <label for="editTitle">ନୀତି ନାମ</label>
-          <input type="text" id="editTitle" class="input">
+          <label>Time Format</label>
+          <select onchange="updateNitiField(${idx}, 'timeMode', this.value)">
+            <option value="12h" ${item.timeMode === '12h' ? 'selected' : ''}>12h AM/PM</option>
+            <option value="24h" ${item.timeMode === '24h' ? 'selected' : ''}>24h Format</option>
+            <option value="custom" ${item.timeMode === 'custom' ? 'selected' : ''}>Custom Text</option>
+          </select>
         </div>
         <div class="field">
-          <label for="editPhoto">ଫଟୋ ଲିଙ୍କ୍ / ପାଥ୍</label>
-          <div class="photo-row">
-            <input type="text" id="editPhoto" class="input">
-            <label class="btn btn-soft btn-sm" for="editPhotoFile"><i class="fa-solid fa-upload"></i><span>ଫଟୋ</span></label>
-            <input type="file" id="editPhotoFile" accept="image/*" style="display:none;">
-          </div>
+          <label>${item.timeMode === 'custom' ? 'Custom Timing' : 'Quick Time Slot'}</label>
+          ${item.timeMode === 'custom'
+            ? `<input type="text" value="${escapeAttr(item.customTime)}" placeholder="e.g. ସକାଳ ୭.୩୦" oninput="updateNitiField(${idx}, 'customTime', this.value)">`
+            : `<select onchange="updateNitiField(${idx}, 'slot', this.value)">${slotOptions}</select>`
+          }
         </div>
         <div class="field">
-          <label for="editInfo">ପପ୍-ଅପ୍ ବିବରଣୀ</label>
-          <textarea id="editInfo" class="textarea"></textarea>
+          <label>Photo Path / URL</label>
+          <input type="text" value="${escapeAttr(item.photo)}" oninput="updateNitiField(${idx}, 'photo', this.value)">
+        </div>
+        <div class="field">
+          <label>Popup / Detail Info</label>
+          <textarea oninput="updateNitiField(${idx}, 'info', this.value)">${escapeHtml(item.info)}</textarea>
         </div>
       </div>
-      <div class="modal-foot">
-        <button type="button" class="btn btn-soft" id="editModalCancel">ବାତିଲ୍</button>
-        <button type="button" class="btn btn-maroon" id="editModalSave">ଅପଡେଟ୍ କରନ୍ତୁ</button>
-      </div>
-    </div>
-  </div>
+    `;
+    container.appendChild(div);
+  });
+}
 
-  <div class="modal-backdrop" id="previewModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3 id="previewModalTitle">ପପ୍-ଅପ୍ ପ୍ରିଭ୍ୟୁ</h3>
-        <button type="button" class="modal-close" id="previewModalClose" aria-label="Close">&times;</button>
-      </div>
-      <div class="modal-body">
-        <img id="previewPhoto" src="../../images/srimandir.jpg" alt="Preview Photo" class="preview-photo" onerror="this.src='../../images/srimandir.jpg'">
-        <p id="previewInfo" class="preview-text"></p>
-      </div>
-      <div class="modal-foot">
-        <button type="button" class="btn btn-maroon" id="previewModalOk">ଠିକ୍ ଅଛି</button>
-      </div>
-    </div>
-  </div>
+function renderSections() {
+  document.getElementById('homeTitle').value = state.home.title || '';
+  document.getElementById('homeNotice').value = state.home.notice || '';
+  document.getElementById('homeLang').value = state.home.language || 'or';
 
-  <div class="toast" id="toastBox">ସେଭ୍ ହୋଇଗଲା</div>
+  document.getElementById('beshaName').value = state.besha.currentBesha || '';
+  document.getElementById('beshaTime').value = state.besha.timing || '';
+  document.getElementById('beshaDesc').value = state.besha.description || '';
 
-  <script>
-    const MANUAL_STORAGE_KEY = "sri_mandira_manual_niti_state_v1";
-    const FALLBACK_PHOTO = "../../images/srimandir.jpg";
+  document.getElementById('sebakaGroup').value = state.sebaka.group || '';
+  document.getElementById('sebakaNotes').value = state.sebaka.notes || '';
 
-    const DEFAULT_NITI_ITEMS = [
-      {
-        id: "dwaraphita",
-        title: "ଦ୍ୱାରଫିଟା",
-        startTime: "--:--",
-        endTime: "--:--",
-        state: "live",
-        photo: FALLBACK_PHOTO,
-        info: "ଶ୍ରୀମନ୍ଦିରର ମୁଖ୍ୟ ଦ୍ୱାର ଖୋଲାଯାଏ। ପୁଜାରୀମାନେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କ ଦର୍ଶନ ପାଇଁ ଦ୍ୱାର ଖୋଲନ୍ତି। ଏହା ଦିନର ପ୍ରଥମ ସେବା ଅଟେ।"
-      },
-      {
-        id: "mangala_alati",
-        title: "ମଙ୍ଗଳ ଆଳତି",
-        startTime: "--:--",
-        endTime: "--:--",
-        state: "upcoming",
-        photo: FALLBACK_PHOTO,
-        info: "ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କ ମଙ୍ଗଳ ଆଳତି କରାଯାଏ। ଏହା ହେଉଛି ଦିନର ପ୍ରଥମ ଆଳତି, ଯେଉଁଥିରେ ମନ୍ତ୍ରୋଚ୍ଚାର, ଘଣ୍ଟା ଓ ଶଂଖଧ୍ୱନି ସହିତ ଭଗବାନଙ୍କର ପୂଜା ହୁଏ।"
-      },
-      {
-        id: "mailama_1",
-        title: "ମଇଲମ",
-        startTime: "--:--",
-        endTime: "--:--",
-        state: "pending",
-        photo: FALLBACK_PHOTO,
-        info: "ମଙ୍ଗଳ ଆଳତି ପରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କୁ ବିଶ୍ରାମ ଦିଆଯାଏ। ଏହି ସମୟରେ ସେବକମାନେ ଭଗବାନଙ୍କର ଶୃଙ୍ଗାର ଆଦିର ପ୍ରସ୍ତୁତି କରନ୍ତି। ଏହି ସେବାଟି ହେଉଛି ଭଗବାନଙ୍କର ଆନ୍ତରିକ ବିଶ୍ରାମ ଓ ଆଗାମୀ ପୂଜା ପୂର୍ବରୁ ହେଉଥିବା ପ୍ରସ୍ତୁତି ସମୟ।"
-      },
-      {
-        id: "abakasha",
-        title: "ଅବକାଶ",
-        startTime: "--:--",
-        endTime: "--:--",
-        state: "pending",
-        photo: FALLBACK_PHOTO,
-        info: "ଏହି ସମୟରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କୁ ସ୍ନାନ କରାଯାଏ। ଦନ୍ତଧାବନ (ଦାନ୍ତ ସଫା କରିବା), ଜଳପାନ ଓ ଅନ୍ୟାନ୍ୟ ଦିନଚର୍ଯ୍ୟା କାର୍ଯ୍ୟ ପ୍ରତୀକାତ୍ମକ ଭାବେ ସମ୍ପନ୍ନ କରାଯାଏ। ଏହା ଭଗବାନଙ୍କର ବ୍ୟକ୍ତିଗତ ସକାଳ ଦିନଚର୍ଯ୍ୟା ଭାବେ ମନାଯାଏ।"
-      },
-      {
-        id: "mailama_2",
-        title: "ମଇଲମ",
-        startTime: "--:--",
-        endTime: "--:--",
-        state: "pending",
-        photo: FALLBACK_PHOTO,
-        info: "ଅବକାଶ ସେବା ପରେ ଭଗବାନଙ୍କୁ ପୁନର୍ବାର ବିଶ୍ରାମ ଦିଆଯାଏ। ଏହି ସମୟରେ ପୁଜାରୀମାନେ ଭଗବାନଙ୍କର ପୁରୁଣା ବସ୍ତ୍ର ବଦଳାଇ ନୂତନ ବସ୍ତ୍ର ପିନ୍ଧାନ୍ତି। ଏହି ସେବାକୁ ଭଗବାନଙ୍କ ଶୃଙ୍ଗାର ପାଇଁ ପ୍ରସ୍ତୁତି ଭାବେ ଦେଖାଯାଏ।"
-      },
-      {
-        id: "besha_lagi",
-        title: "ବେଶ ଲାଗି",
-        startTime: "--:--",
-        endTime: "--:--",
-        state: "pending",
-        photo: FALLBACK_PHOTO,
-        info: "ଏହି ସମୟରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କୁ ଭବ୍ୟ ବସ୍ତ୍ର ଓ ଅଳଙ୍କାର ପିନ୍ଧାଯାଏ। ପୁଜାରୀମାନେ ଗଭୀର ଭକ୍ତି ଓ ସମ୍ମାନ ସହିତ ଭଗବାନଙ୍କ ଦିବ୍ୟ ଶୃଙ୍ଗାର କରନ୍ତି। ଏହି ସେବା ଭଗବାନଙ୍କ ଦିବ୍ୟ ରୂପକୁ ଭକ୍ତଙ୍କ ଦର୍ଶନ ଯୋଗ୍ୟ କରିବା ପାଇଁ କରାଯାଏ।"
-      },
-      {
-        id: "rosha_homa",
-        title: "ରୋଷ ହୋମ",
-        startTime: "--:--",
-        endTime: "--:--",
-        state: "pending",
-        photo: FALLBACK_PHOTO,
-        info: "ଏହା ଏକ ବିଶେଷ ଯଜ୍ଞୀୟ କ୍ରିୟା ଯାହା ମନ୍ଦିର ଭିତରେ ସମ୍ପନ୍ନ ହୁଏ। ଏଥିରେ ଅଗ୍ନିକୁ ଆହୁତି ଦିଆଯାଏ, ଯାହା ମନ୍ଦିର ପରିବେଶକୁ ଶୁଦ୍ଧ ଓ ପବିତ୍ର କରିଥାଏ। ଏହି ପରମ୍ପରା ବେଦିକ ପଦ୍ଧତିଅନୁଯାୟୀ ଚାଲିଥାଏ ଓ ଏହା ଭଗବାନଙ୍କ ସୁରକ୍ଷା ଓ ସମସ୍ତ ବ୍ରହ୍ମାଣ୍ଡର କଲ୍ୟାଣ ପାଇଁ କରାଯାଏ।"
-      },
-      {
-        id: "surya_puja",
-        title: "ସୂର୍ଯ୍ୟ ପୂଜା",
-        startTime: "--:--",
-        endTime: "--:--",
-        state: "pending",
-        photo: FALLBACK_PHOTO,
-        info: "ଏହି ସମୟରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥଙ୍କ ସମ୍ମୁଖରେ ସୂର୍ଯ୍ୟଦେବଙ୍କ ପୂଜା କରାଯାଏ। ପୁଜାରୀମାନେ ବେଦମନ୍ତ୍ର ସହିତ ସୂର୍ଯ୍ୟଙ୍କୁ ଅର୍ଘ୍ୟ ଦେଇଥାନ୍ତି, ଯାହା ଦ୍ୱାରା ଭଗବାନଙ୍କୁ ଉର୍ଜା ଓ ପ୍ରକାଶ ଦେଇଥିବା ସୂର୍ଯ୍ୟଙ୍କ ପ୍ରତି କୃତଜ୍ଞତା ଜଣାଯାଏ। ଏହି ପୂଜା ପ୍ରକୃତି ଓ ବ୍ରହ୍ମାଣ୍ଡୀୟ ଶକ୍ତିମାନ୍ୟଙ୍କ ପ୍ରତି ସମ୍ମାନର ପ୍ରତୀକ ଭାବେ ମନାଯାଏ।"
-      },
-      {
-        id: "dwarapala_puja",
-        title: "ଦ୍ୱାରପାଳ ପୂଜା",
-        startTime: "--:--",
-        endTime: "--:--",
-        state: "pending",
-        photo: FALLBACK_PHOTO,
-        info: "ଏହି ସମୟରେ ମନ୍ଦିର ଦ୍ୱାରର ସୁରକ୍ଷା କରୁଥିବା ଦେବତା, ଅର୍ଥାତ୍ ଜୟ, ବିଜୟ ଏବଂ ମା' ତୋରଣ ଲକ୍ଷ୍ମୀଙ୍କ ପରି ଦ୍ୱାରପାଳମାନଙ୍କର ପୂଜା କରାଯାଏ। ଏହି ସେବା ମନ୍ଦିରର ସୁରକ୍ଷା ବ୍ୟବସ୍ଥା ଓ ଦିବ୍ୟତାକୁ ସମ୍ମାନ ଦେବା ପାଇଁ କରାଯାଏ। ଦ୍ୱାରପାଳମାନଙ୍କୁ ପୁଷ୍ପ, ଜଳ ଓ ମନ୍ତ୍ର ଦ୍ୱାରା ଶ୍ରଦ୍ଧାପୂର୍ବକ ପୂଜା କରାଯାଏ ଏବଂ ମା' ତୋରଣ ଲକ୍ଷ୍ମୀକୁ ସାଢ଼ୀ ପିନ୍ଧାଇ, ପୁଷ୍ପ ଦ୍ୱାରା ସଜାଇ ଦିଆଯାଏ।"
-      },
-      {
-        id: "gopala_ballabha",
-        title: "ଗୋପାଳ ବଲ୍ଲଭ",
-        startTime: "--:--",
-        endTime: "--:--",
-        state: "pending",
-        photo: FALLBACK_PHOTO,
-        info: "ଏହି ସେବା ଭଗବାନ୍ ଶ୍ରୀଜଗନ୍ନାଥଙ୍କର ପ୍ରଭାତକାଳୀନ ଭୋଜନ ସେବା ଅଟେ। ଏଥିରେ ଭଗବାନ୍‌ଙ୍କୁ ଫଳ, ଦୁଧ, ଦହି, ଲାଭା, ଖଜୁରି, ନଡିଆ, ଖୀର ଇତ୍ୟାଦି ହାଲୁକା ଓ ସାଦା ପଦାର୍ଥ ଅର୍ପଣ କରାଯାଏ। ଏହି ସେବା ଭଗବାନଙ୍କୁ ବାଳ ଗୋପାଳ ରୂପେ ଭୋଜନ କରୁଥିବାର ଭାବନାରେ କରାଯାଏ। ଏହାକୁ ଭଗବାନଙ୍କ ପ୍ରେମପୂର୍ଣ୍ଣ ଅହାର ବୋଲି ମନାଯାଏ।"
-      },
-      {
-        id: "sakala_dhupa",
-        title: "ସକାଳ ଧୂପ",
-        startTime: "--:--",
-        endTime: "--:--",
-        state: "pending",
-        photo: FALLBACK_PHOTO,
-        info: "ଏହା ଭଗବାନ୍ ଶ୍ରୀଜଗନ୍ନାଥଙ୍କ ଦିନର ମୁଖ୍ୟ ଭୋଗ ସେବା ଅଟେ। ଏହି ସମୟରେ ଭଗବାନ୍‌ଙ୍କୁ ବିଭିନ୍ନ ପ୍ରକାରର ବ୍ୟଞ୍ଜନ ଅର୍ପଣ କରାଯାଏ, ଯାହାକୁ \"ସକାଳ ଧୂପ ଭୋଗ\" ବୋଲି କୁହାଯାଏ। ଏଥିରେ ଚାଉଳ, ଡାଲି, ତରକାରୀ, ମିଠା ଇତ୍ୟାଦି ପାରମ୍ପରିକ ଓ ଶୁଦ୍ଧ ବ୍ୟଞ୍ଜନ ଅନ୍ତର୍ଭୁକ୍ତ। ଭୋଗ ଅର୍ପଣ ପରେ ମନ୍ଦିରରେ ମଧୁର ଧୂପ ଓ ଦୀପ ସହିତ ବିଶେଷ ପୂଜା କରାଯାଏ।"
-      },
-      {
-        id: "mailama_3",
-        title: "ମଇଲମ",
-        startTime: "--:--",
-        endTime: "--:--",
-        state: "pending",
-        photo: FALLBACK_PHOTO,
-        info: "ସକାଳ ଧୂପ ଭୋଗ ପରେ ଭଗବାନ୍‌ଙ୍କୁ କିଛି ସମୟ ପାଇଁ ବିଶ୍ରାମ ଦିଆଯାଏ। ଏହି ସମୟରେ ପୁଜାରୀମାନେ ଭଗବାନ୍‌ଙ୍କ ବସ୍ତ୍ର ପରିବର୍ତ୍ତନ କରନ୍ତି ଏବଂ ତାଙ୍କୁ ପୁନଃ ତାଜାପନ୍ନ କରିବା ପାଇଁ ଆବଶ୍ୟକ ସେବା ସମ୍ପାଦନ କରନ୍ତି। ଏହି ସେବା, ଭଗବାନ୍‌ଙ୍କ ବିଶ୍ରାମ ଓ ପରବର୍ତ୍ତୀ ପୂଜା ପାଇଁ ପ୍ରସ୍ତୁତି ନିମନ୍ତେ କରାଯାଏ।"
-      },
-      {
-        id: "bhoga_mandapa",
-        title: "ଭୋଗ ମଣ୍ଡପ",
-        startTime: "--:--",
-        endTime: "--:--",
-        state: "pending",
-        photo: FALLBACK_PHOTO,
-        info: "ଏହି ସମୟରେ ଭଗବାନ୍ ଶ୍ରୀଜଗନ୍ନାଥଙ୍କ ପାଇଁ \"ଭୋଗମଣ୍ଡପ\" ନାମକ ବିଶେଷ ସ୍ଥାନରେ ଏକ ଭବ୍ୟ ଏବଂ ବିସ୍ତୃତ ଭୋଗ ଅର୍ପଣ କରାଯାଏ। ଏହି ଭୋଗ ସାଧାରଣ ଭକ୍ତମାନେ ପାଇଁ ମଧ୍ୟ ଅର୍ପଣ ସ୍ୱରୂପ ଥାଏ, ଯାହା ପରେ ମହାପ୍ରସାଦ ରୂପେ ବଣ୍ଟନ କରାଯାଏ। ଭୋଗମଣ୍ଡପ ସେବାରେ ବହୁ ପରିମାଣରେ ବିଭିନ୍ନ ପ୍ରକାର ବ୍ୟଞ୍ଜନ ଯଥା ଖେଚୁଡ଼ି, ଡାଲି, ତରକାରୀ, ମିଠା ଇତ୍ୟାଦି ଅନ୍ତର୍ଭୁକ୍ତ ଥାଏ। ଏହି ସେବା ଅତ୍ୟନ୍ତ ଶ୍ରଦ୍ଧା ଓ ବିଧିପୂର୍ବକ ସମ୍ପନ୍ନ କରାଯାଏ।"
-      },
-      {
-        id: "madhyahna_dhupa",
-        title: "ମଧ୍ୟାହ୍ନ ଧୂପ",
-        startTime: "--:--",
-        endTime: "--:--",
-        state: "pending",
-        photo: FALLBACK_PHOTO,
-        info: "ଏହା ଶ୍ରୀମନ୍ଦିରର ସବୁଠୁ ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ ଏବଂ ବ୍ୟାପକ ଭୋଗ ସେବା। ଏହି ସମୟରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କୁ ମଧ୍ୟାହ୍ନର ପ୍ରଧାନ ଭୋଗ ଅର୍ପିତ କରାଯାଏ। ଭୋଗରେ ଅନେକ ଶୁଦ୍ଧ ଶାକାହାରୀ ବ୍ୟଞ୍ଜନ ଥାଏ, ଯାହା ପାରମ୍ପରିକ ପ୍ରଣାଳୀ ଅନୁଯାୟୀ ମନ୍ଦିରର ରୋସୋଇଘରରେ ପକାଯାଏ। ଏହି ସେବା ସମୟରେ ମନ୍ତ୍ରୋଚ୍ଚାର, ଧୂପ, ଦୀପ ଓ ପୂଜା ବିଧି ସହିତ ଭଗବାନଙ୍କୁ ଭୋଗ ଅର୍ପଣ କରାଯାଏ। ଏହି ସେବା ପରେ ଭଗବାନ ବିଶ୍ରାମ କରନ୍ତି।"
-      },
-      {
-        id: "sandhya_alati",
-        title: "ସନ୍ଧ୍ୟା ଆଳତି",
-        startTime: "--:--",
-        endTime: "--:--",
-        state: "pending",
-        photo: FALLBACK_PHOTO,
-        info: "ଏହି ସେବା ହେଉଛି ଭଗବାନ୍‍ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରା ଠାକୁରାଣୀଙ୍କ ଦିନ ଶେଷ ଆଳତି। ସନ୍ଧ୍ୟା ବେଳେ ଦୀପ, ଧୂପ, ଶଂଖ ଓ ଘଂଟା ଧ୍ୱନି ସହ ଭଗବାନଙ୍କ ଭବ୍ୟ ଆଳତି କରାଯାଏ। ଏହି ଆଳତି ଦିନବ୍ୟାପୀ ସେବାର ସମାପନର ଭାବନା ସହ ହୁଏ ଏବଂ ଭଗବାନଙ୍କୁ ପୁନଃ ଭକ୍ତଙ୍କ ଦର୍ଶନ ପାଇଁ ଶୃଙ୍ଗାର କରାଯାଏ। ଏହି ସମୟରେ ମନ୍ଦିରର ପରିବେଶ ଅତ୍ୟନ୍ତ ଭକ୍ତିମୟ ଓ ଶାନ୍ତିପୂର୍ଣ୍ଣ ହୁଏ।"
-      },
-      {
-        id: "sandhya_dhupa",
-        title: "ସନ୍ଧ୍ୟା ଧୂପ",
-        startTime: "--:--",
-        endTime: "--:--",
-        state: "pending",
-        photo: FALLBACK_PHOTO,
-        info: "ଏହି ସେବାରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କୁ ସନ୍ଧ୍ୟା ସମୟର ଭୋଗ ଅର୍ପଣ କରାଯାଏ। ଏଥିରେ ଭିନ୍ନ ଭିନ୍ନ ପ୍ରକାରର ଖାଦ୍ୟ ପଦାର୍ଥ — ଭାତ, ଡାଲି, ତରକାରୀ ଓ ମିଠା ଦିଆଯାଏ। ଏହି ସମୟରେ ଧୂପ, ଦୀପ ଓ ମନ୍ତ୍ରୋଚ୍ଚାର ସହିତ ପୂଜା ପୂର୍ଣ୍ଣ କରାଯାଏ। ଏହା ଦିନର ଶେଷ ଭୋଗ ସେବା ବୋଲି ଗଣାଯାଏ ଏବଂ ଏହା ପରେ ଭଗବାନଙ୍କୁ ବିଶ୍ରାମ ପାଇଁ ନିଆଯାଏ।"
-      },
-      {
-        id: "mailama_chandana",
-        title: "ମଇଲମ ଓ ଚନ୍ଦନ ଲାଗି",
-        startTime: "--:--",
-        endTime: "--:--",
-        state: "pending",
-        photo: FALLBACK_PHOTO,
-        info: "ସନ୍ଧ୍ୟା ଧୂପ ପରେ ଭଗବାନଙ୍କୁ ବିଶ୍ରାମ ପାଇଁ ପ୍ରସ୍ତୁତ କରାଯାଏ। ଏହି ସେବାରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କ ପୋଷାକ ପରିବର୍ତ୍ତନ କରାଯାଏ ଓ ତାଙ୍କୁ ଶୀତଳତା ଦେବା ପାଇଁ ଚନ୍ଦନ ଲେପ ଲଗାଯାଏ। ଏହି ସେବା ଭଗବାନଙ୍କୁ ଶାନ୍ତି ଓ ବିଶ୍ରାମ ଦେବା ଉଦ୍ଦେଶ୍ୟରେ କରାଯାଏ। ଏହା ପରେ ଭଗବାନଙ୍କୁ ରାତି ବିଶ୍ରାମ ପୂର୍ବରୁ ଶେଷ ଭୋଗ ଅର୍ପଣ କରାଯାଏ।"
-      },
-      {
-        id: "bada_singhara_besha",
-        title: "ବଡ଼ ସିଂହାର ବେଶ",
-        startTime: "--:--",
-        endTime: "--:--",
-        state: "pending",
-        photo: FALLBACK_PHOTO,
-        info: "ଏହା ଦିନର ଶେଷ ଓ ସବୁଠୁ ଭବ୍ୟ ଶୃଙ୍ଗାର ସେବା ଅଟେ। ଏହି ସମୟରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କୁ ରତ୍ନ ଜଡିତ ବସ୍ତ୍ର, ଆଭୂଷଣ, ଫୁଲମାଳା ଓ ଚନ୍ଦନ ଓଡ଼ାଇ ବହୁତ ଶୋଭାମୟ ଭାବେ ଶୃଙ୍ଗାର କରାଯାଏ। ଏହାକୁ \"ବଡ଼ ସିଂହାର ବେଶ\" କୁହାଯାଏ, ଯାହା ଭଗବାନଙ୍କ ଦିବ୍ୟ ଓ ରାଜସିକ ସ୍ୱରୂପ ଅଟେ। ଏହି ଶୃଙ୍ଗାର ବିଶେଷ ମନ୍ତ୍ର ଓ ଭକ୍ତି ଭାବରେ ସମ୍ପନ୍ନ ହୁଏ, ଏବଂ ଏହା ପରେ ଭଗବାନଙ୍କୁ ରାତ୍ରି ବିଶ୍ରାମ ପାଇଁ ପ୍ରସ୍ତୁତ କରାଯାଏ।"
-      },
-      {
-        id: "bada_singhara_dhupa",
-        title: "ବଡ଼ ସିଂହାର ଧୂପ",
-        startTime: "--:--",
-        endTime: "--:--",
-        state: "pending",
-        photo: FALLBACK_PHOTO,
-        info: "ବଡ଼ ସିଂହାର ବେଶ ପରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କୁ ଦିନର ଶେଷ ଭୋଗ ଅର୍ପିତ କରାଯାଏ, ଯାହାକୁ ବଡ଼ ସିଂହାର ଧୂପ ବୋଲି କୁହାଯାଏ। ଏହି ସେବାରେ ସ୍ବାଦିଷ୍ଟ ଓ ଶୁଦ୍ଧ ବ୍ୟଞ୍ଜନ ଭଗବାନଙ୍କୁ ଅର୍ପିତ ହୁଏ। ଧୂପ, ଦୀପ ଓ ମନ୍ତ୍ର ସହିତ ପୂଜା କରି ଭଗବାନଙ୍କୁ ପୂର୍ଣ୍ଣ ଶ୍ରଦ୍ଧା ସହିତ ଭୋଗ ଦିଆଯାଏ। ଏହା ଦିନର ଶେଷ ପୂଜା ଅଟେ। ଏହା ପରେ ଭଗବାନ ରାତିରେ ଶୟନ ପାଇଁ ନିଜ ଶୟନସ୍ଥଳକୁ ଯାଆନ୍ତି।"
-      },
-      {
-        id: "khataseja_pahuda",
-        title: "ଖଟସେଜ ଲାଗି ଓ ପହୁଡ଼",
-        startTime: "--:--",
-        endTime: "--:--",
-        state: "pending",
-        photo: FALLBACK_PHOTO,
-        info: "ଏହା ଦିନର ଶେଷ ସେବା ଯେଉଁଥିରେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କ ଶୟନ ବିଗ୍ରହଙ୍କୁ ଭଣ୍ଡାର ଘରରୁ ରତ୍ନବେଦୀକୁ ଆଣି ଶ୍ରୀଜଗନ୍ନାଥଙ୍କ ନିକଟରେ ରଖାଯାଏ। ଭଗବାନଙ୍କ ଶୟନ ପାଇଁ ଖଟ ପ୍ରସ୍ତୁତ କରାଯାଏ। ଏହି ସେବାକୁ \"ଖଟସେଜ ଲାଗି\" ବୋଲାଯାଏ, ଏବଂ \"ପହୁଡ଼\" ର ଅର୍ଥ ହେଉଛି ଭଗବାନଙ୍କର ବିଶ୍ରାମ। ପୁଜାରୀମାନେ ଭଗବାନଙ୍କୁ ରାତ୍ରି ବିଶ୍ରାମ ପାଇଁ ବିଧିପୂର୍ବକ ଶୟନ କରାନ୍ତି। ମନ୍ତ୍ରୋଚ୍ଚାର, ଶାନ୍ତି ପାଠ ଓ ଶୟନଗୀତ ସହିତ ଭଗବାନଙ୍କୁ ବିଶ୍ରାମ ଦିଆଯାଏ। ଏହା ପରେ ମନ୍ଦିରର ଦ୍ୱାର ବନ୍ଦ କରାଯାଏ ଏବଂ ସେବା କାର୍ଯ୍ୟ ସମାପ୍ତ ହୁଏ।"
-      }
-    ];
+  document.getElementById('tathyaInfo').value = state.tathya.info || '';
+  document.getElementById('tathyaRules').value = state.tathya.rules || '';
 
-    function showToast(msg) {
-      const box = document.getElementById("toastBox");
-      box.textContent = msg;
-      box.classList.add("show");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => box.classList.remove("show"), 2000);
-    }
+  document.getElementById('botWelcome').value = state.chatbot.welcome || '';
+  document.getElementById('botFaq').value = state.chatbot.faq || '';
+}
 
-    function loadItems() {
-      try {
-        const raw = localStorage.getItem(MANUAL_STORAGE_KEY);
-        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_NITI_ITEMS));
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length) return parsed;
-        if (parsed && Array.isArray(parsed.items) && parsed.items.length) return parsed.items;
-        return JSON.parse(JSON.stringify(DEFAULT_NITI_ITEMS));
-      } catch (_) {
-        return JSON.parse(JSON.stringify(DEFAULT_NITI_ITEMS));
-      }
-    }
+function renderAll() {
+  renderNiti();
+  renderSections();
+}
 
-    let items = loadItems();
-    let editingId = null;
+function copyNitiJson() {
+  const payload = JSON.stringify(state.niti, null, 2);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(payload).then(() => showToast('Niti JSON copied to clipboard'));
+  } else {
+    showToast('Clipboard API unavailable');
+  }
+}
 
-    function persistItems(notifyMsg) {
-      localStorage.setItem(MANUAL_STORAGE_KEY, JSON.stringify(items));
-      if (notifyMsg) showToast(notifyMsg);
-    }
+function escapeAttr(str) {
+  return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
 
-    function handleImageFile(fileInput, targetInputEl) {
-      const file = fileInput.files && fileInput.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        const img = new Image();
-        img.onload = function () {
-          const maxW = 900;
-          const scale = img.width > maxW ? maxW / img.width : 1;
-          const canvas = document.createElement("canvas");
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          targetInputEl.value = canvas.toDataURL("image/jpeg", 0.78);
-          showToast("ଫଟୋ ପ୍ରସ୍ତୁତ ହୋଇଗଲା");
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
+function escapeHtml(str) {
+  return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
 
-    function renderAdminList() {
-      const listEl = document.getElementById("adminNitiList");
-      document.getElementById("nitiCount").textContent = items.length;
-
-      listEl.innerHTML = items.map((item, idx) => `
-        <div class="niti-card ${item.state === "live" ? "is-live" : ""}" data-id="${item.id}">
-          <div class="niti-top">
-            <div class="niti-name-wrap">
-              <span class="pos-tag">${idx + 1}</span>
-              <h3 class="niti-title-text">${item.title}</h3>
-            </div>
-          </div>
-
-          <div class="niti-controls">
-            <div class="field">
-              <label>ଆରମ୍ଭ ସମୟ</label>
-              <input type="text" class="input start-input" value="${item.startTime || "--:--"}">
-            </div>
-
-            <div class="field">
-              <label>ସମାପନ ସମୟ</label>
-              <input type="text" class="input end-input" value="${item.endTime || "--:--"}">
-            </div>
-
-            <div class="field">
-              <label>ସ୍ଥିତି (Status)</label>
-              <select class="select state-select">
-                <option value="pending" ${item.state === "pending" ? "selected" : ""}>ଅପେକ୍ଷାରତ</option>
-                <option value="upcoming" ${item.state === "upcoming" ? "selected" : ""}>ଆଗାମୀ</option>
-                <option value="live" ${item.state === "live" ? "selected" : ""}>ଚାଲୁଅଛି</option>
-                <option value="done" ${item.state === "done" ? "selected" : ""}>ସମ୍ପୂର୍ଣ୍ଣ</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="niti-actions">
-            <div class="move-group">
-              <button type="button" class="btn btn-soft btn-sm move-up" ${idx === 0 ? "disabled" : ""}><i class="fa-solid fa-arrow-up"></i><span>ଉପରକୁ</span></button>
-              <button type="button" class="btn btn-soft btn-sm move-down" ${idx === items.length - 1 ? "disabled" : ""}><i class="fa-solid fa-arrow-down"></i><span>ତଳକୁ</span></button>
-            </div>
-
-            <div class="crud-group">
-              <button type="button" class="btn btn-soft btn-sm preview-btn"><i class="fa-regular fa-window-restore"></i><span>ପ୍ରିଭ୍ୟୁ</span></button>
-              <button type="button" class="btn btn-maroon btn-sm edit-btn"><i class="fa-solid fa-pen"></i><span>ଏଡିଟ୍</span></button>
-              <button type="button" class="btn btn-danger btn-sm delete-btn"><i class="fa-solid fa-trash"></i><span>ହଟାନ୍ତୁ</span></button>
-            </div>
-          </div>
-        </div>
-      `).join("");
-
-      listEl.querySelectorAll(".niti-card").forEach((card, idx) => {
-        const id = card.getAttribute("data-id");
-        const startEl = card.querySelector(".start-input");
-        const endEl = card.querySelector(".end-input");
-        const stateEl = card.querySelector(".state-select");
-
-        const syncRow = (reRender = false) => {
-          items[idx].startTime = startEl.value.trim() || "--:--";
-          items[idx].endTime = endEl.value.trim() || "--:--";
-          items[idx].state = stateEl.value;
-          persistItems();
-          if (reRender) renderAdminList();
-        };
-
-        startEl.addEventListener("change", () => syncRow(false));
-        endEl.addEventListener("change", () => syncRow(false));
-        stateEl.addEventListener("change", () => syncRow(true));
-
-        const upBtn = card.querySelector(".move-up");
-        const downBtn = card.querySelector(".move-down");
-        if (upBtn) {
-          upBtn.addEventListener("click", () => {
-            if (idx <= 0) return;
-            const temp = items[idx - 1];
-            items[idx - 1] = items[idx];
-            items[idx] = temp;
-            persistItems("କ୍ରମ ବଦଳିଗଲା");
-            renderAdminList();
-          });
-        }
-        if (downBtn) {
-          downBtn.addEventListener("click", () => {
-            if (idx >= items.length - 1) return;
-            const temp = items[idx + 1];
-            items[idx + 1] = items[idx];
-            items[idx] = temp;
-            persistItems("କ୍ରମ ବଦଳିଗଲା");
-            renderAdminList();
-          });
-        }
-
-        card.querySelector(".preview-btn").addEventListener("click", () => {
-          openPreview(items[idx]);
-        });
-
-        card.querySelector(".edit-btn").addEventListener("click", () => {
-          openEditModal(id);
-        });
-
-        card.querySelector(".delete-btn").addEventListener("click", () => {
-          items.splice(idx, 1);
-          persistItems("ନୀତି ହଟାଗଲା");
-          renderAdminList();
-        });
-      });
-    }
-
-    document.getElementById("newPhotoFile").addEventListener("change", function () {
-      handleImageFile(this, document.getElementById("newPhoto"));
-    });
-
-    document.getElementById("editPhotoFile").addEventListener("change", function () {
-      handleImageFile(this, document.getElementById("editPhoto"));
-    });
-
-    document.getElementById("addNitiForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      const title = document.getElementById("newTitle").value.trim();
-      if (!title) return;
-
-      const posRaw = parseInt(document.getElementById("newPosition").value, 10);
-      const newItem = {
-        id: "niti_" + Date.now(),
-        title,
-        startTime: document.getElementById("newStartTime").value.trim() || "--:--",
-        endTime: document.getElementById("newEndTime").value.trim() || "--:--",
-        state: document.getElementById("newState").value,
-        photo: document.getElementById("newPhoto").value.trim() || FALLBACK_PHOTO,
-        info: document.getElementById("newInfo").value.trim()
-      };
-
-      if (!Number.isNaN(posRaw) && posRaw >= 1) {
-        const insertIdx = Math.min(posRaw - 1, items.length);
-        items.splice(insertIdx, 0, newItem);
-      } else {
-        items.push(newItem);
-      }
-
-      persistItems("ନୂଆ ନୀତି ଯୋଡ଼ି ହୋଇଗଲା");
-      renderAdminList();
-      this.reset();
-      document.getElementById("newPhoto").value = FALLBACK_PHOTO;
-    });
-
-    const editBackdrop = document.getElementById("editModalBackdrop");
-    function openEditModal(id) {
-      const target = items.find((x) => x.id === id);
-      if (!target) return;
-      editingId = id;
-      document.getElementById("editTitle").value = target.title || "";
-      document.getElementById("editPhoto").value = target.photo || FALLBACK_PHOTO;
-      document.getElementById("editInfo").value = target.info || "";
-      editBackdrop.classList.add("show");
-    }
-
-    function closeEditModal() {
-      editingId = null;
-      editBackdrop.classList.remove("show");
-    }
-
-    document.getElementById("editModalSave").addEventListener("click", () => {
-      const target = items.find((x) => x.id === editingId);
-      if (!target) return;
-      target.title = document.getElementById("editTitle").value.trim() || target.title;
-      target.photo = document.getElementById("editPhoto").value.trim() || FALLBACK_PHOTO;
-      target.info = document.getElementById("editInfo").value;
-      persistItems("ନୀତି ଅପଡେଟ୍ ହୋଇଗଲା");
-      renderAdminList();
-      closeEditModal();
-    });
-
-    document.getElementById("editModalClose").addEventListener("click", closeEditModal);
-    document.getElementById("editModalCancel").addEventListener("click", closeEditModal);
-    editBackdrop.addEventListener("click", (e) => {
-      if (e.target === editBackdrop) closeEditModal();
-    });
-
-    const previewBackdrop = document.getElementById("previewModalBackdrop");
-    function openPreview(item) {
-      document.getElementById("previewModalTitle").textContent = item.title || "ପପ୍-ଅପ୍ ପ୍ରିଭ୍ୟୁ";
-      document.getElementById("previewPhoto").src = (item.photo && item.photo.trim()) ? item.photo.trim() : FALLBACK_PHOTO;
-      document.getElementById("previewInfo").textContent = item.info || "";
-      previewBackdrop.classList.add("show");
-    }
-
-    function closePreview() {
-      previewBackdrop.classList.remove("show");
-    }
-
-    document.getElementById("previewModalClose").addEventListener("click", closePreview);
-    document.getElementById("previewModalOk").addEventListener("click", closePreview);
-    previewBackdrop.addEventListener("click", (e) => {
-      if (e.target === previewBackdrop) closePreview();
-    });
-
-    document.getElementById("saveAllBtn").addEventListener("click", () => {
-      const cards = document.querySelectorAll(".niti-card");
-      cards.forEach((card, idx) => {
-        if (!items[idx]) return;
-        items[idx].startTime = card.querySelector(".start-input").value.trim() || "--:--";
-        items[idx].endTime = card.querySelector(".end-input").value.trim() || "--:--";
-        items[idx].state = card.querySelector(".state-select").value;
-      });
-      persistItems("ସବୁ ପରିବର୍ତ୍ତନ ସେଭ୍ ହୋଇଗଲା");
-      renderAdminList();
-    });
-
-    document.getElementById("copyJsonBtn").addEventListener("click", async () => {
-      const text = JSON.stringify(items, null, 2);
-      try {
-        await navigator.clipboard.writeText(text);
-        showToast("JSON କପି ହୋଇଗଲା");
-      } catch (_) {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        showToast("JSON କପି ହୋଇଗଲା");
-      }
-    });
-
-    document.getElementById("resetDefaultBtn").addEventListener("click", () => {
-      items = JSON.parse(JSON.stringify(DEFAULT_NITI_ITEMS));
-      persistItems("ଡିଫଲ୍ଟ ୨୦ ନୀତି ରିସେଟ୍ ହୋଇଗଲା");
-      renderAdminList();
-    });
-
-    renderAdminList();
-  </script>
+renderAll();
+</script>
 </body>
 </html>
