@@ -761,23 +761,27 @@
 
     .toast {
       position: fixed;
-      bottom: 18px;
-      right: 18px;
-      background: var(--maroon-deep);
-      color: var(--gold-bright);
-      border: 1px solid var(--gold);
-      padding: 10px 16px;
-      border-radius: 12px;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 10px);
+      background: #ECEFF1;
+      color: #2B2D30;
+      border: 1px solid #D0D5DD;
+      padding: 9px 18px;
+      border-radius: 10px;
       font-weight: bold;
       font-size: 14px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease;
+      transition: opacity 0.22s ease, transform 0.22s ease;
       z-index: 2500;
+      white-space: nowrap;
     }
 
     .toast.show {
       opacity: 1;
+      transform: translate(-50%, 0);
     }
 
     .temple-footer {
@@ -1206,7 +1210,7 @@
   </footer>
 
   <script>
-    const STORAGE_KEY = "sri_mandira_admin_odia_v5";
+    const STORAGE_KEY = "sri_mandira_portal_data_v1";
     const API_CONFIG = {
       saveUrl: "/api/portal/save",
       uploadUrl: "/api/upload/photo",
@@ -1321,7 +1325,11 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(DEFAULT_STATE);
+        if (!raw) {
+          const fresh = structuredClone(DEFAULT_STATE);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+          return fresh;
+        }
         const p = JSON.parse(raw);
         const nitiArr = Array.isArray(p.niti) && p.niti.length ? p.niti : structuredClone(DEFAULT_STATE.niti);
         renumberCascade(nitiArr);
@@ -1343,16 +1351,20 @@
     let state = loadState();
     let activeEditIndex = null;
     let modalChosenPos = state.niti.length + 1;
+    let toastTimer = null;
 
     function persist() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
     }
 
     function notify(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2000);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
     }
 
     async function saveAll() {
@@ -1365,12 +1377,12 @@
             body: JSON.stringify(state)
           });
           if (res.ok) {
-            notify("ସର୍ଭରରେ ସେଭ୍ ହେଲା");
+            notify("Saved");
             return;
           }
         } catch (_) {}
       }
-      notify("ସେଭ୍ ହେଲା");
+      notify("Saved");
     }
 
     function switchTab(name) {
@@ -1389,6 +1401,7 @@
 
     function closeBoxEdit(ev, idx) {
       ev.stopPropagation();
+      persist();
       if (activeEditIndex === idx) {
         activeEditIndex = null;
         renderNitiTimeline();
@@ -1480,6 +1493,7 @@
       const row = state.niti[idx];
       if (val === "__CUSTOM_NO__") {
         row.customNoMode = true;
+        persist();
         renderNitiTimeline();
         return;
       }
