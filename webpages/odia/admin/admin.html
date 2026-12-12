@@ -18,8 +18,6 @@
       --nav-bg-start: #2E0505;
       --nav-bg-mid: #610E0E;
       --nav-bg-end: #380707;
-      --red-notice-start: #7A1515;
-      --red-notice-end: #B91C1C;
       --live-green: #1E8E3E;
       --upcoming-red: #D91B24;
       --status-purple: #3B185F;
@@ -99,15 +97,15 @@
       padding: 0;
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 16px;
     }
 
     .right-section li a,
-    .right-section li button.menu-link-btn {
+    .right-section li button.nav-tab-btn {
       background: transparent;
       border: none;
       color: var(--gold-bright);
-      font-size: 16.5px;
+      font-size: 15px;
       font-weight: bold;
       font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
       text-decoration: none;
@@ -117,99 +115,35 @@
       text-align: center;
       line-height: 1.25;
       white-space: nowrap;
-      padding: 0;
       cursor: pointer;
-      transition: color 0.22s ease, transform 0.2s ease;
+      padding: 4px 6px;
+      border-radius: 8px;
+      transition: color 0.22s ease, transform 0.2s ease, background-color 0.2s ease;
     }
 
     .right-section li a i,
     .right-section li a span,
-    .right-section li button.menu-link-btn i,
-    .right-section li button.menu-link-btn span {
+    .right-section li button.nav-tab-btn i,
+    .right-section li button.nav-tab-btn span {
       color: inherit;
       transition: color 0.22s ease;
     }
 
     .right-section li a i,
-    .right-section li button.menu-link-btn i {
-      font-size: 18px;
+    .right-section li button.nav-tab-btn i {
+      font-size: 17px;
       margin-bottom: 4px;
     }
 
     .right-section li a:hover,
     .right-section li a:focus-visible,
-    .right-section li button.menu-link-btn:hover,
-    .right-section li button.menu-link-btn:focus-visible {
+    .right-section li button.nav-tab-btn:hover,
+    .right-section li button.nav-tab-btn:focus-visible,
+    .right-section li button.nav-tab-btn.active {
       color: #FFFFFF;
+      background: rgba(255, 212, 59, 0.14);
       transform: translateY(-2px);
       outline: none;
-    }
-
-    .lang-popup {
-      position: fixed;
-      left: 50%;
-      bottom: 0;
-      transform: translate(-50%, 200vh);
-      width: calc(100% - 32px);
-      max-width: 360px;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border-hairline);
-      border-radius: 18px 18px 0 0;
-      box-shadow: 0 -8px 28px rgba(31, 26, 28, 0.16);
-      padding: 18px 20px calc(18px + env(safe-area-inset-bottom));
-      transition: transform 0.3s ease;
-      z-index: 9999;
-    }
-
-    .lang-popup.show {
-      transform: translate(-50%, 0);
-    }
-
-    .popup-content {
-      text-align: center;
-    }
-
-    .popup-content h3 {
-      margin: 0 0 12px;
-      color: var(--maroon);
-      font-size: 18.5px;
-    }
-
-    .popup-options {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .lang-option-btn {
-      background-color: var(--maroon);
-      color: #FFFFFF;
-      border: 1px solid var(--gold);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 15.5px;
-      font-weight: bold;
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .lang-option-btn:hover,
-    .lang-option-btn:active,
-    .lang-option-btn:focus-visible,
-    .lang-option-btn.is-pressed {
-      background-color: var(--maroon-deep);
-      transform: scale(0.98);
-      box-shadow: 0 4px 12px rgba(31, 26, 28, 0.2);
-    }
-
-    .lang-option-btn.selected {
-      background-color: var(--maroon-deep);
-      box-shadow: 0 0 0 2px var(--gold-bright);
     }
 
     #menu-toggle {
@@ -255,62 +189,156 @@
       stroke-dashoffset: -32.42;
     }
 
-    .temple-banner {
-      margin-top: 74px;
-      width: 100%;
-      background-color: var(--maroon-deep);
-      border-bottom: 2px solid var(--gold);
-      position: relative;
-      overflow: hidden;
+    .lang-popup {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translate(-50%, 200vh);
+      width: calc(100% - 32px);
+      max-width: 360px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid var(--gold);
+      border-radius: 18px 18px 0 0;
+      box-shadow: 0 -8px 28px rgba(31, 26, 28, 0.2);
+      padding: 18px 20px calc(18px + env(safe-area-inset-bottom));
+      transition: transform 0.3s ease;
+      z-index: 2600;
     }
 
-    .temple-banner img {
-      width: 100%;
-      height: auto;
-      max-height: clamp(210px, 42vw, 450px);
-      object-fit: cover;
-      object-position: center;
-      display: block;
+    .lang-popup.show {
+      transform: translate(-50%, 0);
     }
 
-    .app-content-wrapper {
-      max-width: 1040px;
-      width: 100%;
-      margin: 24px auto 48px;
-      padding: 0 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-
-    .section-block {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      scroll-margin-top: 90px;
-    }
-
-    .section-heading {
+    .popup-content {
       text-align: center;
-      color: var(--maroon);
-      font-size: clamp(21px, 2.4vw, 25px);
-      font-weight: bold;
-      line-height: 1.3;
-      margin: 0;
-      letter-spacing: 0.1px;
     }
 
-    .section-heading::after {
+    .popup-content h3 {
+      margin: 0 0 12px;
+      color: var(--maroon);
+      font-size: 18.5px;
+    }
+
+    .popup-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lang-option-btn {
+      background-color: var(--maroon);
+      color: #FFFFFF;
+      border: 1px solid var(--gold);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 15.5px;
+      font-weight: bold;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .lang-option-btn:hover,
+    .lang-option-btn:focus-visible {
+      background-color: var(--maroon-deep);
+      transform: scale(0.98);
+      outline: none;
+    }
+
+    .lang-option-btn.selected {
+      background-color: var(--maroon-deep);
+      box-shadow: 0 0 0 2px var(--gold-bright);
+    }
+
+    .page-shell {
+      max-width: 920px;
+      width: 100%;
+      margin: 74px auto 48px;
+      padding: 20px 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .page-head-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .page-title-group {
+      text-align: center;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .page-title {
+      margin: 0;
+      color: var(--maroon);
+      font-size: clamp(22px, 2.6vw, 27px);
+      font-weight: bold;
+      line-height: 1.28;
+    }
+
+    .page-title::after {
       content: "";
       display: block;
-      width: 58px;
+      width: 64px;
       height: 3px;
       background: var(--gold);
       margin: 7px auto 0;
       border-radius: 999px;
     }
 
-    .clean-surface-group {
+    .list-sub-text {
+      margin: 8px 0 0;
+      color: var(--ink-secondary);
+      font-size: 14.5px;
+      line-height: 1.45;
+    }
+
+    .add-niti-btn {
+      background: var(--maroon);
+      color: #FFFFFF;
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 14.5px;
+      font-weight: bold;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .add-niti-btn:hover,
+    .add-niti-btn:focus-visible {
+      background: var(--maroon-deep);
+      color: var(--gold-bright);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .timeline-card {
       background: var(--surface-white);
       border: 1px solid var(--border-hairline);
       border-radius: 20px;
@@ -318,80 +346,311 @@
       box-shadow: var(--shadow-soft);
     }
 
-    .section-top-bar {
+    .timeline-list {
+      position: relative;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    .section-note {
-      margin: 0;
-      font-size: 14.5px;
-      color: var(--ink-secondary);
+    .timeline-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr) 36px;
+      align-items: stretch;
+      gap: 12px;
     }
 
-    .btn-action {
-      background-color: var(--maroon);
-      color: #FFFFFF;
-      border: 1px solid var(--gold);
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-size: 14.5px;
-      font-weight: bold;
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      cursor: pointer;
+    .node-col {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      padding-top: 15px;
+    }
+
+    .timeline-row:not(:last-child) .node-col::after {
+      content: "";
+      position: absolute;
+      top: 49px;
+      bottom: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      background: var(--border-hairline);
+    }
+
+    .timeline-row.is-done:not(:last-child) .node-col::after {
+      background: var(--gold);
+    }
+
+    .timeline-row.is-live:not(:last-child) .node-col::after {
+      background: var(--live-green);
+    }
+
+    .step-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: background-color 0.2s ease, transform 0.18s ease;
-    }
-
-    .btn-action:hover,
-    .btn-action:focus-visible {
-      background-color: var(--maroon-deep);
-      color: var(--gold-bright);
-      transform: translateY(-1px);
-      outline: none;
-    }
-
-    .btn-secondary-light {
+      justify-content: center;
+      font-size: 14px;
+      font-weight: bold;
       background: var(--surface-gold-light);
-      color: var(--maroon-deep);
-      border: 1px solid var(--border-gold-soft);
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-size: 14.5px;
-      font-weight: bold;
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      color: var(--maroon);
+      border: 1.5px solid var(--border-gold-soft);
+      z-index: 1;
+      flex-shrink: 0;
     }
 
-    .btn-secondary-light:hover {
+    .timeline-row.is-done .step-badge {
+      background: var(--gold);
+      color: var(--maroon-deep);
       border-color: var(--gold);
     }
 
-    .btn-danger-soft {
-      background: #FFF1F0;
-      color: var(--upcoming-red);
-      border: 1px solid #F3C4C0;
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-size: 14.5px;
-      font-weight: bold;
+    .timeline-row.is-live .step-badge {
+      background: var(--live-green);
+      color: #FFFFFF;
+      border-color: var(--live-green);
+      box-shadow: 0 0 0 4px rgba(30, 142, 62, 0.18);
+    }
+
+    .niti-item-box {
+      width: 100%;
+      background: var(--surface-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      padding: 14px 16px;
+      text-align: left;
       font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      color: var(--ink-primary);
       cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .timeline-row.is-live .niti-item-box {
+      border: 2px solid var(--live-green);
+      border-left: 6px solid var(--live-green);
+      background: linear-gradient(120deg, #F3FCF6 0%, #FFFFFF 100%);
+      box-shadow: 0 8px 22px rgba(30, 142, 62, 0.14);
+    }
+
+    .niti-item-box.is-editing {
+      border-color: var(--maroon);
+      box-shadow: 0 10px 24px rgba(122, 21, 21, 0.14);
+      cursor: default;
+    }
+
+    .niti-item-box:hover,
+    .niti-item-box:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: var(--shadow-lift);
+      outline: none;
+    }
+
+    .timeline-row.is-live .niti-item-box:hover,
+    .timeline-row.is-live .niti-item-box:focus-visible {
+      border-color: var(--live-green);
+      box-shadow: 0 10px 24px rgba(30, 142, 62, 0.18);
+    }
+
+    .niti-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .niti-item-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--ink-primary);
+      line-height: 1.3;
+    }
+
+    .timeline-row.is-live .niti-item-title {
+      color: var(--live-green);
+    }
+
+    .niti-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-size: 12px;
+      font-weight: bold;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    .pill-done {
+      background: var(--maroon);
+    }
+
+    .pill-live {
+      background: var(--live-green);
+    }
+
+    .pill-upcoming {
+      background: var(--upcoming-red);
+    }
+
+    .pill-pending {
+      background: var(--status-purple);
+    }
+
+    .niti-time-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      font-weight: bold;
+    }
+
+    .niti-time-line span {
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
 
-    .photo-upload-area {
+    .right-mark-col {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .right-status-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-clean);
+      color: var(--ink-secondary);
+    }
+
+    .timeline-row.is-done .right-status-icon {
+      background: var(--surface-gold-light);
+      border-color: var(--border-gold-soft);
+      color: var(--maroon);
+    }
+
+    .timeline-row.is-live .right-status-icon {
+      background: #E9F7EE;
+      border-color: #A6DEB9;
+      color: var(--live-green);
+    }
+
+    .admin-editor-box {
+      margin-top: 8px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: bold;
+      color: var(--ink-secondary);
+      margin-bottom: 4px;
+    }
+
+    .field select,
+    .field input[type="text"],
+    .field input[type="number"],
+    .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      background: var(--surface-white);
+      color: var(--ink-primary);
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      font-size: 14px;
+    }
+
+    .field input[type="number"] {
+      margin-top: 6px;
+    }
+
+    .field textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .hm-picker {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+    }
+
+    .photo-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .upload-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px dashed var(--maroon);
+      background: var(--surface-gold-light);
+      color: var(--maroon);
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .upload-btn input {
+      display: none;
+    }
+
+    .thumb {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border-hairline);
+      background: var(--surface-gold-light);
+    }
+
+    .large-photo-box {
       border: 1.5px dashed var(--border-gold-soft);
       background: var(--surface-tint);
       border-radius: 16px;
@@ -399,275 +658,243 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
       gap: 12px;
       text-align: center;
     }
 
-    .photo-preview-img {
+    .large-photo-img {
       max-width: 100%;
-      max-height: 290px;
+      max-height: 280px;
       border-radius: 12px;
       border: 1px solid var(--border-hairline);
       object-fit: contain;
       background: #FFFFFF;
     }
 
-    .photo-placeholder-msg {
-      padding: 24px 12px;
-      color: var(--ink-secondary);
-      font-size: 15px;
-    }
-
-    .field-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-
-    .field-label {
-      display: block;
-      font-size: 14px;
-      font-weight: bold;
-      color: var(--ink-secondary);
-      margin-bottom: 5px;
-    }
-
-    .field-input,
-    .field-select,
-    .field-textarea {
-      width: 100%;
-      border: 1px solid var(--border-hairline);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 15px;
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      color: var(--ink-primary);
-      background: var(--surface-white);
-    }
-
-    .field-input:focus,
-    .field-select:focus,
-    .field-textarea:focus {
-      outline: none;
-      border-color: var(--maroon);
-    }
-
-    .field-textarea {
-      min-height: 150px;
-      resize: vertical;
-      line-height: 1.55;
-    }
-
-    .darshana-status-box {
-      margin-top: 14px;
-      border-radius: 14px;
+    .darshana-banner {
+      margin-top: 12px;
       padding: 14px 16px;
+      border-radius: 14px;
       background: var(--surface-gold-light);
       border: 1px solid var(--border-gold-soft);
-      border-left: 4px solid var(--maroon);
+      border-left: 5px solid var(--maroon);
     }
 
-    .darshana-main-line {
+    .darshana-banner-title {
       font-size: 17px;
       font-weight: bold;
       color: var(--ink-primary);
     }
 
-    .darshana-sub-line {
+    .darshana-banner-sub {
       font-size: 15px;
       font-weight: bold;
       color: var(--maroon);
       margin-top: 4px;
     }
 
-    .timeline-box-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .timeline-box {
-      background: var(--surface-white);
-      border: 1px solid var(--border-hairline);
-      border-radius: 14px;
-      box-shadow: var(--shadow-soft);
-      overflow: hidden;
-    }
-
-    .timeline-box-head {
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-      transition: background-color 0.18s ease;
-    }
-
-    .timeline-box-head:hover {
-      background: var(--surface-tint);
-    }
-
-    .timeline-box-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .timeline-num {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--surface-gold-light);
-      border: 1px solid var(--gold);
-      color: var(--maroon-deep);
-      font-weight: bold;
-      font-size: 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .timeline-title {
-      font-size: 17px;
-      font-weight: bold;
-      color: var(--ink-primary);
-      overflow-wrap: break-word;
-    }
-
-    .timeline-sub {
-      font-size: 13.5px;
-      color: var(--ink-secondary);
-    }
-
-    .timeline-pill {
+    .file-label {
       font-size: 12.5px;
-      font-weight: bold;
-      padding: 3px 11px;
-      border-radius: 999px;
-      color: #FFFFFF;
-      background: var(--status-purple);
+      color: var(--ink-secondary);
+      max-width: 170px;
+      overflow: hidden;
+      text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    .timeline-pill.done {
-      background: var(--live-green);
-    }
-
-    .timeline-pill.active {
-      background: var(--upcoming-red);
-    }
-
-    .timeline-box-body {
-      display: none;
-      padding: 12px 14px 14px;
-      border-top: 1px solid var(--border-hairline);
-      background: var(--surface-tint);
-    }
-
-    .timeline-box.open .timeline-box-body {
-      display: block;
-    }
-
-    .timeline-actions {
+    .editor-actions {
       display: flex;
+      justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 10px;
     }
 
-    .save-bar-wrap {
-      display: flex;
-      justify-content: center;
-      padding-top: 4px;
-    }
-
-    .save-main-btn {
-      background-color: var(--maroon);
+    .action-btn {
+      background: var(--maroon);
       color: #FFFFFF;
-      border: 1.5px solid var(--gold);
-      border-radius: 12px;
-      padding: 11px 28px;
-      font-size: 16.5px;
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-size: 14px;
       font-weight: bold;
       font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: var(--shadow-soft);
-      transition: background-color 0.2s ease, transform 0.18s ease;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
     }
 
-    .save-main-btn:hover,
-    .save-main-btn:focus-visible {
-      background-color: var(--maroon-deep);
+    .action-btn:hover,
+    .action-btn:focus-visible {
+      background: var(--maroon-deep);
       color: var(--gold-bright);
-      transform: translateY(-1px);
       outline: none;
+    }
+
+    .action-btn.soft {
+      background: var(--surface-gold-light);
+      color: var(--maroon);
+      border-color: var(--border-gold-soft);
+    }
+
+    .action-btn.danger {
+      background: #FFF1F0;
+      color: var(--upcoming-red);
+      border-color: #F3C4C0;
+    }
+
+    .save-only-wrap {
+      display: flex;
+      justify-content: flex-end;
+      padding: 4px 0 0;
+    }
+
+    .main-save-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--maroon);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 10px 24px;
+      font-size: 15.5px;
+      font-weight: bold;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(76, 9, 9, 0.16);
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
+    }
+
+    .main-save-btn i {
+      font-size: 15px;
+    }
+
+    .main-save-btn:hover,
+    .main-save-btn:focus-visible {
+      background: var(--maroon-deep);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(76, 9, 9, 0.24);
+      outline: none;
+    }
+
+    .main-save-btn:active {
+      transform: scale(0.98);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 26, 28, 0.60);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 2100;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 380px;
+      background: var(--surface-white);
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 44px rgba(31, 26, 28, 0.28);
+    }
+
+    .modal-header {
+      background: linear-gradient(90deg, var(--maroon-deep), var(--maroon));
+      color: #FFFFFF;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid var(--gold);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 212, 59, 0.55);
+      color: #FFFFFF;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 16px;
+      background: var(--bg-clean);
+    }
+
+    .modal-footer {
+      padding: 12px 16px;
+      background: var(--surface-white);
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 10px);
+      background: #2C2C2E;
+      color: #FFFFFF;
+      border: 1px solid #3F3F43;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: 14px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 2500;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
     }
 
     .temple-footer {
       background: linear-gradient(100deg, var(--nav-bg-start) 0%, var(--nav-bg-mid) 52%, var(--nav-bg-end) 100%);
       color: var(--gold-bright);
       border-top: 2px solid var(--gold-bright);
-      padding: 26px 20px calc(22px + env(safe-area-inset-bottom));
+      padding: 24px 20px calc(20px + env(safe-area-inset-bottom));
       text-align: center;
       box-shadow: 0 -6px 20px rgba(24, 3, 3, 0.2);
     }
 
     .footer-title {
-      color: var(--gold-bright);
       font-size: 20px;
       font-weight: bold;
-      line-height: 1.35;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .footer-disclaimer {
       max-width: 780px;
       margin: 0 auto;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 212, 59, 0.26);
       font-size: 13.5px;
-      color: var(--gold-bright);
       line-height: 1.55;
-      overflow-wrap: break-word;
-    }
-
-    #chatIcon {
-      position: fixed;
-      bottom: calc(22px + env(safe-area-inset-bottom));
-      right: 22px;
-      width: 56px;
-      height: 56px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, var(--maroon), var(--maroon-deep));
-      color: #FFFFFF;
-      font-size: 25px;
-      border: 2px solid var(--gold-bright);
-      border-radius: 50%;
-      box-shadow: 0 8px 22px rgba(31, 26, 28, 0.24);
-      border-style: solid;
-      cursor: pointer;
-      z-index: 900;
-      transition: transform 0.25s ease, opacity 0.25s ease;
-      animation: pulse 2.2s infinite;
-    }
-
-    #chatIcon:hover {
-      transform: scale(1.07);
-    }
-
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(229, 169, 16, 0.45); }
-      70% { box-shadow: 0 0 0 12px rgba(229, 169, 16, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(229, 169, 16, 0); }
     }
 
     @media (max-width: 1056px) {
@@ -691,10 +918,8 @@
         max-width: 82vw;
         max-height: calc(100dvh - 74px);
         overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
         padding: 18px 20px calc(24px + env(safe-area-inset-bottom));
-        gap: 12px;
-        border-radius: 0;
+        gap: 10px;
         border-bottom-left-radius: 18px;
         z-index: 999;
         transition: right 0.3s ease;
@@ -705,17 +930,12 @@
         right: 0;
       }
 
-      #menu-toggle:checked ~ #chatIcon {
-        opacity: 0.25;
-        pointer-events: none;
-      }
-
       .right-section li {
         width: 100%;
       }
 
       .right-section li a,
-      .right-section li button.menu-link-btn {
+      .right-section li button.nav-tab-btn {
         width: 100%;
         flex-direction: row;
         gap: 12px;
@@ -725,21 +945,17 @@
       }
 
       .right-section li a i,
-      .right-section li button.menu-link-btn i {
+      .right-section li button.nav-tab-btn i {
         margin-bottom: 0;
         width: 22px;
         text-align: center;
       }
     }
 
-    @media (max-width: 560px) and (orientation: portrait) {
+    @media (max-width: 560px) {
       .golden-navbar {
         height: 66px;
         padding: 8px 14px;
-      }
-
-      .left-section {
-        gap: 10px;
       }
 
       .left-section .logo {
@@ -751,70 +967,76 @@
         font-size: 20px;
       }
 
-      .temple-banner {
-        margin-top: 66px;
-      }
-
-      .temple-banner img {
-        max-height: 230px;
-      }
-
       .right-section {
         top: 66px;
         max-height: calc(100dvh - 66px);
       }
 
-      .lang-popup {
-        width: calc(100% - 24px);
-        max-width: 310px;
-        padding: 15px 16px calc(15px + env(safe-area-inset-bottom));
+      .page-shell {
+        margin: 66px auto 38px;
+        padding: 14px 12px 0;
       }
 
-      .popup-content h3 {
-        font-size: 17.5px;
-        margin-bottom: 10px;
+      .page-head-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 14px;
       }
 
-      .lang-option-btn {
-        font-size: 14px;
-        padding: 9px 12px;
+      .page-title-group {
+        text-align: left;
+        width: 100%;
       }
 
-      .app-content-wrapper {
-        margin: 20px auto 38px;
-        padding: 0 12px;
-        gap: 22px;
+      .page-title::after {
+        margin: 6px 0 0;
       }
 
-      .section-heading {
-        font-size: 20.5px;
-      }
-
-      .clean-surface-group {
-        padding: 16px 12px;
+      .timeline-card {
+        padding: 14px 12px;
         border-radius: 16px;
       }
 
-      #chatIcon {
-        width: 50px;
-        height: 50px;
-        font-size: 23px;
-        bottom: calc(16px + env(safe-area-inset-bottom));
-        right: 16px;
+      .timeline-row {
+        grid-template-columns: 32px minmax(0, 1fr) 30px;
+        gap: 8px;
+      }
+
+      .step-badge {
+        width: 30px;
+        height: 30px;
+        font-size: 13px;
+      }
+
+      .niti-item-box {
+        padding: 12px 13px;
+      }
+
+      .niti-item-title {
+        font-size: 16.5px;
+      }
+
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .main-save-btn {
+        padding: 10px 20px;
+        font-size: 15px;
       }
     }
   </style>
 </head>
-
 <body>
   <nav class="golden-navbar">
     <div class="left-section">
       <img src="jaga3.png" alt="Logo" class="logo">
-      <span class="logo-text" id="brandTitle">ନିୟନ୍ତ୍ରଣ ପୃଷ୍ଠା</span>
+      <span class="logo-text" id="brandText">ନିୟନ୍ତ୍ରଣ ପୃଷ୍ଠା</span>
     </div>
 
     <input type="checkbox" id="menu-toggle">
-    <label class="hamburger" for="menu-toggle" aria-label="Toggle Menu">
+    <label class="hamburger" for="menu-toggle" aria-label="Menu">
       <svg viewBox="0 0 32 32">
         <path class="line line-top-bottom" d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"></path>
         <path class="line" d="M7 16 27 16"></path>
@@ -822,633 +1044,871 @@
     </label>
 
     <ul class="right-section">
-      <li><a href="#top-banner" class="menu-nav-link"><i class="fa fa-home"></i><span id="menuHome">ମୁଖ୍ୟ ପୃଷ୍ଠା</span></a></li>
-      <li><a href="#sec-suchana" class="menu-nav-link"><i class="fa fa-image"></i><span id="menuSuchana">ସୂଚନା</span></a></li>
-      <li><a href="#sec-darshana" class="menu-nav-link"><i class="fa fa-gopuram"></i><span id="menuDarshana">ଦର୍ଶନ</span></a></li>
-      <li><a href="#sec-niti" class="menu-nav-link"><i class="fa fa-bell"></i><span id="menuNiti">ଆଜିର ନୀତି</span></a></li>
-      <li><a href="#sec-mahaprasada" class="menu-nav-link"><i class="fa fa-bowl-rice"></i><span id="menuMahaprasada">ମହାପ୍ରସାଦ</span></a></li>
-      <li><a href="#sec-chatbot" class="menu-nav-link"><i class="fa fa-comments"></i><span id="menuChatbot">ଚାଟ୍ ବୋଟ୍</span></a></li>
-      <li><button type="button" id="lang-btn" class="menu-link-btn"><i class="fa fa-globe"></i><span id="menuLanguage">ଭାଷା</span></button></li>
+      <li><button type="button" class="nav-tab-btn active" data-tab="mukhya" onclick="switchTab('mukhya')"><i class="fa fa-home"></i><span id="navMukhya">ମୁଖ୍ୟ ପୃଷ୍ଠା</span></button></li>
+      <li><button type="button" class="nav-tab-btn" data-tab="suchana" onclick="switchTab('suchana')"><i class="fa fa-image"></i><span id="navSuchana">ସୂଚନା</span></button></li>
+      <li><button type="button" class="nav-tab-btn" data-tab="darshana" onclick="switchTab('darshana')"><i class="fa fa-gopuram"></i><span id="navDarshana">ଦର୍ଶନ</span></button></li>
+      <li><button type="button" class="nav-tab-btn" data-tab="niti" onclick="switchTab('niti')"><i class="fa fa-bell"></i><span id="navNiti">ଆଜିର ନୀତି</span></button></li>
+      <li><button type="button" class="nav-tab-btn" data-tab="mahaprasada" onclick="switchTab('mahaprasada')"><i class="fa fa-bowl-rice"></i><span id="navMahaprasada">ମହାପ୍ରସାଦ</span></button></li>
+      <li><button type="button" class="nav-tab-btn" data-tab="chatbot" onclick="switchTab('chatbot')"><i class="fa fa-comments"></i><span id="navChatbot">ଚାଟ୍ ବୋଟ୍</span></button></li>
+      <li><button type="button" class="nav-tab-btn" id="langTriggerBtn" onclick="toggleLangPopup(event)"><i class="fa fa-globe"></i><span id="navLanguage">ଭାଷା</span></button></li>
     </ul>
   </nav>
 
-  <div class="lang-popup" id="lang-popup">
+  <div class="lang-popup" id="langPopup">
     <div class="popup-content">
-      <h3 id="langPopupHeading">🌺 ଭାଷା ବଦଳାନ୍ତୁ</h3>
-      <div class="popup-options" id="langPopupOptions"></div>
+      <h3 id="langPopupTitle">🌺 ଭାଷା ବଦଳାନ୍ତୁ</h3>
+      <div class="popup-options" id="langPopupList"></div>
     </div>
   </div>
 
-  <section class="temple-banner" id="top-banner">
-    <img src="../../images/srimandir.jpg" alt="Banner">
-  </section>
+  <main class="page-shell">
+    <section class="page-head-card">
+      <div class="page-title-group">
+        <h1 class="page-title" id="headTitle">ନିୟନ୍ତ୍ରଣ ପୃଷ୍ଠା</h1>
+        <p class="list-sub-text" id="headSub">ଯେକୌଣସି ବାକ୍ସକୁ କ୍ଲିକ୍ କରି ଏଡିଟ୍ କରନ୍ତୁ; ନମ୍ବର ବଦଳାଇଲେ ତଳକୁ ତଳ ସବୁ ଅପଡେଟ୍ ହେବ।</p>
+      </div>
+      <button type="button" class="add-niti-btn" id="addTopBtn" onclick="handleTopAdd()">+ ନୂଆ ଯୋଡ଼ନ୍ତୁ</button>
+    </section>
 
-  <main class="app-content-wrapper">
-    <!-- 1. SUCHANA (ONLY SINGLE PHOTO) -->
-    <section class="section-block clean-surface-group" id="sec-suchana" aria-label="ସୂଚନା">
-      <h2 class="section-heading" id="headingSuchana">ସୂଚନା</h2>
-      <div class="section-top-bar">
-        <p class="section-note" id="noteSuchana">କେବଳ ଗୋଟିଏ ଫଟୋ ଯୋଡ଼ନ୍ତୁ</p>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <label for="suchanaPhotoInput" class="btn-action" style="margin:0;">
-            <i class="fa fa-upload"></i>
-            <span id="btnChoosePhoto">ଫଟୋ ବାଛନ୍ତୁ</span>
-          </label>
-          <button type="button" class="btn-danger-soft" id="btnRemovePhoto">
-            <i class="fa fa-trash"></i>
-            <span id="btnRemovePhotoText">ହଟାନ୍ତୁ</span>
-          </button>
+    <!-- MUKHYA PRUSTHA -->
+    <section id="panel-mukhya" class="panel active">
+      <div class="timeline-card">
+        <div class="grid-2">
+          <div class="niti-item-box" onclick="switchTab('suchana')">
+            <div class="niti-item-top">
+              <h3 class="niti-item-title" id="sumSuchanaTitle">ସୂଚନା</h3>
+              <span class="niti-pill pill-pending" id="sumSuchanaBadge">-</span>
+            </div>
+          </div>
+          <div class="niti-item-box" onclick="switchTab('darshana')">
+            <div class="niti-item-top">
+              <h3 class="niti-item-title" id="sumDarshanaTitle">ଦର୍ଶନ</h3>
+              <span class="niti-pill pill-live" id="sumDarshanaBadge">-</span>
+            </div>
+          </div>
+          <div class="niti-item-box" onclick="switchTab('niti')">
+            <div class="niti-item-top">
+              <h3 class="niti-item-title" id="sumNitiTitle">ଆଜିର ନୀତି</h3>
+              <span class="niti-pill pill-done" id="sumNitiBadge">-</span>
+            </div>
+          </div>
+          <div class="niti-item-box" onclick="switchTab('mahaprasada')">
+            <div class="niti-item-top">
+              <h3 class="niti-item-title" id="sumMahaprasadaTitle">ମହାପ୍ରସାଦ</h3>
+              <span class="niti-pill pill-done" id="sumMahaprasadaBadge">-</span>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <div class="niti-item-box" onclick="switchTab('chatbot')">
+            <div class="niti-item-top">
+              <h3 class="niti-item-title" id="sumChatbotTitle">ଚାଟ୍ ବୋଟ୍</h3>
+              <span class="niti-pill pill-upcoming" id="sumChatbotBadge">-</span>
+            </div>
+          </div>
         </div>
       </div>
-      <input type="file" id="suchanaPhotoInput" accept="image/*" style="display:none;">
-      <div class="photo-upload-area" id="suchanaPhotoPreview"></div>
+    </section>
+
+    <!-- 1. SUCHANA (ONLY SINGLE PHOTO) -->
+    <section id="panel-suchana" class="panel">
+      <div class="timeline-card">
+        <div class="large-photo-box">
+          <div class="photo-row">
+            <label class="upload-btn">
+              <i class="fa fa-upload"></i> <span id="suchanaUploadLabel">ଫଟୋ ବାଛନ୍ତୁ</span>
+              <input type="file" accept="image/*" id="suchanaFileInput" onchange="onSuchanaPhoto(this)">
+            </label>
+            <button type="button" class="action-btn danger" onclick="removeSuchanaPhoto()" id="suchanaRemoveBtn">ହଟାନ୍ତୁ</button>
+          </div>
+          <div id="suchanaPreviewArea"></div>
+        </div>
+      </div>
     </section>
 
     <!-- 2. DARSHANA (ONLY STATUS + TYPE; HIDE TYPE WHEN CLOSED) -->
-    <section class="section-block clean-surface-group" id="sec-darshana" aria-label="ଦର୍ଶନ">
-      <h2 class="section-heading" id="headingDarshana">ଦର୍ଶନ</h2>
-      <div class="field-grid">
-        <div>
-          <label for="darshanaStatus" class="field-label" id="labelDarshanaStatus">ସ୍ଥିତି</label>
-          <select id="darshanaStatus" class="field-select">
-            <option value="open" id="optOpen">ଦର୍ଶନ ଚାଲୁଅଛି</option>
-            <option value="closed" id="optClosed">ଦର୍ଶନ ବନ୍ଦ ଅଛି</option>
-          </select>
+    <section id="panel-darshana" class="panel">
+      <div class="timeline-card">
+        <div class="grid-2">
+          <div class="field">
+            <label id="darshanaStatusLabel">ସ୍ଥିତି</label>
+            <select id="darshanaStatusSelect" onchange="onDarshanaStatusChange(this.value)">
+              <option value="open" id="optDarshanaOpen">ଦର୍ଶନ ଚାଲୁଅଛି</option>
+              <option value="closed" id="optDarshanaClosed">ଦର୍ଶନ ବନ୍ଦ ଅଛି</option>
+            </select>
+          </div>
+          <div class="field" id="darshanaTypeCol">
+            <label id="darshanaTypeLabel">ପ୍ରକାର</label>
+            <select id="darshanaTypeSelect" onchange="onDarshanaTypeChange(this.value)">
+              <option value="bahara" id="optDarshanaBahara">ବାହାର କାଠ</option>
+              <option value="bhitara" id="optDarshanaBhitara">ଭିତର କାଠ</option>
+            </select>
+          </div>
         </div>
-        <div id="darshanaTypeWrap">
-          <label for="darshanaType" class="field-label" id="labelDarshanaType">ପ୍ରକାର</label>
-          <select id="darshanaType" class="field-select">
-            <option value="bahara" id="optBahara">ବାହାର କାଠ</option>
-            <option value="bhitara" id="optBhitara">ଭିତର କାଠ</option>
-          </select>
-        </div>
+        <div class="darshana-banner" id="darshanaBanner"></div>
       </div>
-      <div class="darshana-status-box" id="darshanaStatusBox"></div>
     </section>
 
-    <!-- 3. NITI (TIMELINE BOX + ADD/EDIT/CASCADE/DELETE) -->
-    <section class="section-block clean-surface-group" id="sec-niti" aria-label="ଆଜିର ନୀତି">
-      <h2 class="section-heading" id="headingNiti">ଆଜିର ନୀତି</h2>
-      <div class="section-top-bar">
-        <p class="section-note" id="noteNiti">କ୍ରମ ଓ ସ୍ଥିତି ପରିଚାଳନା</p>
-        <button type="button" class="btn-action" id="addNitiBoxBtn">
-          <i class="fa fa-plus"></i>
-          <span id="addNitiText">ନୂଆ ଯୋଡ଼ନ୍ତୁ</span>
-        </button>
+    <!-- 3. NITI -->
+    <section id="panel-niti" class="panel">
+      <div class="timeline-card" aria-label="ନୀତିକାନ୍ତି ତାଲିକା">
+        <div class="timeline-list" id="nitiTimelineList"></div>
       </div>
-      <div class="timeline-box-list" id="nitiBoxes"></div>
     </section>
 
     <!-- 4. MAHAPRASADA (5 DEFAULT + TIMELINE BOX + ADD/EDIT/CASCADE/DELETE) -->
-    <section class="section-block clean-surface-group" id="sec-mahaprasada" aria-label="ମହାପ୍ରସାଦ">
-      <h2 class="section-heading" id="headingMahaprasada">ମହାପ୍ରସାଦ</h2>
-      <div class="section-top-bar">
-        <p class="section-note" id="noteMahaprasada">କ୍ରମ ଓ ସ୍ଥିତି ପରିଚାଳନା</p>
-        <button type="button" class="btn-action" id="addMahaprasadaBoxBtn">
-          <i class="fa fa-plus"></i>
-          <span id="addMahaprasadaText">ନୂଆ ଯୋଡ଼ନ୍ତୁ</span>
-        </button>
+    <section id="panel-mahaprasada" class="panel">
+      <div class="timeline-card" aria-label="ମହାପ୍ରସାଦ ତାଲିକା">
+        <div class="timeline-list" id="mahaprasadaTimelineList"></div>
       </div>
-      <div class="timeline-box-list" id="mahaprasadaBoxes"></div>
     </section>
 
     <!-- 5. CHATBOT (ONLY SINGLE CONTENT BOX) -->
-    <section class="section-block clean-surface-group" id="sec-chatbot" aria-label="ଚାଟ୍ ବୋଟ୍">
-      <h2 class="section-heading" id="headingChatbot">ଚାଟ୍ ବୋଟ୍</h2>
-      <div>
-        <label for="chatbotBox" class="field-label" id="labelChatbotBox">ବିଷୟବସ୍ତୁ</label>
-        <textarea id="chatbotBox" class="field-textarea"></textarea>
+    <section id="panel-chatbot" class="panel">
+      <div class="timeline-card">
+        <div class="field">
+          <label id="chatbotBoxLabel">ବିଷୟବସ୍ତୁ</label>
+          <textarea id="chatbotTextarea" oninput="onChatbotChange(this.value)"></textarea>
+        </div>
       </div>
     </section>
 
-    <div class="save-bar-wrap">
-      <button type="button" class="save-main-btn" id="saveStateBtn">
-        <i class="fa fa-floppy-disk"></i>
-        <span id="saveBtnText">ସେଭ୍ କରନ୍ତୁ</span>
+    <div class="save-only-wrap">
+      <button type="button" class="main-save-btn" onclick="saveAll()">
+        <i class="fa-solid fa-floppy-disk"></i>
+        <span id="saveBtnLabel">ସେଭ୍</span>
       </button>
     </div>
   </main>
 
-  <footer id="footer" class="temple-footer">
+  <div class="modal-backdrop" id="addItemModal" onclick="closeAddModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalHeading">କେଉଁ ନମ୍ବରରେ ଯୋଡ଼ିବେ?</h3>
+        <button type="button" class="modal-close" onclick="closeAddModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label id="modalPosLabel">ନମ୍ବର</label>
+          <select id="insertPositionSelect" onchange="onModalPosSelect(this.value)"></select>
+          <input type="number" id="insertCustomPosInput" min="1" placeholder="ନମ୍ବର ଲେଖନ୍ତୁ" style="display:none;" oninput="onModalCustomPosInput(this.value)">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="action-btn soft" onclick="closeAddModal()" id="modalCancelBtn">ବାତିଲ୍</button>
+        <button type="button" class="action-btn" onclick="confirmAddItem()" id="modalAddBtn">ଯୋଡ଼ନ୍ତୁ</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <footer class="temple-footer">
     <div class="footer-title">ଜୟ ଜଗନ୍ନାଥ 🙏</div>
-    <div class="footer-disclaimer" id="footerNote">
+    <div class="footer-disclaimer" id="footerText">
       ଏହି ପୃଷ୍ଠା କେବଳ ସୂଚନା ଓ ପରିଚାଳନା ଉଦ୍ଦେଶ୍ୟରେ ପ୍ରସ୍ତୁତ।
     </div>
   </footer>
 
-  <a id="chatIcon" href="#sec-chatbot" title="ଚାଟ୍ ବୋଟ୍">💬</a>
-
   <script>
     const STORAGE_KEY = "sri_mandira_portal_data_v1";
+    const ODIA_DIGITS = ["୦","୧","୨","୩","୪","୫","୬","୭","୮","୯"];
+    function toOdiaNum(val) {
+      return String(val ?? "").replace(/\d/g, (d) => ODIA_DIGITS[Number(d)]);
+    }
 
-    const DEFAULT_DATA = {
+    const STATUSES = ["ସମ୍ପୂର୍ଣ୍ଣ", "ଚାଲୁଅଛି", "ଆଗାମୀ", "ଅପେକ୍ଷାରତ"];
+    const HOURS = ["01","02","03","04","05","06","07","08","09","10","11","12"];
+    const MINUTES = ["00","05","10","15","20","25","30","35","40","45","50","55"];
+
+    const NITI_CATALOG = [
+      { title: "ଦ୍ୱାରଫିଟା", startH: "04", startM: "30", startP: "AM", endH: "05", endM: "30", endP: "AM", info: "ଶ୍ରୀମନ୍ଦିରର ମୁଖ୍ୟ ଦ୍ୱାର ଖୋଲାଯାଏ।" },
+      { title: "ମଙ୍ଗଳ ଆଳତି", startH: "05", startM: "30", startP: "AM", endH: "06", endM: "00", endP: "AM", info: "ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କ ମଙ୍ଗଳ ଆଳତି କରାଯାଏ।" },
+      { title: "ମଇଲମ", startH: "06", startM: "00", startP: "AM", endH: "06", endM: "30", endP: "AM", info: "ମଙ୍ଗଳ ଆଳତି ପରେ ଶୃଙ୍ଗାର ଓ ବିଶ୍ରାମ ନୀତି।" },
+      { title: "ଅବକାଶ", startH: "06", startM: "30", startP: "AM", endH: "07", endM: "00", endP: "AM", info: "ସ୍ନାନ ଓ ଦୈନନ୍ଦିନ ଶୁଦ୍ଧିକ୍ରିୟା ନୀତି।" },
+      { title: "ବେଶ ଲାଗି", startH: "07", startM: "15", startP: "AM", endH: "07", endM: "30", endP: "AM", info: "ବସ୍ତ୍ର ଓ ଅଳଙ୍କାର ଲାଗି ନୀତି।" },
+      { title: "ରୋଷ ହୋମ", startH: "07", startM: "30", startP: "AM", endH: "07", endM: "40", endP: "AM", info: "ରୋଷଶାଳାରେ ହୋମ ନୀତି।" },
+      { title: "ସୂର୍ଯ୍ୟ ପୂଜା", startH: "07", startM: "40", startP: "AM", endH: "07", endM: "50", endP: "AM", info: "ସୂର୍ଯ୍ୟଦେବଙ୍କ ପୂଜା ନୀତି।" },
+      { title: "ଦ୍ୱାରପାଳ ପୂଜା", startH: "07", startM: "50", startP: "AM", endH: "08", endM: "00", endP: "AM", info: "ଦ୍ୱାରପାଳ ପୂଜା ନୀତି।" },
+      { title: "ଗୋପାଳ ବଲ୍ଲଭ", startH: "08", startM: "00", startP: "AM", endH: "09", endM: "00", endP: "AM", info: "ପ୍ରଭାତକାଳୀନ ଭୋଗ ସେବା।" },
+      { title: "ସକାଳ ଧୂପ", startH: "09", startM: "00", startP: "AM", endH: "10", endM: "00", endP: "AM", info: "ସକାଳ ଧୂପ ଭୋଗ ସେବା।" },
+      { title: "ଭୋଗ ମଣ୍ଡପ", startH: "11", startM: "00", startP: "AM", endH: "12", endM: "00", endP: "PM", info: "ଭୋଗ ମଣ୍ଡପ ନୀତି।" },
+      { title: "ମଧ୍ୟାହ୍ନ ଧୂପ", startH: "12", startM: "00", startP: "PM", endH: "06", endM: "00", endP: "PM", info: "ମଧ୍ୟାହ୍ନ ଧୂପ ଭୋଗ ସେବା।" },
+      { title: "ସନ୍ଧ୍ୟା ଆଳତି", startH: "06", startM: "00", startP: "PM", endH: "06", endM: "30", endP: "PM", info: "ସନ୍ଧ୍ୟା ଆଳତି ନୀତି।" },
+      { title: "ସନ୍ଧ୍ୟା ଧୂପ", startH: "06", startM: "30", startP: "PM", endH: "08", endM: "00", endP: "PM", info: "ସନ୍ଧ୍ୟା ଧୂପ ଭୋଗ ସେବା।" },
+      { title: "ମଇଲମ ଓ ଚନ୍ଦନ ଲାଗି", startH: "08", startM: "00", startP: "PM", endH: "09", endM: "00", endP: "PM", info: "ଚନ୍ଦନ ଲାଗି ନୀତି।" },
+      { title: "ବଡ଼ ସିଂହାର ବେଶ", startH: "09", startM: "00", startP: "PM", endH: "10", endM: "30", endP: "PM", info: "ବଡ଼ ସିଂହାର ବେଶ ନୀତି।" },
+      { title: "ବଡ଼ ସିଂହାର ଧୂପ", startH: "10", startM: "30", startP: "PM", endH: "11", endM: "00", endP: "PM", info: "ବଡ଼ ସିଂହାର ଧୂପ ସେବା।" },
+      { title: "ଖଟସେଜ ଲାଗି ଓ ପହୁଡ଼", startH: "11", startM: "00", startP: "PM", endH: "11", endM: "30", endP: "PM", info: "ଖଟସେଜ ଲାଗି ଓ ପହୁଡ଼ ନୀତି।" },
+      { title: "ମେକାପ ସର୍ପାଙ୍ଗ", startH: "07", startM: "00", startP: "AM", endH: "07", endM: "15", endP: "AM", info: "ମେକାପ ସର୍ପାଙ୍ଗ ନୀତି।" },
+      { title: "ଭିତର ଶୋଧ", startH: "04", startM: "00", startP: "AM", endH: "04", endM: "30", endP: "AM", info: "ଭିତର ଶୋଧ ନୀତି।" }
+    ];
+
+    const MAHAPRASADA_CATALOG = [
+      { title: "ସକାଳ ଧୂପ ପୂଜା", startH: "01", startM: "05", startP: "PM", endH: "01", endM: "15", endP: "PM", info: "ସକାଳ ଧୂପ ପୂଜା ସମାପନ ଓ ଆନନ୍ଦ ବଜାର ସମୟ।" },
+      { title: "ପ୍ରଥମ ଭୋଗ ମଣ୍ଡପ ପୂଜା", startH: "02", startM: "00", startP: "PM", endH: "02", endM: "30", endP: "PM", info: "ପ୍ରଥମ ଭୋଗ ମଣ୍ଡପ ପୂଜା।" },
+      { title: "ମଧ୍ୟାହ୍ନ ଧୂପ ପୂଜା", startH: "03", startM: "00", startP: "PM", endH: "03", endM: "30", endP: "PM", info: "ମଧ୍ୟାହ୍ନ ଧୂପ ପୂଜା।" },
+      { title: "ଦ୍ୱିତୀୟ ଭୋଗ ମଣ୍ଡପ ପୂଜା", startH: "04", startM: "30", startP: "PM", endH: "05", endM: "00", endP: "PM", info: "ଦ୍ୱିତୀୟ ଭୋଗ ମଣ୍ଡପ ପୂଜା।" },
+      { title: "ସନ୍ଧ୍ୟା ଧୂପ ପୂଜା", startH: "07", startM: "30", startP: "PM", endH: "08", endM: "00", endP: "PM", info: "ସନ୍ଧ୍ୟା ଧୂପ ପୂଜା।" }
+    ];
+
+    const LANGS = [
+      { code: "or", label: "ଓଡ଼ିଆ" },
+      { code: "hi", label: "हिन्दी" },
+      { code: "en", label: "English" }
+    ];
+
+    function renumberCascade(list, fromIdx = 0, startNo = 1) {
+      let no = Math.max(1, Number(startNo) || 1);
+      for (let i = 0; i < list.length; i++) {
+        list[i].no = i < fromIdx ? (i + 1) : (no++);
+      }
+    }
+
+    function buildListFromCatalog(catalog, prefix, defaultLiveIdx = 0) {
+      const arr = catalog.map((item, idx) => ({
+        id: `${prefix}-${idx + 1}`,
+        no: idx + 1,
+        customNoMode: false,
+        title: item.title,
+        customTitle: "",
+        isCustom: false,
+        status: idx === defaultLiveIdx ? "ଚାଲୁଅଛି" : "ଅପେକ୍ଷାରତ",
+        startH: item.startH,
+        startM: item.startM,
+        startP: item.startP,
+        endH: item.endH,
+        endM: item.endM,
+        endP: item.endP,
+        photo: "",
+        photoName: "",
+        info: item.info
+      }));
+      renumberCascade(arr);
+      return arr;
+    }
+
+    const DEFAULT_STATE = {
       lang: "or",
       suchanaPhoto: "",
+      suchanaPhotoName: "",
       darshana: {
         status: "open",
         type: "bahara"
       },
-      niti: [
-        { id: "n-1", title: "ମଙ୍ଗଳ ଆଳତି", time: "05:00 AM", status: "done", note: "" },
-        { id: "n-2", title: "ସକାଳ ଧୂପ", time: "10:00 AM", status: "active", note: "" },
-        { id: "n-3", title: "ମଧ୍ୟାହ୍ନ ଧୂପ", time: "12:30 PM", status: "pending", note: "" },
-        { id: "n-4", title: "ସନ୍ଧ୍ୟା ଧୂପ", time: "07:00 PM", status: "pending", note: "" },
-        { id: "n-5", title: "ବଡ଼ସିଂହାର ବେଶ", time: "11:00 PM", status: "pending", note: "" }
-      ],
-      mahaprasada: [
-        { id: "m-1", title: "ସକାଳ ଧୂପ ପୂଜା", time: "01:07 PM", status: "done", note: "" },
-        { id: "m-2", title: "ପ୍ରଥମ ଭୋଗ ମଣ୍ଡପ ପୂଜା", time: "", status: "pending", note: "" },
-        { id: "m-3", title: "ମଧ୍ୟାହ୍ନ ଧୂପ ପୂଜା", time: "", status: "pending", note: "" },
-        { id: "m-4", title: "ଦ୍ୱିତୀୟ ଭୋଗ ମଣ୍ଡପ ପୂଜା", time: "", status: "pending", note: "" },
-        { id: "m-5", title: "ସନ୍ଧ୍ୟା ଧୂପ ପୂଜା", time: "", status: "pending", note: "" }
-      ],
+      niti: buildListFromCatalog(NITI_CATALOG, "n", 0),
+      mahaprasada: buildListFromCatalog(MAHAPRASADA_CATALOG, "m", 0),
       chatbotContent: ""
     };
 
-    const TEXTS = {
-      or: {
-        brandTitle: "ନିୟନ୍ତ୍ରଣ ପୃଷ୍ଠା",
-        menuHome: "ମୁଖ୍ୟ ପୃଷ୍ଠା",
-        menuSuchana: "ସୂଚନା",
-        menuDarshana: "ଦର୍ଶନ",
-        menuNiti: "ଆଜିର ନୀତି",
-        menuMahaprasada: "ମହାପ୍ରସାଦ",
-        menuChatbot: "ଚାଟ୍ ବୋଟ୍",
-        menuLanguage: "ଭାଷା",
-        langPopupHeading: "🌺 ଭାଷା ବଦଳାନ୍ତୁ",
-        headingSuchana: "ସୂଚନା",
-        noteSuchana: "କେବଳ ଗୋଟିଏ ଫଟୋ ଯୋଡ଼ନ୍ତୁ",
-        choosePhoto: "ଫଟୋ ବାଛନ୍ତୁ",
-        removePhoto: "ହଟାନ୍ତୁ",
-        noPhoto: "କୌଣସି ଫଟୋ ଚୟନ ହୋଇନାହିଁ",
-        headingDarshana: "ଦର୍ଶନ",
-        labelStatus: "ସ୍ଥିତି",
-        labelType: "ପ୍ରକାର",
-        optOpen: "ଦର୍ଶନ ଚାଲୁଅଛି",
-        optClosed: "ଦର୍ଶନ ବନ୍ଦ ଅଛି",
-        optBahara: "ବାହାର କାଠ",
-        optBhitara: "ଭିତର କାଠ",
-        headingNiti: "ଆଜିର ନୀତି",
-        noteNiti: "କ୍ରମ ଓ ସ୍ଥିତି ପରିଚାଳନା",
-        headingMahaprasada: "ମହାପ୍ରସାଦ",
-        noteMahaprasada: "କ୍ରମ ଓ ସ୍ଥିତି ପରିଚାଳନା",
-        addNew: "ନୂଆ ଯୋଡ଼ନ୍ତୁ",
-        headingChatbot: "ଚାଟ୍ ବୋଟ୍",
-        labelChatbot: "ବିଷୟବସ୍ତୁ",
-        saveBtn: "ସେଭ୍ କରନ୍ତୁ",
-        savedMsg: "ସେଭ୍ ହୋଇଗଲା",
-        fieldTitle: "ନାମ",
-        fieldTime: "ସମୟ",
-        fieldStatus: "ସ୍ଥିତି",
-        fieldNote: "ବିବରଣୀ",
-        stPending: "ବାକି ଅଛି",
-        stActive: "ଚାଲୁଅଛି",
-        stDone: "ସମ୍ପନ୍ନ",
-        up: "ଉପରକୁ",
-        down: "ତଳକୁ",
-        del: "ହଟାନ୍ତୁ"
-      },
-      hi: {
-        brandTitle: "नियंत्रण पृष्ठ",
-        menuHome: "मुख्य पृष्ठ",
-        menuSuchana: "सूचना",
-        menuDarshana: "दर्शन",
-        menuNiti: "आज की नीति",
-        menuMahaprasada: "महाप्रसाद",
-        menuChatbot: "चैट बॉट",
-        menuLanguage: "भाषा",
-        langPopupHeading: "🌺 भाषा बदलें",
-        headingSuchana: "सूचना",
-        noteSuchana: "केवल एक फ़ोटो जोड़ें",
-        choosePhoto: "फ़ोटो चुनें",
-        removePhoto: "हटाएं",
-        noPhoto: "कोई फ़ोटो नहीं चुनी गई",
-        headingDarshana: "दर्शन",
-        labelStatus: "स्थिति",
-        labelType: "प्रकार",
-        optOpen: "दर्शन चालू है",
-        optClosed: "दर्शन बंद है",
-        optBahara: "बाहर काठ",
-        optBhitara: "भीतर काठ",
-        headingNiti: "आज की नीति",
-        noteNiti: "क्रम और स्थिति",
-        headingMahaprasada: "महाप्रसाद",
-        noteMahaprasada: "क्रम और स्थिति",
-        addNew: "नया जोड़ें",
-        headingChatbot: "चैट बॉट",
-        labelChatbot: "सामग्री",
-        saveBtn: "सहेजें",
-        savedMsg: "सहेजा गया",
-        fieldTitle: "नाम",
-        fieldTime: "समय",
-        fieldStatus: "स्थिति",
-        fieldNote: "विवरण",
-        stPending: "बाकी",
-        stActive: "चालू",
-        stDone: "पूर्ण",
-        up: "ऊपर",
-        down: "नीचे",
-        del: "हटाएं"
-      },
-      en: {
-        brandTitle: "Control Desk",
-        menuHome: "Home",
-        menuSuchana: "Suchana",
-        menuDarshana: "Darshana",
-        menuNiti: "Niti",
-        menuMahaprasada: "Mahaprasada",
-        menuChatbot: "Chatbot",
-        menuLanguage: "Language",
-        langPopupHeading: "🌺 Select Language",
-        headingSuchana: "Suchana",
-        noteSuchana: "Add a single photo only",
-        choosePhoto: "Choose Photo",
-        removePhoto: "Remove",
-        noPhoto: "No photo selected",
-        headingDarshana: "Darshana",
-        labelStatus: "Status",
-        labelType: "Type",
-        optOpen: "Darshana Open",
-        optClosed: "Darshana Closed",
-        optBahara: "Bahara Katha",
-        optBhitara: "Bhitara Katha",
-        headingNiti: "Niti",
-        noteNiti: "Order and status",
-        headingMahaprasada: "Mahaprasada",
-        noteMahaprasada: "Order and status",
-        addNew: "Add New",
-        headingChatbot: "Chatbot",
-        labelChatbot: "Content",
-        saveBtn: "Save",
-        savedMsg: "Saved",
-        fieldTitle: "Title",
-        fieldTime: "Time",
-        fieldStatus: "Status",
-        fieldNote: "Note",
-        stPending: "Pending",
-        stActive: "Active",
-        stDone: "Done",
-        up: "Up",
-        down: "Down",
-        del: "Delete"
+    function applyAutoStatuses(list, changedIdx, chosenStatus) {
+      const n = list.length;
+      if (changedIdx < 0 || changedIdx >= n) return;
+      if (chosenStatus === "ଚାଲୁଅଛି") {
+        for (let i = 0; i < changedIdx; i++) list[i].status = "ସମ୍ପୂର୍ଣ୍ଣ";
+        list[changedIdx].status = "ଚାଲୁଅଛି";
+        if (changedIdx + 1 < n) {
+          list[changedIdx + 1].status = "ଆଗାମୀ";
+          for (let i = changedIdx + 2; i < n; i++) list[i].status = "ଅପେକ୍ଷାରତ";
+        }
+      } else if (chosenStatus === "ଆଗାମୀ") {
+        if (changedIdx === 0) {
+          list[0].status = "ଆଗାମୀ";
+          for (let i = 1; i < n; i++) list[i].status = "ଅପେକ୍ଷାରତ";
+        } else {
+          for (let i = 0; i < changedIdx - 1; i++) list[i].status = "ସମ୍ପୂର୍ଣ୍ଣ";
+          list[changedIdx - 1].status = "ଚାଲୁଅଛି";
+          list[changedIdx].status = "ଆଗାମୀ";
+          for (let i = changedIdx + 1; i < n; i++) list[i].status = "ଅପେକ୍ଷାରତ";
+        }
+      } else if (chosenStatus === "ସମ୍ପୂର୍ଣ୍ଣ") {
+        for (let i = 0; i <= changedIdx; i++) list[i].status = "ସମ୍ପୂର୍ଣ୍ଣ";
+        if (changedIdx + 1 < n) {
+          list[changedIdx + 1].status = "ଚାଲୁଅଛି";
+          if (changedIdx + 2 < n) {
+            list[changedIdx + 2].status = "ଆଗାମୀ";
+            for (let i = changedIdx + 3; i < n; i++) list[i].status = "ଅପେକ୍ଷାରତ";
+          }
+        }
+      } else {
+        for (let i = changedIdx; i < n; i++) list[i].status = "ଅପେକ୍ଷାରତ";
       }
-    };
+    }
 
-    const LANG_ITEMS = [
-      { code: "or", label: "ଓଡ଼ିଆ (Odia)" },
-      { code: "hi", label: "हिन्दी (Hindi)" },
-      { code: "en", label: "English" }
-    ];
-
-    function loadData() {
+    function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(DEFAULT_DATA);
-        const parsed = JSON.parse(raw);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const p = JSON.parse(raw);
+        const nitiArr = Array.isArray(p.niti) && p.niti.length ? p.niti : structuredClone(DEFAULT_STATE.niti);
+        const mahaArr = Array.isArray(p.mahaprasada) && p.mahaprasada.length ? p.mahaprasada : structuredClone(DEFAULT_STATE.mahaprasada);
+        renumberCascade(nitiArr);
+        renumberCascade(mahaArr);
         return {
-          lang: parsed.lang || "or",
-          suchanaPhoto: typeof parsed.suchanaPhoto === "string" ? parsed.suchanaPhoto : "",
+          lang: p.lang || "or",
+          suchanaPhoto: typeof p.suchanaPhoto === "string" ? p.suchanaPhoto : "",
+          suchanaPhotoName: typeof p.suchanaPhotoName === "string" ? p.suchanaPhotoName : "",
           darshana: {
-            status: parsed.darshana?.status === "closed" ? "closed" : "open",
-            type: parsed.darshana?.type === "bhitara" ? "bhitara" : "bahara"
+            status: p.darshana?.status === "closed" ? "closed" : "open",
+            type: p.darshana?.type === "bhitara" ? "bhitara" : "bahara"
           },
-          niti: Array.isArray(parsed.niti) && parsed.niti.length ? parsed.niti : structuredClone(DEFAULT_DATA.niti),
-          mahaprasada: Array.isArray(parsed.mahaprasada) && parsed.mahaprasada.length ? parsed.mahaprasada : structuredClone(DEFAULT_DATA.mahaprasada),
-          chatbotContent: typeof parsed.chatbotContent === "string" ? parsed.chatbotContent : ""
+          niti: nitiArr,
+          mahaprasada: mahaArr,
+          chatbotContent: typeof p.chatbotContent === "string" ? p.chatbotContent : ""
         };
-      } catch {
-        return structuredClone(DEFAULT_DATA);
+      } catch (_) {
+        return structuredClone(DEFAULT_STATE);
       }
     }
 
-    let state = loadData();
-    const expandedBoxes = new Set();
+    let state = loadState();
+    let currentTab = "mukhya";
+    let activeEdit = { listKey: null, index: null };
+    let modalTargetList = "niti";
+    let modalChosenPos = 1;
+    let toastTimer = null;
 
-    function tr(key) {
-      return (TEXTS[state.lang] && TEXTS[state.lang][key]) || TEXTS.or[key] || key;
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
     }
 
-    function saveData(notify = false) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      if (notify) alert(tr("savedMsg"));
+    function notify(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
     }
 
-    function esc(s) {
-      return String(s ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+    function saveAll() {
+      persist();
+      notify("ସେଭ୍ ହୋଇଗଲା");
     }
 
-    function applyLabels() {
-      document.getElementById("brandTitle").textContent = tr("brandTitle");
-      document.getElementById("menuHome").textContent = tr("menuHome");
-      document.getElementById("menuSuchana").textContent = tr("menuSuchana");
-      document.getElementById("menuDarshana").textContent = tr("menuDarshana");
-      document.getElementById("menuNiti").textContent = tr("menuNiti");
-      document.getElementById("menuMahaprasada").textContent = tr("menuMahaprasada");
-      document.getElementById("menuChatbot").textContent = tr("menuChatbot");
-      document.getElementById("menuLanguage").textContent = tr("menuLanguage");
-      document.getElementById("langPopupHeading").textContent = tr("langPopupHeading");
-
-      document.getElementById("headingSuchana").textContent = tr("headingSuchana");
-      document.getElementById("noteSuchana").textContent = tr("noteSuchana");
-      document.getElementById("btnChoosePhoto").textContent = tr("choosePhoto");
-      document.getElementById("btnRemovePhotoText").textContent = tr("removePhoto");
-
-      document.getElementById("headingDarshana").textContent = tr("headingDarshana");
-      document.getElementById("labelDarshanaStatus").textContent = tr("labelStatus");
-      document.getElementById("labelDarshanaType").textContent = tr("labelType");
-      document.getElementById("optOpen").textContent = tr("optOpen");
-      document.getElementById("optClosed").textContent = tr("optClosed");
-      document.getElementById("optBahara").textContent = tr("optBahara");
-      document.getElementById("optBhitara").textContent = tr("optBhitara");
-
-      document.getElementById("headingNiti").textContent = tr("headingNiti");
-      document.getElementById("noteNiti").textContent = tr("noteNiti");
-      document.getElementById("addNitiText").textContent = tr("addNew");
-
-      document.getElementById("headingMahaprasada").textContent = tr("headingMahaprasada");
-      document.getElementById("noteMahaprasada").textContent = tr("noteMahaprasada");
-      document.getElementById("addMahaprasadaText").textContent = tr("addNew");
-
-      document.getElementById("headingChatbot").textContent = tr("headingChatbot");
-      document.getElementById("labelChatbotBox").textContent = tr("labelChatbot");
-      document.getElementById("saveBtnText").textContent = tr("saveBtn");
+    function switchTab(name) {
+      currentTab = name;
+      document.querySelectorAll(".nav-tab-btn[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+      document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === "panel-" + name));
+      const addBtn = document.getElementById("addTopBtn");
+      addBtn.style.display = (name === "niti" || name === "mahaprasada") ? "inline-block" : "none";
+      const menuToggle = document.getElementById("menu-toggle");
+      if (menuToggle) menuToggle.checked = false;
+      renderOverviewSummary();
     }
 
-    function renderLangPopupOptions() {
-      const box = document.getElementById("langPopupOptions");
-      box.innerHTML = LANG_ITEMS.map((item) => {
-        const isSelected = state.lang === item.code;
+    function handleTopAdd() {
+      if (currentTab === "mahaprasada") {
+        openAddModal("mahaprasada");
+      } else {
+        openAddModal("niti");
+      }
+    }
+
+    function toggleLangPopup(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      renderLangPopup();
+      document.getElementById("langPopup").classList.toggle("show");
+    }
+
+    function renderLangPopup() {
+      const wrap = document.getElementById("langPopupList");
+      wrap.innerHTML = LANGS.map((l) => {
+        const sel = state.lang === l.code;
         return `
-          <button type="button" class="lang-option-btn ${isSelected ? "selected" : ""}" data-lang="${item.code}">
-            <span>${item.label}</span>
-            <span>${isSelected ? "✓" : ""}</span>
+          <button type="button" class="lang-option-btn ${sel ? "selected" : ""}" onclick="selectLang('${l.code}')">
+            <span>${esc(l.label)}</span>
+            <span>${sel ? "✓" : ""}</span>
           </button>
         `;
       }).join("");
-
-      box.querySelectorAll(".lang-option-btn").forEach((btn) => {
-        btn.addEventListener("click", function () {
-          state.lang = this.getAttribute("data-lang");
-          this.classList.add("is-pressed");
-          saveData(false);
-          renderAll();
-          setTimeout(() => {
-            document.getElementById("lang-popup").classList.remove("show");
-          }, 120);
-        });
-      });
     }
 
-    function renderSuchana() {
-      const wrap = document.getElementById("suchanaPhotoPreview");
-      if (state.suchanaPhoto) {
-        wrap.innerHTML = `<img src="${state.suchanaPhoto}" alt="Suchana Photo" class="photo-preview-img">`;
-      } else {
-        wrap.innerHTML = `<div class="photo-placeholder-msg">${esc(tr("noPhoto"))}</div>`;
+    function selectLang(code) {
+      state.lang = code;
+      persist();
+      renderLangPopup();
+      renderOverviewSummary();
+      renderDarshana();
+      document.getElementById("langPopup").classList.remove("show");
+    }
+
+    function openBoxForEdit(listKey, idx) {
+      if (activeEdit.listKey !== listKey || activeEdit.index !== idx) {
+        activeEdit = { listKey, index: idx };
+        renderTimeline(listKey);
       }
     }
 
-    function renderDarshana() {
-      const statusEl = document.getElementById("darshanaStatus");
-      const typeEl = document.getElementById("darshanaType");
-      const typeWrap = document.getElementById("darshanaTypeWrap");
-      const box = document.getElementById("darshanaStatusBox");
+    function closeBoxEdit(ev, listKey, idx) {
+      ev.stopPropagation();
+      persist();
+      if (activeEdit.listKey === listKey && activeEdit.index === idx) {
+        activeEdit = { listKey: null, index: null };
+        renderTimeline(listKey);
+      }
+    }
 
-      statusEl.value = state.darshana.status;
-      typeEl.value = state.darshana.type;
+    function deleteTimelineItem(ev, listKey, idx) {
+      ev.stopPropagation();
+      state[listKey].splice(idx, 1);
+      renumberCascade(state[listKey], idx, idx + 1);
+      if (activeEdit.listKey === listKey && activeEdit.index === idx) {
+        activeEdit = { listKey: null, index: null };
+      }
+      persist();
+      renderTimeline(listKey);
+      renderOverviewSummary();
+    }
+
+    function openAddModal(listKey) {
+      modalTargetList = listKey;
+      const list = state[listKey];
+      const sel = document.getElementById("insertPositionSelect");
+      const customInp = document.getElementById("insertCustomPosInput");
+      const defaultPos = list.length + 1;
+      modalChosenPos = defaultPos;
+      const limit = Math.max(20, defaultPos);
+      let html = "";
+      for (let i = 1; i <= limit; i++) {
+        html += `<option value="${i}" ${i === defaultPos ? "selected" : ""}>${esc(toOdiaNum(i))}</option>`;
+      }
+      html += `<option value="__CUSTOM_NO__">+ କଷ୍ଟମ୍ ନମ୍ବର</option>`;
+      sel.innerHTML = html;
+      customInp.style.display = "none";
+      customInp.value = "";
+      document.getElementById("addItemModal").classList.add("show");
+    }
+
+    function onModalPosSelect(val) {
+      const customInp = document.getElementById("insertCustomPosInput");
+      if (val === "__CUSTOM_NO__") {
+        customInp.style.display = "block";
+        customInp.focus();
+      } else {
+        customInp.style.display = "none";
+        modalChosenPos = Math.max(1, parseInt(val, 10) || 1);
+      }
+    }
+
+    function onModalCustomPosInput(val) {
+      const num = parseInt(val, 10);
+      if (!Number.isNaN(num) && num >= 1) {
+        modalChosenPos = num;
+      }
+    }
+
+    function closeAddModal(ev) {
+      if (!ev || ev.target.id === "addItemModal") {
+        document.getElementById("addItemModal").classList.remove("show");
+      }
+    }
+
+    function confirmAddItem() {
+      const listKey = modalTargetList;
+      const list = state[listKey];
+      const catalog = listKey === "mahaprasada" ? MAHAPRASADA_CATALOG : NITI_CATALOG;
+      const customInp = document.getElementById("insertCustomPosInput");
+      const selVal = document.getElementById("insertPositionSelect").value;
+      let chosenPos = modalChosenPos;
+      if (selVal === "__CUSTOM_NO__") {
+        chosenPos = Math.max(1, parseInt(customInp.value, 10) || (list.length + 1));
+      } else {
+        chosenPos = Math.max(1, parseInt(selVal, 10) || (list.length + 1));
+      }
+
+      const insertIdx = Math.min(chosenPos - 1, list.length);
+      const base = catalog[insertIdx % catalog.length] || catalog[0];
+
+      const newItem = {
+        id: `${listKey}-${Date.now()}`,
+        no: chosenPos,
+        customNoMode: false,
+        title: base.title,
+        customTitle: "",
+        isCustom: false,
+        status: "ଅପେକ୍ଷାରତ",
+        startH: base.startH,
+        startM: base.startM,
+        startP: base.startP,
+        endH: base.endH,
+        endM: base.endM,
+        endP: base.endP,
+        photo: "",
+        photoName: "",
+        info: base.info
+      };
+
+      list.splice(insertIdx, 0, newItem);
+      renumberCascade(list, insertIdx, chosenPos);
+      activeEdit = { listKey, index: insertIdx };
+      persist();
+      closeAddModal();
+      renderTimeline(listKey);
+      renderOverviewSummary();
+    }
+
+    function onNumberOptionChange(listKey, idx, val) {
+      const list = state[listKey];
+      const row = list[idx];
+      if (val === "__CUSTOM_NO__") {
+        row.customNoMode = true;
+        persist();
+        renderTimeline(listKey);
+        return;
+      }
+      row.customNoMode = false;
+      const targetNo = Math.max(1, parseInt(val, 10) || 1);
+      renumberCascade(list, idx, targetNo);
+      persist();
+      renderTimeline(listKey);
+    }
+
+    function onCustomNumberInput(listKey, idx, val) {
+      const num = parseInt(val, 10);
+      if (Number.isNaN(num) || num < 1) return;
+      renumberCascade(state[listKey], idx, num);
+      persist();
+      renderTimeline(listKey);
+    }
+
+    function onStatusSelect(listKey, idx, val) {
+      applyAutoStatuses(state[listKey], idx, val);
+      persist();
+      renderTimeline(listKey);
+    }
+
+    function onNameSelect(listKey, idx, val) {
+      const list = state[listKey];
+      const catalog = listKey === "mahaprasada" ? MAHAPRASADA_CATALOG : NITI_CATALOG;
+      const row = list[idx];
+      if (val === "__CUSTOM__") {
+        row.isCustom = true;
+        row.customTitle = row.customTitle || "";
+      } else {
+        row.isCustom = false;
+        row.title = val;
+        const found = catalog.find((c) => c.title === val);
+        if (found) {
+          row.info = found.info;
+          row.startH = found.startH;
+          row.startM = found.startM;
+          row.startP = found.startP;
+          row.endH = found.endH;
+          row.endM = found.endM;
+          row.endP = found.endP;
+        }
+      }
+      persist();
+      renderTimeline(listKey);
+    }
+
+    function onCustomInput(listKey, idx, val) {
+      state[listKey][idx].customTitle = val;
+      state[listKey][idx].title = val.trim();
+      persist();
+    }
+
+    function onFieldChange(listKey, idx, key, val) {
+      state[listKey][idx][key] = val;
+      persist();
+    }
+
+    async function readUpload(file) {
+      if (!file) return null;
+      const dataUrl = await new Promise((resolve) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.readAsDataURL(file);
+      });
+      return { url: dataUrl, name: file.name };
+    }
+
+    async function onItemPhoto(listKey, idx, inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      const up = await readUpload(file);
+      if (!up) return;
+      state[listKey][idx].photo = up.url;
+      state[listKey][idx].photoName = up.name;
+      persist();
+      renderTimeline(listKey);
+    }
+
+    async function onSuchanaPhoto(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      const up = await readUpload(file);
+      if (!up) return;
+      state.suchanaPhoto = up.url;
+      state.suchanaPhotoName = up.name;
+      persist();
+      renderSuchana();
+      renderOverviewSummary();
+    }
+
+    function removeSuchanaPhoto() {
+      state.suchanaPhoto = "";
+      state.suchanaPhotoName = "";
+      const inp = document.getElementById("suchanaFileInput");
+      if (inp) inp.value = "";
+      persist();
+      renderSuchana();
+      renderOverviewSummary();
+    }
+
+    function renderSuchana() {
+      const area = document.getElementById("suchanaPreviewArea");
+      if (state.suchanaPhoto) {
+        area.innerHTML = `<img src="${esc(state.suchanaPhoto)}" alt="Suchana" class="large-photo-img">`;
+      } else {
+        area.innerHTML = `<div class="file-label" style="max-width:none;">କୌଣସି ଫଟୋ ଚୟନ ହୋଇନାହିଁ</div>`;
+      }
+    }
+
+    function onDarshanaStatusChange(val) {
+      state.darshana.status = val === "closed" ? "closed" : "open";
+      persist();
+      renderDarshana();
+      renderOverviewSummary();
+    }
+
+    function onDarshanaTypeChange(val) {
+      state.darshana.type = val === "bhitara" ? "bhitara" : "bahara";
+      persist();
+      renderDarshana();
+      renderOverviewSummary();
+    }
+
+    function renderDarshana() {
+      const stSel = document.getElementById("darshanaStatusSelect");
+      const tpSel = document.getElementById("darshanaTypeSelect");
+      const tpCol = document.getElementById("darshanaTypeCol");
+      const banner = document.getElementById("darshanaBanner");
+
+      stSel.value = state.darshana.status;
+      tpSel.value = state.darshana.type;
 
       if (state.darshana.status === "closed") {
-        typeWrap.style.display = "none";
-        box.innerHTML = `<div class="darshana-main-line">${esc(tr("optClosed"))}</div>`;
+        tpCol.style.display = "none";
+        banner.innerHTML = `<div class="darshana-banner-title">ଦର୍ଶନ ବନ୍ଦ ଅଛି</div>`;
       } else {
-        typeWrap.style.display = "block";
-        const typeLabel = state.darshana.type === "bhitara" ? tr("optBhitara") : tr("optBahara");
-        box.innerHTML = `
-          <div class="darshana-main-line">${esc(tr("optOpen"))}</div>
-          <div class="darshana-sub-line">${esc(typeLabel)}</div>
+        tpCol.style.display = "block";
+        const typeLabel = state.darshana.type === "bhitara" ? "ଭିତର କାଠ" : "ବାହାର କାଠ";
+        banner.innerHTML = `
+          <div class="darshana-banner-title">ଦର୍ଶନ ଚାଲୁଅଛି</div>
+          <div class="darshana-banner-sub">${esc(typeLabel)}</div>
         `;
       }
     }
 
-    function getStatusLabel(st) {
-      if (st === "done") return tr("stDone");
-      if (st === "active") return tr("stActive");
-      return tr("stPending");
+    function onChatbotChange(val) {
+      state.chatbotContent = val;
+      persist();
+      renderOverviewSummary();
     }
 
-    function cascadeStatus(arr, index) {
-      if (arr[index].status === "done") {
-        for (let i = 0; i < index; i++) {
-          arr[i].status = "done";
-        }
+    function opts(list, sel, odiaDigits = false) {
+      return list.map((v) => {
+        const label = odiaDigits ? toOdiaNum(v) : v;
+        return `<option value="${esc(v)}" ${String(v) === String(sel) ? "selected" : ""}>${esc(label)}</option>`;
+      }).join("");
+    }
+
+    function numberOptions20(currentNo, customNoMode) {
+      const maxOption = Math.max(20, Number(currentNo) || 1);
+      let html = "";
+      for (let n = 1; n <= maxOption; n++) {
+        const isSel = !customNoMode && Number(currentNo) === n;
+        html += `<option value="${n}" ${isSel ? "selected" : ""}>${esc(toOdiaNum(n))}</option>`;
       }
+      html += `<option value="__CUSTOM_NO__" ${customNoMode ? "selected" : ""}>+ କଷ୍ଟମ୍ ନମ୍ବର</option>`;
+      return html;
     }
 
-    function renderTimelineSection(key, targetId) {
-      const arr = state[key];
-      const target = document.getElementById(targetId);
+    function getStatusMeta(status) {
+      if (status === "ଚାଲୁଅଛି") {
+        return { rowClass: "is-live", pillClass: "pill-live", iconClass: "fa-solid fa-play" };
+      }
+      if (status === "ଆଗାମୀ") {
+        return { rowClass: "", pillClass: "pill-upcoming", iconClass: "fa-regular fa-clock" };
+      }
+      if (status === "ସମ୍ପୂର୍ଣ୍ଣ") {
+        return { rowClass: "is-done", pillClass: "pill-done", iconClass: "fa-solid fa-check" };
+      }
+      return { rowClass: "", pillClass: "pill-pending", iconClass: "fa-solid fa-check" };
+    }
 
-      target.innerHTML = arr.map((item, idx) => {
-        const isOpen = expandedBoxes.has(`${key}:${item.id}`);
-        const pillClass = item.status === "done" ? "timeline-pill done" : item.status === "active" ? "timeline-pill active" : "timeline-pill";
-        const subLine = [item.time, item.note].filter(Boolean).join(" • ");
+    function fmtTime(h, m, p) {
+      return `${toOdiaNum(h || "--")}:${toOdiaNum(m || "--")} ${p || ""}`.trim();
+    }
+
+    function renderTimeline(listKey) {
+      const list = state[listKey];
+      const catalog = listKey === "mahaprasada" ? MAHAPRASADA_CATALOG : NITI_CATALOG;
+      const containerId = listKey === "mahaprasada" ? "mahaprasadaTimelineList" : "nitiTimelineList";
+      const listEl = document.getElementById(containerId);
+
+      listEl.innerHTML = list.map((item, idx) => {
+        const isEditing = activeEdit.listKey === listKey && activeEdit.index === idx;
+        const meta = getStatusMeta(item.status);
+        const displayNo = item.no ?? (idx + 1);
+        const displayTitle = (item.isCustom ? item.customTitle : item.title) || "ନୀତି";
+        const startStr = fmtTime(item.startH, item.startM, item.startP);
+        const endStr = fmtTime(item.endH, item.endM, item.endP);
+
+        const catOptions = catalog
+          .map((c) => `<option value="${esc(c.title)}" ${!item.isCustom && item.title === c.title ? "selected" : ""}>${esc(c.title)}</option>`)
+          .join("");
 
         return `
-          <div class="timeline-box ${isOpen ? "open" : ""}">
-            <div class="timeline-box-head" data-act="toggle" data-key="${key}" data-idx="${idx}">
-              <div class="timeline-box-left">
-                <span class="timeline-num">${idx + 1}</span>
-                <div>
-                  <div class="timeline-title">${esc(item.title || "")}</div>
-                  ${subLine ? `<div class="timeline-sub">${esc(subLine)}</div>` : ""}
-                </div>
-              </div>
-              <span class="${pillClass}">${esc(getStatusLabel(item.status))}</span>
+          <div class="timeline-row ${meta.rowClass}">
+            <div class="node-col">
+              <span class="step-badge">${esc(toOdiaNum(displayNo))}</span>
             </div>
-            <div class="timeline-box-body">
-              <div class="field-grid">
-                <div>
-                  <label class="field-label">${esc(tr("fieldTitle"))}</label>
-                  <input type="text" class="field-input" data-prop="title" data-key="${key}" data-idx="${idx}" value="${esc(item.title)}">
-                </div>
-                <div>
-                  <label class="field-label">${esc(tr("fieldTime"))}</label>
-                  <input type="text" class="field-input" data-prop="time" data-key="${key}" data-idx="${idx}" value="${esc(item.time)}">
-                </div>
-                <div>
-                  <label class="field-label">${esc(tr("fieldStatus"))}</label>
-                  <select class="field-select" data-prop="status" data-key="${key}" data-idx="${idx}">
-                    <option value="pending" ${item.status === "pending" ? "selected" : ""}>${esc(tr("stPending"))}</option>
-                    <option value="active" ${item.status === "active" ? "selected" : ""}>${esc(tr("stActive"))}</option>
-                    <option value="done" ${item.status === "done" ? "selected" : ""}>${esc(tr("stDone"))}</option>
-                  </select>
-                </div>
+
+            <div class="niti-item-box ${isEditing ? "is-editing" : ""}" onclick="openBoxForEdit('${listKey}', ${idx})">
+              <div class="niti-item-top">
+                <h3 class="niti-item-title">${esc(displayTitle)}</h3>
+                <span class="niti-pill ${meta.pillClass}">${esc(item.status)}</span>
               </div>
-              <div style="margin-top:10px;">
-                <label class="field-label">${esc(tr("fieldNote"))}</label>
-                <input type="text" class="field-input" data-prop="note" data-key="${key}" data-idx="${idx}" value="${esc(item.note)}">
+
+              <div class="niti-time-line">
+                <span><i class="fa-regular fa-clock"></i> ଆରମ୍ଭ ସମୟ: ${esc(startStr)}</span>
+                <span><i class="fa-regular fa-hourglass-half"></i> ସମାପନ ସମୟ: ${esc(endStr)}</span>
               </div>
-              <div class="timeline-actions">
-                <button type="button" class="btn-secondary-light" data-act="up" data-key="${key}" data-idx="${idx}">
-                  <i class="fa fa-arrow-up"></i> ${esc(tr("up"))}
-                </button>
-                <button type="button" class="btn-secondary-light" data-act="down" data-key="${key}" data-idx="${idx}">
-                  <i class="fa fa-arrow-down"></i> ${esc(tr("down"))}
-                </button>
-                <button type="button" class="btn-danger-soft" data-act="del" data-key="${key}" data-idx="${idx}">
-                  <i class="fa fa-trash"></i> ${esc(tr("del"))}
-                </button>
-              </div>
+
+              ${isEditing ? `
+                <div class="admin-editor-box" onclick="event.stopPropagation()">
+                  <div class="grid-3">
+                    <div class="field">
+                      <label>ନମ୍ବର</label>
+                      <select onchange="onNumberOptionChange('${listKey}', ${idx}, this.value)">
+                        ${numberOptions20(displayNo, Boolean(item.customNoMode))}
+                      </select>
+                      ${item.customNoMode ? `
+                        <input type="number" min="1" value="${esc(displayNo)}" placeholder="ନମ୍ବର ଲେଖନ୍ତୁ" oninput="onCustomNumberInput('${listKey}', ${idx}, this.value)">
+                      ` : ""}
+                    </div>
+                    <div class="field">
+                      <label>ନାମ</label>
+                      <select onchange="onNameSelect('${listKey}', ${idx}, this.value)">
+                        ${catOptions}
+                        <option value="__CUSTOM__" ${item.isCustom ? "selected" : ""}>+ ନୂଆ ଯୋଡ଼ନ୍ତୁ</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label>ସ୍ଥିତି</label>
+                      <select onchange="onStatusSelect('${listKey}', ${idx}, this.value)">
+                        ${opts(STATUSES, item.status)}
+                      </select>
+                    </div>
+                  </div>
+
+                  ${item.isCustom ? `
+                    <div class="field">
+                      <label>ନୂଆ ନାମ</label>
+                      <input type="text" value="${esc(item.customTitle)}" placeholder="ନାମ ଲେଖନ୍ତୁ" oninput="onCustomInput('${listKey}', ${idx}, this.value)">
+                    </div>
+                  ` : ""}
+
+                  <div class="grid-2">
+                    <div class="field">
+                      <label>ଆରମ୍ଭ ସମୟ</label>
+                      <div class="hm-picker">
+                        <select onchange="onFieldChange('${listKey}', ${idx}, 'startH', this.value)">${opts(HOURS, item.startH, true)}</select>
+                        <select onchange="onFieldChange('${listKey}', ${idx}, 'startM', this.value)">${opts(MINUTES, item.startM, true)}</select>
+                        <select onchange="onFieldChange('${listKey}', ${idx}, 'startP', this.value)">${opts(["AM", "PM"], item.startP)}</select>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label>ସମାପନ ସମୟ</label>
+                      <div class="hm-picker">
+                        <select onchange="onFieldChange('${listKey}', ${idx}, 'endH', this.value)">${opts(HOURS, item.endH, true)}</select>
+                        <select onchange="onFieldChange('${listKey}', ${idx}, 'endM', this.value)">${opts(MINUTES, item.endM, true)}</select>
+                        <select onchange="onFieldChange('${listKey}', ${idx}, 'endP', this.value)">${opts(["AM", "PM"], item.endP)}</select>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="grid-2">
+                    <div class="field">
+                      <label>ଫଟୋ</label>
+                      <div class="photo-row">
+                        <label class="upload-btn">
+                          <i class="fa fa-upload"></i> ଫଟୋ ଅପଲୋଡ୍
+                          <input type="file" accept="image/*" onchange="onItemPhoto('${listKey}', ${idx}, this)">
+                        </label>
+                        ${item.photo ? `<img class="thumb" src="${esc(item.photo)}" alt="">` : `<span class="thumb"></span>`}
+                        <span class="file-label">${esc(item.photoName || "ଫଟୋ ନାହିଁ")}</span>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label>ବିବରଣୀ</label>
+                      <textarea oninput="onFieldChange('${listKey}', ${idx}, 'info', this.value)">${esc(item.info)}</textarea>
+                    </div>
+                  </div>
+
+                  <div class="editor-actions">
+                    <button type="button" class="action-btn danger" onclick="deleteTimelineItem(event, '${listKey}', ${idx})">ହଟାନ୍ତୁ</button>
+                    <button type="button" class="action-btn" onclick="closeBoxEdit(event, '${listKey}', ${idx})">ସମ୍ପୂର୍ଣ୍ଣ</button>
+                  </div>
+                </div>
+              ` : ""}
+            </div>
+
+            <div class="right-mark-col">
+              <span class="right-status-icon"><i class="${meta.iconClass}"></i></span>
             </div>
           </div>
         `;
       }).join("");
     }
 
-    function renderChatbot() {
-      document.getElementById("chatbotBox").value = state.chatbotContent || "";
+    function renderOverviewSummary() {
+      document.getElementById("sumSuchanaBadge").textContent = state.suchanaPhoto ? "✓" : "-";
+      if (state.darshana.status === "closed") {
+        document.getElementById("sumDarshanaBadge").textContent = "ଦର୍ଶନ ବନ୍ଦ ଅଛି";
+      } else {
+        const tp = state.darshana.type === "bhitara" ? "ଭିତର କାଠ" : "ବାହାର କାଠ";
+        document.getElementById("sumDarshanaBadge").textContent = `ଦର୍ଶନ ଚାଲୁଅଛି • ${tp}`;
+      }
+      document.getElementById("sumNitiBadge").textContent = toOdiaNum(state.niti.length);
+      document.getElementById("sumMahaprasadaBadge").textContent = toOdiaNum(state.mahaprasada.length);
+      document.getElementById("sumChatbotBadge").textContent = toOdiaNum(state.chatbotContent.trim().length);
     }
 
-    function renderAll() {
-      applyLabels();
-      renderLangPopupOptions();
-      renderSuchana();
-      renderDarshana();
-      renderTimelineSection("niti", "nitiBoxes");
-      renderTimelineSection("mahaprasada", "mahaprasadaBoxes");
-      renderChatbot();
+    function esc(v) {
+      return String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
     }
-
-    const langBtn = document.getElementById("lang-btn");
-    const langPopup = document.getElementById("lang-popup");
-    const menuToggle = document.getElementById("menu-toggle");
-
-    langBtn.addEventListener("click", function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      renderLangPopupOptions();
-      langPopup.classList.toggle("show");
-    });
 
     window.addEventListener("click", function (e) {
-      if (!langPopup.contains(e.target) && !langBtn.contains(e.target)) {
-        langPopup.classList.remove("show");
+      const popup = document.getElementById("langPopup");
+      const trig = document.getElementById("langTriggerBtn");
+      if (popup && popup.classList.contains("show") && !popup.contains(e.target) && (!trig || !trig.contains(e.target))) {
+        popup.classList.remove("show");
       }
     });
 
-    document.querySelectorAll(".menu-nav-link").forEach((link) => {
-      link.addEventListener("click", function () {
-        if (menuToggle) menuToggle.checked = false;
-      });
-    });
-
-    document.getElementById("suchanaPhotoInput").addEventListener("change", function (e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function () {
-        state.suchanaPhoto = String(reader.result || "");
-        renderSuchana();
-      };
-      reader.readAsDataURL(file);
-    });
-
-    document.getElementById("btnRemovePhoto").addEventListener("click", function () {
-      state.suchanaPhoto = "";
-      document.getElementById("suchanaPhotoInput").value = "";
-      renderSuchana();
-    });
-
-    document.getElementById("darshanaStatus").addEventListener("change", function (e) {
-      state.darshana.status = e.target.value === "closed" ? "closed" : "open";
-      renderDarshana();
-    });
-
-    document.getElementById("darshanaType").addEventListener("change", function (e) {
-      state.darshana.type = e.target.value === "bhitara" ? "bhitara" : "bahara";
-      renderDarshana();
-    });
-
-    function addTimelineBox(key) {
-      const entry = {
-        id: `${key}-${Date.now()}`,
-        title: "",
-        time: "",
-        status: "pending",
-        note: ""
-      };
-      state[key].push(entry);
-      expandedBoxes.add(`${key}:${entry.id}`);
-      renderTimelineSection(key, `${key}Boxes`);
-    }
-
-    document.getElementById("addNitiBoxBtn").addEventListener("click", () => addTimelineBox("niti"));
-    document.getElementById("addMahaprasadaBoxBtn").addEventListener("click", () => addTimelineBox("mahaprasada"));
-
-    function onTimelineClick(e) {
-      const el = e.target.closest("[data-act]");
-      if (!el) return;
-      const key = el.dataset.key;
-      const idx = Number(el.dataset.idx);
-      const act = el.dataset.act;
-      const arr = state[key];
-      if (!arr || Number.isNaN(idx) || !arr[idx]) return;
-
-      if (act === "toggle") {
-        const token = `${key}:${arr[idx].id}`;
-        if (expandedBoxes.has(token)) expandedBoxes.delete(token);
-        else expandedBoxes.add(token);
-        renderTimelineSection(key, `${key}Boxes`);
-      } else if (act === "up" && idx > 0) {
-        [arr[idx - 1], arr[idx]] = [arr[idx], arr[idx - 1]];
-        renderTimelineSection(key, `${key}Boxes`);
-      } else if (act === "down" && idx < arr.length - 1) {
-        [arr[idx + 1], arr[idx]] = [arr[idx], arr[idx + 1]];
-        renderTimelineSection(key, `${key}Boxes`);
-      } else if (act === "del") {
-        expandedBoxes.delete(`${key}:${arr[idx].id}`);
-        arr.splice(idx, 1);
-        renderTimelineSection(key, `${key}Boxes`);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        closeAddModal();
+        document.getElementById("langPopup").classList.remove("show");
       }
-    }
-
-    function onTimelineEdit(e) {
-      const el = e.target.closest("[data-prop]");
-      if (!el) return;
-      const key = el.dataset.key;
-      const idx = Number(el.dataset.idx);
-      const prop = el.dataset.prop;
-      const arr = state[key];
-      if (!arr || !arr[idx]) return;
-
-      arr[idx][prop] = el.value;
-      if (prop === "status") {
-        cascadeStatus(arr, idx);
-        renderTimelineSection(key, `${key}Boxes`);
-      }
-    }
-
-    document.getElementById("nitiBoxes").addEventListener("click", onTimelineClick);
-    document.getElementById("mahaprasadaBoxes").addEventListener("click", onTimelineClick);
-    document.getElementById("nitiBoxes").addEventListener("input", onTimelineEdit);
-    document.getElementById("mahaprasadaBoxes").addEventListener("input", onTimelineEdit);
-    document.getElementById("nitiBoxes").addEventListener("change", onTimelineEdit);
-    document.getElementById("mahaprasadaBoxes").addEventListener("change", onTimelineEdit);
-
-    document.getElementById("chatbotBox").addEventListener("input", function (e) {
-      state.chatbotContent = e.target.value;
     });
 
-    document.getElementById("saveStateBtn").addEventListener("click", function () {
-      saveData(true);
-    });
-
-    renderAll();
+    document.getElementById("chatbotTextarea").value = state.chatbotContent || "";
+    document.getElementById("addTopBtn").style.display = "none";
+    renderLangPopup();
+    renderSuchana();
+    renderDarshana();
+    renderTimeline("niti");
+    renderTimeline("mahaprasada");
+    renderOverviewSummary();
   </script>
 </body>
 </html>
