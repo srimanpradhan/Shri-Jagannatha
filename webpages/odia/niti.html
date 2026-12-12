@@ -340,26 +340,17 @@
       border-radius: 999px;
     }
 
-    .list-banner-card {
-      background: linear-gradient(125deg, var(--maroon-deep) 0%, var(--maroon) 72%, #8F1D1D 100%);
-      color: #FFFFFF;
-      border: 1.5px solid var(--gold);
-      border-radius: 18px;
-      padding: 18px 20px;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .list-banner-heading {
-      margin: 0;
-      color: var(--gold-bright);
-      font-size: clamp(19px, 2.2vw, 23px);
+    .list-sub-heading {
+      margin: 12px 0 0;
+      color: var(--maroon);
+      font-size: clamp(17px, 2vw, 20px);
       font-weight: bold;
-      line-height: 1.3;
+      line-height: 1.35;
     }
 
-    .list-banner-subtext {
-      margin: 6px 0 0;
-      color: #FFF7E0;
+    .list-sub-text {
+      margin: 4px 0 0;
+      color: var(--ink-secondary);
       font-size: 14.5px;
       line-height: 1.45;
     }
@@ -599,7 +590,7 @@
 
     .modal-box {
       width: 100%;
-      max-width: 660px;
+      max-width: 640px;
       max-height: 88dvh;
       display: flex;
       flex-direction: column;
@@ -681,7 +672,7 @@
 
     .niti-photo {
       width: 100%;
-      max-height: 250px;
+      max-height: 260px;
       object-fit: cover;
       border-radius: 12px;
       border: 1px solid var(--border-hairline);
@@ -694,26 +685,8 @@
       font-size: 15.5px;
       line-height: 1.72;
       color: var(--ink-primary);
+      white-space: pre-line;
       overflow-wrap: break-word;
-    }
-
-    .term-highlight {
-      background: var(--surface-gold-light);
-      color: var(--maroon);
-      border-bottom: 2px solid var(--gold);
-      border-radius: 5px;
-      padding: 1px 6px;
-      font-weight: bold;
-      cursor: pointer;
-      display: inline;
-      transition: background-color 0.18s ease, color 0.18s ease;
-    }
-
-    .term-highlight:hover,
-    .term-highlight:focus-visible {
-      background: var(--gold-bright);
-      color: var(--maroon-deep);
-      outline: none;
     }
 
     .modal-footer {
@@ -744,21 +717,6 @@
       background: var(--maroon-deep);
       color: var(--gold-bright);
       outline: none;
-    }
-
-    .term-backdrop {
-      z-index: 2200;
-    }
-
-    .term-box {
-      max-width: 480px;
-    }
-
-    .term-def-text {
-      margin: 0;
-      font-size: 15px;
-      line-height: 1.66;
-      color: var(--ink-primary);
     }
 
     .temple-footer {
@@ -878,11 +836,6 @@
         margin: 6px 0 0;
       }
 
-      .list-banner-card {
-        padding: 15px 14px;
-        border-radius: 16px;
-      }
-
       .timeline-card {
         padding: 14px 12px;
         border-radius: 16px;
@@ -950,12 +903,9 @@
       <a href="home.html" class="back-home-link"><i class="fa-solid fa-arrow-left"></i><span>ମୁଖ୍ୟ ପୃଷ୍ଠା</span></a>
       <div class="page-title-group">
         <h1 class="page-title">ଆଜିର ନୀତି</h1>
+        <h2 class="list-sub-heading">ସମ୍ପୂର୍ଣ୍ଣ ନୀତିକାନ୍ତିର ତାଲିକା</h2>
+        <p class="list-sub-text">ଏଠାରେ ଶ୍ରୀମନ୍ଦିରର ଆଜିର ସମସ୍ତ ନୀତି ତାଲିକା ଦେଖନ୍ତୁ।</p>
       </div>
-    </section>
-
-    <section class="list-banner-card" aria-label="ନୀତିକାନ୍ତି ତାଲିକା ପରିଚୟ">
-      <h2 class="list-banner-heading">ସମ୍ପୂର୍ଣ୍ଣ ନୀତିକାନ୍ତିର ତାଲିକା</h2>
-      <p class="list-banner-subtext">ଏଠାରେ ଶ୍ରୀମନ୍ଦିରର ଆଜିର ସମସ୍ତ ନୀତି ତାଲିକା ଦେଖନ୍ତୁ।</p>
     </section>
 
     <section class="timeline-card" aria-label="ନୀତିକାନ୍ତି ତାଲିକା">
@@ -981,23 +931,6 @@
     </div>
   </div>
 
-  <div class="modal-backdrop term-backdrop" id="termModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="termModalTitle">
-    <div class="modal-box term-box">
-      <div class="modal-header">
-        <h3 class="modal-title" id="termModalTitle">ଶବ୍ଦର ଅର୍ଥ</h3>
-        <button type="button" class="modal-close" id="termModalClose" aria-label="Close">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div class="modal-card">
-          <p class="term-def-text" id="termModalDefinition"></p>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="modal-btn" id="termModalOk">ବନ୍ଦ କରନ୍ତୁ</button>
-      </div>
-    </div>
-  </div>
-
   <footer class="temple-footer">
     <div class="footer-title">ଜୟ ଜଗନ୍ନାଥ 🙏</div>
     <div class="footer-disclaimer">
@@ -1008,37 +941,6 @@
   <script>
     const MANUAL_STORAGE_KEY = "sri_mandira_manual_niti_state_v1";
 
-    const TERM_DEFINITIONS = {
-      dwaraphita: {
-        label: "ଦ୍ୱାରଫିଟା",
-        definition: "ଭୋର ସମୟରେ ମନ୍ଦିରର ପ୍ରବେଶ ଦ୍ୱାର ଓ କଳାହାଟ ଦ୍ୱାର ଖୋଲିବାର ପରମ୍ପରା।"
-      },
-      kalabata_dwara: {
-        label: "କଳାହାଟ ଦ୍ୱାର",
-        definition: "ଶ୍ରୀମନ୍ଦିରର ଗର୍ଭଗୃହ ଆଗରେ ଥିବା ପବିତ୍ର ଦ୍ୱାର।"
-      },
-      bhitara_sodha: {
-        label: "ଭିତର ଶୋଧ",
-        definition: "ମନ୍ଦିର ଭିତର ଓ ଗର୍ଭଗୃହ ପରିସରକୁ ପବିତ୍ର ଓ ପରିଷ୍କାର କରିବାର ନୀତି।"
-      },
-      mangala_alati: {
-        label: "ମଙ୍ଗଳ ଆଳତି",
-        definition: "ଶ୍ରୀବିଗ୍ରହମାନଙ୍କୁ ଜାଗ୍ରତ କରିବା ପାଇଁ କରାଯାଉଥିବା ପ୍ରାତଃକାଳୀନ ଆଳତି।"
-      },
-      mailama: {
-        label: "ମଇଲମ",
-        definition: "ପୂର୍ବ ଦିନର ପୁଷ୍ପ, ମାଳ ଓ ବସ୍ତ୍ର ପରିବର୍ତ୍ତନ କରି ନୂଆ ସଜସଜ୍ଜା କରିବାର ବିଧି।"
-      },
-      tadapalagi: {
-        label: "ତଡ଼ପଲାଗି",
-        definition: "ଶ୍ରୀବିଗ୍ରହମାନଙ୍କୁ ନୂତନ ବସ୍ତ୍ର ପରିଧାନ କରାଇବାର ନୀତି।"
-      },
-      abakasha: {
-        label: "ଅବକାଶ ପୂଜା",
-        definition: "ଶ୍ରୀବିଗ୍ରହମାନଙ୍କ ଦନ୍ତଧାବନ, ସ୍ନାନ ଓ ପ୍ରାତଃକାଳୀନ ଶୃଙ୍ଗାର ସମ୍ବନ୍ଧୀୟ ପୂଜା।"
-      }
-    };
-
     const DEFAULT_NITI_ITEMS = [
       {
         id: "dwaraphita",
@@ -1047,7 +949,7 @@
         endTime: "6:31 AM",
         state: "done",
         photo: "../../images/srimandir.jpg",
-        infoHtml: "ଭୋର ସମୟରେ {{term:dwaraphita}} ନୀତି ମାଧ୍ୟମରେ ମନ୍ଦିର ଦ୍ୱାର ଓ {{term:kalabata_dwara}} ଖୋଲାଯାଏ।"
+        info: "ଭୋର ସମୟରେ ଦ୍ୱାରଫିଟା ନୀତି ମାଧ୍ୟମରେ ମନ୍ଦିର ଦ୍ୱାର ଓ କଳାହାଟ ଦ୍ୱାର ଖୋଲାଯାଏ।"
       },
       {
         id: "bhitara_sodha",
@@ -1056,7 +958,7 @@
         endTime: "7:14 AM",
         state: "live",
         photo: "../../images/srimandir.jpg",
-        infoHtml: "{{term:bhitara_sodha}} ସମୟରେ ଗର୍ଭଗୃହ ଓ ମୁଖ୍ୟ ମଣ୍ଡପର ଶୁଦ୍ଧିକରଣ କାର୍ଯ୍ୟ ସମ୍ପନ୍ନ ହୁଏ।"
+        info: "ଭିତର ଶୋଧ ସମୟରେ ଗର୍ଭଗୃହ ଓ ମୁଖ୍ୟ ମଣ୍ଡପର ଶୁଦ୍ଧିକରଣ କାର୍ଯ୍ୟ ସମ୍ପନ୍ନ ହୁଏ।"
       },
       {
         id: "mangala_alati",
@@ -1065,7 +967,7 @@
         endTime: "7:14 AM",
         state: "upcoming",
         photo: "../../images/srimandir.jpg",
-        infoHtml: "ଶୁଦ୍ଧିକରଣ ପରେ {{term:mangala_alati}} ଦ୍ୱାରା ଶ୍ରୀବିଗ୍ରହମାନଙ୍କର ପ୍ରାତଃ ଆରମ୍ଭ ହୁଏ।"
+        info: "ଶୁଦ୍ଧିକରଣ ପରେ ମଙ୍ଗଳ ଆଳତି ଦ୍ୱାରା ଶ୍ରୀବିଗ୍ରହମାନଙ୍କର ପ୍ରାତଃ ଆରମ୍ଭ ହୁଏ।"
       },
       {
         id: "mailama",
@@ -1074,7 +976,7 @@
         endTime: "7:15 AM",
         state: "pending",
         photo: "../../images/srimandir.jpg",
-        infoHtml: "{{term:mailama}} ନୀତିରେ ଶ୍ରୀବିଗ୍ରହମାନଙ୍କ ପୂର୍ବ ବସ୍ତ୍ର ଓ ପୁଷ୍ପ ଅଲଗା କରାଯାଏ।"
+        info: "ମଇଲମ ନୀତିରେ ଶ୍ରୀବିଗ୍ରହମାନଙ୍କ ପୂର୍ବ ବସ୍ତ୍ର ଓ ପୁଷ୍ପ ଅଲଗା କରାଯାଏ।"
       },
       {
         id: "tadapalagi",
@@ -1083,7 +985,7 @@
         endTime: "--:--",
         state: "pending",
         photo: "../../images/srimandir.jpg",
-        infoHtml: "{{term:tadapalagi}} ପରେ {{term:abakasha}} ନୀତି ପାଇଁ ପ୍ରସ୍ତୁତି ଆରମ୍ଭ ହୁଏ।"
+        info: "ତଡ଼ପଲାଗି ପରେ ଅବକାଶ ପୂଜା ପାଇଁ ପ୍ରସ୍ତୁତି ଆରମ୍ଭ ହୁଏ।"
       },
       {
         id: "abakasha_0",
@@ -1092,7 +994,7 @@
         endTime: "--:--",
         state: "pending",
         photo: "../../images/srimandir.jpg",
-        infoHtml: "{{term:abakasha}} ପର୍ଯ୍ୟାୟରେ ଶ୍ରୀବିଗ୍ରହମାନଙ୍କ ନିତ୍ୟ ଉପଚାର ପାଳନ ହୁଏ।"
+        info: "ଅବକାଶ ପୂଜା ପର୍ଯ୍ୟାୟରେ ଶ୍ରୀବିଗ୍ରହମାନଙ୍କ ନିତ୍ୟ ଉପଚାର ପାଳନ ହୁଏ।"
       },
       {
         id: "abakasha",
@@ -1101,21 +1003,20 @@
         endTime: "--:--",
         state: "pending",
         photo: "../../images/srimandir.jpg",
-        infoHtml: "{{term:abakasha}} ସମ୍ପୂର୍ଣ୍ଣ ହେବା ପରେ ପରବର୍ତ୍ତୀ ନୀତି ଆରମ୍ଭ ହୁଏ।"
+        info: "ଅବକାଶ ପୂଜା ସମ୍ପୂର୍ଣ୍ଣ ହେବା ପରେ ପରବର୍ତ୍ତୀ ନୀତି ଆରମ୍ଭ ହୁଏ।"
       }
     ];
 
-    function loadManualState() {
+    function loadManualItems() {
       try {
         const raw = localStorage.getItem(MANUAL_STORAGE_KEY);
-        if (!raw) return { items: DEFAULT_NITI_ITEMS, customTerms: {} };
+        if (!raw) return DEFAULT_NITI_ITEMS;
         const parsed = JSON.parse(raw);
-        return {
-          items: Array.isArray(parsed.items) && parsed.items.length ? parsed.items : DEFAULT_NITI_ITEMS,
-          customTerms: parsed.customTerms && typeof parsed.customTerms === "object" ? parsed.customTerms : {}
-        };
+        if (Array.isArray(parsed) && parsed.length) return parsed;
+        if (parsed && Array.isArray(parsed.items) && parsed.items.length) return parsed.items;
+        return DEFAULT_NITI_ITEMS;
       } catch (_) {
-        return { items: DEFAULT_NITI_ITEMS, customTerms: {} };
+        return DEFAULT_NITI_ITEMS;
       }
     }
 
@@ -1160,67 +1061,34 @@
     const nitiModalClose = document.getElementById("nitiModalClose");
     const nitiModalOk = document.getElementById("nitiModalOk");
 
-    const termModalBackdrop = document.getElementById("termModalBackdrop");
-    const termModalTitle = document.getElementById("termModalTitle");
-    const termModalDefinition = document.getElementById("termModalDefinition");
-    const termModalClose = document.getElementById("termModalClose");
-    const termModalOk = document.getElementById("termModalOk");
+    let currentItems = loadManualItems();
 
-    let activeManualData = loadManualState();
-
-    function getAllTerms() {
-      return { ...TERM_DEFINITIONS, ...(activeManualData.customTerms || {}) };
-    }
-
-    function formatHighlightedInfo(rawHtml) {
-      const allTerms = getAllTerms();
-      return String(rawHtml || "").replace(/\{\{term:([a-zA-Z0-9_-]+)\}\}/g, (_, key) => {
-        const entry = allTerms[key];
-        const label = entry ? entry.label : key;
-        return `<button type="button" class="term-highlight" data-term-key="${key}">${label}</button>`;
-      });
-    }
-
-    function openTermDefinition(termKey) {
-      const allTerms = getAllTerms();
-      const entry = allTerms[termKey];
-      termModalTitle.textContent = entry ? entry.label : "ଶବ୍ଦର ଅର୍ଥ";
-      termModalDefinition.textContent = entry ? entry.definition : "ଏହି ଶବ୍ଦର ଅର୍ଥ ଡ୍ୟାସବୋର୍ଡ୍‌ରେ ଯୋଡ଼ାଯାଇପାରିବ।";
-      termModalBackdrop.classList.add("show");
-    }
-
-    function closeTermDefinition() {
-      termModalBackdrop.classList.remove("show");
+    function extractPlainInfo(item) {
+      const raw = item.info !== undefined ? item.info : (item.infoHtml || "");
+      return String(raw)
+        .replace(/\{\{term:([a-zA-Z0-9_-]+)\}\}/g, "$1")
+        .replace(/<[^>]*>/g, "");
     }
 
     function openNitiPopup(item) {
       nitiModalTitle.textContent = item.title || "ନୀତି ବିବରଣୀ";
       nitiModalPhoto.src = (item.photo && item.photo.trim()) ? item.photo.trim() : "../../images/srimandir.jpg";
       nitiModalPhoto.alt = item.title || "ନୀତି ଫଟୋ";
-      nitiModalInfo.innerHTML = formatHighlightedInfo(item.infoHtml || "");
-
-      nitiModalInfo.querySelectorAll(".term-highlight").forEach((btn) => {
-        btn.addEventListener("click", function (e) {
-          e.stopPropagation();
-          openTermDefinition(this.getAttribute("data-term-key"));
-        });
-      });
+      nitiModalInfo.textContent = extractPlainInfo(item);
 
       nitiModalBackdrop.classList.add("show");
       document.body.style.overflow = "hidden";
     }
 
     function closeNitiPopup() {
-      closeTermDefinition();
       nitiModalBackdrop.classList.remove("show");
       document.body.style.overflow = "";
     }
 
     function renderNitiTimeline() {
-      activeManualData = loadManualState();
-      const items = activeManualData.items;
+      currentItems = loadManualItems();
 
-      timelineListEl.innerHTML = items.map((item, idx) => {
+      timelineListEl.innerHTML = currentItems.map((item, idx) => {
         const meta = getStateMeta(item.state);
         return `
           <div class="timeline-row ${meta.rowClass}">
@@ -1250,7 +1118,7 @@
       timelineListEl.querySelectorAll(".niti-item-box").forEach((btn) => {
         btn.addEventListener("click", function () {
           const targetId = this.getAttribute("data-niti-id");
-          const found = activeManualData.items.find((x) => x.id === targetId);
+          const found = currentItems.find((x) => x.id === targetId);
           if (found) openNitiPopup(found);
         });
       });
@@ -1294,17 +1162,9 @@
       if (e.target === nitiModalBackdrop) closeNitiPopup();
     });
 
-    termModalClose.addEventListener("click", closeTermDefinition);
-    termModalOk.addEventListener("click", closeTermDefinition);
-    termModalBackdrop.addEventListener("click", function (e) {
-      if (e.target === termModalBackdrop) closeTermDefinition();
-    });
-
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
-        if (termModalBackdrop.classList.contains("show")) {
-          closeTermDefinition();
-        } else if (nitiModalBackdrop.classList.contains("show")) {
+        if (nitiModalBackdrop.classList.contains("show")) {
           closeNitiPopup();
         } else if (popup.classList.contains("show")) {
           popup.classList.remove("show");
@@ -1322,3 +1182,4 @@
   </script>
 </body>
 </html>
+
