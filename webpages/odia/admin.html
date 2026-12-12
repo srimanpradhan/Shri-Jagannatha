@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>ଶ୍ରୀଜଗନ୍ନାଥ - Admin Dashboard</title>
+  <title>ଶ୍ରୀଜଗନ୍ନାଥ - ଆଡମିନ୍ ଡ୍ୟାସବୋର୍ଡ୍</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     :root {
@@ -144,102 +144,6 @@
       background: rgba(255, 212, 59, 0.14);
       transform: translateY(-2px);
       outline: none;
-    }
-
-    .lang-btn {
-      background: transparent;
-      border: none;
-      color: var(--gold-bright);
-      font-size: 15.5px;
-      font-weight: bold;
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      line-height: 1.25;
-      white-space: nowrap;
-      padding: 4px 6px;
-      border-radius: 8px;
-      transition: color 0.22s ease, transform 0.2s ease;
-    }
-
-    .lang-btn i,
-    .lang-btn span {
-      color: inherit;
-      transition: color 0.22s ease;
-    }
-
-    .lang-btn i {
-      font-size: 17px;
-      margin-bottom: 4px;
-    }
-
-    .lang-btn:hover,
-    .lang-btn:focus-visible {
-      color: #FFFFFF;
-      transform: translateY(-2px);
-      outline: none;
-    }
-
-    .lang-popup {
-      position: fixed;
-      left: 50%;
-      bottom: 0;
-      transform: translate(-50%, 200vh);
-      width: calc(100% - 32px);
-      max-width: 360px;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border-hairline);
-      border-radius: 18px 18px 0 0;
-      box-shadow: 0 -8px 28px rgba(31, 26, 28, 0.16);
-      padding: 18px 20px calc(18px + env(safe-area-inset-bottom));
-      transition: transform 0.3s ease;
-      z-index: 9999;
-    }
-
-    .lang-popup.show {
-      transform: translate(-50%, 0);
-    }
-
-    .popup-content {
-      text-align: center;
-    }
-
-    .popup-content h3 {
-      margin: 0 0 12px;
-      color: var(--maroon);
-      font-size: 18.5px;
-    }
-
-    .popup-options {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .popup-options button {
-      background-color: var(--maroon);
-      color: #FFFFFF;
-      border: 1px solid var(--gold);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 15.5px;
-      font-weight: bold;
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .popup-options button:hover,
-    .popup-options button:active,
-    .popup-options button:focus-visible,
-    .popup-options button.is-pressed {
-      background-color: var(--maroon-deep);
-      transform: scale(0.98);
-      box-shadow: 0 4px 12px rgba(31, 26, 28, 0.2);
     }
 
     #menu-toggle {
@@ -716,7 +620,7 @@
       gap: 8px;
     }
 
-    .modal-btn {
+    .action-btn {
       background: var(--maroon);
       color: #FFFFFF;
       border: 1px solid var(--gold);
@@ -726,32 +630,26 @@
       font-weight: bold;
       font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
       cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
     }
 
-    .modal-btn:hover,
-    .modal-btn:focus-visible {
+    .action-btn:hover,
+    .action-btn:focus-visible {
       background: var(--maroon-deep);
       color: var(--gold-bright);
       outline: none;
     }
 
-    .modal-btn.soft {
+    .action-btn.soft {
       background: var(--surface-gold-light);
       color: var(--maroon);
       border-color: var(--border-gold-soft);
     }
 
-    .bottom-actions-card {
-      background: var(--surface-white);
-      border: 1px solid var(--border-hairline);
-      border-radius: 18px;
-      padding: 16px 18px;
-      box-shadow: var(--shadow-soft);
+    .save-only-wrap {
       display: flex;
       justify-content: flex-end;
-      gap: 10px;
-      flex-wrap: wrap;
+      padding: 2px 0;
     }
 
     .modal-backdrop {
@@ -902,8 +800,7 @@
       }
 
       .right-section li a,
-      .right-section li button.nav-tab-btn,
-      .lang-btn {
+      .right-section li button.nav-tab-btn {
         width: 100%;
         flex-direction: row;
         gap: 12px;
@@ -913,8 +810,7 @@
       }
 
       .right-section li a i,
-      .right-section li button.nav-tab-btn i,
-      .lang-btn i {
+      .right-section li button.nav-tab-btn i {
         margin-bottom: 0;
         width: 22px;
         text-align: center;
@@ -995,12 +891,12 @@
 <body>
   <nav class="golden-navbar">
     <div class="left-section">
-      <img src="jaga3.png" alt="Jagannath Logo" class="logo">
+      <img src="jaga3.png" alt="ଜଗନ୍ନାଥ ଲୋଗୋ" class="logo">
       <span class="logo-text">ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ</span>
     </div>
 
     <input type="checkbox" id="menu-toggle">
-    <label class="hamburger" for="menu-toggle" aria-label="Toggle Menu">
+    <label class="hamburger" for="menu-toggle" aria-label="ମେନୁ ଖୋଲନ୍ତୁ">
       <svg viewBox="0 0 32 32">
         <path class="line line-top-bottom" d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"></path>
         <path class="line" d="M7 16 27 16"></path>
@@ -1009,30 +905,19 @@
 
     <ul class="right-section">
       <li><button type="button" class="nav-tab-btn active" data-tab="niti" onclick="switchTab('niti')"><i class="fa fa-bell"></i><span>ଆଜିର ନୀତି</span></button></li>
-      <li><button type="button" class="nav-tab-btn" data-tab="home" onclick="switchTab('home')"><i class="fa fa-home"></i><span>Home</span></button></li>
+      <li><button type="button" class="nav-tab-btn" data-tab="home" onclick="switchTab('home')"><i class="fa fa-home"></i><span>ମୁଖ୍ୟ</span></button></li>
       <li><button type="button" class="nav-tab-btn" data-tab="besha" onclick="switchTab('besha')"><i class="fa fa-dove"></i><span>ବେଶ</span></button></li>
       <li><button type="button" class="nav-tab-btn" data-tab="sebaka" onclick="switchTab('sebaka')"><i class="fa fa-spa"></i><span>ସେବକ</span></button></li>
       <li><button type="button" class="nav-tab-btn" data-tab="tathya" onclick="switchTab('tathya')"><i class="fa fa-om"></i><span>ତଥ୍ୟ</span></button></li>
-      <li><button type="button" class="nav-tab-btn" data-tab="chatbot" onclick="switchTab('chatbot')"><i class="fa fa-comments"></i><span>Chatbot</span></button></li>
-      <li><button type="button" id="lang-btn" class="lang-btn"><i class="fa fa-globe"></i><span>ଭାଷା</span></button></li>
+      <li><button type="button" class="nav-tab-btn" data-tab="chatbot" onclick="switchTab('chatbot')"><i class="fa fa-comments"></i><span>ଚାଟ୍ ବୋଟ୍</span></button></li>
     </ul>
   </nav>
-
-  <div class="lang-popup" id="lang-popup">
-    <div class="popup-content">
-      <h3>🌺 ଭାଷା ବଦଳାନ୍ତୁ</h3>
-      <div class="popup-options">
-        <button type="button" class="lang-option-btn" data-url="web7.html">हिंदी</button>
-        <button type="button" class="lang-option-btn" data-url="web6.html">English</button>
-      </div>
-    </div>
-  </div>
 
   <main class="page-shell">
     <section class="page-head-card">
       <a href="niti.html" class="back-home-link"><i class="fa-solid fa-arrow-left"></i><span>ଆଜିର ନୀତି ପୃଷ୍ଠା</span></a>
       <div class="page-title-group">
-        <h1 class="page-title">Admin Dashboard</h1>
+        <h1 class="page-title">ଆଡମିନ୍ ଡ୍ୟାସବୋର୍ଡ୍</h1>
         <p class="list-sub-text">ଯେକୌଣସି ନୀତି ବାକ୍ସକୁ କ୍ଲିକ୍ କରି ଏଡିଟ୍ କରନ୍ତୁ; ନମ୍ବର ବଦଳାଇଲେ ତଳକୁ ତଳ ସବୁ ଅପଡେଟ୍ ହେବ।</p>
       </div>
       <button type="button" class="add-niti-btn" onclick="openAddNitiModal()">+ ନୀତି ଯୋଡ଼ନ୍ତୁ</button>
@@ -1048,28 +933,26 @@
       <div class="timeline-card">
         <div class="grid-2">
           <div class="field">
-            <label>Portal Mode</label>
+            <label>ଦର୍ଶନ ସ୍ଥିତି</label>
             <select id="homeMode" onchange="setSec('home', 'mode', this.value)">
-              <option value="normal">Normal Darshan</option>
-              <option value="special">Special Niti / Festival</option>
-              <option value="restricted">Crowd / Entry Alert</option>
+              <option value="normal">ସାଧାରଣ ଦର୍ଶନ</option>
+              <option value="special">ବିଶେଷ ନୀତି / ପର୍ବ</option>
+              <option value="restricted">ଭିଡ଼ / ପ୍ରବେଶ ସୂଚନା</option>
             </select>
           </div>
           <div class="field">
-            <label>Default Language</label>
+            <label>ଭାଷା</label>
             <select id="homeLang" onchange="setSec('home', 'language', this.value)">
               <option value="or">ଓଡ଼ିଆ</option>
-              <option value="hi">हिन्दी</option>
-              <option value="en">English</option>
             </select>
           </div>
         </div>
         <div class="grid-2" style="margin-top:10px;">
           <div class="field">
-            <label>Photo</label>
+            <label>ଫଟୋ</label>
             <div class="photo-row">
               <label class="upload-btn">
-                Upload Photo
+                <i class="fa fa-upload"></i> ଫଟୋ ଅପଲୋଡ୍
                 <input type="file" accept="image/*" onchange="onSecPhoto('home', this)">
               </label>
               <img id="homeThumb" class="thumb" alt="">
@@ -1077,7 +960,7 @@
             </div>
           </div>
           <div class="field">
-            <label>Details</label>
+            <label>ବିବରଣୀ</label>
             <textarea id="homeDetails" oninput="setSec('home', 'details', this.value)"></textarea>
           </div>
         </div>
@@ -1088,7 +971,7 @@
       <div class="timeline-card">
         <div class="grid-3">
           <div class="field">
-            <label>Besha</label>
+            <label>ବେଶ</label>
             <select id="beshaName" onchange="setSec('besha', 'name', this.value)">
               <option value="ରାଜାଧିରାଜ ବେଶ">ରାଜାଧିରାଜ ବେଶ</option>
               <option value="ସୁନା ବେଶ">ସୁନା ବେଶ</option>
@@ -1097,7 +980,7 @@
             </select>
           </div>
           <div class="field">
-            <label>Timing (12h)</label>
+            <label>ସମୟ (୧୨ ଘଣ୍ଟିଆ)</label>
             <div class="hm-picker">
               <select id="beshaH" onchange="setSecTime('besha', 'hour', this.value)"></select>
               <select id="beshaM" onchange="setSecTime('besha', 'minute', this.value)"></select>
@@ -1108,10 +991,10 @@
             </div>
           </div>
           <div class="field">
-            <label>Photo</label>
+            <label>ଫଟୋ</label>
             <div class="photo-row">
               <label class="upload-btn">
-                Upload Photo
+                <i class="fa fa-upload"></i> ଫଟୋ ଅପଲୋଡ୍
                 <input type="file" accept="image/*" onchange="onSecPhoto('besha', this)">
               </label>
               <img id="beshaThumb" class="thumb" alt="">
@@ -1120,7 +1003,7 @@
           </div>
         </div>
         <div class="field" style="margin-top:10px;">
-          <label>Details</label>
+          <label>ବିବରଣୀ</label>
           <textarea id="beshaDetails" oninput="setSec('besha', 'details', this.value)"></textarea>
         </div>
       </div>
@@ -1130,7 +1013,7 @@
       <div class="timeline-card">
         <div class="grid-3">
           <div class="field">
-            <label>Sebaka Group</label>
+            <label>ସେବକ ଗୋଷ୍ଠୀ</label>
             <select id="sebakaGroup" onchange="setSec('sebaka', 'group', this.value)">
               <option value="ପୁଷ୍ପାଳକ">ପୁଷ୍ପାଳକ</option>
               <option value="ମେକାପ">ମେକାପ</option>
@@ -1139,7 +1022,7 @@
             </select>
           </div>
           <div class="field">
-            <label>Timing (12h)</label>
+            <label>ସମୟ (୧୨ ଘଣ୍ଟିଆ)</label>
             <div class="hm-picker">
               <select id="sebakaH" onchange="setSecTime('sebaka', 'hour', this.value)"></select>
               <select id="sebakaM" onchange="setSecTime('sebaka', 'minute', this.value)"></select>
@@ -1150,10 +1033,10 @@
             </div>
           </div>
           <div class="field">
-            <label>Photo</label>
+            <label>ଫଟୋ</label>
             <div class="photo-row">
               <label class="upload-btn">
-                Upload Photo
+                <i class="fa fa-upload"></i> ଫଟୋ ଅପଲୋଡ୍
                 <input type="file" accept="image/*" onchange="onSecPhoto('sebaka', this)">
               </label>
               <img id="sebakaThumb" class="thumb" alt="">
@@ -1162,7 +1045,7 @@
           </div>
         </div>
         <div class="field" style="margin-top:10px;">
-          <label>Details</label>
+          <label>ବିବରଣୀ</label>
           <textarea id="sebakaDetails" oninput="setSec('sebaka', 'details', this.value)"></textarea>
         </div>
       </div>
@@ -1172,7 +1055,7 @@
       <div class="timeline-card">
         <div class="grid-3">
           <div class="field">
-            <label>Category</label>
+            <label>ବିଭାଗ</label>
             <select id="tathyaCat" onchange="setSec('tathya', 'category', this.value)">
               <option value="ଦର୍ଶନ">ଦର୍ଶନ</option>
               <option value="ମହାପ୍ରସାଦ">ମହାପ୍ରସାଦ</option>
@@ -1180,7 +1063,7 @@
             </select>
           </div>
           <div class="field">
-            <label>Timing (12h)</label>
+            <label>ସମୟ (୧୨ ଘଣ୍ଟିଆ)</label>
             <div class="hm-picker">
               <select id="tathyaH" onchange="setSecTime('tathya', 'hour', this.value)"></select>
               <select id="tathyaM" onchange="setSecTime('tathya', 'minute', this.value)"></select>
@@ -1191,10 +1074,10 @@
             </div>
           </div>
           <div class="field">
-            <label>Photo</label>
+            <label>ଫଟୋ</label>
             <div class="photo-row">
               <label class="upload-btn">
-                Upload Photo
+                <i class="fa fa-upload"></i> ଫଟୋ ଅପଲୋଡ୍
                 <input type="file" accept="image/*" onchange="onSecPhoto('tathya', this)">
               </label>
               <img id="tathyaThumb" class="thumb" alt="">
@@ -1203,7 +1086,7 @@
           </div>
         </div>
         <div class="field" style="margin-top:10px;">
-          <label>Details</label>
+          <label>ବିବରଣୀ</label>
           <textarea id="tathyaDetails" oninput="setSec('tathya', 'details', this.value)"></textarea>
         </div>
       </div>
@@ -1213,7 +1096,7 @@
       <div class="timeline-card">
         <div class="grid-2">
           <div class="field">
-            <label>Topic</label>
+            <label>ବିଷୟ</label>
             <select id="botTopic" onchange="setSec('chatbot', 'topic', this.value)">
               <option value="ନୀତି ସମୟ">ନୀତି ସମୟ</option>
               <option value="ବେଶ">ବେଶ</option>
@@ -1222,10 +1105,10 @@
             </select>
           </div>
           <div class="field">
-            <label>Photo</label>
+            <label>ଫଟୋ</label>
             <div class="photo-row">
               <label class="upload-btn">
-                Upload Photo
+                <i class="fa fa-upload"></i> ଫଟୋ ଅପଲୋଡ୍
                 <input type="file" accept="image/*" onchange="onSecPhoto('chatbot', this)">
               </label>
               <img id="botThumb" class="thumb" alt="">
@@ -1234,16 +1117,15 @@
           </div>
         </div>
         <div class="field" style="margin-top:10px;">
-          <label>Details</label>
+          <label>ବିବରଣୀ</label>
           <textarea id="botDetails" oninput="setSec('chatbot', 'details', this.value)"></textarea>
         </div>
       </div>
     </section>
 
-    <section class="bottom-actions-card">
-      <button type="button" class="modal-btn soft" onclick="copyJson()">JSON କପି</button>
-      <button type="button" class="modal-btn" onclick="saveAll()">ସେଭ୍</button>
-    </section>
+    <div class="save-only-wrap">
+      <button type="button" class="action-btn" onclick="saveAll()">ସେଭ୍</button>
+    </div>
   </main>
 
   <div class="modal-backdrop" id="addNitiModal" onclick="closeAddModal(event)">
@@ -1259,8 +1141,8 @@
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="modal-btn soft" onclick="closeAddModal()">Cancel</button>
-        <button type="button" class="modal-btn" onclick="confirmAddNiti()">Add</button>
+        <button type="button" class="action-btn soft" onclick="closeAddModal()">ବାତିଲ୍</button>
+        <button type="button" class="action-btn" onclick="confirmAddNiti()">ଯୋଡ଼ନ୍ତୁ</button>
       </div>
     </div>
   </div>
@@ -1275,12 +1157,17 @@
   </footer>
 
   <script>
-    const STORAGE_KEY = "sri_mandira_admin_dashboard_v1";
+    const STORAGE_KEY = "sri_mandira_admin_odia_v1";
     const API_CONFIG = {
       saveUrl: "/api/portal/save",
       uploadUrl: "/api/upload/photo",
       enabled: false
     };
+
+    const ODIA_DIGITS = ["୦","୧","୨","୩","୪","୫","୬","୭","୮","୯"];
+    function toOdiaNum(val) {
+      return String(val ?? "").replace(/\d/g, (d) => ODIA_DIGITS[Number(d)]);
+    }
 
     const STATUSES = ["ସମ୍ପୂର୍ଣ୍ଣ", "ଚାଲୁଅଛି", "ଆଗାମୀ", "ଅପେକ୍ଷାରତ"];
     const HOURS = ["01","02","03","04","05","06","07","08","09","10","11","12"];
@@ -1427,18 +1314,12 @@
             body: JSON.stringify(state)
           });
           if (res.ok) {
-            notify("Saved to backend");
+            notify("ସର୍ଭରରେ ସେଭ୍ ହେଲା");
             return;
           }
         } catch (_) {}
       }
-      notify("Saved");
-    }
-
-    function copyJson() {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(JSON.stringify(state, null, 2)).then(() => notify("JSON copied"));
-      }
+      notify("ସେଭ୍ ହେଲା");
     }
 
     function switchTab(name) {
@@ -1468,7 +1349,7 @@
       const maxPos = state.niti.length + 1;
       let html = "";
       for (let i = 1; i <= maxPos; i++) {
-        html += `<option value="${i}" ${i === maxPos ? "selected" : ""}>${i}</option>`;
+        html += `<option value="${i}" ${i === maxPos ? "selected" : ""}>${esc(toOdiaNum(i))}</option>`;
       }
       sel.innerHTML = html;
       document.getElementById("addNitiModal").classList.add("show");
@@ -1617,7 +1498,7 @@
       const maxOption = Math.max(totalCount + 10, Number(currentNo) || 1);
       let html = "";
       for (let n = 1; n <= maxOption; n++) {
-        html += `<option value="${n}" ${Number(currentNo) === n ? "selected" : ""}>${n}</option>`;
+        html += `<option value="${n}" ${Number(currentNo) === n ? "selected" : ""}>${esc(toOdiaNum(n))}</option>`;
       }
       return html;
     }
@@ -1656,7 +1537,7 @@
         return `
           <div class="timeline-row ${meta.rowClass}">
             <div class="node-col">
-              <span class="step-badge">${esc(displayNo)}</span>
+              <span class="step-badge">${esc(toOdiaNum(displayNo))}</span>
             </div>
 
             <div class="niti-item-box ${isEditing ? "is-editing" : ""}" onclick="openBoxForEdit(${idx})">
@@ -1683,11 +1564,11 @@
                       <label>ନୀତି ନାମ</label>
                       <select onchange="onNameSelect(${idx}, this.value)">
                         ${catOptions}
-                        <option value="__CUSTOM__" ${item.isCustom ? "selected" : ""}>+ Custom</option>
+                        <option value="__CUSTOM__" ${item.isCustom ? "selected" : ""}>+ ନୂଆ ନୀତି</option>
                       </select>
                     </div>
                     <div class="field">
-                      <label>Status</label>
+                      <label>ସ୍ଥିତି</label>
                       <select onchange="onStatusSelect(${idx}, this.value)">
                         ${opts(STATUSES, item.status)}
                       </select>
@@ -1696,14 +1577,14 @@
 
                   ${item.isCustom ? `
                     <div class="field">
-                      <label>Custom Niti Name</label>
-                      <input type="text" value="${esc(item.customTitle)}" placeholder="ନୂଆ ନୀତି ନାମ" oninput="onCustomInput(${idx}, this.value)">
+                      <label>ନୂଆ ନୀତି ନାମ</label>
+                      <input type="text" value="${esc(item.customTitle)}" placeholder="ନୂଆ ନୀତି ନାମ ଲେଖନ୍ତୁ" oninput="onCustomInput(${idx}, this.value)">
                     </div>
                   ` : ""}
 
                   <div class="grid-2">
                     <div class="field">
-                      <label>ଆରମ୍ଭ ସମୟ (12h)</label>
+                      <label>ଆରମ୍ଭ ସମୟ (୧୨ ଘଣ୍ଟିଆ)</label>
                       <div class="hm-picker">
                         <select onchange="onFieldChange(${idx}, 'startH', this.value)">${opts(HOURS, item.startH)}</select>
                         <select onchange="onFieldChange(${idx}, 'startM', this.value)">${opts(MINUTES, item.startM)}</select>
@@ -1711,7 +1592,7 @@
                       </div>
                     </div>
                     <div class="field">
-                      <label>ସମାପନ ସମୟ (12h)</label>
+                      <label>ସମାପନ ସମୟ (୧୨ ଘଣ୍ଟିଆ)</label>
                       <div class="hm-picker">
                         <select onchange="onFieldChange(${idx}, 'endH', this.value)">${opts(HOURS, item.endH)}</select>
                         <select onchange="onFieldChange(${idx}, 'endM', this.value)">${opts(MINUTES, item.endM)}</select>
@@ -1722,24 +1603,24 @@
 
                   <div class="grid-2">
                     <div class="field">
-                      <label>Photo</label>
+                      <label>ଫଟୋ</label>
                       <div class="photo-row">
                         <label class="upload-btn">
-                          <i class="fa fa-upload"></i> Upload Photo
+                          <i class="fa fa-upload"></i> ଫଟୋ ଅପଲୋଡ୍
                           <input type="file" accept="image/*" onchange="onNitiPhoto(${idx}, this)">
                         </label>
                         ${item.photo ? `<img class="thumb" src="${esc(item.photo)}" alt="">` : `<span class="thumb"></span>`}
-                        <span class="file-label">${esc(item.photoName || "No photo")}</span>
+                        <span class="file-label">${esc(item.photoName || "ଫଟୋ ନାହିଁ")}</span>
                       </div>
                     </div>
                     <div class="field">
-                      <label>Details</label>
+                      <label>ବିବରଣୀ</label>
                       <textarea oninput="onFieldChange(${idx}, 'info', this.value)">${esc(item.info)}</textarea>
                     </div>
                   </div>
 
                   <div class="editor-actions">
-                    <button type="button" class="modal-btn" onclick="closeBoxEdit(event, ${idx})">Done</button>
+                    <button type="button" class="action-btn" onclick="closeBoxEdit(event, ${idx})">ସମ୍ପୂର୍ଣ୍ଣ</button>
                   </div>
                 </div>
               ` : ""}
@@ -1766,7 +1647,7 @@
       const img = document.getElementById(prefix + "Thumb");
       const lbl = document.getElementById(prefix + "File");
       if (img) img.src = data.photo || "../../images/srimandir.jpg";
-      if (lbl) lbl.textContent = data.photoName || "No photo";
+      if (lbl) lbl.textContent = data.photoName || "ଫଟୋ ନାହିଁ";
     }
 
     function renderSections() {
@@ -1803,34 +1684,8 @@
         .replace(/>/g, "&gt;");
     }
 
-    const langBtn = document.getElementById("lang-btn");
-    const popup = document.getElementById("lang-popup");
-
-    langBtn.addEventListener("click", function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      popup.classList.toggle("show");
-    });
-
-    window.addEventListener("click", function (e) {
-      if (!popup.contains(e.target) && !langBtn.contains(e.target)) {
-        popup.classList.remove("show");
-      }
-    });
-
-    document.querySelectorAll(".lang-option-btn").forEach((btn) => {
-      btn.addEventListener("click", function () {
-        const targetUrl = this.getAttribute("data-url");
-        this.classList.add("is-pressed");
-        setTimeout(() => {
-          window.location.href = targetUrl;
-        }, 140);
-      });
-    });
-
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
-        popup.classList.remove("show");
         closeAddModal();
       }
     });
