@@ -1879,7 +1879,7 @@
     </label>
 
     <ul class="right-section">
-      <li><a href="index.html"><i class="fa fa-home"></i><span>ମୁଖ୍ୟ ପୃଷ୍ଠା</span></a></li>
+      <li><a href="home.html"><i class="fa fa-home"></i><span>ମୁଖ୍ୟ ପୃଷ୍ଠା</span></a></li>
       <li><a href="web5.html"><i class="fa fa-om"></i><span>ସମ୍ପୂର୍ଣ୍ଣ ତଥ୍ୟ</span></a></li>
       <li><a href="web13.html"><i class="fa fa-bell"></i><span>ନିତ୍ୟ ସେବା</span></a></li>
       <li><a href="web16.html"><i class="fa fa-comments"></i><span>ଚାଟ୍ ବୋଟ୍</span></a></li>
@@ -1896,7 +1896,7 @@
         <button type="button" class="modal-close" onclick="closeLangModal()">&times;</button>
       </div>
       <div class="modal-body">
-        <button type="button" class="lang-option-btn selected" data-url="index.html" onclick="pickLangOption(this)">
+        <button type="button" class="lang-option-btn selected" data-url="home.html" onclick="pickLangOption(this)">
           <span>ଓଡ଼ିଆ</span>
           <span class="lang-check">✓</span>
         </button>
@@ -2104,7 +2104,7 @@
 
     let noticePhotoUrl = "";
     let lastShownNoticePhotoUrl = "";
-    let selectedLangUrl = "index.html";
+    let selectedLangUrl = "home.html";
 
     function parseDurationStringToMs(val) {
       if (typeof val !== "string") return null;
@@ -2374,7 +2374,7 @@
       document.querySelectorAll("#langModal .lang-option-btn").forEach((b) => {
         b.classList.toggle("selected", b === btn);
       });
-      selectedLangUrl = btn.getAttribute("data-url") || "index.html";
+      selectedLangUrl = btn.getAttribute("data-url") || "home.html";
     }
 
     function closeLangModal(ev) {
@@ -2414,11 +2414,11 @@
       { label: "ଜରୁରୀକାଳୀନ ଯୋଗାଯୋଗ", icon: "fa-solid fa-phone", popup: "emergency" },
       { label: "ଲାଇଫ୍ ଗାର୍ଡ୍‌ଙ୍କ ଯୋଗାଯୋଗ", icon: "fa-solid fa-life-ring", href: "lifeguard-booth.html" },
       { label: "ହଜିବା ଓ ଖୋଜିବା କେନ୍ଦ୍ର", icon: "fa-solid fa-magnifying-glass", href: "lost-found.html" },
-      { label: "ପାନୀୟ ଜଳ", icon: "fa-solid fa-glass-water", popup: "jatri" },
-      { label: "ଶୌଚାଳୟ", icon: "fa-solid fa-restroom", popup: "jatri" },
+      { label: "ପାନୀୟ ଜଳ", icon: "fa-solid fa-glass-water", href: "drinking-water.html" },
+      { label: "ଶୌଚାଳୟ", icon: "fa-solid fa-restroom", href: "toilet.html" },
       { label: "ବେଳାଭୂମି", icon: "fa-solid fa-umbrella-beach", popup: "suchana" },
-      { label: "ଏଟିଏମ୍", icon: "fa-solid fa-money-check-dollar", popup: "dana" },
-      { label: "ଯାତାୟତ ମାର୍ଗ", icon: "fa-solid fa-map", popup: "suchana" },
+      { label: "ଏଟିଏମ୍", icon: "fa-solid fa-money-check-dollar", href: "atm.html" },
+      { label: "ଯାତାୟତ ମାର୍ଗ", icon: "fa-solid fa-map", href: "https://www.google.com/maps/search/?api=1&query=Shree+Jagannatha+Temple+Puri+Odisha", external: true },
       { label: "ପେଟ୍ରୋଲ୍ ପମ୍ପ", icon: "fa-solid fa-gas-pump", popup: "suchana" },
       { label: "ବସ୍ ଷ୍ଟାଣ୍ଡ୍/ରେଳ ଷ୍ଟେସନ୍", icon: "fa-solid fa-train-tram", popup: "suchana" },
       { label: "ଚାର୍ଜିଂ ଷ୍ଟେସନ୍", icon: "fa-solid fa-charging-station", popup: "suchana" }
@@ -2444,8 +2444,9 @@
       essentialsBubbleGrid.innerHTML = essentialsData.map((box, index) => {
         const extraClass = (!isEssentialsExpanded && index >= 9) ? " hidden-item" : "";
         if (box.href) {
+          const targetAttr = box.external ? ` target="_blank" rel="noopener noreferrer"` : "";
           return `
-            <a href="${box.href}" class="bubble-item${extraClass}">
+            <a href="${box.href}"${targetAttr} class="bubble-item${extraClass}">
               <span class="bubble-circle"><i class="${box.icon}"></i></span>
               <span class="bubble-label">${box.label}</span>
             </a>
@@ -2708,3 +2709,4 @@
   </script>
 </body>
 </html>
+
