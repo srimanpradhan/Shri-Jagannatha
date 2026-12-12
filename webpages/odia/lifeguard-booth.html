@@ -138,18 +138,18 @@
     .booth-list {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .booth-card {
       background: var(--surface-white);
       border: 1px solid var(--border-hairline);
-      border-radius: 18px;
-      padding: 15px;
+      border-radius: 16px;
+      padding: 13px 14px;
       display: flex;
       flex-direction: row;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       box-shadow: var(--shadow-soft);
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
@@ -161,9 +161,9 @@
     }
 
     .booth-img {
-      width: 128px;
-      height: 106px;
-      border-radius: 13px;
+      width: 118px;
+      height: 94px;
+      border-radius: 12px;
       object-fit: cover;
       flex-shrink: 0;
       background: var(--surface-gold-light);
@@ -176,8 +176,8 @@
     }
 
     .booth-title {
-      margin: 0 0 7px;
-      font-size: 18px;
+      margin: 0 0 6px;
+      font-size: 17.5px;
       font-weight: bold;
       color: var(--ink-primary);
       line-height: 1.35;
@@ -185,10 +185,10 @@
     }
 
     .booth-address {
-      margin: 0 0 12px;
-      font-size: 14.5px;
+      margin: 0 0 10px;
+      font-size: 14px;
       color: var(--ink-secondary);
-      line-height: 1.48;
+      line-height: 1.45;
       display: flex;
       align-items: flex-start;
       gap: 6px;
@@ -204,8 +204,8 @@
     .booth-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 8px;
+      flex-wrap: nowrap;
     }
 
     .dir-btn {
@@ -214,12 +214,14 @@
       border: 1.5px solid var(--maroon);
       text-decoration: none;
       font-weight: bold;
-      font-size: 14px;
-      padding: 7px 16px;
+      font-size: 13.5px;
+      padding: 6px 13px;
       border-radius: 10px;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
       box-shadow: 0 2px 6px rgba(122, 21, 21, 0.2);
       transition: transform 0.14s ease, background-color 0.18s ease, box-shadow 0.18s ease;
     }
@@ -243,18 +245,21 @@
       border: 1.5px solid var(--maroon);
       text-decoration: none;
       font-weight: bold;
-      font-size: 14px;
-      padding: 7px 14px;
+      font-size: 13.5px;
+      padding: 6px 11px;
       border-radius: 10px;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
       font-variant-numeric: tabular-nums;
       transition: transform 0.14s ease, background-color 0.18s ease, color 0.18s ease;
     }
 
     .call-btn i {
       color: var(--maroon);
+      font-size: 12.5px;
     }
 
     .call-btn:hover,
@@ -306,7 +311,7 @@
       .page-wrapper {
         margin: 78px auto 36px;
         padding: 0 12px;
-        gap: 15px;
+        gap: 14px;
       }
 
       .page-header-card {
@@ -319,31 +324,42 @@
       }
 
       .booth-card {
-        padding: 13px;
-        gap: 13px;
-        border-radius: 16px;
+        padding: 11px 12px;
+        gap: 11px;
+        border-radius: 14px;
       }
 
       .booth-img {
-        width: 106px;
-        height: 100px;
-        border-radius: 11px;
+        width: 92px;
+        height: 88px;
+        border-radius: 10px;
       }
 
       .booth-title {
-        font-size: 16px;
+        font-size: 15px;
+        margin-bottom: 4px;
       }
 
       .booth-address {
-        font-size: 13.5px;
-        margin-bottom: 10px;
+        font-size: 12.5px;
+        margin-bottom: 8px;
       }
 
-      .dir-btn,
+      .booth-actions {
+        gap: 7px;
+      }
+
+      .dir-btn {
+        font-size: 12.5px;
+        padding: 5px 10px;
+        border-radius: 8px;
+      }
+
       .call-btn {
-        font-size: 13px;
-        padding: 6px 12px;
-        border-radius: 9px;
+        font-size: 12.5px;
+        padding: 5px 9px;
+        border-radius: 8px;
+        gap: 5px;
       }
     }
   </style>
