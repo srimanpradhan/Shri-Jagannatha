@@ -176,14 +176,18 @@
       transform: scale(0.99);
     }
 
-    .atm-img {
-      width: 104px;
-      height: 86px;
+    .atm-icon-box {
+      width: 92px;
+      height: 84px;
       border-radius: 12px;
-      object-fit: cover;
       flex-shrink: 0;
       background: var(--surface-gold-light);
-      border: 1px solid var(--border-hairline);
+      border: 1px solid rgba(229, 169, 16, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--maroon);
+      font-size: 30px;
     }
 
     .atm-content {
@@ -280,10 +284,11 @@
         border-radius: 14px;
       }
 
-      .atm-img {
-        width: 84px;
-        height: 76px;
+      .atm-icon-box {
+        width: 78px;
+        height: 74px;
         border-radius: 10px;
+        font-size: 26px;
       }
 
       .atm-title {
@@ -315,7 +320,9 @@
 
     <section class="atm-list" aria-label="ନିକଟସ୍ଥ ଏଟିଏମ୍ ତାଲିକା">
       <a href="https://www.google.com/maps/search/?api=1&query=SBI+ATM+Holiday+Home+Jagannatha+Mandir+Road+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
-        <img src="../../images/atm.jpg" alt="ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-icon-box" aria-hidden="true">
+          <i class="fa-solid fa-building-columns"></i>
+        </div>
         <div class="atm-content">
           <h3 class="atm-title">ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍</h3>
           <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>ହଲିଡେ ହୋମ, ଜଗନ୍ନାଥ ମନ୍ଦିର ରାସ୍ତା, ପୁରୀ</span></p>
@@ -324,7 +331,9 @@
       </a>
 
       <a href="https://www.google.com/maps/search/?api=1&query=UCO+Bank+ATM+Shankar+Road+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
-        <img src="../../images/atm.jpg" alt="ୟୁକୋ ବ୍ୟାଙ୍କ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-icon-box" aria-hidden="true">
+          <i class="fa-solid fa-building-columns"></i>
+        </div>
         <div class="atm-content">
           <h3 class="atm-title">ୟୁକୋ ବ୍ୟାଙ୍କ ଏଟିଏମ୍</h3>
           <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>ଶଙ୍କର ରାସ୍ତା, ପୁରୀ</span></p>
@@ -333,7 +342,9 @@
       </a>
 
       <a href="https://www.google.com/maps/search/?api=1&query=QRVF+W62+Bali+Nolia+Sahi+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
-        <img src="../../images/atm.jpg" alt="ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-icon-box" aria-hidden="true">
+          <i class="fa-solid fa-building-columns"></i>
+        </div>
         <div class="atm-content">
           <h3 class="atm-title">ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍</h3>
           <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>QRVF+W62, ବାଲି ନୋଳିଆ ସାହି, ପୁରୀ</span></p>
@@ -342,7 +353,9 @@
       </a>
 
       <a href="https://www.google.com/maps/search/?api=1&query=Union+Bank+of+India+ATM+Bus+Stand+Gundicha+Lane+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
-        <img src="../../images/atm.jpg" alt="ୟୁନିଅନ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-icon-box" aria-hidden="true">
+          <i class="fa-solid fa-building-columns"></i>
+        </div>
         <div class="atm-content">
           <h3 class="atm-title">ୟୁନିଅନ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍</h3>
           <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>ବସ୍‌ ଷ୍ଟାଣ୍ଡ, ପୁରୀ, ଗୁଣ୍ଡିଚା ଲେନ୍, ୭୫୨୦୦୨</span></p>
@@ -351,7 +364,9 @@
       </a>
 
       <a href="https://www.google.com/maps/search/?api=1&query=QRWG+M8X+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
-        <img src="../../images/atm.jpg" alt="ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-icon-box" aria-hidden="true">
+          <i class="fa-solid fa-building-columns"></i>
+        </div>
         <div class="atm-content">
           <h3 class="atm-title">ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍</h3>
           <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>QRWG+M8X, ପୁରୀ</span></p>
@@ -360,7 +375,9 @@
       </a>
 
       <a href="https://www.google.com/maps/search/?api=1&query=QRV7+CRG+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
-        <img src="../../images/atm.jpg" alt="ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-icon-box" aria-hidden="true">
+          <i class="fa-solid fa-building-columns"></i>
+        </div>
         <div class="atm-content">
           <h3 class="atm-title">ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍</h3>
           <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>QRV7+CRG, ପୁରୀ</span></p>
@@ -369,7 +386,9 @@
       </a>
 
       <a href="https://www.google.com/maps/search/?api=1&query=Axis+Bank+ATM+Satyam+Tower+Moti+Sahi+Chhak+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
-        <img src="../../images/atm.jpg" alt="ଆକ୍ସିସ୍ ବ୍ୟାଙ୍କ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-icon-box" aria-hidden="true">
+          <i class="fa-solid fa-building-columns"></i>
+        </div>
         <div class="atm-content">
           <h3 class="atm-title">ଆକ୍ସିସ୍ ବ୍ୟାଙ୍କ ଏଟିଏମ୍</h3>
           <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>ପ୍ରଥମ ମହଲା, ସତ୍ୟମ ଟାୱାର ମୋତି ସାହି ଛକ ମୁଖ୍ୟ ଡାକଘର ସାମ୍ନାରେ, ପୁରୀ</span></p>
@@ -378,7 +397,9 @@
       </a>
 
       <a href="https://www.google.com/maps/search/?api=1&query=SBI+ATM+Grand+Road+Bali+Sahi+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
-        <img src="../../images/atm.jpg" alt="ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-icon-box" aria-hidden="true">
+          <i class="fa-solid fa-building-columns"></i>
+        </div>
         <div class="atm-content">
           <h3 class="atm-title">ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍</h3>
           <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>ଗ୍ରାଣ୍ଡ ରୋଡ଼, ବାଲି ସାହି, ପୁରୀ</span></p>
@@ -387,7 +408,9 @@
       </a>
 
       <a href="https://www.google.com/maps/search/?api=1&query=HDFC+Bank+ATM+Hotel+Sonar+Gauranga+Sea+Beach+Road+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
-        <img src="../../images/atm.jpg" alt="ଏଚ ଡି ଏଫ ସି ବ୍ୟାଙ୍କ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-icon-box" aria-hidden="true">
+          <i class="fa-solid fa-building-columns"></i>
+        </div>
         <div class="atm-content">
           <h3 class="atm-title">ଏଚ ଡି ଏଫ ସି ବ୍ୟାଙ୍କ ଏଟିଏମ୍</h3>
           <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>ହୋଟେଲ ସୋନା ଗୌରଙ୍ଗସନାଲ, ସି ବିଚ୍ ରୋଡ, ପୁରୀ</span></p>
@@ -396,7 +419,9 @@
       </a>
 
       <a href="https://www.google.com/maps/search/?api=1&query=RR3W+85R+Chakra+Tirtha+Road+Badasankha+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
-        <img src="../../images/atm.jpg" alt="ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-icon-box" aria-hidden="true">
+          <i class="fa-solid fa-building-columns"></i>
+        </div>
         <div class="atm-content">
           <h3 class="atm-title">ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍</h3>
           <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>RR3W+85R, ଚକ୍ର ତୀର୍ଥା ରାସ୍ତା, ବାଦାସେରେଇ, ପୁରୀ</span></p>
@@ -405,7 +430,9 @@
       </a>
 
       <a href="https://www.google.com/maps/search/?api=1&query=SBI+ATM+Ganeshwarpur+Gop+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
-        <img src="../../images/atm.jpg" alt="ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-icon-box" aria-hidden="true">
+          <i class="fa-solid fa-building-columns"></i>
+        </div>
         <div class="atm-content">
           <h3 class="atm-title">ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍</h3>
           <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>ଗଣେଶ୍ୱରପୁର ଏସବିଆଇ ଟମ୍ ଏଟିଏମ୍, ଆଟ୍, ପୋ-ଗଣେଶ୍ୱରପୁର, ପିଏସ୍-ଗୋପ, ଗଣେଶ୍ୱରପୁର</span></p>
@@ -414,7 +441,9 @@
       </a>
 
       <a href="https://www.google.com/maps/search/?api=1&query=RR5Q+PRH+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
-        <img src="../../images/atm.jpg" alt="ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-icon-box" aria-hidden="true">
+          <i class="fa-solid fa-building-columns"></i>
+        </div>
         <div class="atm-content">
           <h3 class="atm-title">ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍</h3>
           <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>RR5Q+PRH, ପୁରୀ</span></p>
@@ -423,7 +452,9 @@
       </a>
 
       <a href="https://www.google.com/maps/search/?api=1&query=RR9V+V48+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
-        <img src="../../images/atm.jpg" alt="ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-icon-box" aria-hidden="true">
+          <i class="fa-solid fa-building-columns"></i>
+        </div>
         <div class="atm-content">
           <h3 class="atm-title">ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍</h3>
           <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>RR9V+V48, ପୁରୀ</span></p>
@@ -432,7 +463,9 @@
       </a>
 
       <a href="https://www.google.com/maps/search/?api=1&query=RR3C+Q36+Mandira+Sahi+Dolamandap+Sahi+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
-        <img src="../../images/atm.jpg" alt="ୟୁନାଇଟେଡ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-icon-box" aria-hidden="true">
+          <i class="fa-solid fa-building-columns"></i>
+        </div>
         <div class="atm-content">
           <h3 class="atm-title">ୟୁନାଇଟେଡ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍</h3>
           <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>RR3C+Q36, ମନ୍ଦିର ରାସ୍ତା, ଡୋଳାମଣ୍ଡପ ସାହି, ପୁରୀ</span></p>
@@ -441,7 +474,9 @@
       </a>
 
       <a href="https://www.google.com/maps/search/?api=1&query=Axis+Bank+ATM+Trimurti+Drive+Grand+Road+Badashankha+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
-        <img src="../../images/atm.jpg" alt="ଆକ୍ସିସ୍ ବ୍ୟାଙ୍କ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-icon-box" aria-hidden="true">
+          <i class="fa-solid fa-building-columns"></i>
+        </div>
         <div class="atm-content">
           <h3 class="atm-title">ଆକ୍ସିସ୍ ବ୍ୟାଙ୍କ ଏଟିଏମ୍</h3>
           <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>ତ୍ରିମୂର୍ତ୍ତି ଡ୍ରାଇଭ, ଗ୍ରାଣ୍ଡ ରାସ୍ତା, ବଡ଼ଶଙ୍ଖ, ପୁରୀ</span></p>
@@ -450,7 +485,9 @@
       </a>
 
       <a href="https://www.google.com/maps/search/?api=1&query=RR3G+GR8+College+Road+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
-        <img src="../../images/atm.jpg" alt="ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-icon-box" aria-hidden="true">
+          <i class="fa-solid fa-building-columns"></i>
+        </div>
         <div class="atm-content">
           <h3 class="atm-title">ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍</h3>
           <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>RR3G+GR8, କଲେଜ ରୋଡ, ପୁରୀ</span></p>
@@ -459,7 +496,9 @@
       </a>
 
       <a href="https://www.google.com/maps/search/?api=1&query=HDFC+Bank+ATM+Grand+Road+Town+Police+Station+Gopinathpur+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
-        <img src="../../images/atm.jpg" alt="ଏଚ ଡି ଏଫ ସି ବ୍ୟାଙ୍କ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-icon-box" aria-hidden="true">
+          <i class="fa-solid fa-building-columns"></i>
+        </div>
         <div class="atm-content">
           <h3 class="atm-title">ଏଚ ଡି ଏଫ ସି ବ୍ୟାଙ୍କ ଏଟିଏମ୍</h3>
           <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>ପ୍ରଥମ ମହଲା, ଗ୍ରାଣ୍ଡ ରୋଦ୍, ଟାଉନ୍ ପୋଲିସ ଷ୍ଟେସନ୍ ବିପରୀତ, ଗୋପୀନାଥପୁର, ପୁରୀ</span></p>
@@ -468,7 +507,9 @@
       </a>
 
       <a href="https://www.google.com/maps/search/?api=1&query=RRFM+65J+Puri+Balighai+Road+Kumbharpada+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
-        <img src="../../images/atm.jpg" alt="ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-icon-box" aria-hidden="true">
+          <i class="fa-solid fa-building-columns"></i>
+        </div>
         <div class="atm-content">
           <h3 class="atm-title">ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍</h3>
           <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>RRFM+65J, ପୁରୀ-ବାଲଙ୍ଗା ରାସ୍ତା, କୁମ୍ଭାରପଡା, ପୁରୀ</span></p>
@@ -477,7 +518,9 @@
       </a>
 
       <a href="https://www.google.com/maps/search/?api=1&query=RR6G+7HF+Sri+Nahar+Grand+Road+Balagandi+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
-        <img src="../../images/atm.jpg" alt="ୟୁନିଅନ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-icon-box" aria-hidden="true">
+          <i class="fa-solid fa-building-columns"></i>
+        </div>
         <div class="atm-content">
           <h3 class="atm-title">ୟୁନିଅନ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍</h3>
           <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>RR6G+7HF ଶ୍ରୀ ନାହର, ଗ୍ରାଣ୍ଡ ରାସ୍ତା, ବାଲାଗାଣ୍ଡି, ପୁରୀ</span></p>
@@ -486,7 +529,9 @@
       </a>
 
       <a href="https://www.google.com/maps/search/?api=1&query=Central+Bank+of+India+ATM+Sri+Jeeu+Lodge+Grand+Road+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
-        <img src="../../images/atm.jpg" alt="ସେଣ୍ଟ୍ରାଲ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ - ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-icon-box" aria-hidden="true">
+          <i class="fa-solid fa-building-columns"></i>
+        </div>
         <div class="atm-content">
           <h3 class="atm-title">ସେଣ୍ଟ୍ରାଲ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ - ଏଟିଏମ୍</h3>
           <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>ଶ୍ରୀ ଜୀଉ ଲଜ୍, ଗ୍ରାଣ୍ଡ ରୋଦ୍, ପୁରୀ</span></p>
@@ -495,7 +540,9 @@
       </a>
 
       <a href="https://www.google.com/maps/search/?api=1&query=RR3M+Q6X+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
-        <img src="../../images/atm.jpg" alt="ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ କ୍ୟାସ ଡିପୋଜିଟ ମସିନ" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-icon-box" aria-hidden="true">
+          <i class="fa-solid fa-building-columns"></i>
+        </div>
         <div class="atm-content">
           <h3 class="atm-title">ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ କ୍ୟାସ ଡିପୋଜିଟ ମସିନ</h3>
           <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>RR3M+Q6X, ପୁରୀ</span></p>
