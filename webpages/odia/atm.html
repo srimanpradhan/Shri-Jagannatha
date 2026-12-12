@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ଏଟିଏମ୍ - ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-clean: #F9F9FB;
+      --surface-white: #FFFFFF;
+      --surface-gold-light: #FFF6DC;
+      --call-bg: #FDF3D7;
+      --call-bg-press: #F5DCA0;
+      --border-hairline: #E6E4EE;
+      --maroon: #7A1515;
+      --maroon-deep: #4C0909;
+      --maroon-press: #5A0D0D;
+      --nav-bg-start: #2E0505;
+      --nav-bg-mid: #610E0E;
+      --nav-bg-end: #380707;
+      --gold: #E5A910;
+      --gold-bright: #FFD43B;
+      --ink-primary: #1F1A1C;
+      --ink-secondary: #5E5356;
+      --shadow-soft: 0 2px 10px rgba(31, 26, 28, 0.05);
+      --shadow-lift: 0 8px 20px rgba(122, 21, 21, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      min-height: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      background-color: var(--bg-clean);
+      color: var(--ink-primary);
+      scroll-behavior: smooth;
+    }
+
+    .top-header-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 68px;
+      z-index: 1000;
+      background: linear-gradient(100deg, var(--nav-bg-start) 0%, var(--nav-bg-mid) 52%, var(--nav-bg-end) 100%);
+      border-bottom: 2px solid var(--gold-bright);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 6px 20px rgba(24, 3, 3, 0.24);
+    }
+
+    .header-back-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      color: var(--gold-bright);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .header-back-btn:hover,
+    .header-back-btn:focus-visible {
+      background: rgba(255, 212, 59, 0.16);
+      color: #FFFFFF;
+      outline: none;
+    }
+
+    .header-page-title {
+      margin: 0;
+      color: var(--gold-bright);
+      font-size: clamp(19px, 2.3vw, 24px);
+      font-weight: bold;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .page-wrapper {
+      max-width: 960px;
+      width: 100%;
+      margin: 86px auto 44px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .page-header-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .page-heading {
+      margin: 0;
+      color: var(--maroon);
+      font-size: clamp(22px, 2.6vw, 27px);
+      font-weight: bold;
+      line-height: 1.3;
+    }
+
+    .page-heading::after {
+      content: "";
+      display: block;
+      width: 58px;
+      height: 3px;
+      background: var(--gold);
+      margin-top: 8px;
+      border-radius: 999px;
+    }
+
+    .page-subheading {
+      margin: 12px 0 0;
+      color: var(--ink-secondary);
+      font-size: 15.5px;
+      line-height: 1.62;
+    }
+
+    .atm-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .atm-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.18s ease;
+    }
+
+    .atm-card:hover,
+    .atm-card:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lift);
+      border-color: var(--gold);
+      outline: none;
+    }
+
+    .atm-card:active {
+      background: #FFFDF7;
+      transform: scale(0.99);
+    }
+
+    .atm-img {
+      width: 104px;
+      height: 86px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--surface-gold-light);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .atm-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .atm-title {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: bold;
+      color: var(--ink-primary);
+      line-height: 1.35;
+      overflow-wrap: break-word;
+    }
+
+    .atm-address {
+      margin: 0;
+      font-size: 13.8px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      overflow-wrap: break-word;
+    }
+
+    .atm-address i {
+      color: var(--maroon);
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .atm-map-badge {
+      color: var(--maroon);
+      font-size: 15px;
+      flex-shrink: 0;
+      padding-left: 4px;
+    }
+
+    .temple-footer {
+      margin-top: auto;
+      background: linear-gradient(100deg, var(--nav-bg-start) 0%, var(--nav-bg-mid) 52%, var(--nav-bg-end) 100%);
+      color: var(--gold-bright);
+      border-top: 2px solid var(--gold-bright);
+      padding: 24px 20px calc(20px + env(safe-area-inset-bottom));
+      text-align: center;
+      box-shadow: 0 -6px 20px rgba(24, 3, 3, 0.2);
+    }
+
+    .footer-title {
+      color: var(--gold-bright);
+      font-size: 20px;
+      font-weight: bold;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .footer-disclaimer {
+      max-width: 780px;
+      margin: 0 auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 212, 59, 0.26);
+      font-size: 13.5px;
+      color: var(--gold-bright);
+      line-height: 1.55;
+    }
+
+    @media (max-width: 560px) {
+      .top-header-bar {
+        height: 62px;
+        padding: 8px 14px;
+        gap: 10px;
+      }
+
+      .page-wrapper {
+        margin: 78px auto 36px;
+        padding: 0 12px;
+        gap: 14px;
+      }
+
+      .page-header-card {
+        padding: 16px;
+        border-radius: 16px;
+      }
+
+      .page-subheading {
+        font-size: 14.5px;
+      }
+
+      .atm-card {
+        padding: 11px 12px;
+        gap: 11px;
+        border-radius: 14px;
+      }
+
+      .atm-img {
+        width: 84px;
+        height: 76px;
+        border-radius: 10px;
+      }
+
+      .atm-title {
+        font-size: 14.8px;
+        margin-bottom: 4px;
+      }
+
+      .atm-address {
+        font-size: 12.5px;
+      }
+
+      .atm-map-badge {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-header-bar">
+    <a href="home.html" id="backHomeLink" class="header-back-btn" aria-label="Back to Home"><i class="fa-solid fa-chevron-left"></i></a>
+    <h1 class="header-page-title">ଏଟିଏମ୍</h1>
+  </header>
+
+  <main class="page-wrapper">
+    <section class="page-header-card">
+      <h2 class="page-heading">ନିକଟସ୍ଥ ଏଟିଏମ୍ ସେବା</h2>
+      <p class="page-subheading">ଆପଣଙ୍କ ଚାରିପାଖରେ ଉପଲବ୍ଧ ଏଟିଏମ୍ ସେବା ।</p>
+    </section>
+
+    <section class="atm-list" aria-label="ନିକଟସ୍ଥ ଏଟିଏମ୍ ତାଲିକା">
+      <a href="https://www.google.com/maps/search/?api=1&query=SBI+ATM+Holiday+Home+Jagannatha+Mandir+Road+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
+        <img src="../../images/atm.jpg" alt="ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-content">
+          <h3 class="atm-title">ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍</h3>
+          <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>ହଲିଡେ ହୋମ, ଜଗନ୍ନାଥ ମନ୍ଦିର ରାସ୍ତା, ପୁରୀ</span></p>
+        </div>
+        <span class="atm-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=UCO+Bank+ATM+Shankar+Road+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
+        <img src="../../images/atm.jpg" alt="ୟୁକୋ ବ୍ୟାଙ୍କ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-content">
+          <h3 class="atm-title">ୟୁକୋ ବ୍ୟାଙ୍କ ଏଟିଏମ୍</h3>
+          <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>ଶଙ୍କର ରାସ୍ତା, ପୁରୀ</span></p>
+        </div>
+        <span class="atm-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=QRVF+W62+Bali+Nolia+Sahi+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
+        <img src="../../images/atm.jpg" alt="ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-content">
+          <h3 class="atm-title">ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍</h3>
+          <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>QRVF+W62, ବାଲି ନୋଳିଆ ସାହି, ପୁରୀ</span></p>
+        </div>
+        <span class="atm-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Union+Bank+of+India+ATM+Bus+Stand+Gundicha+Lane+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
+        <img src="../../images/atm.jpg" alt="ୟୁନିଅନ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-content">
+          <h3 class="atm-title">ୟୁନିଅନ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍</h3>
+          <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>ବସ୍‌ ଷ୍ଟାଣ୍ଡ, ପୁରୀ, ଗୁଣ୍ଡିଚା ଲେନ୍, ୭୫୨୦୦୨</span></p>
+        </div>
+        <span class="atm-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=QRWG+M8X+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
+        <img src="../../images/atm.jpg" alt="ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-content">
+          <h3 class="atm-title">ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍</h3>
+          <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>QRWG+M8X, ପୁରୀ</span></p>
+        </div>
+        <span class="atm-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=QRV7+CRG+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
+        <img src="../../images/atm.jpg" alt="ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-content">
+          <h3 class="atm-title">ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍</h3>
+          <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>QRV7+CRG, ପୁରୀ</span></p>
+        </div>
+        <span class="atm-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Axis+Bank+ATM+Satyam+Tower+Moti+Sahi+Chhak+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
+        <img src="../../images/atm.jpg" alt="ଆକ୍ସିସ୍ ବ୍ୟାଙ୍କ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-content">
+          <h3 class="atm-title">ଆକ୍ସିସ୍ ବ୍ୟାଙ୍କ ଏଟିଏମ୍</h3>
+          <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>ପ୍ରଥମ ମହଲା, ସତ୍ୟମ ଟାୱାର ମୋତି ସାହି ଛକ ମୁଖ୍ୟ ଡାକଘର ସାମ୍ନାରେ, ପୁରୀ</span></p>
+        </div>
+        <span class="atm-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=SBI+ATM+Grand+Road+Bali+Sahi+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
+        <img src="../../images/atm.jpg" alt="ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-content">
+          <h3 class="atm-title">ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍</h3>
+          <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>ଗ୍ରାଣ୍ଡ ରୋଡ଼, ବାଲି ସାହି, ପୁରୀ</span></p>
+        </div>
+        <span class="atm-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=HDFC+Bank+ATM+Hotel+Sonar+Gauranga+Sea+Beach+Road+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
+        <img src="../../images/atm.jpg" alt="ଏଚ ଡି ଏଫ ସି ବ୍ୟାଙ୍କ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-content">
+          <h3 class="atm-title">ଏଚ ଡି ଏଫ ସି ବ୍ୟାଙ୍କ ଏଟିଏମ୍</h3>
+          <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>ହୋଟେଲ ସୋନା ଗୌରଙ୍ଗସନାଲ, ସି ବିଚ୍ ରୋଡ, ପୁରୀ</span></p>
+        </div>
+        <span class="atm-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=RR3W+85R+Chakra+Tirtha+Road+Badasankha+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
+        <img src="../../images/atm.jpg" alt="ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-content">
+          <h3 class="atm-title">ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍</h3>
+          <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>RR3W+85R, ଚକ୍ର ତୀର୍ଥା ରାସ୍ତା, ବାଦାସେରେଇ, ପୁରୀ</span></p>
+        </div>
+        <span class="atm-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=SBI+ATM+Ganeshwarpur+Gop+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
+        <img src="../../images/atm.jpg" alt="ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-content">
+          <h3 class="atm-title">ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍</h3>
+          <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>ଗଣେଶ୍ୱରପୁର ଏସବିଆଇ ଟମ୍ ଏଟିଏମ୍, ଆଟ୍, ପୋ-ଗଣେଶ୍ୱରପୁର, ପିଏସ୍-ଗୋପ, ଗଣେଶ୍ୱରପୁର</span></p>
+        </div>
+        <span class="atm-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=RR5Q+PRH+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
+        <img src="../../images/atm.jpg" alt="ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-content">
+          <h3 class="atm-title">ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍</h3>
+          <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>RR5Q+PRH, ପୁରୀ</span></p>
+        </div>
+        <span class="atm-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=RR9V+V48+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
+        <img src="../../images/atm.jpg" alt="ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-content">
+          <h3 class="atm-title">ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍</h3>
+          <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>RR9V+V48, ପୁରୀ</span></p>
+        </div>
+        <span class="atm-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=RR3C+Q36+Mandira+Sahi+Dolamandap+Sahi+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
+        <img src="../../images/atm.jpg" alt="ୟୁନାଇଟେଡ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-content">
+          <h3 class="atm-title">ୟୁନାଇଟେଡ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍</h3>
+          <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>RR3C+Q36, ମନ୍ଦିର ରାସ୍ତା, ଡୋଳାମଣ୍ଡପ ସାହି, ପୁରୀ</span></p>
+        </div>
+        <span class="atm-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Axis+Bank+ATM+Trimurti+Drive+Grand+Road+Badashankha+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
+        <img src="../../images/atm.jpg" alt="ଆକ୍ସିସ୍ ବ୍ୟାଙ୍କ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-content">
+          <h3 class="atm-title">ଆକ୍ସିସ୍ ବ୍ୟାଙ୍କ ଏଟିଏମ୍</h3>
+          <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>ତ୍ରିମୂର୍ତ୍ତି ଡ୍ରାଇଭ, ଗ୍ରାଣ୍ଡ ରାସ୍ତା, ବଡ଼ଶଙ୍ଖ, ପୁରୀ</span></p>
+        </div>
+        <span class="atm-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=RR3G+GR8+College+Road+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
+        <img src="../../images/atm.jpg" alt="ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-content">
+          <h3 class="atm-title">ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍</h3>
+          <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>RR3G+GR8, କଲେଜ ରୋଡ, ପୁରୀ</span></p>
+        </div>
+        <span class="atm-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=HDFC+Bank+ATM+Grand+Road+Town+Police+Station+Gopinathpur+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
+        <img src="../../images/atm.jpg" alt="ଏଚ ଡି ଏଫ ସି ବ୍ୟାଙ୍କ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-content">
+          <h3 class="atm-title">ଏଚ ଡି ଏଫ ସି ବ୍ୟାଙ୍କ ଏଟିଏମ୍</h3>
+          <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>ପ୍ରଥମ ମହଲା, ଗ୍ରାଣ୍ଡ ରୋଦ୍, ଟାଉନ୍ ପୋଲିସ ଷ୍ଟେସନ୍ ବିପରୀତ, ଗୋପୀନାଥପୁର, ପୁରୀ</span></p>
+        </div>
+        <span class="atm-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=RRFM+65J+Puri+Balighai+Road+Kumbharpada+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
+        <img src="../../images/atm.jpg" alt="ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-content">
+          <h3 class="atm-title">ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍</h3>
+          <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>RRFM+65J, ପୁରୀ-ବାଲଙ୍ଗା ରାସ୍ତା, କୁମ୍ଭାରପଡା, ପୁରୀ</span></p>
+        </div>
+        <span class="atm-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=RR6G+7HF+Sri+Nahar+Grand+Road+Balagandi+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
+        <img src="../../images/atm.jpg" alt="ୟୁନିଅନ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-content">
+          <h3 class="atm-title">ୟୁନିଅନ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ ଏଟିଏମ୍</h3>
+          <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>RR6G+7HF ଶ୍ରୀ ନାହର, ଗ୍ରାଣ୍ଡ ରାସ୍ତା, ବାଲାଗାଣ୍ଡି, ପୁରୀ</span></p>
+        </div>
+        <span class="atm-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Central+Bank+of+India+ATM+Sri+Jeeu+Lodge+Grand+Road+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
+        <img src="../../images/atm.jpg" alt="ସେଣ୍ଟ୍ରାଲ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ - ଏଟିଏମ୍" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-content">
+          <h3 class="atm-title">ସେଣ୍ଟ୍ରାଲ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ - ଏଟିଏମ୍</h3>
+          <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>ଶ୍ରୀ ଜୀଉ ଲଜ୍, ଗ୍ରାଣ୍ଡ ରୋଦ୍, ପୁରୀ</span></p>
+        </div>
+        <span class="atm-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=RR3M+Q6X+Puri" target="_blank" rel="noopener noreferrer" class="atm-card">
+        <img src="../../images/atm.jpg" alt="ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ କ୍ୟାସ ଡିପୋଜିଟ ମସିନ" class="atm-img" onerror="this.src='../../images/srimandir.jpg'">
+        <div class="atm-content">
+          <h3 class="atm-title">ଷ୍ଟେଟ ବ୍ୟାଙ୍କ ଅଫ ଇଣ୍ଡିଆ କ୍ୟାସ ଡିପୋଜିଟ ମସିନ</h3>
+          <p class="atm-address"><i class="fa-solid fa-location-dot"></i><span>RR3M+Q6X, ପୁରୀ</span></p>
+        </div>
+        <span class="atm-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="temple-footer">
+    <div class="footer-title">ଜୟ ଜଗନ୍ନାଥ 🙏</div>
+    <div class="footer-disclaimer">
+      ଏହି ୱେବସାଇଟ୍ ଭକ୍ତି ଓ ତଥ୍ୟ ପ୍ରଦାନ ଉଦ୍ଦେଶ୍ୟରେ ପ୍ରସ୍ତୁତ କରାଯାଇଛି। ଶ୍ରୀମନ୍ଦିର ପ୍ରଶାସନର ଅଫିସିଆଲ୍ ତଥ୍ୟ ପାଇଁ shreejagannatha.in ପରିଦର୍ଶନ କରନ୍ତୁ।
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const backBtn = document.getElementById("backHomeLink");
+      const homeUrl = "home.html";
+
+      if (backBtn) {
+        backBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          window.location.href = homeUrl;
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
