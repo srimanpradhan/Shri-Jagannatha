@@ -10,12 +10,14 @@
       --bg-clean: #F9F9FB;
       --surface-white: #FFFFFF;
       --surface-gold-light: #FFF6DC;
+      --surface-call-cream: #F5E3B3;
       --border-hairline: #E6E4EE;
       --border-gold-soft: #E5C158;
+      --border-call-gold: #D49B1A;
       --maroon: #7A1515;
       --maroon-deep: #4C0909;
-      --btn-red: #C62828;
-      --btn-red-hover: #A61B1B;
+      --btn-dir-start: #8E1616;
+      --btn-dir-end: #6B0E0E;
       --nav-bg-start: #2E0505;
       --nav-bg-mid: #610E0E;
       --nav-bg-end: #380707;
@@ -209,8 +211,9 @@
     }
 
     .dir-btn {
-      background: var(--btn-red);
-      color: #FFFFFF;
+      background: linear-gradient(135deg, var(--btn-dir-start), var(--btn-dir-end));
+      color: var(--gold-bright);
+      border: 1px solid var(--gold);
       text-decoration: none;
       font-weight: bold;
       font-size: 14px;
@@ -219,22 +222,24 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 2px 6px rgba(198, 40, 40, 0.22);
-      transition: transform 0.18s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 2px 6px rgba(107, 14, 14, 0.22);
+      transition: transform 0.16s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .dir-btn:hover,
+    .dir-btn:active,
     .dir-btn:focus-visible {
-      background: var(--btn-red-hover);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(166, 27, 27, 0.3);
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: var(--maroon-deep);
+      transform: translateY(-1px) scale(0.99);
+      box-shadow: 0 4px 12px rgba(229, 169, 16, 0.32);
       outline: none;
     }
 
     .call-btn {
-      background: var(--surface-gold-light);
-      color: var(--maroon);
-      border: 1px solid var(--border-gold-soft);
+      background: var(--surface-call-cream);
+      color: var(--maroon-deep);
+      border: 1.5px solid var(--border-call-gold);
       text-decoration: none;
       font-weight: bold;
       font-size: 14px;
@@ -244,14 +249,17 @@
       align-items: center;
       gap: 7px;
       font-variant-numeric: tabular-nums;
-      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+      box-shadow: 0 2px 5px rgba(212, 155, 26, 0.15);
+      transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
 
     .call-btn:hover,
+    .call-btn:active,
     .call-btn:focus-visible {
-      border-color: var(--gold);
-      background: var(--surface-white);
+      background: var(--gold);
+      border-color: var(--maroon);
       color: var(--maroon-deep);
+      transform: translateY(-1px) scale(0.99);
       outline: none;
     }
 
