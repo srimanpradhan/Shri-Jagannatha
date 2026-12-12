@@ -190,6 +190,119 @@
       stroke-dashoffset: -32.42;
     }
 
+    .home-view.hidden-view {
+      display: none;
+    }
+
+    .darshana-screen-view {
+      display: none;
+      max-width: 820px;
+      width: 100%;
+      margin: 74px auto 48px;
+      padding: 18px 16px 0;
+    }
+
+    .darshana-screen-view.active {
+      display: block;
+    }
+
+    .darshana-topbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .darshana-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: none;
+      color: var(--ink-primary);
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      font-size: 19px;
+      font-weight: bold;
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: 10px;
+      transition: background-color 0.2s ease;
+    }
+
+    .darshana-back-btn:hover,
+    .darshana-back-btn:focus-visible {
+      background: var(--surface-gold-light);
+      outline: none;
+    }
+
+    .darshana-hero-card {
+      background: #46236E;
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .darshana-hero-title {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: bold;
+      line-height: 1.3;
+    }
+
+    .darshana-hero-sub {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .darshana-hero-icon {
+      font-size: 42px;
+      color: var(--gold-bright);
+      flex-shrink: 0;
+    }
+
+    .darshana-status-banner {
+      background: linear-gradient(90deg, #E16888 0%, #F5B43B 100%);
+      border-radius: 16px;
+      padding: 16px 18px 16px 22px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .darshana-status-banner::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: var(--status-purple);
+    }
+
+    .darshana-status-line1 {
+      margin: 0 0 4px;
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--ink-primary);
+      line-height: 1.35;
+    }
+
+    .darshana-status-line2 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: bold;
+      color: var(--ink-primary);
+      line-height: 1.35;
+    }
+
     .temple-banner {
       margin-top: 74px;
       width: 100%;
@@ -1322,7 +1435,8 @@
         max-height: calc(100dvh - 58px);
       }
 
-      .temple-banner {
+      .home-view .temple-banner,
+      .darshana-screen-view {
         margin-top: 58px;
       }
 
@@ -1497,7 +1611,8 @@
         font-size: 20px;
       }
 
-      .temple-banner {
+      .home-view .temple-banner,
+      .darshana-screen-view {
         margin-top: 66px;
       }
 
@@ -1748,7 +1863,7 @@
     </label>
 
     <ul class="right-section">
-      <li><a href="index.html"><i class="fa fa-home"></i><span>ମୁଖ୍ୟ ପୃଷ୍ଠା</span></a></li>
+      <li><a href="index.html" onclick="showHomeScreen()"><i class="fa fa-home"></i><span>ମୁଖ୍ୟ ପୃଷ୍ଠା</span></a></li>
       <li><a href="web5.html"><i class="fa fa-om"></i><span>ସମ୍ପୂର୍ଣ୍ଣ ତଥ୍ୟ</span></a></li>
       <li><a href="web13.html"><i class="fa fa-bell"></i><span>ନିତ୍ୟ ସେବା</span></a></li>
       <li><a href="web16.html"><i class="fa fa-comments"></i><span>ଚାଟ୍ ବୋଟ୍</span></a></li>
@@ -1785,119 +1900,143 @@
     </div>
   </div>
 
-  <section class="temple-banner">
-    <img src="../../images/srimandir.jpg" alt="ଶ୍ରୀ ମନ୍ଦିର, ପୁରୀ">
-  </section>
-
-  <section class="notice-container">
-    <div class="notice-board">
-      <div class="notice-header">
-        <i class="fa-solid fa-shield-halved"></i>
-        <span>ସ୍ପଷ୍ଟୀକରଣ</span>
-      </div>
-      <div class="notice-body">
-        <ul>
-          <li><strong>ସୂଚନା:</strong> ଏହା ଶ୍ରୀମନ୍ଦିର ପ୍ରଶାସନର ଅଫିସିଆଲ୍ ୱେବସାଇଟ୍ ନୁହେଁ; ଏହା କେବଳ ଭକ୍ତି ଓ ତଥ୍ୟ ପ୍ରଦାନ ଉଦ୍ଦେଶ୍ୟରେ ନିର୍ମିତ। ଏଠାରେ କୌଣସି ପ୍ରକୃତ ଆର୍ଥିକ କାରବାର ହୁଏ ନାହିଁ—ଅଫିସିଆଲ୍ ସୂଚନା ଓ ଗେଷ୍ଟ ହାଉସ୍ ବୁକିଂ ପାଇଁ <a href="https://shreejagannatha.in" target="_blank" rel="noopener noreferrer">shreejagannatha.in</a> ଦେଖନ୍ତୁ।</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <main class="app-content-wrapper">
-    <section class="section-block" aria-label="ନୀତି ବିବରଣୀ">
-      <h2 class="section-heading">ନୀତି</h2>
-      <div class="slide-track" id="nitiSlideTrack"></div>
+  <div id="homeMainView" class="home-view">
+    <section class="temple-banner">
+      <img src="../../images/srimandir.jpg" alt="ଶ୍ରୀ ମନ୍ଦିର, ପୁରୀ">
     </section>
 
-    <section class="section-block" aria-label="ମୁଖ୍ୟ ବିକଳ୍ପ">
-      <div class="square-actions-grid">
-        <a href="web5.html" class="square-action-btn" id="darshanActionBtn">
-          <div class="square-icon-box"><i class="fa-solid fa-gopuram"></i></div>
-          <span class="square-action-label" id="darshanActionLabel">ଦର୍ଶନ</span>
-        </a>
-
-        <a href="mahaprasada.html" class="square-action-btn">
-          <div class="square-icon-box"><i class="fa-solid fa-bowl-rice"></i></div>
-          <span class="square-action-label">ମହାପ୍ରସାଦ</span>
-        </a>
-
-        <a href="parba-parbani.html" class="square-action-btn">
-          <div class="square-icon-box"><i class="fa-solid fa-om"></i></div>
-          <span class="square-action-label">ପର୍ବପର୍ବାଣି</span>
-        </a>
-
-        <button type="button" class="square-action-btn" data-popup="jatri">
-          <div class="square-icon-box"><i class="fa-solid fa-circle-check"></i></div>
-          <span class="square-action-label">ଯାତ୍ରୀ ସୂଚନା</span>
-        </button>
-      </div>
-    </section>
-
-    <section class="section-block" aria-label="ତୀର୍ଥଯାତ୍ରୀ ସୁବିଧା">
-      <div class="utility-rects-wrap">
-        <a href="https://stayatpurijagannatha.in/" target="_blank" rel="noopener noreferrer" class="rect-card-full">
-          <div class="rect-text-col">
-            <h3 class="rect-title">ଭକ୍ତ ନିବାସ</h3>
-            <p class="rect-sub">ତୀର୍ଥଯାତ୍ରୀମାନଙ୍କ ପାଇଁ ମନ୍ଦିର ପାଖରେ ରହିବା ସ୍ଥାନ</p>
-          </div>
-          <div class="rect-icon-badge"><i class="fa-solid fa-hotel"></i></div>
-        </a>
-
-        <div class="rect-grid-two">
-          <button type="button" class="rect-card-half" data-popup="suchana">
-            <div class="rect-text-col">
-              <h3 class="rect-title">ପାର୍କିଂ</h3>
-              <p class="rect-sub">୨, ୩, ୪ ଚକିଆ</p>
-            </div>
-            <div class="rect-icon-badge"><i class="fa-solid fa-square-parking"></i></div>
-          </button>
-
-          <button type="button" class="rect-card-half" data-popup="suchana">
-            <div class="rect-text-col">
-              <h3 class="rect-title">ଜୋତା ଷ୍ଟାଣ୍ଡ</h3>
-              <p class="rect-sub">ନିଃଶୁଳ୍କ ସେବା</p>
-            </div>
-            <div class="rect-icon-badge"><i class="fa-solid fa-shoe-prints"></i></div>
-          </button>
-
-          <button type="button" class="rect-card-half" data-popup="dana">
-            <div class="rect-text-col">
-              <h3 class="rect-title">ଅନଲାଇନ୍ ଦାନ</h3>
-              <p class="rect-sub">ଦାନ କରନ୍ତୁ</p>
-            </div>
-            <div class="rect-icon-badge"><i class="fa-solid fa-hand-holding-heart"></i></div>
-          </button>
-
-          <button type="button" class="rect-card-half" data-popup="hundi">
-            <div class="rect-text-col">
-              <h3 class="rect-title">ହୁଣ୍ଡି ସଂଗ୍ରହ</h3>
-              <p class="rect-sub">ଏବେ ଦେଖନ୍ତୁ</p>
-            </div>
-            <div class="rect-icon-badge"><i class="fa-solid fa-box"></i></div>
-          </button>
+    <section class="notice-container">
+      <div class="notice-board">
+        <div class="notice-header">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>ସ୍ପଷ୍ଟୀକରଣ</span>
+        </div>
+        <div class="notice-body">
+          <ul>
+            <li><strong>ସୂଚନା:</strong> ଏହା ଶ୍ରୀମନ୍ଦିର ପ୍ରଶାସନର ଅଫିସିଆଲ୍ ୱେବସାଇଟ୍ ନୁହେଁ; ଏହା କେବଳ ଭକ୍ତି ଓ ତଥ୍ୟ ପ୍ରଦାନ ଉଦ୍ଦେଶ୍ୟରେ ନିର୍ମିତ। ଏଠାରେ କୌଣସି ପ୍ରକୃତ ଆର୍ଥିକ କାରବାର ହୁଏ ନାହିଁ—ଅଫିସିଆଲ୍ ସୂଚନା ଓ ଗେଷ୍ଟ ହାଉସ୍ ବୁକିଂ ପାଇଁ <a href="https://shreejagannatha.in" target="_blank" rel="noopener noreferrer">shreejagannatha.in</a> ଦେଖନ୍ତୁ।</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section class="section-block clean-surface-group" aria-label="ନିକଟସ୍ଥ ଧାର୍ମିକ ସ୍ଥଳ">
-      <h2 class="section-heading">ନିକଟସ୍ଥ ଧାର୍ମିକ ସ୍ଥଳ</h2>
-      <div class="app-tab-bar" role="tablist">
-        <button type="button" class="app-tab-btn active" data-tab="temples">ମନ୍ଦିର</button>
-        <button type="button" class="app-tab-btn" data-tab="rituals">ନୀତିକାନ୍ତି ସ୍ଥଳ</button>
-      </div>
-      <div class="slide-track" id="nearbySlideTrack"></div>
-    </section>
+    <main class="app-content-wrapper">
+      <section class="section-block" aria-label="ନୀତି ବିବରଣୀ">
+        <h2 class="section-heading">ନୀତି</h2>
+        <div class="slide-track" id="nitiSlideTrack"></div>
+      </section>
 
-    <section class="section-block clean-surface-group" aria-label="ଯାତ୍ରୀ ତଥା ଭକ୍ତମାନଙ୍କ ଆବଶ୍ୟକତା">
-      <h2 class="section-heading">ଯାତ୍ରୀ ତଥା ଭକ୍ତମାନଙ୍କ ଆବଶ୍ୟକତା</h2>
-      <div class="bubble-grid" id="essentialsBubbleGrid"></div>
-      <div class="show-more-wrap">
-        <button type="button" class="show-more-btn" id="showMoreEssentialsBtn" aria-expanded="false" aria-label="Show More">
-          <i class="fa-solid fa-chevron-down"></i>
-        </button>
+      <section class="section-block" aria-label="ମୁଖ୍ୟ ବିକଳ୍ପ">
+        <div class="square-actions-grid">
+          <button type="button" class="square-action-btn" id="darshanActionBtn" onclick="openDarshanaScreen()">
+            <div class="square-icon-box"><i class="fa-solid fa-gopuram"></i></div>
+            <span class="square-action-label">ଦର୍ଶନ</span>
+          </button>
+
+          <a href="mahaprasada.html" class="square-action-btn">
+            <div class="square-icon-box"><i class="fa-solid fa-bowl-rice"></i></div>
+            <span class="square-action-label">ମହାପ୍ରସାଦ</span>
+          </a>
+
+          <a href="parba-parbani.html" class="square-action-btn">
+            <div class="square-icon-box"><i class="fa-solid fa-om"></i></div>
+            <span class="square-action-label">ପର୍ବପର୍ବାଣି</span>
+          </a>
+
+          <button type="button" class="square-action-btn" data-popup="jatri">
+            <div class="square-icon-box"><i class="fa-solid fa-circle-check"></i></div>
+            <span class="square-action-label">ଯାତ୍ରୀ ସୂଚନା</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="section-block" aria-label="ତୀର୍ଥଯାତ୍ରୀ ସୁବିଧା">
+        <div class="utility-rects-wrap">
+          <a href="https://stayatpurijagannatha.in/" target="_blank" rel="noopener noreferrer" class="rect-card-full">
+            <div class="rect-text-col">
+              <h3 class="rect-title">ଭକ୍ତ ନିବାସ</h3>
+              <p class="rect-sub">ତୀର୍ଥଯାତ୍ରୀମାନଙ୍କ ପାଇଁ ମନ୍ଦିର ପାଖରେ ରହିବା ସ୍ଥାନ</p>
+            </div>
+            <div class="rect-icon-badge"><i class="fa-solid fa-hotel"></i></div>
+          </a>
+
+          <div class="rect-grid-two">
+            <button type="button" class="rect-card-half" data-popup="suchana">
+              <div class="rect-text-col">
+                <h3 class="rect-title">ପାର୍କିଂ</h3>
+                <p class="rect-sub">୨, ୩, ୪ ଚକିଆ</p>
+              </div>
+              <div class="rect-icon-badge"><i class="fa-solid fa-square-parking"></i></div>
+            </button>
+
+            <button type="button" class="rect-card-half" data-popup="suchana">
+              <div class="rect-text-col">
+                <h3 class="rect-title">ଜୋତା ଷ୍ଟାଣ୍ଡ</h3>
+                <p class="rect-sub">ନିଃଶୁଳ୍କ ସେବା</p>
+              </div>
+              <div class="rect-icon-badge"><i class="fa-solid fa-shoe-prints"></i></div>
+            </button>
+
+            <button type="button" class="rect-card-half" data-popup="dana">
+              <div class="rect-text-col">
+                <h3 class="rect-title">ଅନଲାଇନ୍ ଦାନ</h3>
+                <p class="rect-sub">ଦାନ କରନ୍ତୁ</p>
+              </div>
+              <div class="rect-icon-badge"><i class="fa-solid fa-hand-holding-heart"></i></div>
+            </button>
+
+            <button type="button" class="rect-card-half" data-popup="hundi">
+              <div class="rect-text-col">
+                <h3 class="rect-title">ହୁଣ୍ଡି ସଂଗ୍ରହ</h3>
+                <p class="rect-sub">ଏବେ ଦେଖନ୍ତୁ</p>
+              </div>
+              <div class="rect-icon-badge"><i class="fa-solid fa-box"></i></div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block clean-surface-group" aria-label="ନିକଟସ୍ଥ ଧାର୍ମିକ ସ୍ଥଳ">
+        <h2 class="section-heading">ନିକଟସ୍ଥ ଧାର୍ମିକ ସ୍ଥଳ</h2>
+        <div class="app-tab-bar" role="tablist">
+          <button type="button" class="app-tab-btn active" data-tab="temples">ମନ୍ଦିର</button>
+          <button type="button" class="app-tab-btn" data-tab="rituals">ନୀତିକାନ୍ତି ସ୍ଥଳ</button>
+        </div>
+        <div class="slide-track" id="nearbySlideTrack"></div>
+      </section>
+
+      <section class="section-block clean-surface-group" aria-label="ଯାତ୍ରୀ ତଥା ଭକ୍ତମାନଙ୍କ ଆବଶ୍ୟକତା">
+        <h2 class="section-heading">ଯାତ୍ରୀ ତଥା ଭକ୍ତମାନଙ୍କ ଆବଶ୍ୟକତା</h2>
+        <div class="bubble-grid" id="essentialsBubbleGrid"></div>
+        <div class="show-more-wrap">
+          <button type="button" class="show-more-btn" id="showMoreEssentialsBtn" aria-expanded="false" aria-label="Show More">
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <section id="darshanaScreenView" class="darshana-screen-view" aria-label="ଦର୍ଶନ ସ୍ଥିତି">
+    <div class="darshana-topbar">
+      <button type="button" class="darshana-back-btn" onclick="showHomeScreen()">
+        <i class="fa-solid fa-chevron-left"></i>
+        <span>ଦର୍ଶନ</span>
+      </button>
+    </div>
+
+    <div class="darshana-hero-card">
+      <div>
+        <h2 class="darshana-hero-title">ଦର୍ଶନ ସ୍ଥିତିକୁ ଜାଣନ୍ତୁ ।</h2>
+        <p class="darshana-hero-sub">ଏଠାରେ ସମସ୍ତ ଦର୍ଶନର ବିବରଣୀ ପାଇପାରିବେ । ଯଥା ଭିତର କାଠ ଦର୍ଶନ ଓ ବାହାର କାଠ ଦର୍ଶନ ଏବଂ ଦର୍ଶନ କେତେବେଳେ ବନ୍ଦ ରହୁଛି ।</p>
       </div>
-    </section>
-  </main>
+      <i class="fa-solid fa-hands-praying darshana-hero-icon" aria-hidden="true"></i>
+    </div>
+
+    <div class="darshana-status-banner">
+      <p class="darshana-status-line1" id="darshanaLine1">ଦର୍ଶନ ଚାଲୁଅଛି</p>
+      <p class="darshana-status-line2" id="darshanaLine2">ବାହାର କାଠ</p>
+    </div>
+  </section>
 
   <div class="card-popup-backdrop" id="cardPopupBackdrop" role="dialog" aria-modal="true" aria-labelledby="cardPopupTitle">
     <div class="card-popup-box">
@@ -1991,17 +2130,37 @@
       }
     }
 
-    function renderDarshanaStatus() {
-      const labelEl = document.getElementById("darshanActionLabel");
-      if (!labelEl) return;
+    function renderDarshanaScreen() {
+      const line1El = document.getElementById("darshanaLine1");
+      const line2El = document.getElementById("darshanaLine2");
+      if (!line1El || !line2El) return;
 
       if (darshanaState.status === "closed") {
-        labelEl.textContent = "ଦର୍ଶନ ବନ୍ଦ ଅଛି";
-      } else if (darshanaState.type === "bhitara") {
-        labelEl.textContent = "ଭିତର କାଠ ଦର୍ଶନ";
+        line1El.textContent = "ଦର୍ଶନ ବନ୍ଦ ଅଛି";
+        line2El.textContent = "";
+        line2El.style.display = "none";
       } else {
-        labelEl.textContent = "ବାହାର କାଠ ଦର୍ଶନ";
+        line1El.textContent = "ଦର୍ଶନ ଚାଲୁଅଛି";
+        line2El.textContent = darshanaState.type === "bhitara" ? "ଭିତର କାଠ" : "ବାହାର କାଠ";
+        line2El.style.display = "block";
       }
+    }
+
+    function openDarshanaScreen() {
+      renderDarshanaScreen();
+      const homeEl = document.getElementById("homeMainView");
+      const screenEl = document.getElementById("darshanaScreenView");
+      if (homeEl) homeEl.classList.add("hidden-view");
+      if (screenEl) screenEl.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showHomeScreen() {
+      const homeEl = document.getElementById("homeMainView");
+      const screenEl = document.getElementById("darshanaScreenView");
+      if (screenEl) screenEl.classList.remove("active");
+      if (homeEl) homeEl.classList.remove("hidden-view");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     const nitiSlideTrack = document.getElementById("nitiSlideTrack");
@@ -2374,7 +2533,7 @@
 
     window.addEventListener("DOMContentLoaded", function () {
       loadDashboardState();
-      renderDarshanaStatus();
+      renderDarshanaScreen();
       renderNitiSlides();
       renderNearbySlides("temples");
       renderEssentialsBubbles();
