@@ -109,53 +109,37 @@
       gap: 18px;
     }
 
-    .hero-banner-card {
-      background: linear-gradient(100deg, var(--nav-bg-start) 0%, var(--nav-bg-mid) 55%, var(--nav-bg-end) 100%);
-      border: 1.5px solid var(--gold);
+    .page-header-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-hairline);
       border-radius: 18px;
-      padding: 18px 20px;
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      padding: 20px;
       box-shadow: var(--shadow-soft);
     }
 
-    .hero-banner-text {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .hero-banner-title {
-      margin: 0 0 6px;
-      color: var(--gold-bright);
-      font-size: clamp(20px, 2.4vw, 25px);
+    .page-heading {
+      margin: 0;
+      color: var(--maroon);
+      font-size: clamp(22px, 2.6vw, 27px);
       font-weight: bold;
       line-height: 1.3;
     }
 
-    .hero-banner-sub {
-      margin: 0;
-      color: #FFFDF8;
-      font-size: 14.5px;
-      line-height: 1.5;
-      opacity: 0.95;
+    .page-heading::after {
+      content: "";
+      display: block;
+      width: 58px;
+      height: 3px;
+      background: var(--gold);
+      margin-top: 8px;
+      border-radius: 999px;
     }
 
-    .hero-icon-circle {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      background: var(--call-bg);
-      border: 2px solid var(--gold-bright);
-      color: var(--maroon);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-      flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    .page-subheading {
+      margin: 12px 0 0;
+      color: var(--ink-secondary);
+      font-size: 15.5px;
+      line-height: 1.62;
     }
 
     .beach-list {
@@ -270,6 +254,7 @@
       margin-top: 14px;
       display: flex;
       align-items: center;
+      justify-content: flex-start;
     }
 
     .dir-btn {
@@ -344,20 +329,13 @@
         gap: 14px;
       }
 
-      .hero-banner-card {
+      .page-header-card {
         padding: 16px;
         border-radius: 16px;
-        gap: 12px;
       }
 
-      .hero-banner-sub {
-        font-size: 13.5px;
-      }
-
-      .hero-icon-circle {
-        width: 54px;
-        height: 54px;
-        font-size: 22px;
+      .page-subheading {
+        font-size: 14.5px;
       }
 
       .beach-card {
@@ -400,14 +378,9 @@
   </header>
 
   <main class="page-wrapper">
-    <section class="hero-banner-card">
-      <div class="hero-banner-text">
-        <h2 class="hero-banner-title">ସହରର ପ୍ରସିଦ୍ଧ ବେଳାଭୂମି</h2>
-        <p class="hero-banner-sub">ପୁରୀ ସହରର କିଛି ଆକର୍ଷଣୀୟ ଏବଂ ପରିଷ୍କାର ବେଳାଭୂମି</p>
-      </div>
-      <div class="hero-icon-circle" aria-hidden="true">
-        <i class="fa-solid fa-umbrella-beach"></i>
-      </div>
+    <section class="page-header-card">
+      <h2 class="page-heading">ସହରର ପ୍ରସିଦ୍ଧ ବେଳାଭୂମି</h2>
+      <p class="page-subheading">ପୁରୀ ସହରର କିଛି ଆକର୍ଷଣୀୟ ଏବଂ ପରିଷ୍କାର ବେଳାଭୂମି</p>
     </section>
 
     <section class="beach-list" aria-label="ବେଳାଭୂମି ତାଲିକା">
@@ -435,13 +408,13 @@
           <div class="detail-col">
             <h4 class="detail-label">ଉପଲବ୍ଧ ସୁବିଧା:</h4>
             <p class="detail-value">ପାର୍କିଂ / ଶୌଚାଳୟ / ପାର୍କ / ବସିବା ଆସନ</p>
+            <div class="dir-btn-wrap">
+              <a href="https://www.google.com/maps/search/?api=1&query=Niladri+Beach+Puri" target="_blank" rel="noopener noreferrer" class="dir-btn">Direction</a>
+            </div>
           </div>
           <div class="detail-col">
             <h4 class="detail-label">ଠିକଣା:</h4>
             <p class="detail-value">ବାଙ୍କି ମୁହାଣ ରୋଡ଼ , ପୁରୀ , ଓଡ଼ିଶା , ୭୫୨୦୦୨</p>
-            <div class="dir-btn-wrap">
-              <a href="https://www.google.com/maps/search/?api=1&query=Niladri+Beach+Puri" target="_blank" rel="noopener noreferrer" class="dir-btn">Direction</a>
-            </div>
           </div>
         </div>
       </article>
@@ -470,13 +443,13 @@
           <div class="detail-col">
             <h4 class="detail-label">ଉପଲବ୍ଧ ସୁବିଧା:</h4>
             <p class="detail-value">ପାର୍କିଂ / ଶୌଚାଳୟ / ପାର୍କ / ବସିବା ଆସନ</p>
+            <div class="dir-btn-wrap">
+              <a href="https://www.google.com/maps/search/?api=1&query=Blue+Flag+Beach+Puri" target="_blank" rel="noopener noreferrer" class="dir-btn">Direction</a>
+            </div>
           </div>
           <div class="detail-col">
             <h4 class="detail-label">ଠିକଣା:</h4>
             <p class="detail-value">ଶଙ୍କର ରୋଡ଼ , ପୁରୀ , ପୁରୀ, ଓଡ଼ିଶା , ୭୫୨୦୦୨</p>
-            <div class="dir-btn-wrap">
-              <a href="https://www.google.com/maps/search/?api=1&query=Blue+Flag+Beach+Puri" target="_blank" rel="noopener noreferrer" class="dir-btn">Direction</a>
-            </div>
           </div>
         </div>
       </article>
@@ -505,13 +478,13 @@
           <div class="detail-col">
             <h4 class="detail-label">ଉପଲବ୍ଧ ସୁବିଧା:</h4>
             <p class="detail-value">ପାର୍କିଂ / ଶୌଚାଳୟ / ପାର୍କ / ବସିବା ଆସନ</p>
+            <div class="dir-btn-wrap">
+              <a href="https://www.google.com/maps/search/?api=1&query=Golden+Beach+Puri" target="_blank" rel="noopener noreferrer" class="dir-btn">Direction</a>
+            </div>
           </div>
           <div class="detail-col">
             <h4 class="detail-label">ଠିକଣା:</h4>
             <p class="detail-value">ଶଙ୍କର ରୋଡ଼ , ପୁରୀ , ପୁରୀ, ଓଡ଼ିଶା , ୭୫୨୦୦୨</p>
-            <div class="dir-btn-wrap">
-              <a href="https://www.google.com/maps/search/?api=1&query=Golden+Beach+Puri" target="_blank" rel="noopener noreferrer" class="dir-btn">Direction</a>
-            </div>
           </div>
         </div>
       </article>
