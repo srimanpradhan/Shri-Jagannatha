@@ -654,32 +654,33 @@
     .save-only-wrap {
       display: flex;
       justify-content: flex-end;
-      padding: 6px 0 2px;
+      padding: 4px 0 0;
     }
 
     .main-save-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-deep) 100%);
+      gap: 8px;
+      background: var(--maroon);
       color: var(--gold-bright);
-      border: 1.5px solid var(--gold);
-      border-radius: 14px;
-      padding: 13px 34px;
-      font-size: 17px;
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 10px 24px;
+      font-size: 15.5px;
       font-weight: bold;
       font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(76, 9, 9, 0.22);
-      transition: transform 0.18s ease, box-shadow 0.2s ease, color 0.2s ease;
+      box-shadow: 0 4px 12px rgba(76, 9, 9, 0.16);
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
     }
 
     .main-save-btn:hover,
     .main-save-btn:focus-visible {
+      background: var(--maroon-deep);
       color: #FFFFFF;
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(76, 9, 9, 0.30);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(76, 9, 9, 0.24);
       outline: none;
     }
 
@@ -922,8 +923,8 @@
       }
 
       .main-save-btn {
-        width: 100%;
-        padding: 13px 20px;
+        padding: 10px 20px;
+        font-size: 15px;
       }
     }
   </style>
@@ -1165,7 +1166,7 @@
 
     <div class="save-only-wrap">
       <button type="button" class="main-save-btn" onclick="saveAll()">
-        <i class="fa-solid fa-floppy-disk"></i>
+        <i class="fa-solid fa-check"></i>
         <span>ସେଭ୍</span>
       </button>
     </div>
@@ -1201,7 +1202,7 @@
   </footer>
 
   <script>
-    const STORAGE_KEY = "sri_mandira_admin_odia_v2";
+    const STORAGE_KEY = "sri_mandira_admin_odia_v3";
     const API_CONFIG = {
       saveUrl: "/api/portal/save",
       uploadUrl: "/api/upload/photo",
