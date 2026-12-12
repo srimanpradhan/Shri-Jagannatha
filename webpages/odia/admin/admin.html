@@ -1,794 +1,942 @@
 <!DOCTYPE html>
 <html lang="or">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal Control Desk</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ନିୟନ୍ତ୍ରଣ ପୃଷ୍ଠା</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     :root {
-      --bg: #f6f3ee;
-      --surface: #ffffff;
-      --surface-soft: #fbf8f3;
-      --ink: #241916;
-      --muted: #6e5c55;
-      --accent: #6b1414;
-      --accent-dark: #4b0c0c;
-      --gold: #c6973f;
-      --gold-soft: #fdf5e4;
-      --border: #e6dcd0;
-      --ok: #1b6b3a;
-      --ok-bg: #e7f6ed;
-      --warn: #8a2c17;
-      --warn-bg: #fdece8;
-      --shadow: 0 10px 28px rgba(36, 25, 22, 0.08);
+      --bg-clean: #F9F9FB;
+      --surface-white: #FFFFFF;
+      --surface-tint: #FFFDF8;
+      --surface-gold-light: #FFF6DC;
+      --border-hairline: #E6E4EE;
+      --border-gold-soft: #F0D996;
+      --maroon: #7A1515;
+      --maroon-deep: #4C0909;
+      --nav-bg-start: #2E0505;
+      --nav-bg-mid: #610E0E;
+      --nav-bg-end: #380707;
+      --red-notice-start: #7A1515;
+      --red-notice-end: #B91C1C;
+      --live-green: #1E8E3E;
+      --upcoming-red: #D91B24;
+      --status-purple: #3B185F;
+      --gold: #E5A910;
+      --gold-bright: #FFD43B;
+      --ink-primary: #1F1A1C;
+      --ink-secondary: #5E5356;
+      --shadow-soft: 0 2px 10px rgba(31, 26, 28, 0.05);
+      --shadow-lift: 0 8px 20px rgba(122, 21, 21, 0.10);
     }
 
     * {
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
       margin: 0;
       padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      background-color: var(--bg-clean);
+      color: var(--ink-primary);
+      scroll-behavior: smooth;
     }
 
-    body {
-      font-family: "Noto Sans Oriya", "Nirmala UI", "Segoe UI", system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.5;
-      min-height: 100vh;
-    }
-
-    .topbar {
-      position: sticky;
+    .golden-navbar {
+      position: fixed;
       top: 0;
-      z-index: 30;
-      background: linear-gradient(90deg, var(--accent-dark), var(--accent));
-      color: #fff;
-      border-bottom: 2px solid var(--gold);
-      padding: 0.85rem 1.2rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: 0.2px;
-    }
-
-    .brand-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      display: grid;
-      place-items: center;
-      color: var(--gold);
-      font-size: 1rem;
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 0.58rem 0.95rem;
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background: var(--gold);
-      color: #241608;
-    }
-
-    .btn-primary:hover {
-      opacity: 0.94;
-    }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-    }
-
-    .btn-light {
-      background: var(--surface-soft);
-      color: var(--ink);
-      border: 1px solid var(--border);
-    }
-
-    .btn-danger {
-      background: var(--warn-bg);
-      color: var(--warn);
-      border: 1px solid #f3c4b8;
-    }
-
-    .menu-toggle {
-      display: none;
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      font-size: 1.05rem;
-      cursor: pointer;
-    }
-
-    .shell {
-      display: grid;
-      grid-template-columns: 250px 1fr;
-      min-height: calc(100vh - 64px);
-    }
-
-    .sidebar {
-      background: var(--surface);
-      border-right: 1px solid var(--border);
-      padding: 1rem 0.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-
-    .nav-item {
+      left: 0;
       width: 100%;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.96rem;
-      font-weight: 600;
-      padding: 0.72rem 0.85rem;
-      border-radius: 11px;
+      height: 74px;
+      z-index: 1000;
+      background: linear-gradient(100deg, var(--nav-bg-start) 0%, var(--nav-bg-mid) 52%, var(--nav-bg-end) 100%);
+      border-bottom: 2px solid var(--gold-bright);
+      padding: 10px 20px;
       display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      text-align: left;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .nav-item i {
-      width: 18px;
-      text-align: center;
-      color: var(--accent);
-    }
-
-    .nav-item:hover {
-      background: var(--surface-soft);
-    }
-
-    .nav-item.active {
-      background: var(--gold-soft);
-      color: var(--accent-dark);
-      border-color: #ecd096;
-    }
-
-    .nav-item.active i {
-      color: var(--accent-dark);
-    }
-
-    .main {
-      padding: 1.4rem;
-      max-width: 1040px;
-      width: 100%;
-      margin: 0 auto;
-    }
-
-    .panel {
-      display: none;
-    }
-
-    .panel.active {
-      display: block;
-    }
-
-    .panel-header {
-      display: flex;
-      align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.8rem;
-      margin-bottom: 1.1rem;
-    }
-
-    .panel-title {
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--accent-dark);
-    }
-
-    .panel-sub {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.15rem;
-      box-shadow: 0 3px 12px rgba(36, 25, 22, 0.04);
-      margin-bottom: 1rem;
-    }
-
-    .overview-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 0.9rem;
-    }
-
-    .mini-stat {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1rem;
-      cursor: pointer;
-      transition: border-color 0.15s ease, transform 0.12s ease;
-    }
-
-    .mini-stat:hover {
-      border-color: var(--gold);
-      transform: translateY(-1px);
-    }
-
-    .mini-label {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 0.3rem;
-    }
-
-    .mini-value {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--accent-dark);
-    }
-
-    .field-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.85rem;
-      margin-bottom: 0.85rem;
-    }
-
-    label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 0.35rem;
-    }
-
-    input[type="text"],
-    select,
-    textarea {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.65rem 0.78rem;
-      font-family: inherit;
-      font-size: 0.95rem;
-      color: var(--ink);
-      background: #fff;
-    }
-
-    input[type="text"]:focus,
-    select:focus,
-    textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    textarea {
-      min-height: 150px;
-      resize: vertical;
-    }
-
-    .photo-box {
-      border: 1.5px dashed #d3c2aa;
-      border-radius: 14px;
-      padding: 1rem;
-      background: var(--surface-soft);
-      display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 0.85rem;
-      text-align: center;
+      gap: 12px;
+      box-shadow: 0 6px 20px rgba(24, 3, 3, 0.24);
     }
 
-    .photo-preview {
-      max-width: 100%;
-      max-height: 300px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      object-fit: contain;
-      background: #fff;
-    }
-
-    .photo-empty {
-      padding: 2rem 1rem;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .darshana-banner {
-      border-radius: 14px;
-      padding: 1rem 1.15rem;
-      background: linear-gradient(110deg, #ff9966, #ffbe55);
-      border-left: 5px solid var(--accent-dark);
-      color: #24140e;
-      margin-top: 0.8rem;
-    }
-
-    .darshana-status-text {
-      font-size: 1.1rem;
-      font-weight: 800;
-    }
-
-    .darshana-type-text {
-      font-size: 0.96rem;
-      font-weight: 700;
-      margin-top: 0.2rem;
-    }
-
-    .timeline-list {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      padding-left: 0.25rem;
-    }
-
-    .timeline-item {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: var(--surface);
-      overflow: hidden;
-    }
-
-    .timeline-head {
-      padding: 0.85rem 1rem;
+    .left-section {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      cursor: pointer;
-      background: #fff;
-    }
-
-    .timeline-head:hover {
-      background: var(--surface-soft);
-    }
-
-    .timeline-left {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
+      gap: 12px;
       min-width: 0;
     }
 
-    .step-num {
-      width: 28px;
-      height: 28px;
+    .left-section .logo {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      border: 2px solid var(--gold-bright);
       border-radius: 50%;
-      background: var(--gold-soft);
-      border: 1px solid var(--gold);
-      color: var(--accent-dark);
-      font-weight: 700;
-      font-size: 0.88rem;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
+      box-shadow: 0 0 12px rgba(255, 212, 59, 0.4);
+      object-fit: cover;
     }
 
-    .step-title {
-      font-weight: 700;
-      font-size: 0.98rem;
-      color: var(--ink);
+    .left-section .logo-text {
+      color: var(--gold-bright);
+      font-size: clamp(20px, 2.3vw, 25px);
+      font-weight: bold;
+      letter-spacing: 0.2px;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .step-meta {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .timeline-right {
+    .right-section {
+      list-style: none;
+      margin: 0;
+      padding: 0;
       display: flex;
       align-items: center;
-      gap: 0.55rem;
-      flex-shrink: 0;
+      gap: 20px;
     }
 
-    .pill {
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 0.25rem 0.6rem;
-      border-radius: 999px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-
-    .pill.done {
-      background: var(--ok-bg);
-      border-color: #b7e4c7;
-      color: var(--ok);
-    }
-
-    .pill.active {
-      background: var(--gold-soft);
-      border-color: #e6c684;
-      color: var(--accent-dark);
-    }
-
-    .timeline-body {
-      display: none;
-      padding: 0.9rem 1rem 1rem;
-      border-top: 1px solid var(--border);
-      background: var(--surface-soft);
-    }
-
-    .timeline-item.open .timeline-body {
-      display: block;
-    }
-
-    .item-controls {
+    .right-section li a,
+    .right-section li button.menu-link-btn {
+      background: transparent;
+      border: none;
+      color: var(--gold-bright);
+      font-size: 16.5px;
+      font-weight: bold;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      text-decoration: none;
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: 0.6rem;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      line-height: 1.25;
+      white-space: nowrap;
+      padding: 0;
+      cursor: pointer;
+      transition: color 0.22s ease, transform 0.2s ease;
     }
 
-    .modal-backdrop {
+    .right-section li a i,
+    .right-section li a span,
+    .right-section li button.menu-link-btn i,
+    .right-section li button.menu-link-btn span {
+      color: inherit;
+      transition: color 0.22s ease;
+    }
+
+    .right-section li a i,
+    .right-section li button.menu-link-btn i {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .right-section li a:hover,
+    .right-section li a:focus-visible,
+    .right-section li button.menu-link-btn:hover,
+    .right-section li button.menu-link-btn:focus-visible {
+      color: #FFFFFF;
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .lang-popup {
       position: fixed;
-      inset: 0;
-      background: rgba(22, 14, 12, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      z-index: 60;
+      left: 50%;
+      bottom: 0;
+      transform: translate(-50%, 200vh);
+      width: calc(100% - 32px);
+      max-width: 360px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px 18px 0 0;
+      box-shadow: 0 -8px 28px rgba(31, 26, 28, 0.16);
+      padding: 18px 20px calc(18px + env(safe-area-inset-bottom));
+      transition: transform 0.3s ease;
+      z-index: 9999;
     }
 
-    .modal-backdrop.open {
+    .lang-popup.show {
+      transform: translate(-50%, 0);
+    }
+
+    .popup-content {
+      text-align: center;
+    }
+
+    .popup-content h3 {
+      margin: 0 0 12px;
+      color: var(--maroon);
+      font-size: 18.5px;
+    }
+
+    .popup-options {
       display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .modal-card {
+    .lang-option-btn {
+      background-color: var(--maroon);
+      color: #FFFFFF;
+      border: 1px solid var(--gold);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 15.5px;
+      font-weight: bold;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .lang-option-btn:hover,
+    .lang-option-btn:active,
+    .lang-option-btn:focus-visible,
+    .lang-option-btn.is-pressed {
+      background-color: var(--maroon-deep);
+      transform: scale(0.98);
+      box-shadow: 0 4px 12px rgba(31, 26, 28, 0.2);
+    }
+
+    .lang-option-btn.selected {
+      background-color: var(--maroon-deep);
+      box-shadow: 0 0 0 2px var(--gold-bright);
+    }
+
+    #menu-toggle {
+      display: none;
+    }
+
+    .hamburger {
+      display: none;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .hamburger svg {
+      height: 2.35em;
+      transition: transform 500ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .line {
+      fill: none;
+      stroke: var(--gold-bright);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 3;
+      transition: stroke 0.22s ease,
+                  stroke-dasharray 500ms cubic-bezier(0.4, 0, 0.2, 1),
+                  stroke-dashoffset 500ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .hamburger:hover .line {
+      stroke: #FFFFFF;
+    }
+
+    .line-top-bottom {
+      stroke-dasharray: 12 63;
+    }
+
+    #menu-toggle:checked + .hamburger svg {
+      transform: rotate(-45deg);
+    }
+
+    #menu-toggle:checked + .hamburger svg .line-top-bottom {
+      stroke-dasharray: 20 300;
+      stroke-dashoffset: -32.42;
+    }
+
+    .temple-banner {
+      margin-top: 74px;
       width: 100%;
-      max-width: 390px;
-      background: var(--surface);
-      border-radius: 16px;
-      border: 1.5px solid var(--gold);
-      box-shadow: var(--shadow);
+      background-color: var(--maroon-deep);
+      border-bottom: 2px solid var(--gold);
+      position: relative;
       overflow: hidden;
     }
 
-    .modal-head {
-      background: var(--accent-dark);
-      color: #fff;
-      padding: 0.85rem 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-weight: 700;
+    .temple-banner img {
+      width: 100%;
+      height: auto;
+      max-height: clamp(210px, 42vw, 450px);
+      object-fit: cover;
+      object-position: center;
+      display: block;
     }
 
-    .modal-close {
-      background: rgba(255, 255, 255, 0.15);
-      border: none;
-      color: #fff;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      cursor: pointer;
-    }
-
-    .modal-body {
-      padding: 1rem;
+    .app-content-wrapper {
+      max-width: 1040px;
+      width: 100%;
+      margin: 24px auto 48px;
+      padding: 0 16px;
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
+      gap: 28px;
     }
 
-    .lang-option {
-      width: 100%;
-      padding: 0.72rem 0.9rem;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.98rem;
-      font-weight: 600;
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scroll-margin-top: 90px;
+    }
+
+    .section-heading {
+      text-align: center;
+      color: var(--maroon);
+      font-size: clamp(21px, 2.4vw, 25px);
+      font-weight: bold;
+      line-height: 1.3;
+      margin: 0;
+      letter-spacing: 0.1px;
+    }
+
+    .section-heading::after {
+      content: "";
+      display: block;
+      width: 58px;
+      height: 3px;
+      background: var(--gold);
+      margin: 7px auto 0;
+      border-radius: 999px;
+    }
+
+    .clean-surface-group {
+      background: var(--surface-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .section-top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      cursor: pointer;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
-    .lang-option.selected {
-      background: var(--gold-soft);
-      border-color: var(--gold);
-      color: var(--accent-dark);
+    .section-note {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
     }
 
-    .toast {
-      position: fixed;
-      bottom: 1.1rem;
-      right: 1.1rem;
-      background: var(--accent-dark);
-      color: #fff;
+    .btn-action {
+      background-color: var(--maroon);
+      color: #FFFFFF;
       border: 1px solid var(--gold);
-      padding: 0.7rem 1rem;
-      border-radius: 11px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      box-shadow: var(--shadow);
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 80;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 14.5px;
+      font-weight: bold;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.2s ease, transform 0.18s ease;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
+    .btn-action:hover,
+    .btn-action:focus-visible {
+      background-color: var(--maroon-deep);
+      color: var(--gold-bright);
+      transform: translateY(-1px);
+      outline: none;
     }
 
-    @media (max-width: 820px) {
-      .menu-toggle {
-        display: inline-grid;
-        place-items: center;
+    .btn-secondary-light {
+      background: var(--surface-gold-light);
+      color: var(--maroon-deep);
+      border: 1px solid var(--border-gold-soft);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 14.5px;
+      font-weight: bold;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-secondary-light:hover {
+      border-color: var(--gold);
+    }
+
+    .btn-danger-soft {
+      background: #FFF1F0;
+      color: var(--upcoming-red);
+      border: 1px solid #F3C4C0;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 14.5px;
+      font-weight: bold;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .photo-upload-area {
+      border: 1.5px dashed var(--border-gold-soft);
+      background: var(--surface-tint);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .photo-preview-img {
+      max-width: 100%;
+      max-height: 290px;
+      border-radius: 12px;
+      border: 1px solid var(--border-hairline);
+      object-fit: contain;
+      background: #FFFFFF;
+    }
+
+    .photo-placeholder-msg {
+      padding: 24px 12px;
+      color: var(--ink-secondary);
+      font-size: 15px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--ink-secondary);
+      margin-bottom: 5px;
+    }
+
+    .field-input,
+    .field-select,
+    .field-textarea {
+      width: 100%;
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 15px;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      color: var(--ink-primary);
+      background: var(--surface-white);
+    }
+
+    .field-input:focus,
+    .field-select:focus,
+    .field-textarea:focus {
+      outline: none;
+      border-color: var(--maroon);
+    }
+
+    .field-textarea {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .darshana-status-box {
+      margin-top: 14px;
+      border-radius: 14px;
+      padding: 14px 16px;
+      background: var(--surface-gold-light);
+      border: 1px solid var(--border-gold-soft);
+      border-left: 4px solid var(--maroon);
+    }
+
+    .darshana-main-line {
+      font-size: 17px;
+      font-weight: bold;
+      color: var(--ink-primary);
+    }
+
+    .darshana-sub-line {
+      font-size: 15px;
+      font-weight: bold;
+      color: var(--maroon);
+      margin-top: 4px;
+    }
+
+    .timeline-box-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .timeline-box {
+      background: var(--surface-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .timeline-box-head {
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: background-color 0.18s ease;
+    }
+
+    .timeline-box-head:hover {
+      background: var(--surface-tint);
+    }
+
+    .timeline-box-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .timeline-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface-gold-light);
+      border: 1px solid var(--gold);
+      color: var(--maroon-deep);
+      font-weight: bold;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .timeline-title {
+      font-size: 17px;
+      font-weight: bold;
+      color: var(--ink-primary);
+      overflow-wrap: break-word;
+    }
+
+    .timeline-sub {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .timeline-pill {
+      font-size: 12.5px;
+      font-weight: bold;
+      padding: 3px 11px;
+      border-radius: 999px;
+      color: #FFFFFF;
+      background: var(--status-purple);
+      white-space: nowrap;
+    }
+
+    .timeline-pill.done {
+      background: var(--live-green);
+    }
+
+    .timeline-pill.active {
+      background: var(--upcoming-red);
+    }
+
+    .timeline-box-body {
+      display: none;
+      padding: 12px 14px 14px;
+      border-top: 1px solid var(--border-hairline);
+      background: var(--surface-tint);
+    }
+
+    .timeline-box.open .timeline-box-body {
+      display: block;
+    }
+
+    .timeline-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .save-bar-wrap {
+      display: flex;
+      justify-content: center;
+      padding-top: 4px;
+    }
+
+    .save-main-btn {
+      background-color: var(--maroon);
+      color: #FFFFFF;
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 11px 28px;
+      font-size: 16.5px;
+      font-weight: bold;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-soft);
+      transition: background-color 0.2s ease, transform 0.18s ease;
+    }
+
+    .save-main-btn:hover,
+    .save-main-btn:focus-visible {
+      background-color: var(--maroon-deep);
+      color: var(--gold-bright);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .temple-footer {
+      background: linear-gradient(100deg, var(--nav-bg-start) 0%, var(--nav-bg-mid) 52%, var(--nav-bg-end) 100%);
+      color: var(--gold-bright);
+      border-top: 2px solid var(--gold-bright);
+      padding: 26px 20px calc(22px + env(safe-area-inset-bottom));
+      text-align: center;
+      box-shadow: 0 -6px 20px rgba(24, 3, 3, 0.2);
+    }
+
+    .footer-title {
+      color: var(--gold-bright);
+      font-size: 20px;
+      font-weight: bold;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .footer-disclaimer {
+      max-width: 780px;
+      margin: 0 auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 212, 59, 0.26);
+      font-size: 13.5px;
+      color: var(--gold-bright);
+      line-height: 1.55;
+      overflow-wrap: break-word;
+    }
+
+    #chatIcon {
+      position: fixed;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      right: 22px;
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-deep));
+      color: #FFFFFF;
+      font-size: 25px;
+      border: 2px solid var(--gold-bright);
+      border-radius: 50%;
+      box-shadow: 0 8px 22px rgba(31, 26, 28, 0.24);
+      border-style: solid;
+      cursor: pointer;
+      z-index: 900;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      animation: pulse 2.2s infinite;
+    }
+
+    #chatIcon:hover {
+      transform: scale(1.07);
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(229, 169, 16, 0.45); }
+      70% { box-shadow: 0 0 0 12px rgba(229, 169, 16, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(229, 169, 16, 0); }
+    }
+
+    @media (max-width: 1056px) {
+      .hamburger {
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
 
-      .shell {
-        grid-template-columns: 1fr;
-      }
-
-      .sidebar {
+      .right-section {
+        flex-direction: column;
+        align-items: flex-start;
+        background: var(--nav-bg-start);
+        border-left: 1.5px solid var(--gold-bright);
+        border-bottom: 1.5px solid var(--gold-bright);
         position: fixed;
-        top: 64px;
-        left: 0;
-        bottom: 0;
-        width: 250px;
-        z-index: 40;
-        transform: translateX(-100%);
-        transition: transform 0.2s ease;
-        box-shadow: var(--shadow);
+        top: 74px;
+        right: -100%;
+        width: max-content;
+        min-width: 195px;
+        max-width: 82vw;
+        max-height: calc(100dvh - 74px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 18px 20px calc(24px + env(safe-area-inset-bottom));
+        gap: 12px;
+        border-radius: 0;
+        border-bottom-left-radius: 18px;
+        z-index: 999;
+        transition: right 0.3s ease;
+        box-shadow: -4px 8px 20px rgba(24, 3, 3, 0.32);
       }
 
-      .sidebar.open {
-        transform: translateX(0);
+      #menu-toggle:checked ~ .right-section {
+        right: 0;
+      }
+
+      #menu-toggle:checked ~ #chatIcon {
+        opacity: 0.25;
+        pointer-events: none;
+      }
+
+      .right-section li {
+        width: 100%;
+      }
+
+      .right-section li a,
+      .right-section li button.menu-link-btn {
+        width: 100%;
+        flex-direction: row;
+        gap: 12px;
+        font-size: 16px;
+        padding: 8px 6px;
+        text-align: left;
+      }
+
+      .right-section li a i,
+      .right-section li button.menu-link-btn i {
+        margin-bottom: 0;
+        width: 22px;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 560px) and (orientation: portrait) {
+      .golden-navbar {
+        height: 66px;
+        padding: 8px 14px;
+      }
+
+      .left-section {
+        gap: 10px;
+      }
+
+      .left-section .logo {
+        width: 40px;
+        height: 40px;
+      }
+
+      .left-section .logo-text {
+        font-size: 20px;
+      }
+
+      .temple-banner {
+        margin-top: 66px;
+      }
+
+      .temple-banner img {
+        max-height: 230px;
+      }
+
+      .right-section {
+        top: 66px;
+        max-height: calc(100dvh - 66px);
+      }
+
+      .lang-popup {
+        width: calc(100% - 24px);
+        max-width: 310px;
+        padding: 15px 16px calc(15px + env(safe-area-inset-bottom));
+      }
+
+      .popup-content h3 {
+        font-size: 17.5px;
+        margin-bottom: 10px;
+      }
+
+      .lang-option-btn {
+        font-size: 14px;
+        padding: 9px 12px;
+      }
+
+      .app-content-wrapper {
+        margin: 20px auto 38px;
+        padding: 0 12px;
+        gap: 22px;
+      }
+
+      .section-heading {
+        font-size: 20.5px;
+      }
+
+      .clean-surface-group {
+        padding: 16px 12px;
+        border-radius: 16px;
+      }
+
+      #chatIcon {
+        width: 50px;
+        height: 50px;
+        font-size: 23px;
+        bottom: calc(16px + env(safe-area-inset-bottom));
+        right: 16px;
       }
     }
   </style>
 </head>
+
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu">
-        <i class="fa-solid fa-bars"></i>
-      </button>
-      <span class="brand-badge"><i class="fa-solid fa-sliders"></i></span>
-      <span id="appTitle">ପୋର୍ଟାଲ୍ ନିୟନ୍ତ୍ରଣ</span>
+  <nav class="golden-navbar">
+    <div class="left-section">
+      <img src="jaga3.png" alt="Logo" class="logo">
+      <span class="logo-text" id="brandTitle">ନିୟନ୍ତ୍ରଣ ପୃଷ୍ଠା</span>
     </div>
 
-    <div class="top-actions">
-      <button type="button" class="btn btn-primary" id="saveAllBtn">
-        <i class="fa-solid fa-floppy-disk"></i>
-        <span id="saveBtnLabel">ସେଭ୍</span>
-      </button>
+    <input type="checkbox" id="menu-toggle">
+    <label class="hamburger" for="menu-toggle" aria-label="Toggle Menu">
+      <svg viewBox="0 0 32 32">
+        <path class="line line-top-bottom" d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"></path>
+        <path class="line" d="M7 16 27 16"></path>
+      </svg>
+    </label>
+
+    <ul class="right-section">
+      <li><a href="#top-banner" class="menu-nav-link"><i class="fa fa-home"></i><span id="menuHome">ମୁଖ୍ୟ ପୃଷ୍ଠା</span></a></li>
+      <li><a href="#sec-suchana" class="menu-nav-link"><i class="fa fa-image"></i><span id="menuSuchana">ସୂଚନା</span></a></li>
+      <li><a href="#sec-darshana" class="menu-nav-link"><i class="fa fa-gopuram"></i><span id="menuDarshana">ଦର୍ଶନ</span></a></li>
+      <li><a href="#sec-niti" class="menu-nav-link"><i class="fa fa-bell"></i><span id="menuNiti">ଆଜିର ନୀତି</span></a></li>
+      <li><a href="#sec-mahaprasada" class="menu-nav-link"><i class="fa fa-bowl-rice"></i><span id="menuMahaprasada">ମହାପ୍ରସାଦ</span></a></li>
+      <li><a href="#sec-chatbot" class="menu-nav-link"><i class="fa fa-comments"></i><span id="menuChatbot">ଚାଟ୍ ବୋଟ୍</span></a></li>
+      <li><button type="button" id="lang-btn" class="menu-link-btn"><i class="fa fa-globe"></i><span id="menuLanguage">ଭାଷା</span></button></li>
+    </ul>
+  </nav>
+
+  <div class="lang-popup" id="lang-popup">
+    <div class="popup-content">
+      <h3 id="langPopupHeading">🌺 ଭାଷା ବଦଳାନ୍ତୁ</h3>
+      <div class="popup-options" id="langPopupOptions"></div>
     </div>
-  </header>
-
-  <div class="shell">
-    <aside class="sidebar" id="sidebar">
-      <button type="button" class="nav-item active" data-target="overview">
-        <i class="fa-solid fa-table-columns"></i>
-        <span id="navOverview">ମୁଖ୍ୟ ପୃଷ୍ଠା</span>
-      </button>
-      <button type="button" class="nav-item" data-target="suchana">
-        <i class="fa-solid fa-image"></i>
-        <span id="navSuchana">ସୂଚନା</span>
-      </button>
-      <button type="button" class="nav-item" data-target="darshana">
-        <i class="fa-solid fa-door-open"></i>
-        <span id="navDarshana">ଦର୍ଶନ</span>
-      </button>
-      <button type="button" class="nav-item" data-target="niti">
-        <i class="fa-solid fa-list-check"></i>
-        <span id="navNiti">ଆଜିର ନୀତି</span>
-      </button>
-      <button type="button" class="nav-item" data-target="mahaprasada">
-        <i class="fa-solid fa-bowl-food"></i>
-        <span id="navMahaprasada">ମହାପ୍ରସାଦ</span>
-      </button>
-      <button type="button" class="nav-item" data-target="chatbot">
-        <i class="fa-solid fa-message"></i>
-        <span id="navChatbot">ଚାଟ୍ ବୋଟ୍</span>
-      </button>
-      <button type="button" class="nav-item" id="openLangBtn">
-        <i class="fa-solid fa-globe"></i>
-        <span id="navLanguage">ଭାଷା</span>
-      </button>
-    </aside>
-
-    <main class="main">
-      <!-- 0. MUKHYA PRUSTHA -->
-      <section class="panel active" id="panel-overview">
-        <div class="panel-header">
-          <div>
-            <h1 class="panel-title" id="overviewHeading">ମୁଖ୍ୟ ପୃଷ୍ଠା</h1>
-            <p class="panel-sub" id="overviewSub">ସ୍ଥାନୀୟ ସୂଚନା ସ୍ଥିତି</p>
-          </div>
-        </div>
-
-        <div class="overview-grid">
-          <div class="mini-stat" data-jump="suchana">
-            <div class="mini-label" id="sumSuchanaLabel">ସୂଚନା</div>
-            <div class="mini-value" id="sumSuchanaVal">-</div>
-          </div>
-          <div class="mini-stat" data-jump="darshana">
-            <div class="mini-label" id="sumDarshanaLabel">ଦର୍ଶନ</div>
-            <div class="mini-value" id="sumDarshanaVal">-</div>
-          </div>
-          <div class="mini-stat" data-jump="niti">
-            <div class="mini-label" id="sumNitiLabel">ଆଜିର ନୀତି</div>
-            <div class="mini-value" id="sumNitiVal">-</div>
-          </div>
-          <div class="mini-stat" data-jump="mahaprasada">
-            <div class="mini-label" id="sumMahaprasadaLabel">ମହାପ୍ରସାଦ</div>
-            <div class="mini-value" id="sumMahaprasadaVal">-</div>
-          </div>
-          <div class="mini-stat" data-jump="chatbot">
-            <div class="mini-label" id="sumChatbotLabel">ଚାଟ୍ ବୋଟ୍</div>
-            <div class="mini-value" id="sumChatbotVal">-</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 1. SUCHANA (ONLY SINGLE PHOTO) -->
-      <section class="panel" id="panel-suchana">
-        <div class="panel-header">
-          <div>
-            <h2 class="panel-title" id="suchanaHeading">ସୂଚନା</h2>
-            <p class="panel-sub" id="suchanaSub">ଗୋଟିଏ ଫଟୋ ଚୟନ କରନ୍ତୁ</p>
-          </div>
-          <div style="display:flex; gap:0.5rem;">
-            <label for="suchanaFile" class="btn btn-light" style="margin:0;">
-              <i class="fa-solid fa-upload"></i>
-              <span id="choosePhotoLabel">ଫଟୋ ବାଛନ୍ତୁ</span>
-            </label>
-            <button type="button" class="btn btn-danger" id="clearPhotoBtn">
-              <i class="fa-solid fa-trash"></i>
-              <span id="removePhotoLabel">ହଟାନ୍ତୁ</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="card">
-          <input type="file" id="suchanaFile" accept="image/*" style="display:none;" />
-          <div class="photo-box" id="suchanaPhotoBox"></div>
-        </div>
-      </section>
-
-      <!-- 2. DARSHANA (ONLY STATUS + TYPE WHEN OPEN) -->
-      <section class="panel" id="panel-darshana">
-        <div class="panel-header">
-          <div>
-            <h2 class="panel-title" id="darshanaHeading">ଦର୍ଶନ</h2>
-            <p class="panel-sub" id="darshanaSub">ଦର୍ଶନ ସ୍ଥିତି ନିର୍ଦ୍ଧାରଣ</p>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="field-row">
-            <div>
-              <label for="darshanaStatusSelect" id="darshanaStatusLabel">ସ୍ଥିତି</label>
-              <select id="darshanaStatusSelect">
-                <option value="open" id="optDarshanaOpen">ଦର୍ଶନ ଚାଲୁଅଛି</option>
-                <option value="closed" id="optDarshanaClosed">ଦର୍ଶନ ବନ୍ଦ ଅଛି</option>
-              </select>
-            </div>
-            <div id="darshanaTypeField">
-              <label for="darshanaTypeSelect" id="darshanaTypeLabel">ପ୍ରକାର</label>
-              <select id="darshanaTypeSelect">
-                <option value="bahara" id="optBahara">ବାହାର କାଠ</option>
-                <option value="bhitara" id="optBhitara">ଭିତର କାଠ</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="darshana-banner" id="darshanaPreview"></div>
-        </div>
-      </section>
-
-      <!-- 3. NITI (TIMELINE BOXES + ADD/EDIT/CASCADE/DELETE) -->
-      <section class="panel" id="panel-niti">
-        <div class="panel-header">
-          <div>
-            <h2 class="panel-title" id="nitiHeading">ଆଜିର ନୀତି</h2>
-            <p class="panel-sub" id="nitiSub">କ୍ରମ ଓ ସ୍ଥିତି ପରିଚାଳନା</p>
-          </div>
-          <button type="button" class="btn btn-light" id="addNitiBtn">
-            <i class="fa-solid fa-plus"></i>
-            <span id="addNitiLabel">ନୂଆ ଯୋଡ଼ନ୍ତୁ</span>
-          </button>
-        </div>
-
-        <div class="timeline-list" id="nitiList"></div>
-      </section>
-
-      <!-- 4. MAHAPRASADA (5 DEFAULT + TIMELINE BOXES + ADD/EDIT/CASCADE/DELETE) -->
-      <section class="panel" id="panel-mahaprasada">
-        <div class="panel-header">
-          <div>
-            <h2 class="panel-title" id="mahaprasadaHeading">ମହାପ୍ରସାଦ</h2>
-            <p class="panel-sub" id="mahaprasadaSub">କ୍ରମ ଓ ସ୍ଥିତି ପରିଚାଳନା</p>
-          </div>
-          <button type="button" class="btn btn-light" id="addMahaprasadaBtn">
-            <i class="fa-solid fa-plus"></i>
-            <span id="addMahaprasadaLabel">ନୂଆ ଯୋଡ଼ନ୍ତୁ</span>
-          </button>
-        </div>
-
-        <div class="timeline-list" id="mahaprasadaList"></div>
-      </section>
-
-      <!-- 5. CHATBOT (ONLY SINGLE CONTENT BOX) -->
-      <section class="panel" id="panel-chatbot">
-        <div class="panel-header">
-          <div>
-            <h2 class="panel-title" id="chatbotHeading">ଚାଟ୍ ବୋଟ୍</h2>
-            <p class="panel-sub" id="chatbotSub">ବିଷୟବସ୍ତୁ</p>
-          </div>
-        </div>
-
-        <div class="card">
-          <label for="chatbotTextarea" id="chatbotBoxLabel">ବିଷୟବସ୍ତୁ</label>
-          <textarea id="chatbotTextarea"></textarea>
-        </div>
-      </section>
-    </main>
   </div>
 
-  <!-- LANGUAGE MODAL (ONLY SELECTED LANGUAGE SHOWS CHECKMARK) -->
-  <div class="modal-backdrop" id="langModal" aria-hidden="true">
-    <div class="modal-card">
-      <div class="modal-head">
-        <span id="langModalTitle">ଭାଷା</span>
-        <button type="button" class="modal-close" id="closeLangModal" aria-label="Close">
-          <i class="fa-solid fa-xmark"></i>
+  <section class="temple-banner" id="top-banner">
+    <img src="../../images/srimandir.jpg" alt="Banner">
+  </section>
+
+  <main class="app-content-wrapper">
+    <!-- 1. SUCHANA (ONLY SINGLE PHOTO) -->
+    <section class="section-block clean-surface-group" id="sec-suchana" aria-label="ସୂଚନା">
+      <h2 class="section-heading" id="headingSuchana">ସୂଚନା</h2>
+      <div class="section-top-bar">
+        <p class="section-note" id="noteSuchana">କେବଳ ଗୋଟିଏ ଫଟୋ ଯୋଡ଼ନ୍ତୁ</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <label for="suchanaPhotoInput" class="btn-action" style="margin:0;">
+            <i class="fa fa-upload"></i>
+            <span id="btnChoosePhoto">ଫଟୋ ବାଛନ୍ତୁ</span>
+          </label>
+          <button type="button" class="btn-danger-soft" id="btnRemovePhoto">
+            <i class="fa fa-trash"></i>
+            <span id="btnRemovePhotoText">ହଟାନ୍ତୁ</span>
+          </button>
+        </div>
+      </div>
+      <input type="file" id="suchanaPhotoInput" accept="image/*" style="display:none;">
+      <div class="photo-upload-area" id="suchanaPhotoPreview"></div>
+    </section>
+
+    <!-- 2. DARSHANA (ONLY STATUS + TYPE; HIDE TYPE WHEN CLOSED) -->
+    <section class="section-block clean-surface-group" id="sec-darshana" aria-label="ଦର୍ଶନ">
+      <h2 class="section-heading" id="headingDarshana">ଦର୍ଶନ</h2>
+      <div class="field-grid">
+        <div>
+          <label for="darshanaStatus" class="field-label" id="labelDarshanaStatus">ସ୍ଥିତି</label>
+          <select id="darshanaStatus" class="field-select">
+            <option value="open" id="optOpen">ଦର୍ଶନ ଚାଲୁଅଛି</option>
+            <option value="closed" id="optClosed">ଦର୍ଶନ ବନ୍ଦ ଅଛି</option>
+          </select>
+        </div>
+        <div id="darshanaTypeWrap">
+          <label for="darshanaType" class="field-label" id="labelDarshanaType">ପ୍ରକାର</label>
+          <select id="darshanaType" class="field-select">
+            <option value="bahara" id="optBahara">ବାହାର କାଠ</option>
+            <option value="bhitara" id="optBhitara">ଭିତର କାଠ</option>
+          </select>
+        </div>
+      </div>
+      <div class="darshana-status-box" id="darshanaStatusBox"></div>
+    </section>
+
+    <!-- 3. NITI (TIMELINE BOX + ADD/EDIT/CASCADE/DELETE) -->
+    <section class="section-block clean-surface-group" id="sec-niti" aria-label="ଆଜିର ନୀତି">
+      <h2 class="section-heading" id="headingNiti">ଆଜିର ନୀତି</h2>
+      <div class="section-top-bar">
+        <p class="section-note" id="noteNiti">କ୍ରମ ଓ ସ୍ଥିତି ପରିଚାଳନା</p>
+        <button type="button" class="btn-action" id="addNitiBoxBtn">
+          <i class="fa fa-plus"></i>
+          <span id="addNitiText">ନୂଆ ଯୋଡ଼ନ୍ତୁ</span>
         </button>
       </div>
-      <div class="modal-body" id="langOptions"></div>
-    </div>
-  </div>
+      <div class="timeline-box-list" id="nitiBoxes"></div>
+    </section>
 
-  <div class="toast" id="toast"></div>
+    <!-- 4. MAHAPRASADA (5 DEFAULT + TIMELINE BOX + ADD/EDIT/CASCADE/DELETE) -->
+    <section class="section-block clean-surface-group" id="sec-mahaprasada" aria-label="ମହାପ୍ରସାଦ">
+      <h2 class="section-heading" id="headingMahaprasada">ମହାପ୍ରସାଦ</h2>
+      <div class="section-top-bar">
+        <p class="section-note" id="noteMahaprasada">କ୍ରମ ଓ ସ୍ଥିତି ପରିଚାଳନା</p>
+        <button type="button" class="btn-action" id="addMahaprasadaBoxBtn">
+          <i class="fa fa-plus"></i>
+          <span id="addMahaprasadaText">ନୂଆ ଯୋଡ଼ନ୍ତୁ</span>
+        </button>
+      </div>
+      <div class="timeline-box-list" id="mahaprasadaBoxes"></div>
+    </section>
+
+    <!-- 5. CHATBOT (ONLY SINGLE CONTENT BOX) -->
+    <section class="section-block clean-surface-group" id="sec-chatbot" aria-label="ଚାଟ୍ ବୋଟ୍">
+      <h2 class="section-heading" id="headingChatbot">ଚାଟ୍ ବୋଟ୍</h2>
+      <div>
+        <label for="chatbotBox" class="field-label" id="labelChatbotBox">ବିଷୟବସ୍ତୁ</label>
+        <textarea id="chatbotBox" class="field-textarea"></textarea>
+      </div>
+    </section>
+
+    <div class="save-bar-wrap">
+      <button type="button" class="save-main-btn" id="saveStateBtn">
+        <i class="fa fa-floppy-disk"></i>
+        <span id="saveBtnText">ସେଭ୍ କରନ୍ତୁ</span>
+      </button>
+    </div>
+  </main>
+
+  <footer id="footer" class="temple-footer">
+    <div class="footer-title">ଜୟ ଜଗନ୍ନାଥ 🙏</div>
+    <div class="footer-disclaimer" id="footerNote">
+      ଏହି ପୃଷ୍ଠା କେବଳ ସୂଚନା ଓ ପରିଚାଳନା ଉଦ୍ଦେଶ୍ୟରେ ପ୍ରସ୍ତୁତ।
+    </div>
+  </footer>
+
+  <a id="chatIcon" href="#sec-chatbot" title="ଚାଟ୍ ବୋଟ୍">💬</a>
 
   <script>
     const STORAGE_KEY = "sri_mandira_portal_data_v1";
@@ -817,136 +965,142 @@
       chatbotContent: ""
     };
 
-    const I18N = {
+    const TEXTS = {
       or: {
-        appTitle: "ପୋର୍ଟାଲ୍ ନିୟନ୍ତ୍ରଣ",
-        save: "ସେଭ୍",
-        saved: "ସେଭ୍ ହୋଇଗଲା",
-        navOverview: "ମୁଖ୍ୟ ପୃଷ୍ଠା",
-        navSuchana: "ସୂଚନା",
-        navDarshana: "ଦର୍ଶନ",
-        navNiti: "ଆଜିର ନୀତି",
-        navMahaprasada: "ମହାପ୍ରସାଦ",
-        navChatbot: "ଚାଟ୍ ବୋଟ୍",
-        navLanguage: "ଭାଷା",
-        overviewSub: "ସ୍ଥାନୀୟ ସୂଚନା ସ୍ଥିତି",
-        suchanaSub: "ଗୋଟିଏ ଫଟୋ ଚୟନ କରନ୍ତୁ",
+        brandTitle: "ନିୟନ୍ତ୍ରଣ ପୃଷ୍ଠା",
+        menuHome: "ମୁଖ୍ୟ ପୃଷ୍ଠା",
+        menuSuchana: "ସୂଚନା",
+        menuDarshana: "ଦର୍ଶନ",
+        menuNiti: "ଆଜିର ନୀତି",
+        menuMahaprasada: "ମହାପ୍ରସାଦ",
+        menuChatbot: "ଚାଟ୍ ବୋଟ୍",
+        menuLanguage: "ଭାଷା",
+        langPopupHeading: "🌺 ଭାଷା ବଦଳାନ୍ତୁ",
+        headingSuchana: "ସୂଚନା",
+        noteSuchana: "କେବଳ ଗୋଟିଏ ଫଟୋ ଯୋଡ଼ନ୍ତୁ",
         choosePhoto: "ଫଟୋ ବାଛନ୍ତୁ",
         removePhoto: "ହଟାନ୍ତୁ",
         noPhoto: "କୌଣସି ଫଟୋ ଚୟନ ହୋଇନାହିଁ",
-        photoAdded: "ଫଟୋ ଅଛି",
-        darshanaSub: "ଦର୍ଶନ ସ୍ଥିତି ନିର୍ଦ୍ଧାରଣ",
-        statusLabel: "ସ୍ଥିତି",
-        typeLabel: "ପ୍ରକାର",
-        darshanaOpen: "ଦର୍ଶନ ଚାଲୁଅଛି",
-        darshanaClosed: "ଦର୍ଶନ ବନ୍ଦ ଅଛି",
-        bahara: "ବାହାର କାଠ",
-        bhitara: "ଭିତର କାଠ",
-        nitiSub: "କ୍ରମ ଓ ସ୍ଥିତି ପରିଚାଳନା",
-        mahaprasadaSub: "କ୍ରମ ଓ ସ୍ଥିତି ପରିଚାଳନା",
-        addItem: "ନୂଆ ଯୋଡ଼ନ୍ତୁ",
-        titleField: "ନାମ",
-        timeField: "ସମୟ",
-        statusField: "ସ୍ଥିତି",
-        noteField: "ବିବରଣୀ",
+        headingDarshana: "ଦର୍ଶନ",
+        labelStatus: "ସ୍ଥିତି",
+        labelType: "ପ୍ରକାର",
+        optOpen: "ଦର୍ଶନ ଚାଲୁଅଛି",
+        optClosed: "ଦର୍ଶନ ବନ୍ଦ ଅଛି",
+        optBahara: "ବାହାର କାଠ",
+        optBhitara: "ଭିତର କାଠ",
+        headingNiti: "ଆଜିର ନୀତି",
+        noteNiti: "କ୍ରମ ଓ ସ୍ଥିତି ପରିଚାଳନା",
+        headingMahaprasada: "ମହାପ୍ରସାଦ",
+        noteMahaprasada: "କ୍ରମ ଓ ସ୍ଥିତି ପରିଚାଳନା",
+        addNew: "ନୂଆ ଯୋଡ଼ନ୍ତୁ",
+        headingChatbot: "ଚାଟ୍ ବୋଟ୍",
+        labelChatbot: "ବିଷୟବସ୍ତୁ",
+        saveBtn: "ସେଭ୍ କରନ୍ତୁ",
+        savedMsg: "ସେଭ୍ ହୋଇଗଲା",
+        fieldTitle: "ନାମ",
+        fieldTime: "ସମୟ",
+        fieldStatus: "ସ୍ଥିତି",
+        fieldNote: "ବିବରଣୀ",
         stPending: "ବାକି ଅଛି",
         stActive: "ଚାଲୁଅଛି",
         stDone: "ସମ୍ପନ୍ନ",
-        moveUp: "ଉପରକୁ",
-        moveDown: "ତଳକୁ",
-        deleteItem: "ହଟାନ୍ତୁ",
-        chatbotSub: "ବିଷୟବସ୍ତୁ",
-        chatbotBoxLabel: "ବିଷୟବସ୍ତୁ"
+        up: "ଉପରକୁ",
+        down: "ତଳକୁ",
+        del: "ହଟାନ୍ତୁ"
       },
       hi: {
-        appTitle: "पोर्टल नियंत्रण",
-        save: "सहेजें",
-        saved: "सहेजा गया",
-        navOverview: "मुख्य पृष्ठ",
-        navSuchana: "सूचना",
-        navDarshana: "दर्शन",
-        navNiti: "आज की नीति",
-        navMahaprasada: "महाप्रसाद",
-        navChatbot: "चैट बॉट",
-        navLanguage: "भाषा",
-        overviewSub: "स्थानीय स्थिति",
-        suchanaSub: "एक फ़ोटो चुनें",
+        brandTitle: "नियंत्रण पृष्ठ",
+        menuHome: "मुख्य पृष्ठ",
+        menuSuchana: "सूचना",
+        menuDarshana: "दर्शन",
+        menuNiti: "आज की नीति",
+        menuMahaprasada: "महाप्रसाद",
+        menuChatbot: "चैट बॉट",
+        menuLanguage: "भाषा",
+        langPopupHeading: "🌺 भाषा बदलें",
+        headingSuchana: "सूचना",
+        noteSuchana: "केवल एक फ़ोटो जोड़ें",
         choosePhoto: "फ़ोटो चुनें",
         removePhoto: "हटाएं",
         noPhoto: "कोई फ़ोटो नहीं चुनी गई",
-        photoAdded: "फ़ोटो उपलब्ध",
-        darshanaSub: "दर्शन स्थिति",
-        statusLabel: "स्थिति",
-        typeLabel: "प्रकार",
-        darshanaOpen: "दर्शन चालू है",
-        darshanaClosed: "दर्शन बंद है",
-        bahara: "बाहर काठ",
-        bhitara: "भीतर काठ",
-        nitiSub: "क्रम और स्थिति",
-        mahaprasadaSub: "क्रम और स्थिति",
-        addItem: "नया जोड़ें",
-        titleField: "शीर्षक",
-        timeField: "समय",
-        statusField: "स्थिति",
-        noteField: "विवरण",
+        headingDarshana: "दर्शन",
+        labelStatus: "स्थिति",
+        labelType: "प्रकार",
+        optOpen: "दर्शन चालू है",
+        optClosed: "दर्शन बंद है",
+        optBahara: "बाहर काठ",
+        optBhitara: "भीतर काठ",
+        headingNiti: "आज की नीति",
+        noteNiti: "क्रम और स्थिति",
+        headingMahaprasada: "महाप्रसाद",
+        noteMahaprasada: "क्रम और स्थिति",
+        addNew: "नया जोड़ें",
+        headingChatbot: "चैट बॉट",
+        labelChatbot: "सामग्री",
+        saveBtn: "सहेजें",
+        savedMsg: "सहेजा गया",
+        fieldTitle: "नाम",
+        fieldTime: "समय",
+        fieldStatus: "स्थिति",
+        fieldNote: "विवरण",
         stPending: "बाकी",
         stActive: "चालू",
         stDone: "पूर्ण",
-        moveUp: "ऊपर",
-        moveDown: "नीचे",
-        deleteItem: "हटाएं",
-        chatbotSub: "सामग्री",
-        chatbotBoxLabel: "सामग्री"
+        up: "ऊपर",
+        down: "नीचे",
+        del: "हटाएं"
       },
       en: {
-        appTitle: "Portal Control",
-        save: "Save",
-        saved: "Saved",
-        navOverview: "Overview",
-        navSuchana: "Suchana",
-        navDarshana: "Darshana",
-        navNiti: "Niti",
-        navMahaprasada: "Mahaprasada",
-        navChatbot: "Chatbot",
-        navLanguage: "Language",
-        overviewSub: "Local status summary",
-        suchanaSub: "Select a single photo",
+        brandTitle: "Control Desk",
+        menuHome: "Home",
+        menuSuchana: "Suchana",
+        menuDarshana: "Darshana",
+        menuNiti: "Niti",
+        menuMahaprasada: "Mahaprasada",
+        menuChatbot: "Chatbot",
+        menuLanguage: "Language",
+        langPopupHeading: "🌺 Select Language",
+        headingSuchana: "Suchana",
+        noteSuchana: "Add a single photo only",
         choosePhoto: "Choose Photo",
         removePhoto: "Remove",
         noPhoto: "No photo selected",
-        photoAdded: "Photo added",
-        darshanaSub: "Darshana status",
-        statusLabel: "Status",
-        typeLabel: "Type",
-        darshanaOpen: "Darshana Active",
-        darshanaClosed: "Darshana Closed",
-        bahara: "Bahara Katha",
-        bhitara: "Bhitara Katha",
-        nitiSub: "Order and status",
-        mahaprasadaSub: "Order and status",
-        addItem: "Add New",
-        titleField: "Title",
-        timeField: "Time",
-        statusField: "Status",
-        noteField: "Note",
+        headingDarshana: "Darshana",
+        labelStatus: "Status",
+        labelType: "Type",
+        optOpen: "Darshana Open",
+        optClosed: "Darshana Closed",
+        optBahara: "Bahara Katha",
+        optBhitara: "Bhitara Katha",
+        headingNiti: "Niti",
+        noteNiti: "Order and status",
+        headingMahaprasada: "Mahaprasada",
+        noteMahaprasada: "Order and status",
+        addNew: "Add New",
+        headingChatbot: "Chatbot",
+        labelChatbot: "Content",
+        saveBtn: "Save",
+        savedMsg: "Saved",
+        fieldTitle: "Title",
+        fieldTime: "Time",
+        fieldStatus: "Status",
+        fieldNote: "Note",
         stPending: "Pending",
         stActive: "Active",
         stDone: "Done",
-        moveUp: "Up",
-        moveDown: "Down",
-        deleteItem: "Delete",
-        chatbotSub: "Content",
-        chatbotBoxLabel: "Content"
+        up: "Up",
+        down: "Down",
+        del: "Delete"
       }
     };
 
-    const LANGS = [
+    const LANG_ITEMS = [
       { code: "or", label: "ଓଡ଼ିଆ (Odia)" },
       { code: "hi", label: "हिन्दी (Hindi)" },
       { code: "en", label: "English" }
     ];
 
-    function loadState() {
+    function loadData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(DEFAULT_DATA);
@@ -967,175 +1121,187 @@
       }
     }
 
-    let state = loadState();
-    const openAccordions = new Set();
+    let state = loadData();
+    const expandedBoxes = new Set();
 
-    function t(key) {
-      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.or[key] || key;
+    function tr(key) {
+      return (TEXTS[state.lang] && TEXTS[state.lang][key]) || TEXTS.or[key] || key;
     }
 
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => el.classList.remove("show"), 1800);
-    }
-
-    function persistState(notify = true) {
+    function saveData(notify = false) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      if (notify) showToast(t("saved"));
-      renderOverview();
+      if (notify) alert(tr("savedMsg"));
     }
 
-    function applyStaticLabels() {
-      document.getElementById("appTitle").textContent = t("appTitle");
-      document.getElementById("saveBtnLabel").textContent = t("save");
-      document.getElementById("navOverview").textContent = t("navOverview");
-      document.getElementById("navSuchana").textContent = t("navSuchana");
-      document.getElementById("navDarshana").textContent = t("navDarshana");
-      document.getElementById("navNiti").textContent = t("navNiti");
-      document.getElementById("navMahaprasada").textContent = t("navMahaprasada");
-      document.getElementById("navChatbot").textContent = t("navChatbot");
-      document.getElementById("navLanguage").textContent = t("navLanguage");
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
 
-      document.getElementById("overviewHeading").textContent = t("navOverview");
-      document.getElementById("overviewSub").textContent = t("overviewSub");
+    function applyLabels() {
+      document.getElementById("brandTitle").textContent = tr("brandTitle");
+      document.getElementById("menuHome").textContent = tr("menuHome");
+      document.getElementById("menuSuchana").textContent = tr("menuSuchana");
+      document.getElementById("menuDarshana").textContent = tr("menuDarshana");
+      document.getElementById("menuNiti").textContent = tr("menuNiti");
+      document.getElementById("menuMahaprasada").textContent = tr("menuMahaprasada");
+      document.getElementById("menuChatbot").textContent = tr("menuChatbot");
+      document.getElementById("menuLanguage").textContent = tr("menuLanguage");
+      document.getElementById("langPopupHeading").textContent = tr("langPopupHeading");
 
-      document.getElementById("sumSuchanaLabel").textContent = t("navSuchana");
-      document.getElementById("sumDarshanaLabel").textContent = t("navDarshana");
-      document.getElementById("sumNitiLabel").textContent = t("navNiti");
-      document.getElementById("sumMahaprasadaLabel").textContent = t("navMahaprasada");
-      document.getElementById("sumChatbotLabel").textContent = t("navChatbot");
+      document.getElementById("headingSuchana").textContent = tr("headingSuchana");
+      document.getElementById("noteSuchana").textContent = tr("noteSuchana");
+      document.getElementById("btnChoosePhoto").textContent = tr("choosePhoto");
+      document.getElementById("btnRemovePhotoText").textContent = tr("removePhoto");
 
-      document.getElementById("suchanaHeading").textContent = t("navSuchana");
-      document.getElementById("suchanaSub").textContent = t("suchanaSub");
-      document.getElementById("choosePhotoLabel").textContent = t("choosePhoto");
-      document.getElementById("removePhotoLabel").textContent = t("removePhoto");
+      document.getElementById("headingDarshana").textContent = tr("headingDarshana");
+      document.getElementById("labelDarshanaStatus").textContent = tr("labelStatus");
+      document.getElementById("labelDarshanaType").textContent = tr("labelType");
+      document.getElementById("optOpen").textContent = tr("optOpen");
+      document.getElementById("optClosed").textContent = tr("optClosed");
+      document.getElementById("optBahara").textContent = tr("optBahara");
+      document.getElementById("optBhitara").textContent = tr("optBhitara");
 
-      document.getElementById("darshanaHeading").textContent = t("navDarshana");
-      document.getElementById("darshanaSub").textContent = t("darshanaSub");
-      document.getElementById("darshanaStatusLabel").textContent = t("statusLabel");
-      document.getElementById("darshanaTypeLabel").textContent = t("typeLabel");
-      document.getElementById("optDarshanaOpen").textContent = t("darshanaOpen");
-      document.getElementById("optDarshanaClosed").textContent = t("darshanaClosed");
-      document.getElementById("optBahara").textContent = t("bahara");
-      document.getElementById("optBhitara").textContent = t("bhitara");
+      document.getElementById("headingNiti").textContent = tr("headingNiti");
+      document.getElementById("noteNiti").textContent = tr("noteNiti");
+      document.getElementById("addNitiText").textContent = tr("addNew");
 
-      document.getElementById("nitiHeading").textContent = t("navNiti");
-      document.getElementById("nitiSub").textContent = t("nitiSub");
-      document.getElementById("addNitiLabel").textContent = t("addItem");
+      document.getElementById("headingMahaprasada").textContent = tr("headingMahaprasada");
+      document.getElementById("noteMahaprasada").textContent = tr("noteMahaprasada");
+      document.getElementById("addMahaprasadaText").textContent = tr("addNew");
 
-      document.getElementById("mahaprasadaHeading").textContent = t("navMahaprasada");
-      document.getElementById("mahaprasadaSub").textContent = t("mahaprasadaSub");
-      document.getElementById("addMahaprasadaLabel").textContent = t("addItem");
+      document.getElementById("headingChatbot").textContent = tr("headingChatbot");
+      document.getElementById("labelChatbotBox").textContent = tr("labelChatbot");
+      document.getElementById("saveBtnText").textContent = tr("saveBtn");
+    }
 
-      document.getElementById("chatbotHeading").textContent = t("navChatbot");
-      document.getElementById("chatbotSub").textContent = t("chatbotSub");
-      document.getElementById("chatbotBoxLabel").textContent = t("chatbotBoxLabel");
-      document.getElementById("langModalTitle").textContent = t("navLanguage");
+    function renderLangPopupOptions() {
+      const box = document.getElementById("langPopupOptions");
+      box.innerHTML = LANG_ITEMS.map((item) => {
+        const isSelected = state.lang === item.code;
+        return `
+          <button type="button" class="lang-option-btn ${isSelected ? "selected" : ""}" data-lang="${item.code}">
+            <span>${item.label}</span>
+            <span>${isSelected ? "✓" : ""}</span>
+          </button>
+        `;
+      }).join("");
+
+      box.querySelectorAll(".lang-option-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          state.lang = this.getAttribute("data-lang");
+          this.classList.add("is-pressed");
+          saveData(false);
+          renderAll();
+          setTimeout(() => {
+            document.getElementById("lang-popup").classList.remove("show");
+          }, 120);
+        });
+      });
     }
 
     function renderSuchana() {
-      const box = document.getElementById("suchanaPhotoBox");
+      const wrap = document.getElementById("suchanaPhotoPreview");
       if (state.suchanaPhoto) {
-        box.innerHTML = `<img src="${state.suchanaPhoto}" alt="Suchana" class="photo-preview" />`;
+        wrap.innerHTML = `<img src="${state.suchanaPhoto}" alt="Suchana Photo" class="photo-preview-img">`;
       } else {
-        box.innerHTML = `<div class="photo-empty">${t("noPhoto")}</div>`;
+        wrap.innerHTML = `<div class="photo-placeholder-msg">${esc(tr("noPhoto"))}</div>`;
       }
     }
 
     function renderDarshana() {
-      const statusSel = document.getElementById("darshanaStatusSelect");
-      const typeSel = document.getElementById("darshanaTypeSelect");
-      const typeField = document.getElementById("darshanaTypeField");
-      const preview = document.getElementById("darshanaPreview");
+      const statusEl = document.getElementById("darshanaStatus");
+      const typeEl = document.getElementById("darshanaType");
+      const typeWrap = document.getElementById("darshanaTypeWrap");
+      const box = document.getElementById("darshanaStatusBox");
 
-      statusSel.value = state.darshana.status;
-      typeSel.value = state.darshana.type;
+      statusEl.value = state.darshana.status;
+      typeEl.value = state.darshana.type;
 
       if (state.darshana.status === "closed") {
-        typeField.style.display = "none";
-        preview.innerHTML = `<div class="darshana-status-text">${t("darshanaClosed")}</div>`;
+        typeWrap.style.display = "none";
+        box.innerHTML = `<div class="darshana-main-line">${esc(tr("optClosed"))}</div>`;
       } else {
-        typeField.style.display = "block";
-        const typeText = state.darshana.type === "bhitara" ? t("bhitara") : t("bahara");
-        preview.innerHTML = `
-          <div class="darshana-status-text">${t("darshanaOpen")}</div>
-          <div class="darshana-type-text">${typeText}</div>
+        typeWrap.style.display = "block";
+        const typeLabel = state.darshana.type === "bhitara" ? tr("optBhitara") : tr("optBahara");
+        box.innerHTML = `
+          <div class="darshana-main-line">${esc(tr("optOpen"))}</div>
+          <div class="darshana-sub-line">${esc(typeLabel)}</div>
         `;
       }
     }
 
-    function statusText(st) {
-      if (st === "done") return t("stDone");
-      if (st === "active") return t("stActive");
-      return t("stPending");
+    function getStatusLabel(st) {
+      if (st === "done") return tr("stDone");
+      if (st === "active") return tr("stActive");
+      return tr("stPending");
     }
 
-    function cascadeFromIndex(list, idx) {
-      if (list[idx].status === "done") {
-        for (let i = 0; i < idx; i++) {
-          list[i].status = "done";
+    function cascadeStatus(arr, index) {
+      if (arr[index].status === "done") {
+        for (let i = 0; i < index; i++) {
+          arr[i].status = "done";
         }
       }
     }
 
-    function renderTimeline(listKey, containerId) {
-      const list = state[listKey];
-      const container = document.getElementById(containerId);
+    function renderTimelineSection(key, targetId) {
+      const arr = state[key];
+      const target = document.getElementById(targetId);
 
-      container.innerHTML = list.map((item, idx) => {
-        const isOpen = openAccordions.has(`${listKey}:${item.id}`);
-        const pillClass = item.status === "done" ? "pill done" : item.status === "active" ? "pill active" : "pill";
-        const metaParts = [item.time, item.note].filter(Boolean).join(" • ");
+      target.innerHTML = arr.map((item, idx) => {
+        const isOpen = expandedBoxes.has(`${key}:${item.id}`);
+        const pillClass = item.status === "done" ? "timeline-pill done" : item.status === "active" ? "timeline-pill active" : "timeline-pill";
+        const subLine = [item.time, item.note].filter(Boolean).join(" • ");
 
         return `
-          <div class="timeline-item ${isOpen ? "open" : ""}" data-id="${item.id}">
-            <div class="timeline-head" data-action="toggle" data-list="${listKey}" data-index="${idx}">
-              <div class="timeline-left">
-                <span class="step-num">${idx + 1}</span>
+          <div class="timeline-box ${isOpen ? "open" : ""}">
+            <div class="timeline-box-head" data-act="toggle" data-key="${key}" data-idx="${idx}">
+              <div class="timeline-box-left">
+                <span class="timeline-num">${idx + 1}</span>
                 <div>
-                  <div class="step-title">${escapeHtml(item.title || "")}</div>
-                  ${metaParts ? `<div class="step-meta">${escapeHtml(metaParts)}</div>` : ""}
+                  <div class="timeline-title">${esc(item.title || "")}</div>
+                  ${subLine ? `<div class="timeline-sub">${esc(subLine)}</div>` : ""}
                 </div>
               </div>
-              <div class="timeline-right">
-                <span class="${pillClass}">${statusText(item.status)}</span>
-              </div>
+              <span class="${pillClass}">${esc(getStatusLabel(item.status))}</span>
             </div>
-            <div class="timeline-body">
-              <div class="field-row">
+            <div class="timeline-box-body">
+              <div class="field-grid">
                 <div>
-                  <label>${t("titleField")}</label>
-                  <input type="text" data-field="title" data-list="${listKey}" data-index="${idx}" value="${escapeAttr(item.title || "")}" />
+                  <label class="field-label">${esc(tr("fieldTitle"))}</label>
+                  <input type="text" class="field-input" data-prop="title" data-key="${key}" data-idx="${idx}" value="${esc(item.title)}">
                 </div>
                 <div>
-                  <label>${t("timeField")}</label>
-                  <input type="text" data-field="time" data-list="${listKey}" data-index="${idx}" value="${escapeAttr(item.time || "")}" />
+                  <label class="field-label">${esc(tr("fieldTime"))}</label>
+                  <input type="text" class="field-input" data-prop="time" data-key="${key}" data-idx="${idx}" value="${esc(item.time)}">
                 </div>
                 <div>
-                  <label>${t("statusField")}</label>
-                  <select data-field="status" data-list="${listKey}" data-index="${idx}">
-                    <option value="pending" ${item.status === "pending" ? "selected" : ""}>${t("stPending")}</option>
-                    <option value="active" ${item.status === "active" ? "selected" : ""}>${t("stActive")}</option>
-                    <option value="done" ${item.status === "done" ? "selected" : ""}>${t("stDone")}</option>
+                  <label class="field-label">${esc(tr("fieldStatus"))}</label>
+                  <select class="field-select" data-prop="status" data-key="${key}" data-idx="${idx}">
+                    <option value="pending" ${item.status === "pending" ? "selected" : ""}>${esc(tr("stPending"))}</option>
+                    <option value="active" ${item.status === "active" ? "selected" : ""}>${esc(tr("stActive"))}</option>
+                    <option value="done" ${item.status === "done" ? "selected" : ""}>${esc(tr("stDone"))}</option>
                   </select>
                 </div>
               </div>
-              <div>
-                <label>${t("noteField")}</label>
-                <input type="text" data-field="note" data-list="${listKey}" data-index="${idx}" value="${escapeAttr(item.note || "")}" />
+              <div style="margin-top:10px;">
+                <label class="field-label">${esc(tr("fieldNote"))}</label>
+                <input type="text" class="field-input" data-prop="note" data-key="${key}" data-idx="${idx}" value="${esc(item.note)}">
               </div>
-              <div class="item-controls">
-                <button type="button" class="btn btn-light" data-action="up" data-list="${listKey}" data-index="${idx}" ${idx === 0 ? "disabled" : ""}>
-                  <i class="fa-solid fa-arrow-up"></i> ${t("moveUp")}
+              <div class="timeline-actions">
+                <button type="button" class="btn-secondary-light" data-act="up" data-key="${key}" data-idx="${idx}">
+                  <i class="fa fa-arrow-up"></i> ${esc(tr("up"))}
                 </button>
-                <button type="button" class="btn btn-light" data-action="down" data-list="${listKey}" data-index="${idx}" ${idx === list.length - 1 ? "disabled" : ""}>
-                  <i class="fa-solid fa-arrow-down"></i> ${t("moveDown")}
+                <button type="button" class="btn-secondary-light" data-act="down" data-key="${key}" data-idx="${idx}">
+                  <i class="fa fa-arrow-down"></i> ${esc(tr("down"))}
                 </button>
-                <button type="button" class="btn btn-danger" data-action="delete" data-list="${listKey}" data-index="${idx}">
-                  <i class="fa-solid fa-trash"></i> ${t("deleteItem")}
+                <button type="button" class="btn-danger-soft" data-act="del" data-key="${key}" data-idx="${idx}">
+                  <i class="fa fa-trash"></i> ${esc(tr("del"))}
                 </button>
               </div>
             </div>
@@ -1145,216 +1311,141 @@
     }
 
     function renderChatbot() {
-      document.getElementById("chatbotTextarea").value = state.chatbotContent || "";
-    }
-
-    function renderOverview() {
-      document.getElementById("sumSuchanaVal").textContent = state.suchanaPhoto ? t("photoAdded") : t("noPhoto");
-      if (state.darshana.status === "closed") {
-        document.getElementById("sumDarshanaVal").textContent = t("darshanaClosed");
-      } else {
-        const tp = state.darshana.type === "bhitara" ? t("bhitara") : t("bahara");
-        document.getElementById("sumDarshanaVal").textContent = `${t("darshanaOpen")} • ${tp}`;
-      }
-      document.getElementById("sumNitiVal").textContent = `${state.niti.length}`;
-      document.getElementById("sumMahaprasadaVal").textContent = `${state.mahaprasada.length}`;
-      document.getElementById("sumChatbotVal").textContent = state.chatbotContent.trim() ? `${state.chatbotContent.trim().length}` : "0";
-    }
-
-    function renderLangModal() {
-      const container = document.getElementById("langOptions");
-      container.innerHTML = LANGS.map((l) => {
-        const selected = state.lang === l.code;
-        return `
-          <button type="button" class="lang-option ${selected ? "selected" : ""}" data-lang="${l.code}">
-            <span>${l.label}</span>
-            ${selected ? '<i class="fa-solid fa-check"></i>' : ""}
-          </button>
-        `;
-      }).join("");
+      document.getElementById("chatbotBox").value = state.chatbotContent || "";
     }
 
     function renderAll() {
-      applyStaticLabels();
+      applyLabels();
+      renderLangPopupOptions();
       renderSuchana();
       renderDarshana();
-      renderTimeline("niti", "nitiList");
-      renderTimeline("mahaprasada", "mahaprasadaList");
+      renderTimelineSection("niti", "nitiBoxes");
+      renderTimelineSection("mahaprasada", "mahaprasadaBoxes");
       renderChatbot();
-      renderOverview();
-      renderLangModal();
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
+    const langBtn = document.getElementById("lang-btn");
+    const langPopup = document.getElementById("lang-popup");
+    const menuToggle = document.getElementById("menu-toggle");
 
-    function escapeAttr(str) {
-      return escapeHtml(str).replace(/'/g, "&#39;");
-    }
-
-    function switchPanel(target) {
-      document.querySelectorAll(".nav-item[data-target]").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.target === target);
-      });
-      document.querySelectorAll(".panel").forEach((panel) => {
-        panel.classList.toggle("active", panel.id === `panel-${target}`);
-      });
-      document.getElementById("sidebar").classList.remove("open");
-    }
-
-    document.getElementById("menuToggle").addEventListener("click", () => {
-      document.getElementById("sidebar").classList.toggle("open");
+    langBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      renderLangPopupOptions();
+      langPopup.classList.toggle("show");
     });
 
-    document.querySelectorAll(".nav-item[data-target]").forEach((btn) => {
-      btn.addEventListener("click", () => switchPanel(btn.dataset.target));
-    });
-
-    document.querySelectorAll(".mini-stat[data-jump]").forEach((card) => {
-      card.addEventListener("click", () => switchPanel(card.dataset.jump));
-    });
-
-    const langModal = document.getElementById("langModal");
-    document.getElementById("openLangBtn").addEventListener("click", () => {
-      renderLangModal();
-      langModal.classList.add("open");
-      langModal.setAttribute("aria-hidden", "false");
-    });
-
-    document.getElementById("closeLangModal").addEventListener("click", () => {
-      langModal.classList.remove("open");
-      langModal.setAttribute("aria-hidden", "true");
-    });
-
-    langModal.addEventListener("click", (e) => {
-      if (e.target === langModal) {
-        langModal.classList.remove("open");
-        langModal.setAttribute("aria-hidden", "true");
+    window.addEventListener("click", function (e) {
+      if (!langPopup.contains(e.target) && !langBtn.contains(e.target)) {
+        langPopup.classList.remove("show");
       }
     });
 
-    document.getElementById("langOptions").addEventListener("click", (e) => {
-      const btn = e.target.closest(".lang-option");
-      if (!btn) return;
-      state.lang = btn.dataset.lang;
-      renderAll();
-      persistState(false);
-      langModal.classList.remove("open");
-      langModal.setAttribute("aria-hidden", "true");
+    document.querySelectorAll(".menu-nav-link").forEach((link) => {
+      link.addEventListener("click", function () {
+        if (menuToggle) menuToggle.checked = false;
+      });
     });
 
-    document.getElementById("suchanaFile").addEventListener("change", (e) => {
+    document.getElementById("suchanaPhotoInput").addEventListener("change", function (e) {
       const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = function () {
         state.suchanaPhoto = String(reader.result || "");
         renderSuchana();
-        renderOverview();
       };
       reader.readAsDataURL(file);
     });
 
-    document.getElementById("clearPhotoBtn").addEventListener("click", () => {
+    document.getElementById("btnRemovePhoto").addEventListener("click", function () {
       state.suchanaPhoto = "";
-      document.getElementById("suchanaFile").value = "";
+      document.getElementById("suchanaPhotoInput").value = "";
       renderSuchana();
-      renderOverview();
     });
 
-    document.getElementById("darshanaStatusSelect").addEventListener("change", (e) => {
+    document.getElementById("darshanaStatus").addEventListener("change", function (e) {
       state.darshana.status = e.target.value === "closed" ? "closed" : "open";
       renderDarshana();
-      renderOverview();
     });
 
-    document.getElementById("darshanaTypeSelect").addEventListener("change", (e) => {
+    document.getElementById("darshanaType").addEventListener("change", function (e) {
       state.darshana.type = e.target.value === "bhitara" ? "bhitara" : "bahara";
       renderDarshana();
-      renderOverview();
     });
 
-    function addTimelineEntry(listKey) {
-      const newItem = {
-        id: `${listKey}-${Date.now()}`,
+    function addTimelineBox(key) {
+      const entry = {
+        id: `${key}-${Date.now()}`,
         title: "",
         time: "",
         status: "pending",
         note: ""
       };
-      state[listKey].push(newItem);
-      openAccordions.add(`${listKey}:${newItem.id}`);
-      renderTimeline(listKey, `${listKey}List`);
-      renderOverview();
+      state[key].push(entry);
+      expandedBoxes.add(`${key}:${entry.id}`);
+      renderTimelineSection(key, `${key}Boxes`);
     }
 
-    document.getElementById("addNitiBtn").addEventListener("click", () => addTimelineEntry("niti"));
-    document.getElementById("addMahaprasadaBtn").addEventListener("click", () => addTimelineEntry("mahaprasada"));
+    document.getElementById("addNitiBoxBtn").addEventListener("click", () => addTimelineBox("niti"));
+    document.getElementById("addMahaprasadaBoxBtn").addEventListener("click", () => addTimelineBox("mahaprasada"));
 
-    function handleTimelineClick(e) {
-      const actionEl = e.target.closest("[data-action]");
-      if (!actionEl) return;
-      const listKey = actionEl.dataset.list;
-      const idx = Number(actionEl.dataset.index);
-      const action = actionEl.dataset.action;
-      const list = state[listKey];
-      if (!list || Number.isNaN(idx) || !list[idx]) return;
+    function onTimelineClick(e) {
+      const el = e.target.closest("[data-act]");
+      if (!el) return;
+      const key = el.dataset.key;
+      const idx = Number(el.dataset.idx);
+      const act = el.dataset.act;
+      const arr = state[key];
+      if (!arr || Number.isNaN(idx) || !arr[idx]) return;
 
-      if (action === "toggle") {
-        const key = `${listKey}:${list[idx].id}`;
-        if (openAccordions.has(key)) openAccordions.delete(key);
-        else openAccordions.add(key);
-        renderTimeline(listKey, `${listKey}List`);
-      } else if (action === "up" && idx > 0) {
-        [list[idx - 1], list[idx]] = [list[idx], list[idx - 1]];
-        renderTimeline(listKey, `${listKey}List`);
-      } else if (action === "down" && idx < list.length - 1) {
-        [list[idx + 1], list[idx]] = [list[idx], list[idx + 1]];
-        renderTimeline(listKey, `${listKey}List`);
-      } else if (action === "delete") {
-        openAccordions.delete(`${listKey}:${list[idx].id}`);
-        list.splice(idx, 1);
-        renderTimeline(listKey, `${listKey}List`);
-        renderOverview();
+      if (act === "toggle") {
+        const token = `${key}:${arr[idx].id}`;
+        if (expandedBoxes.has(token)) expandedBoxes.delete(token);
+        else expandedBoxes.add(token);
+        renderTimelineSection(key, `${key}Boxes`);
+      } else if (act === "up" && idx > 0) {
+        [arr[idx - 1], arr[idx]] = [arr[idx], arr[idx - 1]];
+        renderTimelineSection(key, `${key}Boxes`);
+      } else if (act === "down" && idx < arr.length - 1) {
+        [arr[idx + 1], arr[idx]] = [arr[idx], arr[idx + 1]];
+        renderTimelineSection(key, `${key}Boxes`);
+      } else if (act === "del") {
+        expandedBoxes.delete(`${key}:${arr[idx].id}`);
+        arr.splice(idx, 1);
+        renderTimelineSection(key, `${key}Boxes`);
       }
     }
 
-    function handleTimelineChange(e) {
-      const fieldEl = e.target.closest("[data-field]");
-      if (!fieldEl) return;
-      const listKey = fieldEl.dataset.list;
-      const idx = Number(fieldEl.dataset.index);
-      const field = fieldEl.dataset.field;
-      const list = state[listKey];
-      if (!list || !list[idx]) return;
+    function onTimelineEdit(e) {
+      const el = e.target.closest("[data-prop]");
+      if (!el) return;
+      const key = el.dataset.key;
+      const idx = Number(el.dataset.idx);
+      const prop = el.dataset.prop;
+      const arr = state[key];
+      if (!arr || !arr[idx]) return;
 
-      list[idx][field] = fieldEl.value;
-      if (field === "status") {
-        cascadeFromIndex(list, idx);
-        renderTimeline(listKey, `${listKey}List`);
+      arr[idx][prop] = el.value;
+      if (prop === "status") {
+        cascadeStatus(arr, idx);
+        renderTimelineSection(key, `${key}Boxes`);
       }
-      renderOverview();
     }
 
-    document.getElementById("nitiList").addEventListener("click", handleTimelineClick);
-    document.getElementById("mahaprasadaList").addEventListener("click", handleTimelineClick);
-    document.getElementById("nitiList").addEventListener("input", handleTimelineChange);
-    document.getElementById("mahaprasadaList").addEventListener("input", handleTimelineChange);
-    document.getElementById("nitiList").addEventListener("change", handleTimelineChange);
-    document.getElementById("mahaprasadaList").addEventListener("change", handleTimelineChange);
+    document.getElementById("nitiBoxes").addEventListener("click", onTimelineClick);
+    document.getElementById("mahaprasadaBoxes").addEventListener("click", onTimelineClick);
+    document.getElementById("nitiBoxes").addEventListener("input", onTimelineEdit);
+    document.getElementById("mahaprasadaBoxes").addEventListener("input", onTimelineEdit);
+    document.getElementById("nitiBoxes").addEventListener("change", onTimelineEdit);
+    document.getElementById("mahaprasadaBoxes").addEventListener("change", onTimelineEdit);
 
-    document.getElementById("chatbotTextarea").addEventListener("input", (e) => {
+    document.getElementById("chatbotBox").addEventListener("input", function (e) {
       state.chatbotContent = e.target.value;
-      renderOverview();
     });
 
-    document.getElementById("saveAllBtn").addEventListener("click", () => {
-      persistState(true);
+    document.getElementById("saveStateBtn").addEventListener("click", function () {
+      saveData(true);
     });
 
     renderAll();
