@@ -14,6 +14,8 @@
       --border-gold-soft: #F0D996;
       --maroon: #7A1515;
       --maroon-deep: #4C0909;
+      --btn-maroon: #6B0D0D;
+      --btn-maroon-hover: #520808;
       --nav-bg-start: #2E0505;
       --nav-bg-mid: #610E0E;
       --nav-bg-end: #380707;
@@ -207,32 +209,30 @@
     }
 
     .dir-btn {
-      background: linear-gradient(90deg, var(--maroon-deep), var(--maroon));
-      color: var(--gold-bright);
-      border: 1px solid var(--gold);
+      background: var(--btn-maroon);
+      color: #FFFFFF;
       text-decoration: none;
       font-weight: bold;
       font-size: 14px;
-      padding: 7px 15px;
+      padding: 7px 16px;
       border-radius: 10px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: transform 0.18s ease, background-color 0.2s ease, color 0.2s ease;
+      transition: transform 0.18s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .dir-btn:hover,
     .dir-btn:focus-visible {
+      background: var(--btn-maroon-hover);
       transform: translateY(-1px);
-      background: var(--maroon-deep);
-      color: #FFFFFF;
+      box-shadow: 0 4px 10px rgba(107, 13, 13, 0.25);
       outline: none;
     }
 
     .call-btn {
-      background: var(--surface-gold-light);
-      color: var(--maroon);
-      border: 1px solid var(--border-gold-soft);
+      background: var(--btn-maroon);
+      color: #FFFFFF;
       text-decoration: none;
       font-weight: bold;
       font-size: 14px;
@@ -242,14 +242,14 @@
       align-items: center;
       gap: 7px;
       font-variant-numeric: tabular-nums;
-      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+      transition: transform 0.18s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .call-btn:hover,
     .call-btn:focus-visible {
-      border-color: var(--gold);
-      background: var(--gold-bright);
-      color: var(--maroon-deep);
+      background: var(--btn-maroon-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(107, 13, 13, 0.25);
       outline: none;
     }
 
