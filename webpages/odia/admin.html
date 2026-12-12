@@ -20,7 +20,6 @@
   --amber: #B45309;
   --amber-bg: #FEF3C7;
   --purple: #6B21A8;
-  --purple-bg: #F3E8FF;
   --slate: #475569;
   --slate-bg: #F1F5F9;
 }
@@ -35,46 +34,88 @@ body {
   color: var(--ink);
   font-size: 15px;
 }
-.header {
+.site-header {
   background: linear-gradient(90deg, var(--maroon-dark), var(--maroon));
   color: #FFF;
-  padding: 12px 16px;
+  padding: 10px 16px;
   border-bottom: 3px solid var(--gold);
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: 60;
 }
-.brand {
-  display: flex;
+.brand-link {
+  display: inline-flex;
   align-items: center;
   gap: 10px;
+  text-decoration: none;
+  color: #FFF;
 }
-.brand-badge {
-  width: 36px;
-  height: 36px;
+.logo-circle {
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  background: var(--gold);
-  color: var(--maroon-dark);
-  font-weight: 700;
+  object-fit: cover;
+  border: 2px solid var(--gold);
+  background: var(--maroon-dark);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid #FFF3CC;
-}
-.brand-title {
-  font-size: 1.12rem;
+  color: var(--gold);
   font-weight: 700;
+  font-size: 1rem;
+  overflow: hidden;
+}
+.logo-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.brand-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #FFF;
+}
+.nav-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-item {
+  color: #FFF6DC;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+}
+.nav-item:hover, .nav-item.active {
+  background: rgba(229, 169, 16, 0.18);
+  border-color: var(--gold);
   color: var(--gold);
 }
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+.menu-toggle {
+  display: none;
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid rgba(229, 169, 16, 0.65);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
 }
 button, select, input, textarea {
   font-family: Cambria, Georgia, serif;
@@ -82,8 +123,8 @@ button, select, input, textarea {
 .btn {
   border: 1px solid transparent;
   border-radius: 7px;
-  padding: 7px 12px;
-  font-size: 0.86rem;
+  padding: 8px 14px;
+  font-size: 0.9rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -91,42 +132,18 @@ button, select, input, textarea {
   background: var(--gold);
   color: var(--maroon-dark);
 }
-.btn-outline {
-  background: rgba(255, 255, 255, 0.1);
-  color: #FFF;
-  border-color: rgba(229, 169, 16, 0.7);
-}
 .btn-maroon {
   background: var(--maroon);
   color: #FFF;
 }
-.tabs {
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  padding: 10px 16px;
-  background: #EFE2C6;
-  border-bottom: 1px solid var(--line);
-}
-.tab {
-  white-space: nowrap;
-  padding: 7px 12px;
-  border-radius: 7px;
-  border: 1px solid var(--line);
-  background: #FFFDF8;
+.btn-soft {
+  background: var(--gold-soft);
   color: var(--maroon-dark);
-  font-weight: 700;
-  font-size: 0.86rem;
-  cursor: pointer;
-}
-.tab.active {
-  background: var(--maroon);
-  color: var(--gold);
-  border-color: var(--maroon);
+  border-color: var(--line);
 }
 .wrap {
   max-width: 920px;
-  margin: 16px auto 44px;
+  margin: 16px auto 48px;
   padding: 0 14px;
 }
 .panel {
@@ -135,26 +152,42 @@ button, select, input, textarea {
 .panel.active {
   display: block;
 }
-.top-card {
+.intro-card {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 12px;
-  padding: 14px 16px;
+  padding: 16px;
   margin-bottom: 14px;
+}
+.back-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--gold-soft);
+  color: var(--maroon-dark);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  margin-bottom: 10px;
+}
+.intro-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
 }
-.top-card h2 {
-  font-size: 1.2rem;
+.intro-card h1 {
+  font-size: 1.3rem;
   color: var(--maroon);
 }
-.top-card p {
-  font-size: 0.88rem;
+.intro-card p {
+  font-size: 0.9rem;
   color: var(--muted);
-  margin-top: 2px;
+  margin-top: 4px;
 }
 .timeline-list {
   position: relative;
@@ -353,6 +386,50 @@ button, select, input, textarea {
   display: flex;
   justify-content: flex-end;
 }
+.bottom-bar {
+  margin-top: 20px;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(34, 22, 20, 0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 120;
+}
+.modal-backdrop.open {
+  display: flex;
+}
+.modal-box {
+  width: 100%;
+  max-width: 340px;
+  background: var(--card);
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  padding: 16px;
+}
+.modal-box h3 {
+  font-size: 1.05rem;
+  color: var(--maroon);
+  margin-bottom: 10px;
+}
+.modal-actions {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
 .toast {
   position: fixed;
   bottom: 16px;
@@ -367,12 +444,34 @@ button, select, input, textarea {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease;
-  z-index: 100;
+  z-index: 150;
 }
 .toast.show {
   opacity: 1;
 }
-@media (max-width: 720px) {
+@media (max-width: 760px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 46px;
+    background: var(--maroon-dark);
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    padding: 8px;
+    flex-direction: column;
+    align-items: stretch;
+    min-width: 175px;
+    z-index: 80;
+  }
+  .nav-links.open {
+    display: flex;
+  }
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
   .grid-3, .grid-2 {
     grid-template-columns: 1fr;
   }
@@ -381,35 +480,40 @@ button, select, input, textarea {
 </head>
 <body>
 
-<header class="header">
-  <div class="brand">
-    <span class="brand-badge">ॐ</span>
-    <span class="brand-title">ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ — Admin</span>
-  </div>
-  <div class="actions">
-    <button class="btn btn-gold" onclick="saveAll()">ସେଭ୍</button>
-    <button class="btn btn-outline" onclick="copyJson()">JSON କପି</button>
+<header class="site-header">
+  <a class="brand-link" href="../index.html">
+    <span class="logo-circle">
+      <img src="../../images/logo.png" alt="Logo" onerror="this.style.display='none';this.parentNode.textContent='ॐ';">
+    </span>
+    <span class="brand-name">ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ</span>
+  </a>
+
+  <div class="nav-wrap">
+    <nav id="navMenu" class="nav-links">
+      <button type="button" class="nav-item active" data-tab="niti" onclick="switchTab('niti')">ଆଜିର ନୀତି</button>
+      <button type="button" class="nav-item" data-tab="home" onclick="switchTab('home')">Home</button>
+      <button type="button" class="nav-item" data-tab="besha" onclick="switchTab('besha')">ବେଶ</button>
+      <button type="button" class="nav-item" data-tab="sebaka" onclick="switchTab('sebaka')">ସେବକ</button>
+      <button type="button" class="nav-item" data-tab="tathya" onclick="switchTab('tathya')">ତଥ୍ୟ</button>
+      <button type="button" class="nav-item" data-tab="chatbot" onclick="switchTab('chatbot')">Chatbot</button>
+    </nav>
+    <button type="button" class="menu-toggle" onclick="toggleNav()" aria-label="Menu">☰</button>
   </div>
 </header>
 
-<nav class="tabs">
-  <button class="tab active" data-tab="niti" onclick="switchTab('niti')">ଆଜିର ନୀତି</button>
-  <button class="tab" data-tab="home" onclick="switchTab('home')">Home / General</button>
-  <button class="tab" data-tab="besha" onclick="switchTab('besha')">ବେଶ</button>
-  <button class="tab" data-tab="sebaka" onclick="switchTab('sebaka')">ସେବକ</button>
-  <button class="tab" data-tab="tathya" onclick="switchTab('tathya')">ସମ୍ପୂର୍ଣ୍ଣ ତଥ୍ୟ</button>
-  <button class="tab" data-tab="chatbot" onclick="switchTab('chatbot')">Chatbot</button>
-</nav>
-
 <main class="wrap">
   <section id="panel-niti" class="panel active">
-    <div class="top-card">
-      <div>
-        <h2>ଆଜିର ନୀତି</h2>
-        <p>ଯେକୌଣସି ନୀତି ବାକ୍ସକୁ କ୍ଲିକ୍ କରି ଏଡିଟ୍ କରନ୍ତୁ — status ଓ ପରବର୍ତ୍ତୀ ନୀତି ଆପେ ଅପଡେଟ୍ ହେବ।</p>
+    <div class="intro-card">
+      <a class="back-chip" href="../index.html">← ମୁଖ୍ୟ ପୃଷ୍ଠା</a>
+      <div class="intro-head">
+        <div>
+          <h1>ଆଜିର ନୀତି</h1>
+          <p>ଯେକୌଣସି ନୀତି ବାକ୍ସକୁ କ୍ଲିକ୍ କରି ଏଡିଟ୍ କରନ୍ତୁ — status ଓ ପରବର୍ତ୍ତୀ ନୀତି ଆପେ ଅପଡେଟ୍ ହେବ।</p>
+        </div>
+        <button type="button" class="btn btn-maroon" onclick="openAddNitiModal()">+ ନୀତି ଯୋଡ଼ନ୍ତୁ</button>
       </div>
-      <button class="btn btn-maroon" onclick="addNiti()">+ ନୀତି ଯୋଡ଼ନ୍ତୁ</button>
     </div>
+
     <div id="timelineContainer" class="timeline-list"></div>
   </section>
 
@@ -616,12 +720,31 @@ button, select, input, textarea {
       </div>
     </div>
   </section>
+
+  <div class="bottom-bar">
+    <button type="button" class="btn btn-soft" onclick="copyJson()">JSON କପି</button>
+    <button type="button" class="btn btn-gold" onclick="saveAll()">ସେଭ୍</button>
+  </div>
 </main>
+
+<div id="addModal" class="modal-backdrop" onclick="closeAddModal(event)">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <h3>କେଉଁ ନମ୍ବରରେ ନୀତି ଯୋଡ଼ିବେ?</h3>
+    <div class="field">
+      <label>ନୀତି ନମ୍ବର</label>
+      <select id="insertPositionSelect"></select>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-soft" onclick="closeAddModal()">Cancel</button>
+      <button type="button" class="btn btn-maroon" onclick="confirmAddNiti()">Add</button>
+    </div>
+  </div>
+</div>
 
 <div id="toast" class="toast"></div>
 
 <script>
-const STORAGE_KEY = 'sri_mandira_timeline_admin_v1';
+const STORAGE_KEY = 'sri_mandira_timeline_admin_v2';
 const API_CONFIG = {
   saveUrl: '/api/portal/save',
   uploadUrl: '/api/upload/photo',
@@ -655,9 +778,21 @@ const NITI_CATALOG = [
   { name: 'ଭିତର ଶୋଧ', startH: '04', startM: '00', startP: 'AM', endH: '04', endM: '30', endP: 'AM', details: 'ଗର୍ଭଗୃହ ଓ ମନ୍ଦିର ଭିତରର ଶୋଧ ଓ ପରିଷ୍କାର ନୀତି।' }
 ];
 
+function renumberCascade(list, fromIdx = 0, startNo = 1) {
+  let no = Math.max(1, Number(startNo) || 1);
+  for (let i = 0; i < list.length; i++) {
+    if (i < fromIdx) {
+      list[i].no = i + 1;
+    } else {
+      list[i].no = no++;
+    }
+  }
+}
+
 function buildInitialNiti() {
-  return NITI_CATALOG.slice(0, 4).map((item, i) => ({
+  const items = NITI_CATALOG.slice(0, 4).map((item, i) => ({
     id: 'n-' + (i + 1),
+    no: i + 1,
     name: item.name,
     customName: '',
     isCustom: false,
@@ -672,6 +807,8 @@ function buildInitialNiti() {
     photoName: '',
     details: item.details
   }));
+  renumberCascade(items);
+  return items;
 }
 
 const DEFAULT_STATE = {
@@ -724,10 +861,12 @@ function loadState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return structuredClone(DEFAULT_STATE);
     const p = JSON.parse(raw);
+    const nitiArr = Array.isArray(p.niti) && p.niti.length ? p.niti : structuredClone(DEFAULT_STATE.niti);
+    renumberCascade(nitiArr);
     return {
       ...structuredClone(DEFAULT_STATE),
       ...p,
-      niti: Array.isArray(p.niti) && p.niti.length ? p.niti : structuredClone(DEFAULT_STATE.niti),
+      niti: nitiArr,
       home: { ...DEFAULT_STATE.home, ...(p.home || {}) },
       besha: { ...DEFAULT_STATE.besha, ...(p.besha || {}) },
       sebaka: { ...DEFAULT_STATE.sebaka, ...(p.sebaka || {}) },
@@ -740,7 +879,7 @@ function loadState() {
 }
 
 let state = loadState();
-let activeEditIndex = 0;
+let activeEditIndex = null;
 
 function persist() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -777,14 +916,21 @@ function copyJson() {
   }
 }
 
+function toggleNav() {
+  document.getElementById('navMenu').classList.toggle('open');
+}
+
 function switchTab(name) {
-  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
+  document.getElementById('navMenu').classList.remove('open');
 }
 
 function openBoxForEdit(idx) {
-  activeEditIndex = idx;
-  renderTimeline();
+  if (activeEditIndex !== idx) {
+    activeEditIndex = idx;
+    renderTimeline();
+  }
 }
 
 function closeBoxEdit(ev, idx) {
@@ -795,10 +941,31 @@ function closeBoxEdit(ev, idx) {
   }
 }
 
-function addNiti() {
-  const base = NITI_CATALOG[state.niti.length % NITI_CATALOG.length] || NITI_CATALOG[0];
-  state.niti.push({
+function openAddNitiModal() {
+  const sel = document.getElementById('insertPositionSelect');
+  const maxPos = state.niti.length + 1;
+  let html = '';
+  for (let i = 1; i <= maxPos; i++) {
+    html += `<option value="${i}" ${i === maxPos ? 'selected' : ''}>${i}</option>`;
+  }
+  sel.innerHTML = html;
+  document.getElementById('addModal').classList.add('open');
+}
+
+function closeAddModal(ev) {
+  if (!ev || ev.target.id === 'addModal') {
+    document.getElementById('addModal').classList.remove('open');
+  }
+}
+
+function confirmAddNiti() {
+  const chosenPos = Math.max(1, Math.min(parseInt(document.getElementById('insertPositionSelect').value, 10) || (state.niti.length + 1), state.niti.length + 1));
+  const insertIdx = chosenPos - 1;
+  const base = NITI_CATALOG[insertIdx % NITI_CATALOG.length] || NITI_CATALOG[0];
+
+  const newItem = {
     id: 'n-' + Date.now(),
+    no: chosenPos,
     name: base.name,
     customName: '',
     isCustom: false,
@@ -812,8 +979,19 @@ function addNiti() {
     photo: '',
     photoName: '',
     details: base.details
-  });
-  activeEditIndex = state.niti.length - 1;
+  };
+
+  state.niti.splice(insertIdx, 0, newItem);
+  renumberCascade(state.niti, insertIdx, chosenPos);
+  activeEditIndex = insertIdx;
+  persist();
+  closeAddModal();
+  renderTimeline();
+}
+
+function onNumberOptionChange(idx, newNoVal) {
+  const targetNo = Math.max(1, parseInt(newNoVal, 10) || 1);
+  renumberCascade(state.niti, idx, targetNo);
   persist();
   renderTimeline();
 }
@@ -910,7 +1088,16 @@ function setSecTime(sec, part, val) {
 }
 
 function opts(list, sel) {
-  return list.map(v => `<option value="${esc(v)}" ${v === sel ? 'selected' : ''}>${esc(v)}</option>`).join('');
+  return list.map(v => `<option value="${esc(v)}" ${String(v) === String(sel) ? 'selected' : ''}>${esc(v)}</option>`).join('');
+}
+
+function numberOptions(currentNo, totalCount) {
+  const maxOption = Math.max(totalCount + 10, Number(currentNo) || 1);
+  let html = '';
+  for (let n = 1; n <= maxOption; n++) {
+    html += `<option value="${n}" ${Number(currentNo) === n ? 'selected' : ''}>${n}</option>`;
+  }
+  return html;
 }
 
 function circleClass(st) {
@@ -937,6 +1124,7 @@ function renderTimeline() {
 
   state.niti.forEach((row, idx) => {
     const isEditing = activeEditIndex === idx;
+    const displayNo = row.no ?? (idx + 1);
     const displayName = (row.isCustom ? row.customName : row.name) || 'ନୀତି';
     const startStr = fmtTime(row.startH, row.startM, row.startP);
     const endStr = fmtTime(row.endH, row.endM, row.endP);
@@ -951,7 +1139,7 @@ function renderTimeline() {
     const hasLine = idx < state.niti.length - 1;
     rowEl.innerHTML = `
       <div class="step-col">
-        <span class="step-circle ${circleClass(row.status)}">${idx + 1}</span>
+        <span class="step-circle ${circleClass(row.status)}">${esc(displayNo)}</span>
         ${hasLine ? `<span class="step-line"></span>` : ''}
       </div>
 
@@ -970,6 +1158,12 @@ function renderTimeline() {
           <div class="editor-area" onclick="event.stopPropagation()">
             <div class="grid-3">
               <div class="field">
+                <label>ନୀତି ନମ୍ବର</label>
+                <select onchange="onNumberOptionChange(${idx}, this.value)">
+                  ${numberOptions(displayNo, state.niti.length)}
+                </select>
+              </div>
+              <div class="field">
                 <label>ନୀତି ନାମ</label>
                 <select onchange="onNameSelect(${idx}, this.value)">
                   ${catOptions}
@@ -981,17 +1175,6 @@ function renderTimeline() {
                 <select onchange="onStatusSelect(${idx}, this.value)">
                   ${opts(STATUSES, row.status)}
                 </select>
-              </div>
-              <div class="field">
-                <label>Photo</label>
-                <div class="photo-row">
-                  <label class="upload-btn">
-                    Upload Photo
-                    <input type="file" accept="image/*" onchange="onNitiPhoto(${idx}, this)">
-                  </label>
-                  ${row.photo ? `<img class="thumb" src="${esc(row.photo)}" alt="">` : `<span class="thumb"></span>`}
-                  <span class="file-label">${esc(row.photoName || 'No photo')}</span>
-                </div>
               </div>
             </div>
 
@@ -1024,6 +1207,17 @@ function renderTimeline() {
             </div>
 
             <div class="grid-2">
+              <div class="field">
+                <label>Photo</label>
+                <div class="photo-row">
+                  <label class="upload-btn">
+                    Upload Photo
+                    <input type="file" accept="image/*" onchange="onNitiPhoto(${idx}, this)">
+                  </label>
+                  ${row.photo ? `<img class="thumb" src="${esc(row.photo)}" alt="">` : `<span class="thumb"></span>`}
+                  <span class="file-label">${esc(row.photoName || 'No photo')}</span>
+                </div>
+              </div>
               <div class="field">
                 <label>Details</label>
                 <textarea oninput="onFieldChange(${idx}, 'details', this.value)">${esc(row.details)}</textarea>
