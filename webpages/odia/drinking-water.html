@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ପାନୀୟ ଜଳ - ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-clean: #F9F9FB;
+      --surface-white: #FFFFFF;
+      --surface-gold-light: #FFF6DC;
+      --call-bg: #FDF3D7;
+      --call-bg-press: #F5DCA0;
+      --border-hairline: #E6E4EE;
+      --maroon: #7A1515;
+      --maroon-deep: #4C0909;
+      --maroon-press: #5A0D0D;
+      --nav-bg-start: #2E0505;
+      --nav-bg-mid: #610E0E;
+      --nav-bg-end: #380707;
+      --gold: #E5A910;
+      --gold-bright: #FFD43B;
+      --ink-primary: #1F1A1C;
+      --ink-secondary: #5E5356;
+      --shadow-soft: 0 2px 10px rgba(31, 26, 28, 0.05);
+      --shadow-lift: 0 8px 20px rgba(122, 21, 21, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      min-height: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      background-color: var(--bg-clean);
+      color: var(--ink-primary);
+      scroll-behavior: smooth;
+    }
+
+    .top-header-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 68px;
+      z-index: 1000;
+      background: linear-gradient(100deg, var(--nav-bg-start) 0%, var(--nav-bg-mid) 52%, var(--nav-bg-end) 100%);
+      border-bottom: 2px solid var(--gold-bright);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 6px 20px rgba(24, 3, 3, 0.24);
+    }
+
+    .header-back-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      color: var(--gold-bright);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .header-back-btn:hover,
+    .header-back-btn:focus-visible {
+      background: rgba(255, 212, 59, 0.16);
+      color: #FFFFFF;
+      outline: none;
+    }
+
+    .header-page-title {
+      margin: 0;
+      color: var(--gold-bright);
+      font-size: clamp(19px, 2.3vw, 24px);
+      font-weight: bold;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .page-wrapper {
+      max-width: 960px;
+      width: 100%;
+      margin: 86px auto 44px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .page-header-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .page-heading {
+      margin: 0;
+      color: var(--maroon);
+      font-size: clamp(22px, 2.6vw, 27px);
+      font-weight: bold;
+      line-height: 1.3;
+    }
+
+    .page-heading::after {
+      content: "";
+      display: block;
+      width: 58px;
+      height: 3px;
+      background: var(--gold);
+      margin-top: 8px;
+      border-radius: 999px;
+    }
+
+    .page-subheading {
+      margin: 12px 0 0;
+      color: var(--ink-secondary);
+      font-size: 15.5px;
+      line-height: 1.62;
+    }
+
+    .water-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .water-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .water-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lift);
+      border-color: var(--gold);
+    }
+
+    .water-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .water-icon-box {
+      width: 92px;
+      height: 82px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      background: var(--surface-gold-light);
+      border: 1px solid rgba(229, 169, 16, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--maroon);
+      font-size: 30px;
+    }
+
+    .water-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: bold;
+      color: var(--ink-primary);
+      line-height: 1.35;
+      overflow-wrap: break-word;
+    }
+
+    .direction-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 112px;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 10px;
+      background: var(--maroon);
+      color: #FFFFFF;
+      border: 1px solid var(--gold);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, transform 0.14s ease;
+    }
+
+    .direction-btn:hover,
+    .direction-btn:focus-visible {
+      background: var(--maroon-press);
+      outline: none;
+    }
+
+    .direction-btn:active {
+      transform: scale(0.97);
+    }
+
+    .temple-footer {
+      margin-top: auto;
+      background: linear-gradient(100deg, var(--nav-bg-start) 0%, var(--nav-bg-mid) 52%, var(--nav-bg-end) 100%);
+      color: var(--gold-bright);
+      border-top: 2px solid var(--gold-bright);
+      padding: 24px 20px calc(20px + env(safe-area-inset-bottom));
+      text-align: center;
+      box-shadow: 0 -6px 20px rgba(24, 3, 3, 0.2);
+    }
+
+    .footer-title {
+      color: var(--gold-bright);
+      font-size: 20px;
+      font-weight: bold;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .footer-disclaimer {
+      max-width: 780px;
+      margin: 0 auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 212, 59, 0.26);
+      font-size: 13.5px;
+      color: var(--gold-bright);
+      line-height: 1.55;
+    }
+
+    @media (max-width: 560px) {
+      .top-header-bar {
+        height: 62px;
+        padding: 8px 14px;
+        gap: 10px;
+      }
+
+      .page-wrapper {
+        margin: 78px auto 36px;
+        padding: 0 12px;
+        gap: 14px;
+      }
+
+      .page-header-card {
+        padding: 16px;
+        border-radius: 16px;
+      }
+
+      .page-subheading {
+        font-size: 14.5px;
+      }
+
+      .water-card {
+        padding: 11px 12px;
+        gap: 10px;
+        border-radius: 14px;
+      }
+
+      .water-left {
+        gap: 11px;
+      }
+
+      .water-icon-box {
+        width: 74px;
+        height: 68px;
+        border-radius: 10px;
+        font-size: 25px;
+      }
+
+      .water-title {
+        font-size: 15px;
+      }
+
+      .direction-btn {
+        min-width: 96px;
+        height: 36px;
+        padding: 0 10px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-header-bar">
+    <a href="home.html" id="backHomeLink" class="header-back-btn" aria-label="Back to Home"><i class="fa-solid fa-chevron-left"></i></a>
+    <h1 class="header-page-title">ପାନୀୟ ଜଳ</h1>
+  </header>
+
+  <main class="page-wrapper">
+    <section class="page-header-card">
+      <h2 class="page-heading">ପାନୀୟ ଜଳ</h2>
+      <p class="page-subheading">ନିକଟସ୍ଥ ପାନୀୟ ଜଳ ସୁବିଧା ସ୍ଥାନଗୁଡ଼ିକ ।</p>
+    </section>
+
+    <section class="water-list" aria-label="ପାନୀୟ ଜଳ ସ୍ଥାନ ତାଲିକା">
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ମଳି ଜଗା ମହାବୀର ମନ୍ଦିର</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Mali+Jaga+Mahabir+Mandir+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ସନ୍ଧ୍ୟାରାଣୀ ଭେରାଇଟି ଷ୍ଟୋର୍</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Sandhyarani+Variety+Store+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ହୋଟେଲ ନୀଳମାଧବ</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Nilamadhab+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ଖୁଣ୍ଟିଆ ପେଟ୍ରୋଲ ପମ୍ପ</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Khuntia+Petrol+Pump+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ଶ୍ରୀ ଗୋବିନ୍ଦ ଔଷଧ ଦୋକାନ</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Sri+Gobinda+Medicine+Store+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ମୋବ୍ ଡାକ୍ତର</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Mob+Doctor+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ସାଲବେଗ ସମାଧୂ</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Salabega+Samadhi+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ପେପର୍ ହୋମ୍</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Paper+Home+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ହୋଟେଲ ସନ୍ତୋଷ</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Santosh+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ଟେକ୍ ଗୁରୁ</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Tech+Guru+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ସଂଯୁକ୍ତା ଇଲେକ୍ଟ୍ରୋନିକ୍ସ</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Sanjukta+Electronics+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ଜଗନ୍ନାଥ ଇଲେକ୍ଟ୍ରିକାଲ୍</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Jagannatha+Electrical+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ହରିବୋଲ ଲଜ୍</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Haribol+Lodge+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ପୁରୀ ବ୍ୟାଟେରି ହାଉସ୍</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Puri+Battery+House+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ପଦ୍ମାବତୀ ଭବନ</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Padmabati+Bhawan+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ସାହୁ ପ୍ୟାଲେସ୍</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Sahu+Palace+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ମାରୁସୀମା ମନ୍ଦିର</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Marusima+Mandir+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ସ୍ନେହା ମୋବ୍ ଦୋକାନ</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Sneha+Mob+Store+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ଫ୍ରେଶ୍ କେକ୍</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Fresh+Cake+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ସେବାୟନ୍</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Sebayan+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ନାରାୟଣ ମିଶ୍ର ଚାଟ ଦୋକାନ</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Narayan+Mishra+Chat+Store+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ନାୟକ ପ୍ଲାଜା</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Nayak+Plaza+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ପାରାଦାଇଜ୍ ହୋଟେଲ</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Paradise+Hotel+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ପାରାଦାଇଜ୍ ହୋଟେଲ ଦ୍ୱିତୀୟ ଗେଟ୍</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Paradise+Hotel+Second+Gate+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ମିଶ୍ର ଟ୍ରାଭେଲ୍</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Mishra+Travel+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ଫ୍ୟାସନ୍ ଆଇକନ୍</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Fashion+Icon+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ଲର୍ଡସ୍ ଟେଲର୍</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Lords+Tailor+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ମା ବିମଳା ମୋବ ଦୋକାନ</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Maa+Bimala+Mob+Store+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ହରିୟାଣା ହ୍ୟାଣ୍ଡଲୁମ୍</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Haryana+Handloom+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ଜନତା ଟକିଜ୍</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Janata+Talkies+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ଚୌଧୁରୀ ଘର</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Choudhury+Ghar+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ବଜାର କୋଲକାତା</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Baazar+Kolkata+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ଗୋଏଙ୍କା ଧର୍ମଶାଳା</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Goenka+Dharmashala+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ନୀଳାଚଳ ଭକ୍ତ ନିବାସ</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Nilachal+Bhakta+Niwas+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ଅନ୍ନପୂର୍ଣ୍ଣା ଥୁଏଟର୍</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Annapurna+Theatre+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ଗଙ୍ଗାଧର ଆଶ୍ରମ</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Gangadhar+Ashram+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ଅନ୍ନପୂର୍ଣ୍ଣା ଲଜ୍</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Annapurna+Lodge+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">କୁମାର କୁମାର ଓଡ଼ିଶା ହ୍ୟାଣ୍ଡଲୁମ୍</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Kumar+Kumar+Odisha+Handloom+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ସବଜୀ ହୋଟେଲ</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Sabji+Hotel+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ମା ମରିଚେଇ ମନ୍ଦିର</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Maa+Marichei+Mandir+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ହୋଟେଲ୍ ଶ୍ରୀ ଜିଉ</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Sri+Jiu+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ସୂର୍ଯ୍ୟ କମ୍ପ୍ଲେକ୍ସ</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Surya+Complex+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ରାଜା ନଅର</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Raja+Naara+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ଦିଗବାରେଣି</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Digabareni+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ଇ.ଏସ୍.ଆଇ ଏବଂ ଜି.ଏସ୍.ଟି ଅତିଥ୍ ଗୃହ</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=ESI+and+GST+Guest+House+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ପୁରୀ ହୋଟେଲ</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Puri+Hotel+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ଭିକ୍ଟୋରିଆ କ୍ଲବ୍</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Victoria+Club+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ମହୋଦଧୂ</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Mahodadhi+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ସାଗରିକା</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Sagarika+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ବଙ୍ଗଲକ୍ଷ୍ମୀ</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Bangalakshmi+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ଅତିଥ୍ ହୋଟେଲ</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Atithi+Hotel+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ଗୋଛିକାର ହାଉସ୍</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Gochhikar+House+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ହୋଟେଲ କାମେଲିଆ</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Camellia+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ଏସ୍‌ୟୁରି ପ୍ୟାଲେସ</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Sury+Palace+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ବିର୍ଲା ଅତିଥ୍ ଗୃହ</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Birla+Guest+House+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ସ୍ୱର୍ଣ୍ଣଦ୍ୱାର ସାମ୍ନା</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Swarnadwar+Front+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ଲକି ଇଣ୍ଡିଆ</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Lucky+India+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ଲାଇଟ୍ ହାଉସ୍</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Light+House+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ହୋଟେଲ ଫର୍ଚ୍ୟୁନ୍</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Fortune+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ସାଗର ବିହାର</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Sagar+Bihar+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ନୀଳାଦ୍ରି ପ୍ରିମିୟର୍</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Niladri+Premier+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">କ୍ୟାଫେ ସେଣ୍ଟର୍</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Cafe+Centre+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+
+      <div class="water-card">
+        <div class="water-left">
+          <div class="water-icon-box" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h3 class="water-title">ହୋଟେଲ ଏମ୍ପୋରିୟମ୍</h3>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Emporium+Puri" target="_blank" rel="noopener noreferrer" class="direction-btn">Direction</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="temple-footer">
+    <div class="footer-title">ଜୟ ଜଗନ୍ନାଥ 🙏</div>
+    <div class="footer-disclaimer">
+      ଏହି ୱେବସାଇଟ୍ ଭକ୍ତି ଓ ତଥ୍ୟ ପ୍ରଦାନ ଉଦ୍ଦେଶ୍ୟରେ ପ୍ରସ୍ତୁତ କରାଯାଇଛି। ଶ୍ରୀମନ୍ଦିର ପ୍ରଶାସନର ଅଫିସିଆଲ୍ ତଥ୍ୟ ପାଇଁ shreejagannatha.in ପରିଦର୍ଶନ କରନ୍ତୁ।
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const backBtn = document.getElementById("backHomeLink");
+      const homeUrl = "home.html";
+
+      if (backBtn) {
+        backBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          window.location.href = homeUrl;
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
