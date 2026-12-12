@@ -350,8 +350,8 @@
 
     .niti-slide-card {
       flex: 0 0 calc(33.333% - 10px);
-      min-width: 270px;
-      height: 144px;
+      min-width: 285px;
+      height: 148px;
       scroll-snap-align: start;
       background: var(--surface-white);
       border: 1px solid var(--border-hairline);
@@ -370,7 +370,7 @@
     .niti-slide-card.complete-card {
       flex: 0 0 205px;
       min-width: 190px;
-      height: 144px;
+      height: 148px;
       justify-content: center;
       gap: 0;
     }
@@ -456,7 +456,7 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--ink-primary);
       font-weight: bold;
     }
@@ -469,6 +469,12 @@
 
     .niti-meta-item i {
       color: var(--ink-secondary);
+    }
+
+    .niti-live-timer {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.3px;
+      color: var(--maroon);
     }
 
     .niti-status-pill {
@@ -1083,7 +1089,7 @@
     .darshana-popup-sub {
       display: block;
       margin-top: 4px;
-      font-size: 17px;
+      font-size: 18px;
       color: var(--ink-primary);
     }
 
@@ -1323,7 +1329,7 @@
     @media (max-width: 820px) {
       .niti-slide-card {
         flex: 0 0 calc(50% - 7px);
-        min-width: 255px;
+        min-width: 265px;
       }
 
       .niti-slide-card.complete-card {
@@ -1390,8 +1396,8 @@
 
       .niti-slide-card {
         flex: 0 0 calc(50% - 7px);
-        min-width: 245px;
-        height: 136px;
+        min-width: 255px;
+        height: 138px;
         padding: 11px 15px;
         gap: 7px;
       }
@@ -1399,7 +1405,7 @@
       .niti-slide-card.complete-card {
         flex: 0 0 185px;
         min-width: 170px;
-        height: 136px;
+        height: 138px;
         gap: 0;
       }
 
@@ -1625,8 +1631,8 @@
 
       .niti-slide-card {
         flex: 0 0 85%;
-        min-width: 245px;
-        height: 136px;
+        min-width: 255px;
+        height: 138px;
         padding: 12px 15px;
         gap: 8px;
       }
@@ -1634,7 +1640,7 @@
       .niti-slide-card.complete-card {
         flex: 0 0 185px;
         min-width: 170px;
-        height: 136px;
+        height: 138px;
         gap: 0;
       }
 
@@ -1959,15 +1965,17 @@
   <script>
     const PORTAL_STORAGE_KEY = "sri_mandira_portal_data_v1";
     const NITI_TARGET_PAGE = "niti.html";
+    const INITIAL_TIMER_MS = (33 * 60 + 32) * 1000;
 
     const liveNitiConfig = {
       current: {
         badge: "ଚାଲୁଅଛି",
         badgeType: "live",
         title: "ଭିତର ଶୋଧ",
-        startTimeLabel: "06:32 AM",
+        startTimeLabel: "ଆରମ୍ଭ ସମୟ: 06:32 AM",
         startedAtMs: null,
-        fallbackDuration: "00:33:32",
+        baseElapsedMs: INITIAL_TIMER_MS,
+        pageLoadMs: Date.now(),
         link: NITI_TARGET_PAGE
       },
       next: {
@@ -2014,6 +2022,19 @@
           };
         }
 
+        if (parsed.currentNiti && typeof parsed.currentNiti === "object") {
+          if (typeof parsed.currentNiti.title === "string" && parsed.currentNiti.title.trim()) {
+            liveNitiConfig.current.title = parsed.currentNiti.title.trim();
+          }
+          if (typeof parsed.currentNiti.startTimeLabel === "string" && parsed.currentNiti.startTimeLabel.trim()) {
+            liveNitiConfig.current.startTimeLabel = parsed.currentNiti.startTimeLabel.trim();
+          }
+          const parsedStartMs = Number(parsed.currentNiti.startedAtMs);
+          if (Number.isFinite(parsedStartMs) && parsedStartMs > 0) {
+            liveNitiConfig.current.startedAtMs = parsedStartMs;
+          }
+        }
+
         if (parsed.notice && typeof parsed.notice === "object" && typeof parsed.notice.photo === "string") {
           noticePhotoUrl = parsed.notice.photo.trim();
         }
@@ -2023,9 +2044,10 @@
     }
 
     function openDarshanaPopup() {
+      const kathaText = darshanaState.type === "bhitara" ? "ଭିତର କାଠ" : "ବାହାର କାଠ";
       const popupHtml = darshanaState.status === "closed"
         ? `<p class="darshana-popup-status">ଦର୍ଶନ ବନ୍ଦ ଅଛି</p>`
-        : `<p class="darshana-popup-status">ଦର୍ଶନ ଚାଲୁଅଛି<span class="darshana-popup-sub">${darshanaState.type === "bhitara" ? "ଭିତର କାଠ" : "ବାହାର କାଠ"}</span></p>`;
+        : `<p class="darshana-popup-status">ଦର୍ଶନ ଚାଲୁଅଛି:<span class="darshana-popup-sub">${kathaText}</span></p>`;
 
       cardIcon.className = "fa-solid fa-gopuram";
       cardTitle.textContent = "ଦର୍ଶନ";
@@ -2058,7 +2080,8 @@
       if (Number.isFinite(startMs) && startMs > 0) {
         return formatElapsed(Date.now() - startMs);
       }
-      return liveNitiConfig.current.fallbackDuration || "00:33:32";
+      const elapsedSinceLoad = Date.now() - Number(liveNitiConfig.current.pageLoadMs || Date.now());
+      return formatElapsed((liveNitiConfig.current.baseElapsedMs || INITIAL_TIMER_MS) + elapsedSinceLoad);
     }
 
     function renderNitiSlides() {
@@ -2085,7 +2108,7 @@
             </div>
             <div class="niti-meta-row">
               <span class="niti-meta-item"><i class="fa-regular fa-calendar"></i> ${cur.startTimeLabel || ""}</span>
-              <span class="niti-meta-item" id="liveElapsedTimer"><i class="fa-regular fa-clock"></i> ${getCurrentElapsedText()}</span>
+              <span class="niti-meta-item niti-live-timer" id="liveElapsedTimer"><i class="fa-regular fa-clock"></i> ${getCurrentElapsedText()}</span>
             </div>
           </a>
         `);
