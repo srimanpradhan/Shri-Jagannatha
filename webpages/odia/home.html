@@ -176,13 +176,13 @@
       transform: translate(-50%, 200vh);
       width: calc(100% - 32px);
       max-width: 360px;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border-hairline);
+      background: linear-gradient(160deg, var(--maroon-deep) 0%, var(--maroon) 100%);
+      border: 1.5px solid var(--gold-bright);
+      border-bottom: none;
       border-radius: 18px 18px 0 0;
-      box-shadow: 0 -8px 28px rgba(31, 26, 28, 0.16);
+      box-shadow: 0 -10px 30px rgba(24, 3, 3, 0.36);
       padding: 18px 20px calc(18px + env(safe-area-inset-bottom));
-      transition: transform 0.3s ease;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       z-index: 9999;
     }
 
@@ -196,7 +196,7 @@
 
     .popup-content h3 {
       margin: 0 0 12px;
-      color: var(--maroon);
+      color: var(--gold-bright);
       font-size: 18.5px;
     }
 
@@ -207,25 +207,26 @@
     }
 
     .popup-options button {
-      background-color: var(--maroon);
-      color: #FFFFFF;
-      border: 1px solid var(--gold);
+      background-color: var(--surface-white);
+      color: var(--maroon-deep);
+      border: 1px solid var(--gold-bright);
       padding: 10px 14px;
       border-radius: 10px;
       font-size: 15.5px;
       font-weight: bold;
       font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
       cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .popup-options button:hover,
     .popup-options button:active,
     .popup-options button:focus-visible,
     .popup-options button.is-pressed {
-      background-color: var(--maroon-deep);
+      background-color: var(--gold-bright);
+      color: var(--maroon-deep);
       transform: scale(0.98);
-      box-shadow: 0 4px 12px rgba(31, 26, 28, 0.2);
+      box-shadow: 0 4px 12px rgba(255, 212, 59, 0.28);
     }
 
     #menu-toggle {
@@ -612,6 +613,33 @@
       color: var(--ink-primary);
       line-height: 1.22;
       overflow-wrap: break-word;
+    }
+
+    .square-action-sub {
+      font-size: 11.5px;
+      font-weight: bold;
+      line-height: 1.2;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-gold-light);
+      color: var(--maroon);
+      border: 1px solid var(--border-gold-soft);
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .square-action-sub.is-live {
+      background: var(--live-green);
+      color: #FFFFFF;
+      border-color: var(--live-green);
+    }
+
+    .square-action-sub.is-closed {
+      background: var(--upcoming-red);
+      color: #FFFFFF;
+      border-color: var(--upcoming-red);
     }
 
     .utility-rects-wrap {
@@ -1083,6 +1111,55 @@
       font-size: 15px;
     }
 
+    .dana-info-block {
+      margin-bottom: 14px;
+    }
+
+    .dana-info-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .dana-contact-list {
+      list-style: none;
+      margin: 8px 0 0;
+      padding: 0;
+    }
+
+    .dana-contact-list li {
+      padding-left: 0;
+      margin-bottom: 4px;
+    }
+
+    .dana-center-list {
+      list-style: none;
+      margin: 6px 0 0;
+      padding: 0;
+    }
+
+    .dana-center-list li {
+      padding-left: 0;
+      margin-bottom: 3px;
+    }
+
+    .hundi-popup-box {
+      text-align: center;
+      padding: 8px 6px;
+    }
+
+    .hundi-date-text {
+      margin: 0 0 16px;
+      font-size: 16px;
+      font-style: italic;
+      color: var(--ink-secondary);
+    }
+
+    .hundi-empty-text {
+      margin: 0;
+      font-size: 16px;
+      font-style: italic;
+      color: var(--ink-primary);
+    }
+
     .card-popup-footer {
       padding: 12px 20px 16px;
       background: var(--surface-white);
@@ -1195,25 +1272,25 @@
       .right-section {
         flex-direction: column;
         align-items: flex-start;
-        background: var(--nav-bg-start);
+        background: linear-gradient(180deg, var(--nav-bg-start) 0%, var(--nav-bg-mid) 100%);
         border-left: 1.5px solid var(--gold-bright);
         border-bottom: 1.5px solid var(--gold-bright);
         position: fixed;
         top: 74px;
         right: -100%;
         width: max-content;
-        min-width: 185px;
+        min-width: 190px;
         max-width: 82vw;
         max-height: calc(100dvh - 74px);
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
         padding: 18px 20px calc(24px + env(safe-area-inset-bottom));
-        gap: 12px;
+        gap: 10px;
         border-radius: 0;
         border-bottom-left-radius: 18px;
         z-index: 999;
         transition: right 0.3s ease;
-        box-shadow: -4px 8px 20px rgba(24, 3, 3, 0.32);
+        box-shadow: -4px 8px 22px rgba(24, 3, 3, 0.36);
       }
 
       #menu-toggle:checked ~ .right-section {
@@ -1233,8 +1310,16 @@
         flex-direction: row;
         gap: 12px;
         font-size: 16px;
-        padding: 8px 6px;
+        padding: 8px 10px;
+        border-radius: 10px;
         text-align: left;
+      }
+
+      .right-section li a:hover,
+      .right-section li a:focus-visible {
+        background: rgba(255, 212, 59, 0.12);
+        color: #FFFFFF;
+        transform: none;
       }
 
       .right-section li a i {
@@ -1248,8 +1333,16 @@
         flex-direction: row;
         gap: 12px;
         font-size: 16px;
-        padding: 8px 6px;
+        padding: 8px 10px;
+        border-radius: 10px;
         text-align: left;
+      }
+
+      .lang-btn:hover,
+      .lang-btn:focus-visible {
+        background: rgba(255, 212, 59, 0.12);
+        color: #FFFFFF;
+        transform: none;
       }
 
       .lang-btn i {
@@ -1605,20 +1698,25 @@
 
       .square-action-btn {
         padding: 8px 4px;
-        gap: 6px;
+        gap: 5px;
         border-radius: 15px;
       }
 
       .square-icon-box {
-        width: 40px;
-        height: 40px;
-        font-size: 18px;
+        width: 38px;
+        height: 38px;
+        font-size: 17px;
         border-radius: 12px;
       }
 
       .square-action-label {
-        font-size: 12.5px;
+        font-size: 12px;
         line-height: 1.2;
+      }
+
+      .square-action-sub {
+        font-size: 10.5px;
+        padding: 2px 5px;
       }
 
       .rect-card-full {
@@ -1693,7 +1791,11 @@
       }
 
       .square-action-label {
-        font-size: 11.5px;
+        font-size: 11px;
+      }
+
+      .square-action-sub {
+        font-size: 10px;
       }
 
       .rect-title {
@@ -1779,17 +1881,18 @@
 
     <section class="section-block" aria-label="ମୁଖ୍ୟ ବିକଳ୍ପ">
       <div class="square-actions-grid">
-        <a href="web5.html" class="square-action-btn">
+        <a href="web5.html" class="square-action-btn" id="darshanActionBtn">
           <div class="square-icon-box"><i class="fa-solid fa-gopuram"></i></div>
           <span class="square-action-label">ଦର୍ଶନ</span>
+          <span class="square-action-sub" id="darshanStatusBadge">ଭିତର କାଠ</span>
         </a>
 
-        <a href="web5.html" class="square-action-btn">
+        <a href="mahaprasada.html" class="square-action-btn">
           <div class="square-icon-box"><i class="fa-solid fa-bowl-rice"></i></div>
           <span class="square-action-label">ମହାପ୍ରସାଦ</span>
         </a>
 
-        <a href="web22.html" class="square-action-btn">
+        <a href="parba-parbani.html" class="square-action-btn">
           <div class="square-icon-box"><i class="fa-solid fa-om"></i></div>
           <span class="square-action-label">ପର୍ବପର୍ବାଣି</span>
         </a>
@@ -1836,7 +1939,7 @@
             <div class="rect-icon-badge"><i class="fa-solid fa-hand-holding-heart"></i></div>
           </button>
 
-          <button type="button" class="rect-card-half" data-popup="dana">
+          <button type="button" class="rect-card-half" data-popup="hundi">
             <div class="rect-text-col">
               <h3 class="rect-title">ହୁଣ୍ଡି ସଂଗ୍ରହ</h3>
               <p class="rect-sub">ଏବେ ଦେଖନ୍ତୁ</p>
@@ -1895,8 +1998,8 @@
   <a id="chatIcon" href="web16.html" title="ଚାଟ୍ ବୋଟ୍">💬</a>
 
   <script>
-    const NOTICE_BOARD_PHOTO = "../../images/notice.jpg";
-    let isNoticePhotoLoaded = false;
+    const PORTAL_STORAGE_KEY = "sri_mandira_portal_data_v1";
+    const DEFAULT_NOTICE_PHOTO = "../../images/notice.jpg";
 
     const liveNitiConfig = {
       current: {
@@ -1930,6 +2033,50 @@
         link: "web13.html"
       }
     };
+
+    let darshanaState = {
+      status: "ଚାଲୁଅଛି",
+      type: "ଭିତର କାଠ"
+    };
+
+    let noticePhotoUrl = DEFAULT_NOTICE_PHOTO;
+    let isNoticePhotoLoaded = false;
+
+    function loadDashboardState() {
+      try {
+        const raw = localStorage.getItem(PORTAL_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+
+        if (parsed.darshana && typeof parsed.darshana === "object") {
+          darshanaState = {
+            status: parsed.darshana.status || "ଚାଲୁଅଛି",
+            type: parsed.darshana.type || "ଭିତର କାଠ"
+          };
+        }
+
+        if (parsed.notice && typeof parsed.notice === "object" && typeof parsed.notice.photo === "string") {
+          noticePhotoUrl = parsed.notice.photo.trim();
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function renderDarshanaStatus() {
+      const badgeEl = document.getElementById("darshanStatusBadge");
+      if (!badgeEl) return;
+
+      badgeEl.classList.remove("is-live", "is-closed");
+
+      if (darshanaState.status === "ବନ୍ଦ ଅଛି") {
+        badgeEl.textContent = "ଦର୍ଶନ ବନ୍ଦ ଅଛି";
+        badgeEl.classList.add("is-closed");
+      } else {
+        badgeEl.textContent = darshanaState.type || "ଭିତର କାଠ";
+        badgeEl.classList.add("is-live");
+      }
+    }
 
     const nitiSlideTrack = document.getElementById("nitiSlideTrack");
 
@@ -2163,10 +2310,10 @@
     });
 
     function getSuchanaContent() {
-      if (isNoticePhotoLoaded) {
+      if (isNoticePhotoLoaded && noticePhotoUrl) {
         return {
           photoOnly: true,
-          html: `<img src="${NOTICE_BOARD_PHOTO.trim()}" alt="ସୂଚନା ଫଳକ ଫଟୋ" class="card-popup-photo">`
+          html: `<img src="${noticePhotoUrl}" alt="ସୂଚନା ଫଳକ ଫଟୋ" class="card-popup-photo">`
         };
       }
 
@@ -2179,6 +2326,24 @@
       };
     }
 
+    function getHundiContent() {
+      const now = new Date();
+      const day = String(now.getDate()).padStart(2, "0");
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      const dateStr = `${day} ${months[now.getMonth()]} ${now.getFullYear()}, ${weekdays[now.getDay()]}`;
+
+      return {
+        photoOnly: false,
+        html: `
+          <div class="hundi-popup-box">
+            <p class="hundi-date-text">${dateStr}</p>
+            <p class="hundi-empty-text">No Hundi collection data available for today.</p>
+          </div>
+        `
+      };
+    }
+
     const popupData = {
       suchana: {
         icon: "fa fa-bullhorn",
@@ -2186,9 +2351,38 @@
         getContent: getSuchanaContent
       },
       dana: {
-        icon: "fa fa-spa",
-        title: "ଦାନ ଓ ସମର୍ପଣ",
-        text: "<p>ଏହା ଶ୍ରୀମନ୍ଦିର ପ୍ରଶାସନର ଅଫିସିଆଲ୍ ପୋର୍ଟାଲ୍ ନୁହେଁ ଏବଂ ଏହି ୱେବସାଇଟ୍ ମାଧ୍ୟମରେ କୌଣସି ପ୍ରକୃତ ଦାନ, ହୁଣ୍ଡି ବା ଆର୍ଥିକ କାରବାର ଗ୍ରହଣ କରାଯାଏ ନାହିଁ।</p><p>ଦାନ, ସମର୍ପଣ ବା ସେବା ସମ୍ବନ୍ଧୀୟ ସଠିକ୍ ଓ ଅଫିସିଆଲ୍ ସୂଚନା ପାଇଁ କେବଳ ଅଫିସିଆଲ୍ ମାଧ୍ୟମ (shreejagannatha.in) ବ୍ୟବହାର କରନ୍ତୁ।</p>"
+        icon: "fa fa-landmark",
+        title: "ଦାନ କରନ୍ତୁ",
+        text: `
+          <div class="dana-info-block">
+            <p>ଆପଣ ଶ୍ରୀ ଜଗନ୍ନାଥ ମନ୍ଦିରର ସରକାରୀ ୱେବସାଇଟ୍ ମାଧ୍ୟମରେ ଅନଲାଇନରେ ଦାନ କରିପାରିବେ।</p>
+          </div>
+          <div class="dana-info-block">
+            <p><strong>ଦାନ ବିଷୟରେ ଅଧିକ ସୂଚନା ପାଇଁ, ଦୟାକରି ଯୋଗାଯୋଗ କରନ୍ତୁ:</strong></p>
+            <ul class="dana-contact-list">
+              <li><a href="https://www.shreejagannatha.in" target="_blank" rel="noopener noreferrer">www.shreejagannatha.in</a></li>
+              <li>ଇମେଲ୍: jagannatha.or@nic.in</li>
+              <li>ଫୋନ୍ : (୦୬୭୫୨) ୨୨୨୦୧</li>
+            </ul>
+          </div>
+          <div class="dana-info-block">
+            <p>ପୁରୀର ଗ୍ରାଣ୍ଡ୍ ରୋଡରେ ଥିବା ମୁଖ୍ୟ କାର୍ଯ୍ୟାଳୟରେ ଦାନ ପ୍ରକୋଷ୍ଠ ଶାଖା କାର୍ଯ୍ୟାଳୟ, ଶ୍ରୀଜଗନ୍ନାଥ ମନ୍ଦିର ଭିତରେ, ପୁରୀ।</p>
+          </div>
+          <div class="dana-info-block">
+            <p>ଶ୍ରୀ ଜଗନ୍ନାଥ ମନ୍ଦିରର ସୂଚନା କେନ୍ଦ୍ର:</p>
+            <ul class="dana-center-list">
+              <li>(a) ସିଂହଦ୍ୱାର, ପୁରୀ</li>
+              <li>(b) ଗୁଣ୍ଡିଚା ମନ୍ଦିର, ପୁରୀ</li>
+              <li>(c) ରେଳ ଷ୍ଟେସନ୍, ପୁରୀ</li>
+              <li>(d) ଜୟଦେବ ଭବନ, ସଚିବାଳୟ ମାର୍ଗ, ଭୁବନେଶ୍ୱର</li>
+            </ul>
+          </div>
+        `
+      },
+      hundi: {
+        icon: "fa fa-coins",
+        title: "ହୁଣ୍ଡି ସଂଗ୍ରହ",
+        getContent: getHundiContent
       },
       jatri: {
         icon: "fa fa-info-circle",
@@ -2283,12 +2477,8 @@
       }
     });
 
-    window.addEventListener("DOMContentLoaded", function () {
-      renderNitiSlides();
-      renderNearbySlides("temples");
-      renderEssentialsBubbles();
-
-      const cleanPath = (NOTICE_BOARD_PHOTO || "").trim();
+    function checkAndLaunchNoticePhoto() {
+      const cleanPath = (noticePhotoUrl || "").trim();
       if (!cleanPath) {
         isNoticePhotoLoaded = false;
         return;
@@ -2303,6 +2493,15 @@
         isNoticePhotoLoaded = false;
       };
       probe.src = cleanPath;
+    }
+
+    window.addEventListener("DOMContentLoaded", function () {
+      loadDashboardState();
+      renderDarshanaStatus();
+      renderNitiSlides();
+      renderNearbySlides("temples");
+      renderEssentialsBubbles();
+      checkAndLaunchNoticePhoto();
     });
   </script>
 </body>
