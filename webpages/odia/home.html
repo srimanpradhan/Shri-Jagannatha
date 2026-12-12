@@ -308,6 +308,20 @@
       border-radius: 999px;
     }
 
+    .section-heading-link {
+      display: inline-block;
+      color: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .section-heading-link:hover,
+    .section-heading-link:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      outline: none;
+    }
+
     .slide-track {
       display: flex;
       flex-direction: row;
@@ -1063,7 +1077,14 @@
       font-size: 20px;
       font-weight: bold;
       color: var(--maroon);
-      line-height: 1.45;
+      line-height: 1.5;
+    }
+
+    .darshana-popup-sub {
+      display: block;
+      margin-top: 4px;
+      font-size: 17px;
+      color: var(--ink-primary);
     }
 
     .card-popup-content p {
@@ -1814,7 +1835,7 @@
 
   <main class="app-content-wrapper">
     <section class="section-block" aria-label="ନୀତି ବିବରଣୀ">
-      <h2 class="section-heading">ନୀତି</h2>
+      <h2 class="section-heading"><a href="niti.html" class="section-heading-link">ନୀତି</a></h2>
       <div class="slide-track" id="nitiSlideTrack"></div>
     </section>
 
@@ -1937,6 +1958,7 @@
 
   <script>
     const PORTAL_STORAGE_KEY = "sri_mandira_portal_data_v1";
+    const NITI_TARGET_PAGE = "niti.html";
 
     const liveNitiConfig = {
       current: {
@@ -1946,7 +1968,7 @@
         startTimeLabel: "06:32 AM",
         startedAtMs: null,
         fallbackDuration: "00:33:32",
-        link: "web13.html"
+        link: NITI_TARGET_PAGE
       },
       next: {
         badge: "ଆଗାମୀ",
@@ -1954,7 +1976,7 @@
         title: "ମଙ୍ଗଳ ଆଳତି",
         dateLabel: "12 Dec 2026",
         statusText: "ଆରମ୍ଭ ହୋଇନାହିଁ",
-        link: "web13.html"
+        link: NITI_TARGET_PAGE
       },
       special: {
         enabled: false,
@@ -1963,11 +1985,11 @@
         title: "",
         dateLabel: "",
         statusText: "",
-        link: "web13.html"
+        link: NITI_TARGET_PAGE
       },
       complete: {
         title: "ସମ୍ପୂର୍ଣ୍ଣ ନୀତିକାନ୍ତି",
-        link: "web13.html"
+        link: NITI_TARGET_PAGE
       }
     };
 
@@ -2001,14 +2023,14 @@
     }
 
     function openDarshanaPopup() {
-      const statusMessage = darshanaState.status === "closed"
-        ? "ଦର୍ଶନ ବନ୍ଦ ଅଛି"
-        : (darshanaState.type === "bhitara" ? "ଭିତର କାଠ" : "ବାହାର କାଠ");
+      const popupHtml = darshanaState.status === "closed"
+        ? `<p class="darshana-popup-status">ଦର୍ଶନ ବନ୍ଦ ଅଛି</p>`
+        : `<p class="darshana-popup-status">ଦର୍ଶନ ଚାଲୁଅଛି<span class="darshana-popup-sub">${darshanaState.type === "bhitara" ? "ଭିତର କାଠ" : "ବାହାର କାଠ"}</span></p>`;
 
       cardIcon.className = "fa-solid fa-gopuram";
       cardTitle.textContent = "ଦର୍ଶନ";
       cardText.classList.remove("photo-only");
-      cardText.innerHTML = `<p class="darshana-popup-status">${statusMessage}</p>`;
+      cardText.innerHTML = popupHtml;
       cardBackdrop.classList.add("show");
       document.body.style.overflow = "hidden";
     }
@@ -2050,7 +2072,7 @@
       if (cur && cur.title) {
         const curBadgeClass = cur.badgeType === "upcoming" ? "niti-badge-upcoming" : "niti-badge-live";
         cards.push(`
-          <a href="${cur.link || "web13.html"}" class="niti-slide-card">
+          <a href="${NITI_TARGET_PAGE}" class="niti-slide-card">
             <div class="niti-top-row">
               <span class="${curBadgeClass}">${cur.badge || "ଚାଲୁଅଛି"}</span>
             </div>
@@ -2072,7 +2094,7 @@
       if (spc && spc.enabled && spc.title) {
         const spcBadgeClass = spc.badgeType === "live" ? "niti-badge-live" : "niti-badge-upcoming";
         cards.push(`
-          <a href="${spc.link || "web13.html"}" class="niti-slide-card">
+          <a href="${NITI_TARGET_PAGE}" class="niti-slide-card">
             <div class="niti-top-row">
               <span class="${spcBadgeClass}">${spc.badge || "ବିଶେଷ ନୀତି"}</span>
             </div>
@@ -2094,7 +2116,7 @@
       if (nxt && nxt.title) {
         const nxtBadgeClass = nxt.badgeType === "live" ? "niti-badge-live" : "niti-badge-upcoming";
         cards.push(`
-          <a href="${nxt.link || "web13.html"}" class="niti-slide-card">
+          <a href="${NITI_TARGET_PAGE}" class="niti-slide-card">
             <div class="niti-top-row">
               <span class="${nxtBadgeClass}">${nxt.badge || "ଆଗାମୀ"}</span>
             </div>
@@ -2115,7 +2137,7 @@
 
       if (cmp && cmp.title) {
         cards.push(`
-          <a href="${cmp.link || "web13.html"}" class="niti-slide-card complete-card">
+          <a href="${NITI_TARGET_PAGE}" class="niti-slide-card complete-card">
             <div class="niti-main-row">
               <div class="niti-title-wrap">
                 <h3 class="niti-title">${cmp.title}</h3>
