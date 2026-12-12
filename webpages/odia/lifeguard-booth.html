@@ -366,7 +366,7 @@
 </head>
 <body>
   <header class="top-header-bar">
-    <a href="index.html" class="header-back-btn" aria-label="Back to Home"><i class="fa-solid fa-chevron-left"></i></a>
+    <a href="home.html" id="backHomeLink" class="header-back-btn" aria-label="Back to Home"><i class="fa-solid fa-chevron-left"></i></a>
     <h1 class="header-page-title">ଲାଇଫ୍ ଗାର୍ଡ୍ ବୁଥ୍</h1>
   </header>
 
@@ -445,5 +445,19 @@
       ଏହି ୱେବସାଇଟ୍ ଭକ୍ତି ଓ ତଥ୍ୟ ପ୍ରଦାନ ଉଦ୍ଦେଶ୍ୟରେ ପ୍ରସ୍ତୁତ କରାଯାଇଛି। ଶ୍ରୀମନ୍ଦିର ପ୍ରଶାସନର ଅଫିସିଆଲ୍ ତଥ୍ୟ ପାଇଁ shreejagannatha.in ପରିଦର୍ଶନ କରନ୍ତୁ।
     </div>
   </footer>
+
+  <script>
+    (function () {
+      const backBtn = document.getElementById("backHomeLink");
+      const homeUrl = "home.html";
+
+      if (backBtn) {
+        backBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          window.location.href = homeUrl;
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
