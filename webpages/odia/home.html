@@ -1094,6 +1094,21 @@
       color: var(--ink-primary);
     }
 
+    .hundi-popup-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hundi-popup-row {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-tint);
+      border: 1px solid var(--border-gold-soft);
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
     .accessible-popup-box {
       text-align: center;
       padding: 10px 8px;
@@ -1866,12 +1881,12 @@
 <body>
   <nav class="golden-navbar">
     <div class="left-section">
-      <img src="jaga3.png" alt="Jagannath Logo" class="logo">
+      <img src="jaga3.png" alt="ଜଗନ୍ନାଥ ଲୋଗୋ" class="logo">
       <span class="logo-text">ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ</span>
     </div>
 
     <input type="checkbox" id="menu-toggle">
-    <label class="hamburger" for="menu-toggle" aria-label="Toggle Menu">
+    <label class="hamburger" for="menu-toggle" aria-label="ମେନୁ ଖୋଲନ୍ତୁ">
       <svg viewBox="0 0 32 32">
         <path class="line line-top-bottom" d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"></path>
         <path class="line" d="M7 16 27 16"></path>
@@ -2023,7 +2038,7 @@
       <h2 class="section-heading">ଯାତ୍ରୀ ତଥା ଭକ୍ତମାନଙ୍କ ଆବଶ୍ୟକତା</h2>
       <div class="bubble-grid" id="essentialsBubbleGrid"></div>
       <div class="show-more-wrap">
-        <button type="button" class="show-more-btn" id="showMoreEssentialsBtn" aria-expanded="false" aria-label="Show More">
+        <button type="button" class="show-more-btn" id="showMoreEssentialsBtn" aria-expanded="false" aria-label="ଅଧିକ ଦେଖନ୍ତୁ">
           <i class="fa-solid fa-chevron-down"></i>
         </button>
       </div>
@@ -2037,7 +2052,7 @@
           <i id="cardPopupIcon" class="fa fa-bullhorn" aria-hidden="true"></i>
           <span id="cardPopupTitle">ସୂଚନା</span>
         </span>
-        <button type="button" class="card-popup-close" id="cardPopupClose" aria-label="Close">&times;</button>
+        <button type="button" class="card-popup-close" id="cardPopupClose" aria-label="ବନ୍ଦ କରନ୍ତୁ">&times;</button>
       </div>
       <div class="card-popup-body">
         <div class="card-popup-content" id="cardPopupText"></div>
@@ -2062,6 +2077,19 @@
     const NITI_TARGET_PAGE = "niti.html";
     const DEFAULT_INITIAL_TIMER_MS = (33 * 60 + 32) * 1000;
     const pageBootMs = Date.now();
+
+    const ODIA_DIGITS = ["୦","୧","୨","୩","୪","୫","୬","୭","୮","୯"];
+    function toOdiaNum(val) {
+      return String(val ?? "").replace(/\d/g, (d) => ODIA_DIGITS[Number(d)]);
+    }
+
+    function escapeHtml(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
 
     const liveNitiConfig = {
       current: {
@@ -2103,10 +2131,11 @@
     };
 
     let hundiState = {
-      dateLabel: "12 Dec 2026, Saturday",
-      amount: "",
-      statusText: "No Hundi collection data available for today.",
-      note: ""
+      date: "",
+      cash: 0,
+      gold: { grams: 0, mg: 0 },
+      silver: { grams: 0, mg: 0 },
+      hasData: false
     };
 
     let noticePhotoUrl = "";
@@ -2124,6 +2153,22 @@
         return ((parts[0] * 60) + parts[1]) * 1000;
       }
       return null;
+    }
+
+    function normalizeWeight(w) {
+      const grams = Math.max(0, Math.floor(Number(w?.grams) || 0));
+      const mg = Math.min(999, Math.max(0, Math.floor(Number(w?.mg) || 0)));
+      return { grams, mg };
+    }
+
+    function formatOdiaCash(amount) {
+      const num = Math.max(0, Number(amount) || 0);
+      return "₹" + toOdiaNum(num.toLocaleString("en-IN"));
+    }
+
+    function formatOdiaWeight(w) {
+      const clean = normalizeWeight(w);
+      return `${toOdiaNum(clean.grams)} ଗ୍ରାମ ${toOdiaNum(clean.mg)} ମିଲିଗ୍ରାମ`;
     }
 
     function syncAllFromDashboard() {
@@ -2148,27 +2193,21 @@
 
       const hundiSource = parsed.hundi || parsed.hundiCollection || parsed.hundiData;
       if (hundiSource && typeof hundiSource === "object") {
-        const dLabel = hundiSource.dateLabel || hundiSource.date;
-        if (typeof dLabel === "string" && dLabel.trim()) {
-          hundiState.dateLabel = dLabel.trim();
-        }
-        const amt = hundiSource.amount ?? hundiSource.collection ?? hundiSource.total;
-        if (amt !== undefined && amt !== null && String(amt).trim() !== "") {
-          hundiState.amount = String(amt).trim();
-        } else {
-          hundiState.amount = "";
-        }
-        const stText = hundiSource.statusText ?? hundiSource.message ?? hundiSource.status;
-        if (typeof stText === "string" && stText.trim()) {
-          hundiState.statusText = stText.trim();
-        } else if (hundiState.amount) {
-          hundiState.statusText = "";
-        } else {
-          hundiState.statusText = "No Hundi collection data available for today.";
-        }
-        if (typeof hundiSource.note === "string") {
-          hundiState.note = hundiSource.note.trim();
-        }
+        const dateVal = typeof hundiSource.date === "string"
+          ? hundiSource.date.trim()
+          : (typeof hundiSource.dateLabel === "string" ? hundiSource.dateLabel.trim() : "");
+        const cashVal = Math.max(0, Number(hundiSource.cash ?? hundiSource.amount ?? hundiSource.collection ?? hundiSource.total) || 0);
+        const goldVal = normalizeWeight(hundiSource.gold);
+        const silverVal = normalizeWeight(hundiSource.silver);
+        const hasData = Boolean(dateVal) || cashVal > 0 || goldVal.grams > 0 || goldVal.mg > 0 || silverVal.grams > 0 || silverVal.mg > 0;
+
+        hundiState = {
+          date: dateVal,
+          cash: cashVal,
+          gold: goldVal,
+          silver: silverVal,
+          hasData
+        };
       }
 
       const curSource = parsed.currentNiti || parsed.nitiCurrent || (parsed.niti && parsed.niti.current);
@@ -2254,20 +2293,22 @@
     }
 
     function buildHundiPopupHtml() {
-      const amountLine = hundiState.amount
-        ? `<p><strong>ସଂଗ୍ରହ:</strong> ${hundiState.amount}</p>`
-        : "";
-      const statusLine = hundiState.statusText
-        ? `<p><em>${hundiState.statusText}</em></p>`
-        : "";
-      const noteLine = hundiState.note
-        ? `<p>${hundiState.note}</p>`
-        : "";
+      const dateText = hundiState.date ? toOdiaNum(hundiState.date) : "—";
+      if (!hundiState.hasData) {
+        return `
+          <div class="hundi-popup-box">
+            <div class="hundi-popup-row"><strong>ତାରିଖ:</strong> ${escapeHtml(dateText)}</div>
+            <div class="hundi-popup-row">ଆଜି ପାଇଁ କୌଣସି ହୁଣ୍ଡି ସଂଗ୍ରହ ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।</div>
+          </div>
+        `;
+      }
       return `
-        <p><em>${hundiState.dateLabel}</em></p>
-        ${amountLine}
-        ${statusLine}
-        ${noteLine}
+        <div class="hundi-popup-box">
+          <div class="hundi-popup-row"><strong>ତାରିଖ:</strong> ${escapeHtml(dateText)}</div>
+          <div class="hundi-popup-row"><strong>ଟଙ୍କା:</strong> ${escapeHtml(formatOdiaCash(hundiState.cash))}</div>
+          <div class="hundi-popup-row"><strong>ସୁନା:</strong> ${escapeHtml(formatOdiaWeight(hundiState.gold))}</div>
+          <div class="hundi-popup-row"><strong>ରୂପା:</strong> ${escapeHtml(formatOdiaWeight(hundiState.silver))}</div>
+        </div>
       `;
     }
 
@@ -2298,9 +2339,9 @@
 
     function formatElapsed(ms) {
       const totalSeconds = Math.max(0, Math.floor(ms / 1000));
-      const hours = String(Math.floor(totalSeconds / 3600)).padStart(2, "0");
-      const minutes = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
-      const seconds = String(totalSeconds % 60).padStart(2, "0");
+      const hours = toOdiaNum(String(Math.floor(totalSeconds / 3600)).padStart(2, "0"));
+      const minutes = toOdiaNum(String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0"));
+      const seconds = toOdiaNum(String(totalSeconds % 60).padStart(2, "0"));
       return `${hours}:${minutes}:${seconds}`;
     }
 
@@ -2327,18 +2368,18 @@
         cards.push(`
           <a href="${NITI_TARGET_PAGE}" class="niti-slide-card">
             <div class="niti-top-row">
-              <span class="${curBadgeClass}">${cur.badge || "ଚାଲୁଅଛି"}</span>
+              <span class="${curBadgeClass}">${escapeHtml(cur.badge || "ଚାଲୁଅଛି")}</span>
             </div>
             <div class="niti-main-row">
               <div class="niti-title-wrap">
-                <h3 class="niti-title">${cur.title}</h3>
+                <h3 class="niti-title">${escapeHtml(cur.title)}</h3>
                 <div class="niti-title-line"></div>
               </div>
               ${arrowSvg}
             </div>
             <div class="niti-meta-row">
-              <span class="niti-meta-item"><i class="fa-regular fa-calendar"></i> ${cur.startTimeLabel || ""}</span>
-              <span class="niti-meta-item niti-live-timer" id="liveElapsedTimer"><i class="fa-regular fa-clock"></i> ${getCurrentElapsedText()}</span>
+              <span class="niti-meta-item"><i class="fa-regular fa-calendar"></i> ${escapeHtml(toOdiaNum(cur.startTimeLabel || ""))}</span>
+              <span class="niti-meta-item niti-live-timer" id="liveElapsedTimer"><i class="fa-regular fa-clock"></i> ${escapeHtml(getCurrentElapsedText())}</span>
             </div>
           </a>
         `);
@@ -2349,18 +2390,18 @@
         cards.push(`
           <a href="${NITI_TARGET_PAGE}" class="niti-slide-card">
             <div class="niti-top-row">
-              <span class="${spcBadgeClass}">${spc.badge || "ବିଶେଷ ନୀତି"}</span>
+              <span class="${spcBadgeClass}">${escapeHtml(spc.badge || "ବିଶେଷ ନୀତି")}</span>
             </div>
             <div class="niti-main-row">
               <div class="niti-title-wrap">
-                <h3 class="niti-title">${spc.title}</h3>
+                <h3 class="niti-title">${escapeHtml(spc.title)}</h3>
                 <div class="niti-title-line"></div>
               </div>
               ${arrowSvg}
             </div>
             <div class="niti-meta-row">
-              <span class="niti-meta-item"><i class="fa-regular fa-calendar"></i> ${spc.dateLabel || ""}</span>
-              ${spc.statusText ? `<span class="niti-status-pill">${spc.statusText}</span>` : ""}
+              <span class="niti-meta-item"><i class="fa-regular fa-calendar"></i> ${escapeHtml(toOdiaNum(spc.dateLabel || ""))}</span>
+              ${spc.statusText ? `<span class="niti-status-pill">${escapeHtml(spc.statusText)}</span>` : ""}
             </div>
           </a>
         `);
@@ -2371,18 +2412,18 @@
         cards.push(`
           <a href="${NITI_TARGET_PAGE}" class="niti-slide-card">
             <div class="niti-top-row">
-              <span class="${nxtBadgeClass}">${nxt.badge || "ଆଗାମୀ"}</span>
+              <span class="${nxtBadgeClass}">${escapeHtml(nxt.badge || "ଆଗାମୀ")}</span>
             </div>
             <div class="niti-main-row">
               <div class="niti-title-wrap">
-                <h3 class="niti-title">${nxt.title}</h3>
+                <h3 class="niti-title">${escapeHtml(nxt.title)}</h3>
                 <div class="niti-title-line"></div>
               </div>
               ${arrowSvg}
             </div>
             <div class="niti-meta-row">
-              <span class="niti-meta-item"><i class="fa-regular fa-calendar"></i> ${nxt.dateLabel || ""}</span>
-              ${nxt.statusText ? `<span class="niti-status-pill">${nxt.statusText}</span>` : ""}
+              <span class="niti-meta-item"><i class="fa-regular fa-calendar"></i> ${escapeHtml(toOdiaNum(nxt.dateLabel || ""))}</span>
+              ${nxt.statusText ? `<span class="niti-status-pill">${escapeHtml(nxt.statusText)}</span>` : ""}
             </div>
           </a>
         `);
@@ -2393,7 +2434,7 @@
           <a href="${NITI_TARGET_PAGE}" class="niti-slide-card complete-card">
             <div class="niti-main-row">
               <div class="niti-title-wrap">
-                <h3 class="niti-title">${cmp.title}</h3>
+                <h3 class="niti-title">${escapeHtml(cmp.title)}</h3>
               </div>
               ${arrowSvg}
             </div>
@@ -2407,7 +2448,7 @@
     setInterval(() => {
       const timerEl = document.getElementById("liveElapsedTimer");
       if (timerEl) {
-        timerEl.innerHTML = `<i class="fa-regular fa-clock"></i> ${getCurrentElapsedText()}`;
+        timerEl.innerHTML = `<i class="fa-regular fa-clock"></i> ${escapeHtml(getCurrentElapsedText())}`;
       }
     }, 1000);
 
@@ -2483,8 +2524,8 @@
       const items = nearbyData[tabKey] || nearbyData.temples;
       nearbySlideTrack.innerHTML = items.map((item) => `
         <div class="nearby-slide-card">
-          <img src="${item.img}" alt="${item.name}" onerror="this.src='../../images/srimandir.jpg'">
-          <div class="nearby-slide-title">${item.name}</div>
+          <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.name)}" onerror="this.src='../../images/srimandir.jpg'">
+          <div class="nearby-slide-title">${escapeHtml(item.name)}</div>
         </div>
       `).join("");
       nearbySlideTrack.scrollLeft = 0;
@@ -2496,16 +2537,16 @@
         if (box.href) {
           const targetAttr = box.external ? ` target="_blank" rel="noopener noreferrer"` : "";
           return `
-            <a href="${box.href}"${targetAttr} class="bubble-item${extraClass}">
-              <span class="bubble-circle"><i class="${box.icon}"></i></span>
-              <span class="bubble-label">${box.label}</span>
+            <a href="${escapeHtml(box.href)}"${targetAttr} class="bubble-item${extraClass}">
+              <span class="bubble-circle"><i class="${escapeHtml(box.icon)}"></i></span>
+              <span class="bubble-label">${escapeHtml(box.label)}</span>
             </a>
           `;
         }
         return `
-          <button type="button" class="bubble-item${extraClass}" data-popup="${box.popup}">
-            <span class="bubble-circle"><i class="${box.icon}"></i></span>
-            <span class="bubble-label">${box.label}</span>
+          <button type="button" class="bubble-item${extraClass}" data-popup="${escapeHtml(box.popup)}">
+            <span class="bubble-circle"><i class="${escapeHtml(box.icon)}"></i></span>
+            <span class="bubble-label">${escapeHtml(box.label)}</span>
           </button>
         `;
       }).join("");
@@ -2552,58 +2593,58 @@
             <div class="helpline-row">
               <div class="helpline-info">
                 <div class="helpline-name">ପୋଲିସ</div>
-                <div class="helpline-num">112</div>
+                <div class="helpline-num">${toOdiaNum("112")}</div>
               </div>
-              <a href="tel:112" class="helpline-call-btn" aria-label="Call Police 112"><i class="fa-solid fa-phone"></i></a>
+              <a href="tel:112" class="helpline-call-btn" aria-label="ପୋଲିସ"><i class="fa-solid fa-phone"></i></a>
             </div>
             <div class="helpline-row">
               <div class="helpline-info">
                 <div class="helpline-name">ଆମ୍ବୁଲାନ୍ସ</div>
-                <div class="helpline-num">112</div>
+                <div class="helpline-num">${toOdiaNum("112")}</div>
               </div>
-              <a href="tel:112" class="helpline-call-btn" aria-label="Call Ambulance 112"><i class="fa-solid fa-phone"></i></a>
+              <a href="tel:112" class="helpline-call-btn" aria-label="ଆମ୍ବୁଲାନ୍ସ"><i class="fa-solid fa-phone"></i></a>
             </div>
             <div class="helpline-row">
               <div class="helpline-info">
                 <div class="helpline-name">ଅଗ୍ନିଶମ ସେବା</div>
-                <div class="helpline-num">112</div>
+                <div class="helpline-num">${toOdiaNum("112")}</div>
               </div>
-              <a href="tel:112" class="helpline-call-btn" aria-label="Call Fire Service 112"><i class="fa-solid fa-phone"></i></a>
+              <a href="tel:112" class="helpline-call-btn" aria-label="ଅଗ୍ନିଶମ ସେବା"><i class="fa-solid fa-phone"></i></a>
             </div>
             <div class="helpline-row">
               <div class="helpline-info">
                 <div class="helpline-name">ବୟସ୍କ ବ୍ୟକ୍ତିଙ୍କ ପାଇଁ ହେଲ୍ପଲାଇନ୍</div>
-                <div class="helpline-num">1090</div>
+                <div class="helpline-num">${toOdiaNum("1090")}</div>
               </div>
-              <a href="tel:1090" class="helpline-call-btn" aria-label="Call Senior Citizen Helpline 1090"><i class="fa-solid fa-phone"></i></a>
+              <a href="tel:1090" class="helpline-call-btn" aria-label="ବୟସ୍କ ବ୍ୟକ୍ତିଙ୍କ ପାଇଁ ହେଲ୍ପଲାଇନ୍"><i class="fa-solid fa-phone"></i></a>
             </div>
             <div class="helpline-row">
               <div class="helpline-info">
                 <div class="helpline-name">ଶିଶୁଙ୍କ ପାଇଁ ହେଲ୍ପଲାଇନ୍</div>
-                <div class="helpline-num">1098</div>
+                <div class="helpline-num">${toOdiaNum("1098")}</div>
               </div>
-              <a href="tel:1098" class="helpline-call-btn" aria-label="Call Child Helpline 1098"><i class="fa-solid fa-phone"></i></a>
+              <a href="tel:1098" class="helpline-call-btn" aria-label="ଶିଶୁଙ୍କ ପାଇଁ ହେଲ୍ପଲାଇନ୍"><i class="fa-solid fa-phone"></i></a>
             </div>
             <div class="helpline-row">
               <div class="helpline-info">
                 <div class="helpline-name">ମହିଳାଙ୍କ ହେଲ୍ପଲାଇନ୍</div>
-                <div class="helpline-num">1091</div>
+                <div class="helpline-num">${toOdiaNum("1091")}</div>
               </div>
-              <a href="tel:1091" class="helpline-call-btn" aria-label="Call Women Helpline 1091"><i class="fa-solid fa-phone"></i></a>
+              <a href="tel:1091" class="helpline-call-btn" aria-label="ମହିଳାଙ୍କ ହେଲ୍ପଲାଇନ୍"><i class="fa-solid fa-phone"></i></a>
             </div>
             <div class="helpline-row">
               <div class="helpline-info">
                 <div class="helpline-name">ଲାଇଫ୍ ଗାର୍ଡ୍</div>
-                <div class="helpline-num">8260777771</div>
+                <div class="helpline-num">${toOdiaNum("8260777771")}</div>
               </div>
-              <a href="tel:8260777771" class="helpline-call-btn" aria-label="Call Lifeguard 8260777771"><i class="fa-solid fa-phone"></i></a>
+              <a href="tel:8260777771" class="helpline-call-btn" aria-label="ଲାଇଫ୍ ଗାର୍ଡ୍"><i class="fa-solid fa-phone"></i></a>
             </div>
             <div class="helpline-row">
               <div class="helpline-info">
                 <div class="helpline-name">ଜାତୀୟ ରାଜପଥ ହେଲ୍ପଲାଇନ୍</div>
-                <div class="helpline-num">1033</div>
+                <div class="helpline-num">${toOdiaNum("1033")}</div>
               </div>
-              <a href="tel:1033" class="helpline-call-btn" aria-label="Call National Highway Helpline 1033"><i class="fa-solid fa-phone"></i></a>
+              <a href="tel:1033" class="helpline-call-btn" aria-label="ଜାତୀୟ ରାଜପଥ ହେଲ୍ପଲାଇନ୍"><i class="fa-solid fa-phone"></i></a>
             </div>
           </div>
         `
@@ -2624,7 +2665,7 @@
           <p><strong>ଦାନ ବିଷୟରେ ଅଧିକ ସୂଚନା ପାଇଁ, ଦୟାକରି ଯୋଗାଯୋଗ କରନ୍ତୁ:</strong></p>
           <p><a href="https://www.shreejagannatha.in" target="_blank" rel="noopener noreferrer">www.shreejagannatha.in</a><br>ଇମେଲ୍: jagannatha.or@nic.in<br>ଫୋନ୍ : (୦୬୭୫୨) ୨୨୨୦୧</p>
           <p>ପୁରୀର ଗ୍ରାଣ୍ଡ୍ ରୋଡରେ ଥିବା ମୁଖ୍ୟ କାର୍ଯ୍ୟାଳୟର ଦାନ ପ୍ରକୋଷ୍ଠ ଶାଖା କାର୍ଯ୍ୟାଳୟ, ଶ୍ରୀଜଗନ୍ନାଥ ମନ୍ଦିର, ପୁରୀ।</p>
-          <p>ଶ୍ରୀ ଜଗନ୍ନାଥ ମନ୍ଦିରର ସୂଚନା କେନ୍ଦ୍ର:<br>(a) ସିଂହଦ୍ୱାର, ପୁରୀ<br>(b) ଗୁଣ୍ଡିଚା ମନ୍ଦିର, ପୁରୀ<br>(c) ରେଳ ଷ୍ଟେସନ୍, ପୁରୀ<br>(d) ଜୟଦେବ ଭବନ, ସଚିବାଳୟ ମାର୍ଗ, ଭୁବନେଶ୍ୱର</p>
+          <p>ଶ୍ରୀ ଜଗନ୍ନାଥ ମନ୍ଦିରର ସୂଚନା କେନ୍ଦ୍ର:<br>(କ) ସିଂହଦ୍ୱାର, ପୁରୀ<br>(ଖ) ଗୁଣ୍ଡିଚା ମନ୍ଦିର, ପୁରୀ<br>(ଗ) ରେଳ ଷ୍ଟେସନ୍, ପୁରୀ<br>(ଘ) ଜୟଦେବ ଭବନ, ସଚିବାଳୟ ମାର୍ଗ, ଭୁବନେଶ୍ୱର</p>
         `
       },
       hundi: {
@@ -2692,7 +2733,7 @@
       cardIcon.className = "fa fa-bullhorn";
       cardTitle.textContent = "ସୂଚନା ଫଳକ";
       cardText.classList.add("photo-only");
-      cardText.innerHTML = `<img src="${photoSrc}" alt="ସୂଚନା ଫଳକ ଫଟୋ" class="card-popup-photo">`;
+      cardText.innerHTML = `<img src="${escapeHtml(photoSrc)}" alt="ସୂଚନା ଫଳକ ଫଟୋ" class="card-popup-photo">`;
       cardBackdrop.classList.add("show");
       document.body.style.overflow = "hidden";
     }
