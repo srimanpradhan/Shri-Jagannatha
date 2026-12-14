@@ -600,6 +600,7 @@
     .field select,
     .field input[type="text"],
     .field input[type="number"],
+    .field input[type="date"],
     .field textarea {
       width: 100%;
       padding: 8px 10px;
@@ -615,13 +616,37 @@
       margin-top: 6px;
     }
 
+    .hundi-weight-grid input[type="number"] {
+      margin-top: 0;
+    }
+
+    .hundi-item-card {
+      background: var(--surface-tint);
+      border: 1px solid var(--border-gold-soft);
+      border-radius: 15px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+
+    .hundi-item-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: var(--maroon);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hundi-weight-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
     .field textarea {
       min-height: 68px;
       resize: vertical;
-    }
-
-    #botSpecialNote {
-      min-height: 120px;
     }
 
     .hm-picker {
@@ -702,6 +727,15 @@
       border: 1px solid var(--border-gold-soft);
       font-weight: bold;
       color: var(--maroon);
+    }
+
+    .hundi-summary-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+      color: var(--ink-primary);
+      font-size: 14.5px;
     }
 
     .editor-actions {
@@ -1033,7 +1067,8 @@
 
       .overview-grid,
       .grid-3,
-      .grid-2 {
+      .grid-2,
+      .hundi-weight-grid {
         grid-template-columns: 1fr;
       }
 
@@ -1089,7 +1124,7 @@
       <li><button type="button" class="nav-tab-btn" data-tab="mahaprasada" onclick="switchTab('mahaprasada')"><i class="fa fa-utensils"></i><span>ମହାପ୍ରସାଦ</span></button></li>
       <li><button type="button" class="nav-tab-btn" data-tab="darshana" onclick="switchTab('darshana')"><i class="fa fa-gopuram"></i><span>ଦର୍ଶନ</span></button></li>
       <li><button type="button" class="nav-tab-btn" data-tab="notice" onclick="switchTab('notice')"><i class="fa fa-bullhorn"></i><span>ସୂଚନା</span></button></li>
-      <li><button type="button" class="nav-tab-btn" data-tab="chatbot" onclick="switchTab('chatbot')"><i class="fa fa-comments"></i><span>ଚାଟ୍ ବୋଟ୍</span></button></li>
+      <li><button type="button" class="nav-tab-btn" data-tab="hundi" onclick="switchTab('hundi')"><i class="fa fa-coins"></i><span>ହୁଣ୍ଡି ସଂଗ୍ରହ</span></button></li>
       <li><button type="button" class="nav-tab-btn" onclick="openLangModal()"><i class="fa fa-globe"></i><span id="navLangLabel">ଭାଷା</span></button></li>
     </ul>
   </nav>
@@ -1164,12 +1199,48 @@
       </div>
     </section>
 
-    <section id="panel-chatbot" class="panel">
+    <section id="panel-hundi" class="panel">
       <div class="timeline-card">
-        <div class="field">
-          <label>ଚାଟ୍ ବୋଟ୍ ବିଷୟବସ୍ତୁ</label>
-          <textarea id="botSpecialNote" oninput="setSec('chatbot', 'specialNote', this.value)"></textarea>
+        <div class="grid-2">
+          <div class="field">
+            <label>ତାରିଖ</label>
+            <input type="date" id="hundiDate" onchange="onHundiDateChange(this.value)">
+          </div>
+          <div class="field">
+            <label>ଟଙ୍କା</label>
+            <input type="number" min="0" step="1" id="hundiCash" placeholder="୦" oninput="onHundiCashInput(this.value)">
+          </div>
         </div>
+
+        <div class="hundi-item-card">
+          <div class="hundi-item-title"><i class="fa-solid fa-coins"></i><span>ସୁନା</span></div>
+          <div class="hundi-weight-grid">
+            <div class="field">
+              <label>ଗ୍ରାମ</label>
+              <input type="number" min="0" step="1" id="goldGrams" placeholder="୦" oninput="onHundiWeightInput('gold', 'grams', this.value)">
+            </div>
+            <div class="field">
+              <label>ମିଲିଗ୍ରାମ</label>
+              <input type="number" min="0" max="999" step="1" id="goldMg" placeholder="୦" oninput="onHundiWeightInput('gold', 'mg', this.value)">
+            </div>
+          </div>
+        </div>
+
+        <div class="hundi-item-card">
+          <div class="hundi-item-title"><i class="fa-solid fa-ring"></i><span>ରୂପା</span></div>
+          <div class="hundi-weight-grid">
+            <div class="field">
+              <label>ଗ୍ରାମ</label>
+              <input type="number" min="0" step="1" id="silverGrams" placeholder="୦" oninput="onHundiWeightInput('silver', 'grams', this.value)">
+            </div>
+            <div class="field">
+              <label>ମିଲିଗ୍ରାମ</label>
+              <input type="number" min="0" max="999" step="1" id="silverMg" placeholder="୦" oninput="onHundiWeightInput('silver', 'mg', this.value)">
+            </div>
+          </div>
+        </div>
+
+        <div class="darshana-preview-box" id="hundiPreviewBox"></div>
       </div>
     </section>
 
@@ -1271,9 +1342,9 @@
         title: "ସୂଚନା",
         subheading: "ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ ସୂଚନାର ସଠିକ ଅପଡେଟ ଓ ପ୍ରଦର୍ଶନ ।"
       },
-      chatbot: {
-        title: "ଚାଟ୍ ବୋଟ୍",
-        subheading: "ଭକ୍ତମାନଙ୍କ ସହାୟତା ପାଇଁ ଚାଟ୍ ବୋଟ୍ ବିଷୟବସ୍ତୁର ପରିଚାଳନା ।"
+      hundi: {
+        title: "ହୁଣ୍ଡି ସଂଗ୍ରହ",
+        subheading: "ହୁଣ୍ଡି ସଂଗ୍ରହର ଟଙ୍କା, ସୁନା ଓ ରୂପା ପରିମାଣର ସଠିକ ଅପଡେଟ ।"
       }
     };
 
@@ -1309,6 +1380,13 @@
       { title: "ଦ୍ୱିତୀୟ ଭୋଗ ମଣ୍ଡପ ପୂଜା", startH: "04", startM: "30", startP: "PM", endH: "05", endM: "00", endP: "PM", info: "ଦ୍ୱିତୀୟ ଭୋଗ ମଣ୍ଡପ ପୂଜା।" },
       { title: "ସନ୍ଧ୍ୟା ଧୂପ ପୂଜା", startH: "07", startM: "30", startP: "PM", endH: "08", endM: "00", endP: "PM", info: "ସନ୍ଧ୍ୟା ଧୂପ ପୂଜା।" }
     ];
+
+    function cloneValue(val) {
+      if (typeof structuredClone === "function") {
+        return structuredClone(val);
+      }
+      return JSON.parse(JSON.stringify(val));
+    }
 
     function renumberCascade(list, fromIdx = 0, startNo = 1) {
       let no = Math.max(1, Number(startNo) || 1);
@@ -1352,8 +1430,12 @@
         photo: "",
         photoName: ""
       },
-      chatbot: {
-        specialNote: ""
+      hundi: {
+        date: "",
+        cash: 0,
+        gold: { grams: 0, mg: 0 },
+        silver: { grams: 0, mg: 0 },
+        updatedAt: ""
       }
     };
 
@@ -1395,17 +1477,17 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) {
-          const fresh = structuredClone(DEFAULT_STATE);
+          const fresh = cloneValue(DEFAULT_STATE);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
           return fresh;
         }
         const p = JSON.parse(raw);
-        const nitiArr = Array.isArray(p.niti) && p.niti.length ? p.niti : structuredClone(DEFAULT_STATE.niti);
-        const mahaArr = Array.isArray(p.mahaprasada) && p.mahaprasada.length ? p.mahaprasada : structuredClone(DEFAULT_STATE.mahaprasada);
+        const nitiArr = Array.isArray(p.niti) && p.niti.length ? p.niti : cloneValue(DEFAULT_STATE.niti);
+        const mahaArr = Array.isArray(p.mahaprasada) && p.mahaprasada.length ? p.mahaprasada : cloneValue(DEFAULT_STATE.mahaprasada);
         renumberCascade(nitiArr);
         renumberCascade(mahaArr);
         return {
-          ...structuredClone(DEFAULT_STATE),
+          ...cloneValue(DEFAULT_STATE),
           ...p,
           language: p.language || "or",
           niti: nitiArr,
@@ -1418,12 +1500,22 @@
             photo: typeof p.notice?.photo === "string" ? p.notice.photo : "",
             photoName: typeof p.notice?.photoName === "string" ? p.notice.photoName : ""
           },
-          chatbot: {
-            specialNote: typeof p.chatbot?.specialNote === "string" ? p.chatbot.specialNote : ""
+          hundi: {
+            date: typeof p.hundi?.date === "string" ? p.hundi.date : "",
+            cash: Math.max(0, Number(p.hundi?.cash) || 0),
+            gold: {
+              grams: Math.max(0, Math.floor(Number(p.hundi?.gold?.grams) || 0)),
+              mg: Math.min(999, Math.max(0, Math.floor(Number(p.hundi?.gold?.mg) || 0)))
+            },
+            silver: {
+              grams: Math.max(0, Math.floor(Number(p.hundi?.silver?.grams) || 0)),
+              mg: Math.min(999, Math.max(0, Math.floor(Number(p.hundi?.silver?.mg) || 0)))
+            },
+            updatedAt: typeof p.hundi?.updatedAt === "string" ? p.hundi.updatedAt : ""
           }
         };
       } catch (_) {
-        return structuredClone(DEFAULT_STATE);
+        return cloneValue(DEFAULT_STATE);
       }
     }
 
@@ -1772,9 +1864,58 @@
         : `ଚାଲୁଅଛି • ${typeLabel}`;
     }
 
-    function setSec(sec, key, val) {
-      state[sec][key] = val;
+    function formatOdiaCash(amount) {
+      const num = Math.max(0, Number(amount) || 0);
+      return "₹" + toOdiaNum(num.toLocaleString("en-IN"));
+    }
+
+    function formatOdiaWeight(weightObj) {
+      const g = Math.max(0, Math.floor(Number(weightObj?.grams) || 0));
+      const mg = Math.min(999, Math.max(0, Math.floor(Number(weightObj?.mg) || 0)));
+      return `${toOdiaNum(g)} ଗ୍ରାମ ${toOdiaNum(mg)} ମିଲିଗ୍ରାମ`;
+    }
+
+    function onHundiDateChange(val) {
+      state.hundi.date = val || "";
+      state.hundi.updatedAt = new Date().toISOString();
       persist();
+      renderHundiSection();
+    }
+
+    function onHundiCashInput(val) {
+      state.hundi.cash = Math.max(0, Number(val) || 0);
+      state.hundi.updatedAt = new Date().toISOString();
+      persist();
+      renderHundiSection();
+    }
+
+    function onHundiWeightInput(metalKey, unitKey, val) {
+      const rawNum = Math.max(0, Math.floor(Number(val) || 0));
+      const cleanNum = unitKey === "mg" ? Math.min(999, rawNum) : rawNum;
+      state.hundi[metalKey][unitKey] = cleanNum;
+      state.hundi.updatedAt = new Date().toISOString();
+      persist();
+      renderHundiSection();
+    }
+
+    function renderHundiSection() {
+      const h = state.hundi || DEFAULT_STATE.hundi;
+      document.getElementById("hundiDate").value = h.date || "";
+      document.getElementById("hundiCash").value = h.cash ?? 0;
+      document.getElementById("goldGrams").value = h.gold?.grams ?? 0;
+      document.getElementById("goldMg").value = h.gold?.mg ?? 0;
+      document.getElementById("silverGrams").value = h.silver?.grams ?? 0;
+      document.getElementById("silverMg").value = h.silver?.mg ?? 0;
+
+      const dateLabel = h.date ? toOdiaNum(h.date) : "—";
+      document.getElementById("hundiPreviewBox").innerHTML = `
+        <div>ତାରିଖ: ${esc(dateLabel)}</div>
+        <div class="hundi-summary-lines">
+          <div>ଟଙ୍କା: ${esc(formatOdiaCash(h.cash))}</div>
+          <div>ସୁନା: ${esc(formatOdiaWeight(h.gold))}</div>
+          <div>ରୂପା: ${esc(formatOdiaWeight(h.silver))}</div>
+        </div>
+      `;
     }
 
     function opts(list, sel, odiaDigits = false) {
@@ -1829,6 +1970,12 @@
       const noticeBadgeClass = hasNoticePhoto ? "pill-live" : "pill-upcoming";
       const noticeBadgeText = hasNoticePhoto ? "✓" : "-";
 
+      const h = state.hundi || DEFAULT_STATE.hundi;
+      const hasHundiData = Boolean(h.date) || Number(h.cash) > 0 || (Number(h.gold?.grams) || 0) > 0 || (Number(h.gold?.mg) || 0) > 0 || (Number(h.silver?.grams) || 0) > 0 || (Number(h.silver?.mg) || 0) > 0;
+      const hundiBadgeClass = hasHundiData ? "pill-live" : "pill-upcoming";
+      const hundiBadgeText = hasHundiData ? "✓" : "-";
+      const hundiSubText = `${formatOdiaCash(h.cash)} • ସୁନା ${formatOdiaWeight(h.gold)} • ରୂପା ${formatOdiaWeight(h.silver)}`;
+
       const grid = document.getElementById("homeOverviewGrid");
       grid.innerHTML = `
         <button type="button" class="home-summary-card" onclick="switchTab('niti')">
@@ -1861,6 +2008,14 @@
             <span class="niti-pill ${noticeBadgeClass}">${esc(noticeBadgeText)}</span>
           </div>
           <div class="home-card-sub">${esc(state.notice.photoName || "ସୂଚନା")}</div>
+        </button>
+
+        <button type="button" class="home-summary-card" onclick="switchTab('hundi')">
+          <div class="home-card-top">
+            <span class="home-card-title">ହୁଣ୍ଡି ସଂଗ୍ରହ</span>
+            <span class="niti-pill ${hundiBadgeClass}">${esc(hundiBadgeText)}</span>
+          </div>
+          <div class="home-card-sub">${esc(hundiSubText)}</div>
         </button>
       `;
     }
@@ -1997,7 +2152,7 @@
         previewWrap.innerHTML = `<div class="file-label" style="max-width:none;">କୌଣସି ଫଟୋ ଚୟନ ହୋଇନାହିଁ</div>`;
       }
 
-      document.getElementById("botSpecialNote").value = state.chatbot.specialNote || "";
+      renderHundiSection();
     }
 
     function renderAll() {
