@@ -2292,8 +2292,18 @@
       }
     }
 
+    function formatHundiDateDDMMYYYY(rawDate) {
+      if (!rawDate) return "—";
+      const match = String(rawDate).trim().match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+      if (!match) return toOdiaNum(rawDate);
+      const dd = match[3].padStart(2, "0");
+      const mm = match[2].padStart(2, "0");
+      const yyyy = match[1];
+      return toOdiaNum(`${dd}/${mm}/${yyyy}`);
+    }
+
     function buildHundiPopupHtml() {
-      const dateText = hundiState.date ? toOdiaNum(hundiState.date) : "—";
+      const dateText = formatHundiDateDDMMYYYY(hundiState.date);
       if (!hundiState.hasData) {
         return `
           <div class="hundi-popup-box">
