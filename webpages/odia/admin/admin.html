@@ -1898,6 +1898,16 @@
       renderHundiSection();
     }
 
+    function formatHundiDateDDMMYYYY(rawDate) {
+      if (!rawDate) return "—";
+      const match = String(rawDate).trim().match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+      if (!match) return toOdiaNum(rawDate);
+      const dd = match[3].padStart(2, "0");
+      const mm = match[2].padStart(2, "0");
+      const yyyy = match[1];
+      return toOdiaNum(`${dd}/${mm}/${yyyy}`);
+    }
+
     function renderHundiSection() {
       const h = state.hundi || DEFAULT_STATE.hundi;
       document.getElementById("hundiDate").value = h.date || "";
@@ -1907,7 +1917,7 @@
       document.getElementById("silverGrams").value = h.silver?.grams ?? 0;
       document.getElementById("silverMg").value = h.silver?.mg ?? 0;
 
-      const dateLabel = h.date ? toOdiaNum(h.date) : "—";
+      const dateLabel = formatHundiDateDDMMYYYY(h.date);
       document.getElementById("hundiPreviewBox").innerHTML = `
         <div>ତାରିଖ: ${esc(dateLabel)}</div>
         <div class="hundi-summary-lines">
