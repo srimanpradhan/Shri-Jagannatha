@@ -1975,13 +1975,13 @@
         </a>
 
         <div class="rect-grid-two">
-          <button type="button" class="rect-card-half" data-popup="suchana">
+          <a href="parking.html" class="rect-card-half">
             <div class="rect-text-col">
               <h3 class="rect-title">ପାର୍କିଂ</h3>
               <p class="rect-sub">୨, ୩, ୪ ଚକିଆ</p>
             </div>
             <div class="rect-icon-badge"><i class="fa-solid fa-square-parking"></i></div>
-          </button>
+          </a>
 
           <button type="button" class="rect-card-half" data-popup="suchana">
             <div class="rect-text-col">
@@ -2102,6 +2102,13 @@
       type: "bahara"
     };
 
+    let hundiState = {
+      dateLabel: "12 Dec 2026, Saturday",
+      amount: "",
+      statusText: "No Hundi collection data available for today.",
+      note: ""
+    };
+
     let noticePhotoUrl = "";
     let lastShownNoticePhotoUrl = "";
     let selectedLangUrl = "home.html";
@@ -2137,6 +2144,31 @@
           status: parsed.darshana.status === "closed" ? "closed" : "open",
           type: parsed.darshana.type === "bhitara" ? "bhitara" : "bahara"
         };
+      }
+
+      const hundiSource = parsed.hundi || parsed.hundiCollection || parsed.hundiData;
+      if (hundiSource && typeof hundiSource === "object") {
+        const dLabel = hundiSource.dateLabel || hundiSource.date;
+        if (typeof dLabel === "string" && dLabel.trim()) {
+          hundiState.dateLabel = dLabel.trim();
+        }
+        const amt = hundiSource.amount ?? hundiSource.collection ?? hundiSource.total;
+        if (amt !== undefined && amt !== null && String(amt).trim() !== "") {
+          hundiState.amount = String(amt).trim();
+        } else {
+          hundiState.amount = "";
+        }
+        const stText = hundiSource.statusText ?? hundiSource.message ?? hundiSource.status;
+        if (typeof stText === "string" && stText.trim()) {
+          hundiState.statusText = stText.trim();
+        } else if (hundiState.amount) {
+          hundiState.statusText = "";
+        } else {
+          hundiState.statusText = "No Hundi collection data available for today.";
+        }
+        if (typeof hundiSource.note === "string") {
+          hundiState.note = hundiSource.note.trim();
+        }
       }
 
       const curSource = parsed.currentNiti || parsed.nitiCurrent || (parsed.niti && parsed.niti.current);
@@ -2219,6 +2251,24 @@
       } else if (typeof parsed.noticePhoto === "string") {
         noticePhotoUrl = parsed.noticePhoto.trim();
       }
+    }
+
+    function buildHundiPopupHtml() {
+      const amountLine = hundiState.amount
+        ? `<p><strong>ସଂଗ୍ରହ:</strong> ${hundiState.amount}</p>`
+        : "";
+      const statusLine = hundiState.statusText
+        ? `<p><em>${hundiState.statusText}</em></p>`
+        : "";
+      const noteLine = hundiState.note
+        ? `<p>${hundiState.note}</p>`
+        : "";
+      return `
+        <p><em>${hundiState.dateLabel}</em></p>
+        ${amountLine}
+        ${statusLine}
+        ${noteLine}
+      `;
     }
 
     function openDarshanaPopup() {
@@ -2421,7 +2471,7 @@
       { label: "ଯାତାୟତ ମାର୍ଗ", icon: "fa-solid fa-map", href: "https://maps.app.goo.gl/PYmTmsGauCtLrB3b8", external: true },
       { label: "ପେଟ୍ରୋଲ୍ ପମ୍ପ", icon: "fa-solid fa-gas-pump", href: "petrol-pump.html" },
       { label: "ବସ୍ ଷ୍ଟାଣ୍ଡ୍/ରେଳ ଷ୍ଟେସନ୍", icon: "fa-solid fa-train-tram", href: "bus-railway.html" },
-      { label: "ଚାର୍ଜିଂ ଷ୍ଟେସନ୍", icon: "fa-solid fa-charging-station", href: "charging-station.html" }
+      { label: "ଚାର୍ଜିଂ ଷ୍ଟାସନ୍", icon: "fa-solid fa-charging-station", href: "charging-station.html" }
     ];
 
     const nearbySlideTrack = document.getElementById("nearbySlideTrack");
@@ -2580,10 +2630,7 @@
       hundi: {
         icon: "fa fa-coins",
         title: "ହୁଣ୍ଡି ସଂଗ୍ରହ",
-        text: `
-          <p><em>12 Dec 2026, Saturday</em></p>
-          <p><em>No Hundi collection data available for today.</em></p>
-        `
+        text: buildHundiPopupHtml()
       },
       jatri: {
         icon: "fa fa-info-circle",
@@ -2627,6 +2674,10 @@
     const cardOk = document.getElementById("cardPopupOk");
 
     function openCardPopup(key) {
+      syncAllFromDashboard();
+      if (popupData.hundi) {
+        popupData.hundi.text = buildHundiPopupHtml();
+      }
       const data = popupData[key];
       if (!data) return;
       cardIcon.className = data.icon;
@@ -2691,11 +2742,22 @@
       probe.src = cleanPath;
     }
 
+    function handleDashboardSync() {
+      syncAllFromDashboard();
+      renderNitiSlides();
+      checkAndLaunchNoticePhoto();
+    }
+
     window.addEventListener("storage", function (e) {
       if (e.key === PORTAL_STORAGE_KEY) {
-        syncAllFromDashboard();
-        renderNitiSlides();
-        checkAndLaunchNoticePhoto();
+        handleDashboardSync();
+      }
+    });
+
+    window.addEventListener("focus", handleDashboardSync);
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) {
+        handleDashboardSync();
       }
     });
 
@@ -2709,4 +2771,3 @@
   </script>
 </body>
 </html>
-
