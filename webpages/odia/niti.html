@@ -34,11 +34,18 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html {
+      min-height: 100%;
+    }
+
+    body {
       margin: 0;
       padding: 0;
       width: 100%;
       max-width: 100vw;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
       overflow-x: hidden;
       font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
       background-color: var(--bg-clean);
@@ -478,6 +485,7 @@
       font-weight: bold;
       color: var(--ink-primary);
       line-height: 1.3;
+      overflow-wrap: break-word;
     }
 
     .timeline-row.is-live .niti-item-title {
@@ -712,6 +720,7 @@
     }
 
     .temple-footer {
+      margin-top: auto;
       background: linear-gradient(100deg, var(--nav-bg-start) 0%, var(--nav-bg-mid) 52%, var(--nav-bg-end) 100%);
       color: var(--gold-bright);
       border-top: 2px solid var(--gold-bright);
@@ -1115,6 +1124,15 @@
       }
     ];
 
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
     function loadManualItems() {
       try {
         const raw = localStorage.getItem(MANUAL_STORAGE_KEY);
@@ -1198,21 +1216,25 @@
 
       timelineListEl.innerHTML = currentItems.map((item, idx) => {
         const meta = getStateMeta(item.state);
+        const safeId = escapeHtml(item.id || `niti_${idx}`);
+        const safeTitle = escapeHtml(item.title || "");
+        const safeStart = escapeHtml((item.startTime && String(item.startTime).trim()) || "--:--");
+        const safeEnd = escapeHtml((item.endTime && String(item.endTime).trim()) || "--:--");
         return `
           <div class="timeline-row ${meta.rowClass}">
             <div class="node-col">
               <span class="step-badge">${idx + 1}</span>
             </div>
 
-            <button type="button" class="niti-item-box" data-niti-id="${item.id}">
+            <button type="button" class="niti-item-box" data-niti-id="${safeId}">
               <div class="niti-item-top">
-                <h3 class="niti-item-title">${item.title}</h3>
+                <h3 class="niti-item-title">${safeTitle}</h3>
                 <span class="niti-pill ${meta.pillClass}">${meta.pillLabel}</span>
               </div>
 
               <div class="niti-time-line">
-                <span><i class="fa-regular fa-clock"></i> ଆରମ୍ଭ ସମୟ: ${item.startTime || "--:--"}</span>
-                <span><i class="fa-regular fa-hourglass-half"></i> ସମାପନ ସମୟ: ${item.endTime || "--:--"}</span>
+                <span><i class="fa-regular fa-clock"></i> ଆରମ୍ଭ ସମୟ: ${safeStart}</span>
+                <span><i class="fa-regular fa-hourglass-half"></i> ସମାପନ ସମୟ: ${safeEnd}</span>
               </div>
             </button>
 
@@ -1226,7 +1248,7 @@
       timelineListEl.querySelectorAll(".niti-item-box").forEach((btn) => {
         btn.addEventListener("click", function () {
           const targetId = this.getAttribute("data-niti-id");
-          const found = currentItems.find((x) => x.id === targetId);
+          const found = currentItems.find((x, i) => String(x.id || `niti_${i}`) === targetId);
           if (found) openNitiPopup(found);
         });
       });
