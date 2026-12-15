@@ -1097,16 +1097,25 @@
     .hundi-popup-box {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 6px;
     }
 
-    .hundi-popup-row {
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--surface-tint);
-      border: 1px solid var(--border-gold-soft);
-      font-size: 15px;
-      line-height: 1.45;
+    .hundi-popup-header {
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1.5px solid var(--border-gold-soft);
+      font-size: 16.5px;
+      font-weight: bold;
+      color: var(--maroon);
+    }
+
+    .hundi-popup-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--ink-primary);
     }
 
     .accessible-popup-box {
@@ -2307,17 +2316,21 @@
       if (!hundiState.hasData) {
         return `
           <div class="hundi-popup-box">
-            <div class="hundi-popup-row"><strong>ତାରିଖ:</strong> ${escapeHtml(dateText)}</div>
-            <div class="hundi-popup-row">ଆଜି ପାଇଁ କୌଣସି ହୁଣ୍ଡି ସଂଗ୍ରହ ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।</div>
+            <div class="hundi-popup-header">ତାରିଖ: ${escapeHtml(dateText)}</div>
+            <div class="hundi-popup-lines">
+              <div>ଆଜି ପାଇଁ କୌଣସି ହୁଣ୍ଡି ସଂଗ୍ରହ ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।</div>
+            </div>
           </div>
         `;
       }
       return `
         <div class="hundi-popup-box">
-          <div class="hundi-popup-row"><strong>ତାରିଖ:</strong> ${escapeHtml(dateText)}</div>
-          <div class="hundi-popup-row"><strong>ଟଙ୍କା:</strong> ${escapeHtml(formatOdiaCash(hundiState.cash))}</div>
-          <div class="hundi-popup-row"><strong>ସୁନା:</strong> ${escapeHtml(formatOdiaWeight(hundiState.gold))}</div>
-          <div class="hundi-popup-row"><strong>ରୂପା:</strong> ${escapeHtml(formatOdiaWeight(hundiState.silver))}</div>
+          <div class="hundi-popup-header">ତାରିଖ: ${escapeHtml(dateText)}</div>
+          <div class="hundi-popup-lines">
+            <div><strong>ଟଙ୍କା:</strong> ${escapeHtml(formatOdiaCash(hundiState.cash))}</div>
+            <div><strong>ସୁନା:</strong> ${escapeHtml(formatOdiaWeight(hundiState.gold))}</div>
+            <div><strong>ରୂପା:</strong> ${escapeHtml(formatOdiaWeight(hundiState.silver))}</div>
+          </div>
         </div>
       `;
     }
