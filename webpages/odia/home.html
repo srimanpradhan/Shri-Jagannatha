@@ -1094,28 +1094,35 @@
       color: var(--ink-primary);
     }
 
-    .hundi-popup-box {
+    /* Hybrid Hundi Box Layout + Maroon Bold Date Highlight */
+    .hundi-hybrid-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 10px;
     }
 
-    .hundi-popup-header {
-      padding-bottom: 10px;
-      margin-bottom: 10px;
-      border-bottom: 1.5px solid var(--border-gold-soft);
-      font-size: 16.5px;
-      font-weight: bold;
-      color: var(--maroon);
-    }
-
-    .hundi-popup-lines {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .hundi-hybrid-box {
+      background: var(--surface-tint);
+      border: 1px solid var(--border-gold-soft);
+      border-radius: 12px;
+      padding: 11px 14px;
       font-size: 15.5px;
-      line-height: 1.55;
+      line-height: 1.48;
       color: var(--ink-primary);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hundi-hybrid-box--date {
+      background: #FDF2F2;
+      border: 1px solid rgba(122, 21, 21, 0.28);
+      color: var(--maroon);
+      font-weight: bold;
+    }
+
+    .hundi-hybrid-box--empty {
+      text-align: center;
+      color: var(--ink-secondary);
+      font-weight: bold;
     }
 
     .accessible-popup-box {
@@ -2315,22 +2322,18 @@
       const dateText = formatHundiDateDDMMYYYY(hundiState.date);
       if (!hundiState.hasData) {
         return `
-          <div class="hundi-popup-box">
-            <div class="hundi-popup-header">ତାରିଖ: ${escapeHtml(dateText)}</div>
-            <div class="hundi-popup-lines">
-              <div>ଆଜି ପାଇଁ କୌଣସି ହୁଣ୍ଡି ସଂଗ୍ରହ ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।</div>
-            </div>
+          <div class="hundi-hybrid-list">
+            <div class="hundi-hybrid-box hundi-hybrid-box--date">ତାରିଖ: ${escapeHtml(dateText)}</div>
+            <div class="hundi-hybrid-box hundi-hybrid-box--empty">ଆଜି ପାଇଁ କୌଣସି ହୁଣ୍ଡି ସଂଗ୍ରହ ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।</div>
           </div>
         `;
       }
       return `
-        <div class="hundi-popup-box">
-          <div class="hundi-popup-header">ତାରିଖ: ${escapeHtml(dateText)}</div>
-          <div class="hundi-popup-lines">
-            <div><strong>ଟଙ୍କା:</strong> ${escapeHtml(formatOdiaCash(hundiState.cash))}</div>
-            <div><strong>ସୁନା:</strong> ${escapeHtml(formatOdiaWeight(hundiState.gold))}</div>
-            <div><strong>ରୂପା:</strong> ${escapeHtml(formatOdiaWeight(hundiState.silver))}</div>
-          </div>
+        <div class="hundi-hybrid-list">
+          <div class="hundi-hybrid-box hundi-hybrid-box--date">ତାରିଖ: ${escapeHtml(dateText)}</div>
+          <div class="hundi-hybrid-box"><strong>ଟଙ୍କା:</strong> ${escapeHtml(formatOdiaCash(hundiState.cash))}</div>
+          <div class="hundi-hybrid-box"><strong>ସୁନା:</strong> ${escapeHtml(formatOdiaWeight(hundiState.gold))}</div>
+          <div class="hundi-hybrid-box"><strong>ରୂପା:</strong> ${escapeHtml(formatOdiaWeight(hundiState.silver))}</div>
         </div>
       `;
     }
