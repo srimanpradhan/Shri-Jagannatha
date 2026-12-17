@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>ମହାପ୍ରସାଦ - ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ</title>
+  <title>ଶ୍ରୀଜଗନ୍ନାଥ - ମହାପ୍ରସାଦ</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     :root {
@@ -53,7 +53,7 @@
       scroll-behavior: smooth;
     }
 
-    /* Exact Lifeguard Navigation Bar & Back Button */
+    /* Header & Back Button */
     .top-header-bar {
       position: fixed;
       top: 0;
@@ -102,50 +102,85 @@
       text-overflow: ellipsis;
     }
 
-    .page-wrapper {
+    /* Body matching niti.html */
+    .page-shell {
       max-width: 920px;
       width: 100%;
-      margin: 86px auto 44px;
-      padding: 0 16px;
+      margin: 68px auto 48px;
+      padding: 20px 16px 0;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 20px;
     }
 
-    .page-header-card {
+    .page-head-card {
       background: var(--surface-white);
       border: 1px solid var(--border-hairline);
       border-radius: 18px;
-      padding: 20px;
+      padding: 18px 20px;
       box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
     }
 
-    .page-heading {
+    .back-home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: var(--surface-gold-light);
+      color: var(--maroon);
+      border: 1px solid var(--border-gold-soft);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 15px;
+      font-weight: bold;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .back-home-link:hover,
+    .back-home-link:focus-visible {
+      background: var(--maroon);
+      color: var(--gold-bright);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .page-title-group {
+      text-align: center;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .page-title {
       margin: 0;
       color: var(--maroon);
       font-size: clamp(22px, 2.6vw, 27px);
       font-weight: bold;
-      line-height: 1.3;
+      line-height: 1.28;
     }
 
-    .page-heading::after {
+    .page-title::after {
       content: "";
       display: block;
-      width: 58px;
+      width: 64px;
       height: 3px;
       background: var(--gold);
-      margin-top: 8px;
+      margin: 7px auto 0;
       border-radius: 999px;
     }
 
-    .page-subheading {
-      margin: 12px 0 0;
+    .list-sub-text {
+      margin: 8px 0 0;
       color: var(--ink-secondary);
-      font-size: 15.5px;
-      line-height: 1.62;
+      font-size: 14.5px;
+      line-height: 1.45;
     }
 
-    /* Timeline layout matching admin (1)_2.html */
     .timeline-card {
       background: var(--surface-white);
       border: 1px solid var(--border-hairline);
@@ -231,7 +266,9 @@
       border-radius: 16px;
       padding: 14px 16px;
       text-align: left;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
       color: var(--ink-primary);
+      cursor: pointer;
       box-shadow: var(--shadow-soft);
       display: flex;
       flex-direction: column;
@@ -247,33 +284,35 @@
       box-shadow: 0 8px 22px rgba(30, 142, 62, 0.14);
     }
 
-    .niti-item-box:hover {
+    .niti-item-box:hover,
+    .niti-item-box:focus-visible {
       transform: translateY(-2px);
       border-color: var(--gold);
       box-shadow: var(--shadow-lift);
+      outline: none;
     }
 
-    .timeline-row.is-live .niti-item-box:hover {
+    .timeline-row.is-live .niti-item-box:hover,
+    .timeline-row.is-live .niti-item-box:focus-visible {
       border-color: var(--live-green);
       box-shadow: 0 10px 24px rgba(30, 142, 62, 0.18);
     }
 
     .niti-item-top {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 10px;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
     }
 
     .niti-item-title {
       margin: 0;
-      flex: 1;
-      min-width: 0;
       font-size: 18px;
       font-weight: bold;
       color: var(--ink-primary);
       line-height: 1.3;
+      overflow-wrap: break-word;
     }
 
     .timeline-row.is-live .niti-item-title {
@@ -291,7 +330,6 @@
       font-weight: bold;
       color: #FFFFFF;
       white-space: nowrap;
-      flex-shrink: 0;
     }
 
     .pill-done { background: var(--maroon); }
@@ -314,31 +352,6 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-    }
-
-    .maha-extra {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border-hairline);
-    }
-
-    .maha-photo {
-      width: 68px;
-      height: 68px;
-      border-radius: 10px;
-      object-fit: cover;
-      border: 1px solid var(--border-gold-soft);
-      background: var(--surface-gold-light);
-      flex-shrink: 0;
-    }
-
-    .maha-info {
-      margin: 0;
-      font-size: 14px;
-      color: var(--ink-secondary);
-      line-height: 1.5;
     }
 
     .right-mark-col {
@@ -372,6 +385,157 @@
       color: var(--live-green);
     }
 
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 26, 28, 0.60);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 2100;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 640px;
+      max-height: 88dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-white);
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      box-shadow: 0 20px 44px rgba(31, 26, 28, 0.28);
+      overflow: hidden;
+      transform: scale(0.96) translateY(8px);
+      transition: transform 0.22s ease;
+    }
+
+    .modal-backdrop.show .modal-box {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-header {
+      background: linear-gradient(90deg, var(--maroon-deep), var(--maroon));
+      color: #FFFFFF;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1.5px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: bold;
+      line-height: 1.3;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 212, 59, 0.55);
+      color: #FFFFFF;
+      font-size: 20px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .modal-close:hover,
+    .modal-close:focus-visible {
+      background: var(--gold-bright);
+      color: var(--maroon-deep);
+      transform: rotate(90deg);
+      outline: none;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      background: var(--bg-clean);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1 1 auto;
+    }
+
+    .modal-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .niti-photo {
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border-hairline);
+      background: var(--surface-gold-light);
+      display: block;
+    }
+
+    .niti-info-text {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.72;
+      color: var(--ink-primary);
+      white-space: pre-line;
+      overflow-wrap: break-word;
+    }
+
+    .modal-footer {
+      padding: 12px 18px 15px;
+      background: var(--surface-white);
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .modal-btn {
+      background: var(--maroon);
+      color: #FFFFFF;
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 8px 20px;
+      font-size: 14.5px;
+      font-weight: bold;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .modal-btn:hover,
+    .modal-btn:focus-visible {
+      background: var(--maroon-deep);
+      color: var(--gold-bright);
+      outline: none;
+    }
+
+    /* Footer */
     .temple-footer {
       margin-top: auto;
       background: linear-gradient(100deg, var(--nav-bg-start) 0%, var(--nav-bg-mid) 52%, var(--nav-bg-end) 100%);
@@ -407,15 +571,24 @@
         gap: 10px;
       }
 
-      .page-wrapper {
-        margin: 78px auto 36px;
-        padding: 0 12px;
-        gap: 14px;
+      .page-shell {
+        margin: 62px auto 38px;
+        padding: 14px 12px 0;
       }
 
-      .page-header-card {
-        padding: 16px;
-        border-radius: 16px;
+      .page-head-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 14px;
+      }
+
+      .page-title-group {
+        text-align: left;
+        width: 100%;
+      }
+
+      .page-title::after {
+        margin: 6px 0 0;
       }
 
       .timeline-card {
@@ -441,15 +614,6 @@
       .niti-item-title {
         font-size: 16.5px;
       }
-
-      .maha-extra {
-        flex-direction: column;
-      }
-
-      .maha-photo {
-        width: 100%;
-        height: 150px;
-      }
     }
   </style>
 </head>
@@ -459,21 +623,42 @@
     <h1 class="header-page-title">ମହାପ୍ରସାଦ</h1>
   </header>
 
-  <main class="page-wrapper">
-    <section class="page-header-card">
-      <h2 class="page-heading">ମହାପ୍ରସାଦ</h2>
-      <p class="page-subheading">ମହାପ୍ରସାଦ ତାଲିକା ଓ ସମୟସୂଚୀର ସୁବ୍ୟବସ୍ଥିତ ନିୟନ୍ତ୍ରଣ ।</p>
+  <main class="page-shell">
+    <section class="page-head-card">
+      <a href="home.html" class="back-home-link"><i class="fa-solid fa-arrow-left"></i><span>ମୁଖ୍ୟ ପୃଷ୍ଠା</span></a>
+      <div class="page-title-group">
+        <h1 class="page-title">ମହାପ୍ରସାଦ</h1>
+        <p class="list-sub-text">ଏଠାରେ ଶ୍ରୀମନ୍ଦିରର ମହାପ୍ରସାଦ ତାଲିକା ଓ ସମୟସୂଚୀ ଦେଖନ୍ତୁ।</p>
+      </div>
     </section>
 
     <section class="timeline-card" aria-label="ମହାପ୍ରସାଦ ତାଲିକା">
-      <div class="timeline-list" id="mahaprasadaTimelineList"></div>
+      <div class="timeline-list" id="mahaTimelineList"></div>
     </section>
   </main>
+
+  <div class="modal-backdrop" id="mahaModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="mahaModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="modal-title" id="mahaModalTitle">ମହାପ୍ରସାଦ ବିବରଣୀ</h2>
+        <button type="button" class="modal-close" id="mahaModalClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-card">
+          <img id="mahaModalPhoto" src="../../images/srimandir.jpg" alt="ମହାପ୍ରସାଦ ଫଟୋ" class="niti-photo" onerror="this.src='../../images/srimandir.jpg'">
+          <p class="niti-info-text" id="mahaModalInfo"></p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="modal-btn" id="mahaModalOk">ଠିକ୍ ଅଛି</button>
+      </div>
+    </div>
+  </div>
 
   <footer class="temple-footer">
     <div class="footer-title">ଜୟ ଜଗନ୍ନାଥ 🙏</div>
     <div class="footer-disclaimer">
-      ଏହି ୱେବସାଇଟ୍ ଭକ୍ତି ଓ ତଥ୍ୟ ପ୍ରଦାନ ଉଦ୍ଦେଶ୍ୟରେ ପ୍ରସ୍ତୁତ କରାଯାଇଛି। ଶ୍ରୀମନ୍ଦିର ପ୍ରଶାସନର ଅଫିସିଆଲ୍ ତଥ୍ୟ ପାଇଁ shreejagannatha.in ପରିଦର୍ଶନ କରନ୍ତୁ।
+      ଏହି ପୃଷ୍ଠା କେବଳ ସୂଚନା ଓ ଭକ୍ତି ଉଦ୍ଦେଶ୍ୟରେ ପ୍ରସ୍ତୁତ; ମହାପ୍ରସାଦ ସ୍ଥିତି ଓ ସମୟ ଡ୍ୟାସବୋର୍ଡ୍ ଅନୁଯାୟୀ ନିୟନ୍ତ୍ରିତ।
     </div>
   </footer>
 
@@ -484,74 +669,119 @@
       mahaprasadaUrl: "/api/public/mahaprasada"
     };
 
-    const ODIA_DIGITS = ["୦","୧","୨","୩","୪","୫","୬","୭","୮","୯"];
+    const ODIA_DIGITS = ["୦", "୧", "୨", "୩", "୪", "୫", "୬", "୭", "୮", "୯"];
     function toOdiaNum(val) {
       return String(val ?? "").replace(/\d/g, (d) => ODIA_DIGITS[Number(d)]);
     }
 
-    const MAHAPRASADA_CATALOG = [
-      { no: 1, title: "ସକାଳ ଧୂପ ପୂଜା", status: "ଚାଲୁଅଛି", startH: "01", startM: "05", startP: "PM", endH: "01", endM: "15", endP: "PM", photo: "", info: "ସକାଳ ଧୂପ ପୂଜା ଓ ମହାପ୍ରସାଦ ସେବା।" },
-      { no: 2, title: "ପ୍ରଥମ ଭୋଗ ମଣ୍ଡପ ପୂଜା", status: "ଅପେକ୍ଷାରତ", startH: "02", startM: "00", startP: "PM", endH: "02", endM: "30", endP: "PM", photo: "", info: "ପ୍ରଥମ ଭୋଗ ମଣ୍ଡପ ପୂଜା।" },
-      { no: 3, title: "ମଧ୍ୟାହ୍ନ ଧୂପ ପୂଜା", status: "ଅପେକ୍ଷାରତ", startH: "03", startM: "00", startP: "PM", endH: "03", endM: "30", endP: "PM", photo: "", info: "ମଧ୍ୟାହ୍ନ ଧୂପ ପୂଜା।" },
-      { no: 4, title: "ଦ୍ୱିତୀୟ ଭୋଗ ମଣ୍ଡପ ପୂଜା", status: "ଅପେକ୍ଷାରତ", startH: "04", startM: "30", startP: "PM", endH: "05", endM: "00", endP: "PM", photo: "", info: "ଦ୍ୱିତୀୟ ଭୋଗ ମଣ୍ଡପ ପୂଜା।" },
-      { no: 5, title: "ସନ୍ଧ୍ୟା ଧୂପ ପୂଜା", status: "ଅପେକ୍ଷାରତ", startH: "07", startM: "30", startP: "PM", endH: "08", endM: "00", endP: "PM", photo: "", info: "ସନ୍ଧ୍ୟା ଧୂପ ପୂଜା।" }
+    const DEFAULT_MAHA_ITEMS = [
+      { id: "m-1", no: 1, title: "ସକାଳ ଧୂପ ପୂଜା", status: "ଚାଲୁଅଛି", startH: "01", startM: "05", startP: "PM", endH: "01", endM: "15", endP: "PM", photo: "../../images/srimandir.jpg", info: "ସକାଳ ଧୂପ ପୂଜା ଓ ମହାପ୍ରସାଦ ସେବା।" },
+      { id: "m-2", no: 2, title: "ପ୍ରଥମ ଭୋଗ ମଣ୍ଡପ ପୂଜା", status: "ଅପେକ୍ଷାରତ", startH: "02", startM: "00", startP: "PM", endH: "02", endM: "30", endP: "PM", photo: "../../images/srimandir.jpg", info: "ପ୍ରଥମ ଭୋଗ ମଣ୍ଡପ ପୂଜା।" },
+      { id: "m-3", no: 3, title: "ମଧ୍ୟାହ୍ନ ଧୂପ ପୂଜା", status: "ଅପେକ୍ଷାରତ", startH: "03", startM: "00", startP: "PM", endH: "03", endM: "30", endP: "PM", photo: "../../images/srimandir.jpg", info: "ମଧ୍ୟାହ୍ନ ଧୂପ ପୂଜା।" },
+      { id: "m-4", no: 4, title: "ଦ୍ୱିତୀୟ ଭୋଗ ମଣ୍ଡପ ପୂଜା", status: "ଅପେକ୍ଷାରତ", startH: "04", startM: "30", startP: "PM", endH: "05", endM: "00", endP: "PM", photo: "../../images/srimandir.jpg", info: "ଦ୍ୱିତୀୟ ଭୋଗ ମଣ୍ଡପ ପୂଜା।" },
+      { id: "m-5", no: 5, title: "ସନ୍ଧ୍ୟା ଧୂପ ପୂଜା", status: "ଅପେକ୍ଷାରତ", startH: "07", startM: "30", startP: "PM", endH: "08", endM: "00", endP: "PM", photo: "../../images/srimandir.jpg", info: "ସନ୍ଧ୍ୟା ଧୂପ ପୂଜା।" }
     ];
 
-    function esc(v) {
-      return String(v ?? "")
+    function escapeHtml(value) {
+      return String(value ?? "")
         .replace(/&/g, "&amp;")
-        .replace(/"/g, "&quot;")
         .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
-    function fmtTime(h, m, p) {
-      return `${toOdiaNum(h || "--")}:${toOdiaNum(m || "--")} ${p || ""}`.trim();
+    function fmtTime(item) {
+      if (item.startTime || item.endTime) {
+        return {
+          start: toOdiaNum((item.startTime && String(item.startTime).trim()) || "--:--"),
+          end: toOdiaNum((item.endTime && String(item.endTime).trim()) || "--:--")
+        };
+      }
+      const s = `${toOdiaNum(item.startH || "--")}:${toOdiaNum(item.startM || "--")} ${item.startP || ""}`.trim();
+      const e = `${toOdiaNum(item.endH || "--")}:${toOdiaNum(item.endM || "--")} ${item.endP || ""}`.trim();
+      return { start: s || "--:--", end: e || "--:--" };
     }
 
     function getStatusMeta(status) {
-      if (status === "ଚାଲୁଅଛି") return { rowClass: "is-live", pillClass: "pill-live", iconClass: "fa-solid fa-play" };
-      if (status === "ଆଗାମୀ") return { rowClass: "", pillClass: "pill-upcoming", iconClass: "fa-regular fa-clock" };
-      if (status === "ସମ୍ପୂର୍ଣ୍ଣ") return { rowClass: "is-done", pillClass: "pill-done", iconClass: "fa-solid fa-check" };
-      return { rowClass: "", pillClass: "pill-pending", iconClass: "fa-solid fa-check" };
+      if (status === "ଚାଲୁଅଛି" || status === "live") {
+        return { rowClass: "is-live", pillClass: "pill-live", pillLabel: "ଚାଲୁଅଛି", iconClass: "fa-solid fa-play" };
+      }
+      if (status === "ଆଗାମୀ" || status === "upcoming") {
+        return { rowClass: "", pillClass: "pill-upcoming", pillLabel: "ଆଗାମୀ", iconClass: "fa-regular fa-clock" };
+      }
+      if (status === "ସମ୍ପୂର୍ଣ୍ଣ" || status === "done") {
+        return { rowClass: "is-done", pillClass: "pill-done", pillLabel: "ସମ୍ପୂର୍ଣ୍ଣ", iconClass: "fa-solid fa-check" };
+      }
+      return { rowClass: "", pillClass: "pill-pending", pillLabel: status || "ଅପେକ୍ଷାରତ", iconClass: "fa-solid fa-check" };
     }
 
-    function renderMahaprasada(items) {
-      const container = document.getElementById("mahaprasadaTimelineList");
-      const list = Array.isArray(items) && items.length ? items : MAHAPRASADA_CATALOG;
+    function loadLocalItems() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.mahaprasada) && parsed.mahaprasada.length) {
+            return parsed.mahaprasada;
+          }
+        }
+      } catch (_) {}
+      return DEFAULT_MAHA_ITEMS;
+    }
 
-      container.innerHTML = list.map((item, idx) => {
+    const timelineListEl = document.getElementById("mahaTimelineList");
+    const mahaModalBackdrop = document.getElementById("mahaModalBackdrop");
+    const mahaModalTitle = document.getElementById("mahaModalTitle");
+    const mahaModalPhoto = document.getElementById("mahaModalPhoto");
+    const mahaModalInfo = document.getElementById("mahaModalInfo");
+    const mahaModalClose = document.getElementById("mahaModalClose");
+    const mahaModalOk = document.getElementById("mahaModalOk");
+
+    let currentItems = loadLocalItems();
+
+    function openMahaPopup(item) {
+      const title = (item.isCustom ? item.customTitle : item.title) || "ମହାପ୍ରସାଦ ବିବରଣୀ";
+      mahaModalTitle.textContent = title;
+      mahaModalPhoto.src = (item.photo && item.photo.trim()) ? item.photo.trim() : "../../images/srimandir.jpg";
+      mahaModalPhoto.alt = title;
+      mahaModalInfo.textContent = item.info || "";
+
+      mahaModalBackdrop.classList.add("show");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeMahaPopup() {
+      mahaModalBackdrop.classList.remove("show");
+      document.body.style.overflow = "";
+    }
+
+    function renderMahaTimeline(items) {
+      currentItems = Array.isArray(items) && items.length ? items : DEFAULT_MAHA_ITEMS;
+
+      timelineListEl.innerHTML = currentItems.map((item, idx) => {
         const meta = getStatusMeta(item.status);
-        const displayNo = item.no ?? (idx + 1);
-        const displayTitle = (item.isCustom ? item.customTitle : item.title) || "ମହାପ୍ରସାଦ";
-        const startStr = fmtTime(item.startH, item.startM, item.startP);
-        const endStr = fmtTime(item.endH, item.endM, item.endP);
-        const hasExtra = Boolean(item.photo || (item.info && item.info.trim()));
+        const safeId = escapeHtml(item.id || `maha_${idx}`);
+        const displayNo = toOdiaNum(item.no ?? (idx + 1));
+        const rawTitle = (item.isCustom ? item.customTitle : item.title) || "ମହାପ୍ରସାଦ";
+        const times = fmtTime(item);
 
         return `
           <div class="timeline-row ${meta.rowClass}">
             <div class="node-col">
-              <span class="step-badge">${esc(toOdiaNum(displayNo))}</span>
+              <span class="step-badge">${escapeHtml(displayNo)}</span>
             </div>
 
-            <div class="niti-item-box">
+            <button type="button" class="niti-item-box" data-maha-id="${safeId}">
               <div class="niti-item-top">
-                <h3 class="niti-item-title">${esc(displayTitle)}</h3>
-                <span class="niti-pill ${meta.pillClass}">${esc(item.status || "ଅପେକ୍ଷାରତ")}</span>
+                <h3 class="niti-item-title">${escapeHtml(rawTitle)}</h3>
+                <span class="niti-pill ${meta.pillClass}">${escapeHtml(meta.pillLabel)}</span>
               </div>
 
               <div class="niti-time-line">
-                <span><i class="fa-regular fa-clock"></i> ଆରମ୍ଭ ସମୟ: ${esc(startStr)}</span>
-                <span><i class="fa-regular fa-hourglass-half"></i> ସମାପନ ସମୟ: ${esc(endStr)}</span>
+                <span><i class="fa-regular fa-clock"></i> ଆରମ୍ଭ ସମୟ: ${escapeHtml(times.start)}</span>
+                <span><i class="fa-regular fa-hourglass-half"></i> ସମାପନ ସମୟ: ${escapeHtml(times.end)}</span>
               </div>
-
-              ${hasExtra ? `
-                <div class="maha-extra">
-                  ${item.photo ? `<img class="maha-photo" src="${esc(item.photo)}" alt="${esc(displayTitle)}" loading="lazy">` : ""}
-                  ${item.info ? `<p class="maha-info">${esc(item.info)}</p>` : ""}
-                </div>
-              ` : ""}
-            </div>
+            </button>
 
             <div class="right-mark-col">
               <span class="right-status-icon"><i class="${meta.iconClass}"></i></span>
@@ -559,35 +789,33 @@
           </div>
         `;
       }).join("");
+
+      timelineListEl.querySelectorAll(".niti-item-box").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const targetId = this.getAttribute("data-maha-id");
+          const found = currentItems.find((x, i) => String(x.id || `maha_${i}`) === targetId);
+          if (found) openMahaPopup(found);
+        });
+      });
     }
 
-    async function loadMahaprasadaData() {
+    async function initMahaprasada() {
+      renderMahaTimeline(loadLocalItems());
+
       if (API_CONFIG.enabled) {
         try {
           const res = await fetch(API_CONFIG.mahaprasadaUrl);
           if (res.ok) {
             const data = await res.json();
-            renderMahaprasada(Array.isArray(data) ? data : data.mahaprasada);
-            return;
+            const list = Array.isArray(data) ? data : data.mahaprasada;
+            if (Array.isArray(list) && list.length) {
+              renderMahaTimeline(list);
+            }
           }
         } catch (_) {}
       }
-
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed.mahaprasada) && parsed.mahaprasada.length) {
-            renderMahaprasada(parsed.mahaprasada);
-            return;
-          }
-        }
-      } catch (_) {}
-
-      renderMahaprasada(MAHAPRASADA_CATALOG);
     }
 
-    // Back button behavior (same as lifeguard + clean blur reset)
     (function () {
       const backBtn = document.getElementById("backHomeLink");
       const homeUrl = "home.html";
@@ -603,13 +831,25 @@
       });
     })();
 
-    // Auto-update when admin.html saves changes in another tab
-    window.addEventListener("storage", function (e) {
-      if (e.key === STORAGE_KEY) loadMahaprasadaData();
+    mahaModalClose.addEventListener("click", closeMahaPopup);
+    mahaModalOk.addEventListener("click", closeMahaPopup);
+    mahaModalBackdrop.addEventListener("click", function (e) {
+      if (e.target === mahaModalBackdrop) closeMahaPopup();
     });
 
-    loadMahaprasadaData();
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && mahaModalBackdrop.classList.contains("show")) {
+        closeMahaPopup();
+      }
+    });
+
+    window.addEventListener("storage", function (e) {
+      if (e.key === STORAGE_KEY) {
+        renderMahaTimeline(loadLocalItems());
+      }
+    });
+
+    initMahaprasada();
   </script>
 </body>
 </html>
-Check kari dekhidia bhai—ebe `admin (1)_2.html` re kichhi bhi change kari **ସେଭ୍** marile sidha ei page re reflect heba!
