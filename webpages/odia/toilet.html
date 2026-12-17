@@ -68,38 +68,24 @@
     }
 
     .header-back-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
       color: var(--gold-bright);
-      background: transparent;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 20px;
       flex-shrink: 0;
-      transition: background-color 0.2s ease, color 0.2s ease, transform 0.16s ease;
+      background: transparent;
+      border: none;
+      padding: 2px 4px;
+      transition: color 0.2s ease, transform 0.2s ease;
     }
 
-    @media (hover: hover) and (pointer: fine) {
-      .header-back-btn:hover {
-        background: rgba(255, 212, 59, 0.16);
-        color: #FFFFFF;
-      }
-    }
-
+    .header-back-btn:hover,
     .header-back-btn:focus-visible {
-      background: rgba(255, 212, 59, 0.18);
       color: #FFFFFF;
-      outline: 2px solid var(--gold-bright);
-      outline-offset: 2px;
-    }
-
-    .header-back-btn:active {
-      background: rgba(255, 212, 59, 0.24);
-      color: #FFFFFF;
-      transform: scale(0.94);
+      transform: translateX(-2px);
+      outline: none;
     }
 
     .header-page-title {
@@ -177,20 +163,12 @@
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.18s ease;
     }
 
-    @media (hover: hover) and (pointer: fine) {
-      .toilet-card:hover {
-        transform: translateY(-2px);
-        box-shadow: var(--shadow-lift);
-        border-color: var(--gold);
-      }
-    }
-
+    .toilet-card:hover,
     .toilet-card:focus-visible {
       transform: translateY(-2px);
       box-shadow: var(--shadow-lift);
       border-color: var(--gold);
-      outline: 2px solid var(--maroon);
-      outline-offset: 2px;
+      outline: none;
     }
 
     .toilet-card:active {
@@ -308,7 +286,7 @@
 </head>
 <body>
   <header class="top-header-bar">
-    <a href="home.html" id="backHomeLink" class="header-back-btn" aria-label="ମୁଖ୍ୟ ପୃଷ୍ଠାକୁ ଫେରନ୍ତୁ"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></a>
+    <a href="home.html" id="backHomeLink" class="header-back-btn" aria-label="Back to Home"><i class="fa-solid fa-chevron-left"></i></a>
     <h1 class="header-page-title">ଶୌଚାଳୟ</h1>
   </header>
 
@@ -558,7 +536,7 @@
         </div>
         <span class="toilet-arrow-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
       </a>
-
+      
       <a href="https://www.google.com/maps/search/?api=1&query=Town+Hall+Samnare+Toilet+Puri" target="_blank" rel="noopener noreferrer" class="toilet-card">
         <div class="toilet-icon-box" aria-hidden="true"><i class="fa-solid fa-restroom"></i></div>
         <div class="toilet-content">
@@ -931,22 +909,19 @@
   <script>
     (function () {
       const backBtn = document.getElementById("backHomeLink");
-
-      function resetBackBtnState() {
-        if (!backBtn) return;
-        backBtn.blur();
-        backBtn.style.transform = "";
-      }
+      const homeUrl = "home.html";
 
       if (backBtn) {
-        backBtn.addEventListener("pointerup", function () {
-          requestAnimationFrame(function () {
-            backBtn.blur();
-          });
+        backBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          backBtn.blur();
+          window.location.href = homeUrl;
         });
       }
 
-      window.addEventListener("pageshow", resetBackBtnState);
+      window.addEventListener("pageshow", function () {
+        if (backBtn) backBtn.blur();
+      });
     })();
   </script>
 </body>
