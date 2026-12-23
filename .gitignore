@@ -1,0 +1,8 @@
+node_modules/
+home.html.garuda-backup
+*.language-backup
+*.backup
+*.before-hindi-fix
+garuda-*.txt
+garuda-*.json
+.env

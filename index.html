@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Intro Page</title>
-</head>
-<body>
-  
+  <title>Shri Jagannatha</title>
+  <meta name="description" content="Shri Jagannatha Dham Puri informational portal featuring daily niti, mahaprasada schedules, darshana status, notices, and pilgrim utilities in Odia.">
+  <meta property="og:title" content="Shri Jagannatha">
+  <meta property="og:description" content="Shri Jagannatha Dham Puri informational portal featuring daily niti, mahaprasada schedules, darshana status, notices, and pilgrim utilities in Odia.">
   <style>
     * {
       margin: 0;
@@ -73,12 +73,32 @@
     const audio = document.getElementById("myAudio");
 
     // Redirect when video ends
+    let redirected = false;
     function redirectAfterVideo() {
+      if (redirected) return;
+      redirected = true;
       window.location.href = "webpages/odia/home.html";
     }
 
     desktopVideo.onended = redirectAfterVideo;
     mobileVideo.onended = redirectAfterVideo;
+
+    // Fallback redirect if intro video assets are unavailable or fail to load
+    [desktopVideo, mobileVideo].forEach((video) => {
+      video.addEventListener("error", redirectAfterVideo, true);
+      const source = video.querySelector("source");
+      if (source) {
+        source.addEventListener("error", redirectAfterVideo);
+      }
+    });
+
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+    const activeVideo = isMobile ? mobileVideo : desktopVideo;
+    setTimeout(() => {
+      if (activeVideo.readyState < 2 || activeVideo.error) {
+        redirectAfterVideo();
+      }
+    }, 1500);
 
     // Audio autoplay handling
     function tryAutoPlay() {

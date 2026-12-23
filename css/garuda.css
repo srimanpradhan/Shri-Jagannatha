@@ -1,0 +1,1197 @@
+/* ==========================================================================
+   GARUDA — Shri Jagannath Dham Virtual Guide (Integrated Frontend Styles)
+   Designed as a natural extension of home.html: strictly mirrors its native
+   surface colors, maroon/gold headers, 1px hairline borders, soft elevation,
+   rounded panel geometry, and Cambria serif typography.
+   Strictly scoped inside #garudaRoot / .garuda-* / body.garuda-open.
+   ========================================================================== */
+
+#garudaRoot {
+  --garuda-safe-top: env(safe-area-inset-top, 0px);
+  --garuda-safe-right: env(safe-area-inset-right, 0px);
+  --garuda-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --garuda-safe-left: env(safe-area-inset-left, 0px);
+}
+
+#garudaRoot,
+#garudaRoot *,
+#garudaRoot *::before,
+#garudaRoot *::after {
+  box-sizing: border-box;
+}
+
+/* Subtle background blur on main body & footer; keeps .golden-navbar clear */
+.temple-banner,
+.notice-container,
+.app-content-wrapper,
+.temple-footer {
+  transition: filter 0.2s ease;
+}
+
+body.garuda-open .temple-banner,
+body.garuda-open .notice-container,
+body.garuda-open .app-content-wrapper,
+body.garuda-open .temple-footer {
+  filter: blur(3.5px);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Restrained scrim over blurred body (stays strictly below header z-index: 1000) */
+.garuda-page-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 940;
+  background: rgba(31, 26, 28, 0.16);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  touch-action: none;
+  transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+}
+
+body.garuda-open .garuda-page-scrim {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.2s ease, visibility 0s linear 0s;
+}
+
+/* Floating GARUDA Launcher — mirrors .golden-navbar .logo circular medallion */
+.garuda-launcher {
+  position: fixed;
+  right: calc(18px + env(safe-area-inset-right, 0px));
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--gold-bright, #FFD43B);
+  background: linear-gradient(145deg, var(--maroon, #7A1515) 0%, var(--nav-bg-start, #2E0505) 100%);
+  box-shadow: 0 0 12px rgba(255, 212, 59, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 950;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  touch-action: manipulation;
+  overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, opacity 0.16s ease, visibility 0s linear 0s;
+}
+
+.garuda-launcher:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 16px rgba(255, 212, 59, 0.55);
+}
+
+.garuda-launcher:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.garuda-launcher:focus-visible {
+  outline: 2px solid var(--gold-bright, #FFD43B);
+  outline-offset: 3px;
+}
+
+body.garuda-open .garuda-launcher {
+  opacity: 0;
+  transform: scale(0.88);
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0s linear 0.15s;
+}
+
+.garuda-emblem-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+  transform: scale(1.16);
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+/* Integrated GARUDA Panel — matches home.html .notice-board & .card-popup-box */
+.garuda-window {
+  position: fixed;
+  right: calc(18px + env(safe-area-inset-right, 0px));
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  width: min(392px, calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+  max-width: calc(100vw - 32px);
+  height: min(560px, calc(100vh - 144px));
+  height: min(560px, calc(100dvh - 144px));
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  background: var(--surface-white, #FFFFFF);
+  border: 1px solid var(--border-gold-soft, #F0D996);
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(31, 26, 28, 0.16), 0 2px 8px rgba(122, 21, 21, 0.08);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1300;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  color: var(--ink-primary, #1F1A1C);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(10px) scale(0.98);
+  transform-origin: bottom right;
+  overscroll-behavior: contain;
+  transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.22s, width 0.22s cubic-bezier(0.16, 1, 0.3, 1), height 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.garuda-window.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0s, width 0.22s cubic-bezier(0.16, 1, 0.3, 1), height 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.garuda-maximized,
+body.garuda-maximized {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.garuda-window.is-maximized {
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  z-index: 2000;
+  transform: none;
+}
+
+.garuda-window.is-maximized .garuda-header {
+  padding-top: max(8px, env(safe-area-inset-top, 8px));
+  padding-left: max(14px, env(safe-area-inset-left, 14px));
+  padding-right: max(14px, env(safe-area-inset-right, 14px));
+}
+
+.garuda-window.is-maximized .garuda-body {
+  padding-left: max(16px, env(safe-area-inset-left, 16px));
+  padding-right: max(16px, env(safe-area-inset-right, 16px));
+}
+
+.garuda-window.is-maximized .garuda-composer {
+  padding-left: max(14px, env(safe-area-inset-left, 14px));
+  padding-right: max(14px, env(safe-area-inset-right, 14px));
+  padding-bottom: max(10px, env(safe-area-inset-bottom, 10px));
+}
+
+.garuda-window.is-maximized.is-keyboard-open .garuda-header {
+  padding-top: 8px;
+}
+
+.garuda-window.is-maximized.is-keyboard-open .garuda-composer {
+  padding-bottom: 8px;
+}
+
+/* Disable height transition while tracking live soft keyboard frames */
+.garuda-window.is-keyboard-open,
+.garuda-window.is-viewport-clamped {
+  transition: opacity 0.18s ease, visibility 0s linear 0s;
+}
+
+/* Panel Header — mirrors home.html .card-popup-header exactly */
+.garuda-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  background: linear-gradient(100deg, #2E0505 0%, #610E0E 52%, #380707 100%);
+  border-bottom: 1.5px solid var(--gold, #E5A910);
+  color: #FFFFFF;
+  flex: 0 0 auto;
+  touch-action: none;
+}
+
+.garuda-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.garuda-header-emblem {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--gold-bright, #FFD43B);
+  background: #350606;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px rgba(255, 212, 59, 0.4);
+}
+
+.garuda-title-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+}
+
+.garuda-title {
+  margin: 0;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  font-size: 19px;
+  font-weight: bold;
+  letter-spacing: normal;
+  line-height: 1.2;
+  color: var(--gold-bright, #FFD43B);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.garuda-window.is-maximized .garuda-title {
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.garuda-subtitle {
+  margin: 0;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.92);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.garuda-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Header buttons mirror home.html .card-popup-close circular style */
+.garuda-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 212, 59, 0.52);
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  touch-action: manipulation;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.garuda-icon-btn:hover {
+  background: var(--gold-bright, #FFD43B);
+  border-color: var(--gold-bright, #FFD43B);
+  color: var(--maroon-deep, #4C0909);
+}
+
+.garuda-icon-btn:active {
+  transform: scale(0.94);
+}
+
+.garuda-icon-btn:focus-visible {
+  outline: 2px solid var(--gold-bright, #FFD43B);
+  outline-offset: 2px;
+}
+
+.garuda-icon-btn svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.garuda-close-btn {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 212, 59, 0.55);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  color: #FFFFFF;
+  font-family: Arial, sans-serif;
+  font-weight: normal;
+  font-size: 20px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  touch-action: manipulation;
+  transform-origin: center;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.garuda-close-btn:hover,
+.garuda-close-btn:active {
+  background-color: var(--gold-bright, #FFD43B);
+  color: var(--maroon-deep, #4C0909);
+  transform: rotate(90deg) scale(1.05);
+}
+
+.garuda-close-btn:focus-visible {
+  outline: 2px solid var(--gold-bright, #FFD43B);
+  outline-offset: 2px;
+}
+
+/* Scrollable Conversation Body — min-height: 0 ensures flex shrinking above keyboard */
+.garuda-body {
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--bg-clean, #F9F9FB);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-gold-soft, #F0D996) transparent;
+}
+
+.garuda-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.garuda-body::-webkit-scrollbar-thumb {
+  background: var(--border-gold-soft, #F0D996);
+  border-radius: 3px;
+}
+
+/* Welcome Screen — flex-shrink: 0 and normal flow prevent top emblem clipping */
+.garuda-welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex-shrink: 0;
+  gap: 10px;
+  padding: 16px 10px 10px;
+  margin: 0;
+}
+
+.garuda-welcome.has-messages {
+  padding: 12px 6px 16px;
+  border-bottom: 1px solid var(--border-hairline, #E6E4EE);
+  margin-bottom: 4px;
+}
+
+.garuda-welcome-emblem {
+  width: 74px;
+  height: 74px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #350606;
+  border: 2px solid var(--gold-bright, #FFD43B);
+  overflow: hidden;
+  box-shadow: 0 0 12px rgba(255, 212, 59, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.garuda-greeting {
+  margin: 0;
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--maroon, #7A1515);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.garuda-welcome-text {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--ink-secondary, #5E5356);
+}
+
+/* Quick suggestions styled like home.html .rect-card-half */
+.garuda-suggestions-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.garuda-window.is-maximized .garuda-suggestions-grid {
+  max-width: 500px;
+}
+
+.garuda-suggestions-grid.is-highlighted .garuda-suggestion-btn {
+  animation: garudaOptionHighlight 0.85s ease;
+}
+
+@keyframes garudaOptionHighlight {
+  0%, 100% {
+    border-color: var(--border-hairline, #E6E4EE);
+    background: var(--surface-white, #FFFFFF);
+  }
+  45% {
+    border-color: var(--gold, #E5A910);
+    background: var(--surface-gold-light, #FFF6DC);
+  }
+}
+
+.garuda-suggestion-btn {
+  padding: 11px 12px;
+  min-width: 0;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--border-hairline, #E6E4EE);
+  background: #FFFFFF;
+  color: var(--ink-primary, #1F1A1C);
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1.35;
+  text-align: center;
+  overflow-wrap: break-word;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: var(--shadow-soft, 0 2px 10px rgba(31, 26, 28, 0.05));
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.garuda-suggestion-btn:hover {
+  background: var(--surface-gold-light, #FFF6DC);
+  border-color: var(--border-gold-soft, #F0D996);
+  color: var(--maroon, #7A1515);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-lift, 0 8px 20px rgba(122, 21, 21, 0.10));
+}
+
+.garuda-suggestion-btn:active {
+  background: rgba(240, 217, 150, 0.45);
+  border-color: var(--border-gold-soft, #F0D996);
+  color: var(--maroon, #7A1515);
+  transform: translateY(0) scale(0.985);
+}
+
+.garuda-suggestion-btn:focus-visible {
+  outline: 2px solid var(--maroon, #7A1515);
+  outline-offset: 2px;
+}
+
+/* Conversation Thread */
+.garuda-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.garuda-messages:empty {
+  display: none;
+}
+
+.garuda-msg-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.garuda-msg-row.is-user {
+  justify-content: flex-end;
+}
+
+.garuda-msg-row.is-bot {
+  justify-content: flex-start;
+}
+
+.garuda-msg-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--gold-bright, #FFD43B);
+  background: #350606;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  box-shadow: 0 0 12px rgba(255, 212, 59, 0.4);
+}
+
+.garuda-msg-stack {
+  display: flex;
+  flex-direction: column;
+  max-width: 82%;
+  min-width: 0;
+  gap: 4px;
+}
+
+.garuda-msg-row.is-bot .garuda-msg-stack {
+  flex: 0 1 auto;
+  max-width: min(82%, calc(100% - 38px));
+  align-items: flex-start;
+}
+
+.garuda-window.is-maximized .garuda-msg-stack {
+  max-width: 72%;
+}
+
+.garuda-window.is-maximized .garuda-msg-row.is-bot .garuda-msg-stack {
+  max-width: min(72%, calc(100% - 38px));
+}
+
+.garuda-msg-row.is-user .garuda-msg-stack {
+  align-items: flex-end;
+}
+
+.garuda-bubble {
+  padding: 10px 14px;
+  border-radius: 12px;
+  max-width: 100%;
+  min-width: 0;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  font-size: 14.5px;
+  font-weight: normal;
+  line-height: 1.55;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.garuda-bubble p {
+  margin: 0;
+}
+
+.garuda-bubble p + p,
+.garuda-bubble p + ul,
+.garuda-bubble ul + p {
+  margin-top: 8px;
+}
+
+.garuda-bubble ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.garuda-bubble li + li {
+  margin-top: 4px;
+}
+
+.garuda-sources {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-hairline, #E6E4EE);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 12.5px;
+  white-space: normal;
+}
+
+.garuda-sources-label {
+  color: var(--ink-secondary, #5E5356);
+  font-weight: bold;
+}
+
+.garuda-source-link {
+  color: var(--maroon, #7A1515);
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.garuda-source-link:hover {
+  color: var(--maroon-deep, #4C0909);
+}
+
+.garuda-source-link:focus-visible {
+  outline: 2px solid var(--gold, #E5A910);
+  outline-offset: 2px;
+}
+
+.garuda-msg-row.is-user .garuda-bubble {
+  background: linear-gradient(135deg, var(--maroon, #7A1515), var(--maroon-deep, #4C0909));
+  color: #FFFFFF;
+  border-bottom-right-radius: 4px;
+  box-shadow: var(--shadow-soft, 0 2px 10px rgba(31, 26, 28, 0.05));
+}
+
+.garuda-msg-row.is-bot .garuda-bubble {
+  background: #FFFFFF;
+  color: var(--ink-primary, #1F1A1C);
+  border: 1px solid var(--border-hairline, #E6E4EE);
+  border-bottom-left-radius: 4px;
+  box-shadow: var(--shadow-soft, 0 2px 10px rgba(31, 26, 28, 0.05));
+}
+
+.garuda-msg-row.is-error .garuda-bubble {
+  background: #FFFFFF;
+  color: var(--ink-primary, #1F1A1C);
+  border: 1px solid var(--border-hairline, #E6E4EE);
+}
+
+.garuda-msg-meta {
+  font-size: 11.5px;
+  color: var(--ink-secondary, #5E5356);
+  padding: 0 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.garuda-retry-btn {
+  margin-top: 2px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-gold-soft, #F0D996);
+  background: var(--surface-white, #FFFFFF);
+  color: var(--maroon, #7A1515);
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  font-size: 12.5px;
+  font-weight: bold;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.garuda-retry-btn:hover {
+  background: var(--maroon, #7A1515);
+  border-color: var(--maroon, #7A1515);
+  color: #FFFFFF;
+}
+
+.garuda-retry-btn:focus-visible {
+  outline: 2px solid var(--maroon, #7A1515);
+  outline-offset: 2px;
+}
+
+/* Stacked vertical option list card shown on Retry (matches site palette & borders) */
+.garuda-options-stack {
+  width: 100%;
+  min-width: 0;
+  max-width: min(268px, calc(100% - 38px));
+}
+
+.garuda-window.is-maximized .garuda-options-stack {
+  max-width: min(310px, calc(100% - 38px));
+}
+
+.garuda-options-card {
+  width: 100%;
+  margin-top: 4px;
+  border-radius: 12px;
+  border: 1px solid var(--border-hairline, #E6E4EE);
+  background: var(--surface-white, #FFFFFF);
+  box-shadow: var(--shadow-soft, 0 2px 10px rgba(31, 26, 28, 0.05));
+  overflow: hidden;
+}
+
+.garuda-option-item {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--border-hairline, #E6E4EE);
+  background: var(--surface-white, #FFFFFF);
+  color: var(--ink-primary, #1F1A1C);
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  font-size: 14.5px;
+  font-weight: bold;
+  line-height: 1.35;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.garuda-option-item:last-child {
+  border-bottom: 0;
+}
+
+.garuda-option-item:hover {
+  background: var(--surface-gold-light, #FFF6DC);
+  color: var(--maroon, #7A1515);
+}
+
+.garuda-option-item:active {
+  background: rgba(240, 217, 150, 0.45);
+  color: var(--maroon, #7A1515);
+}
+
+.garuda-option-item:focus-visible {
+  outline: 2px solid var(--maroon, #7A1515);
+  outline-offset: -2px;
+}
+
+.garuda-option-text {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.garuda-option-arrow {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--maroon, #7A1515);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 180ms ease, color 180ms ease;
+}
+
+.garuda-option-arrow svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.garuda-option-item:hover .garuda-option-arrow,
+.garuda-option-item:active .garuda-option-arrow {
+  color: var(--maroon, #7A1515);
+  transform: translateX(2px);
+}
+
+/* Subtle Typing / Loading Indicator */
+.garuda-typing-bubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-secondary, #5E5356);
+  font-size: 13.5px;
+}
+
+.garuda-typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.garuda-typing-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--maroon, #7A1515);
+  opacity: 0.4;
+  animation: garudaTypingDot 1.1s ease-in-out infinite;
+}
+
+.garuda-typing-dots span:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.garuda-typing-dots span:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+@keyframes garudaTypingDot {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.35; }
+  40% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* Composer Footer — mirrors home.html .card-popup-footer */
+.garuda-composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--surface-white, #FFFFFF);
+  border-top: 1px solid var(--border-hairline, #E6E4EE);
+  flex: 0 0 auto;
+}
+
+.garuda-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  max-height: 108px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-hairline, #E6E4EE);
+  background: var(--bg-clean, #F9F9FB);
+  color: var(--ink-primary, #1F1A1C);
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  font-size: 14.5px;
+  line-height: 1.45;
+  resize: none;
+  overflow-y: auto;
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.garuda-input::-webkit-scrollbar {
+  display: none;
+}
+
+.garuda-input::placeholder {
+  color: var(--ink-secondary, #5E5356);
+  opacity: 0.85;
+}
+
+.garuda-input:focus {
+  outline: none;
+  background: var(--surface-white, #FFFFFF);
+  border-color: var(--gold, #E5A910);
+  box-shadow: 0 0 0 2px rgba(229, 169, 16, 0.16);
+}
+
+.garuda-send-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--maroon-deep, #4C0909);
+  background: linear-gradient(135deg, var(--maroon, #7A1515), var(--maroon-deep, #4C0909));
+  color: var(--gold-bright, #FFD43B);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  padding: 0;
+  touch-action: manipulation;
+  transition: transform 0.16s ease, opacity 0.16s ease, box-shadow 0.16s ease, color 0.16s ease;
+}
+
+.garuda-send-btn svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.garuda-send-btn:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-soft, 0 2px 10px rgba(31, 26, 28, 0.05));
+  color: #FFFFFF;
+}
+
+.garuda-send-btn:not(:disabled):active {
+  transform: scale(0.95);
+}
+
+.garuda-send-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.garuda-send-btn:focus-visible {
+  outline: 2px solid var(--gold, #E5A910);
+  outline-offset: 2px;
+}
+
+/* Prevent automatic iOS/iPadOS zoom when focusing the composer on touch devices */
+@media (pointer: coarse) {
+  .garuda-input {
+    font-size: 16px;
+  }
+}
+
+/* Tablet Adjustments */
+@media (max-width: 1056px) {
+  .garuda-window {
+    width: min(392px, calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+    height: min(540px, calc(100vh - 104px));
+    height: min(540px, calc(100dvh - 104px));
+    max-height: calc(100vh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    max-height: calc(100dvh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  }
+
+  .garuda-window.is-maximized .garuda-msg-stack {
+    max-width: 78%;
+  }
+
+  .garuda-window.is-maximized .garuda-msg-row.is-bot .garuda-msg-stack {
+    max-width: min(78%, calc(100% - 38px));
+  }
+}
+
+/* Short / Mobile Landscape Adjustments */
+@media (max-height: 500px) and (max-width: 960px) {
+  .garuda-window:not(.is-maximized) {
+    height: calc(100vh - 16px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    height: calc(100dvh - 16px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .garuda-header {
+    padding: 8px 12px;
+  }
+
+  .garuda-header-emblem {
+    width: 34px;
+    height: 34px;
+  }
+
+  .garuda-body {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .garuda-welcome {
+    padding: 6px 6px 4px;
+    gap: 6px;
+  }
+
+  .garuda-welcome-emblem {
+    display: none;
+  }
+
+  .garuda-greeting {
+    font-size: 18px;
+  }
+
+  .garuda-welcome-text {
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+
+  .garuda-suggestion-btn {
+    min-height: 40px;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  .garuda-composer {
+    padding: 7px 10px max(7px, env(safe-area-inset-bottom, 7px));
+  }
+
+  .garuda-window.is-keyboard-open .garuda-composer {
+    padding-bottom: 7px;
+  }
+
+  .garuda-input {
+    min-height: 40px;
+    max-height: 76px;
+    padding: 8px 11px;
+  }
+
+  .garuda-send-btn {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Mobile Adjustments (strictly bounded inside visual viewport by JS too) */
+@media (max-width: 600px) {
+  .garuda-launcher {
+    width: 56px;
+    height: 56px;
+    right: calc(14px + env(safe-area-inset-right, 0px));
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .garuda-window {
+    left: calc(8px + env(safe-area-inset-left, 0px));
+    right: calc(8px + env(safe-area-inset-right, 0px));
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-width: none;
+    height: min(74vh, 520px);
+    height: min(74dvh, 520px);
+    max-height: calc(100vh - 16px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    max-height: calc(100dvh - 16px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    border-radius: 14px;
+    box-shadow: 0 8px 22px rgba(31, 26, 28, 0.16);
+  }
+
+  /* Full screen edge-to-edge on mobile when maximized (covers header & footer) */
+  .garuda-window.is-maximized {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* Compact header/body spacing when mobile keyboard is open */
+  .garuda-window.is-keyboard-open {
+    border-radius: 12px;
+  }
+
+  .garuda-window.is-maximized.is-keyboard-open {
+    border-radius: 0;
+  }
+
+  .garuda-window.is-keyboard-open .garuda-header {
+    padding: 8px 10px;
+  }
+
+  .garuda-window.is-keyboard-open .garuda-header-emblem {
+    width: 34px;
+    height: 34px;
+  }
+
+  .garuda-window.is-keyboard-open .garuda-body {
+    padding: 10px 10px;
+    gap: 10px;
+  }
+
+  .garuda-window.is-keyboard-open .garuda-welcome {
+    padding: 6px 6px 4px;
+    gap: 8px;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  .garuda-window.is-keyboard-open .garuda-welcome-emblem {
+    display: none;
+  }
+
+  .garuda-window.is-keyboard-open .garuda-composer {
+    padding: 8px 10px;
+  }
+
+  .garuda-welcome {
+    padding: 12px 6px 8px;
+    gap: 8px;
+  }
+
+  .garuda-welcome-emblem {
+    width: 64px;
+    height: 64px;
+  }
+
+  .garuda-body {
+    padding: 12px;
+  }
+
+  .garuda-suggestions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .garuda-suggestion-btn {
+    padding: 10px 8px;
+    font-size: 13.5px;
+  }
+
+  /* 16px prevents automatic page zoom on iOS Safari & keeps viewport aligned */
+  .garuda-input {
+    font-size: 16px;
+    min-height: 42px;
+    max-height: 92px;
+    padding: 9px 12px;
+  }
+
+  .garuda-composer {
+    padding: 9px 10px max(9px, env(safe-area-inset-bottom, 9px));
+  }
+
+  .garuda-msg-stack {
+    max-width: 86%;
+  }
+
+  .garuda-msg-row.is-bot .garuda-msg-stack {
+    max-width: min(86%, calc(100% - 38px));
+  }
+}
+
+/* Extra-small phones (e.g. 320px–360px) */
+@media (max-width: 360px) {
+  .garuda-header {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .garuda-brand {
+    gap: 8px;
+  }
+
+  .garuda-header-emblem {
+    width: 34px;
+    height: 34px;
+  }
+
+  .garuda-header-actions {
+    gap: 4px;
+  }
+
+  .garuda-body {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .garuda-suggestions-grid {
+    gap: 6px;
+  }
+
+  .garuda-suggestion-btn {
+    padding: 9px 6px;
+    font-size: 13px;
+  }
+
+  .garuda-composer {
+    gap: 6px;
+    padding: 8px 8px max(8px, env(safe-area-inset-bottom, 8px));
+  }
+
+  .garuda-window.is-keyboard-open .garuda-composer {
+    padding-bottom: 8px;
+  }
+
+  .garuda-send-btn {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* Reduced Motion Accessibility Support */
+@media (prefers-reduced-motion: reduce) {
+  .temple-banner,
+  .notice-container,
+  .app-content-wrapper,
+  .temple-footer,
+  .garuda-page-scrim,
+  .garuda-launcher,
+  .garuda-window,
+  .garuda-header-emblem,
+  .garuda-icon-btn,
+  .garuda-suggestion-btn,
+  .garuda-send-btn,
+  .garuda-input {
+    transition: none !important;
+  }
+
+  .garuda-launcher,
+  .garuda-suggestions-grid.is-highlighted .garuda-suggestion-btn,
+  .garuda-typing-dots span {
+    animation: none !important;
+  }
+}
