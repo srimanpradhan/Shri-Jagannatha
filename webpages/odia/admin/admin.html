@@ -220,7 +220,7 @@
       border: 1px solid var(--border-gold-soft);
       border-radius: 12px;
       padding: 9px 14px;
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: bold;
       font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
       cursor: pointer;
@@ -246,15 +246,15 @@
     .page-title {
       margin: 0;
       color: var(--maroon);
-      font-size: clamp(22px, 2.6vw, 27px);
+      font-size: clamp(21px, 2.4vw, 25px);
       font-weight: bold;
-      line-height: 1.28;
+      line-height: 1.3;
     }
 
     .page-title::after {
       content: "";
       display: block;
-      width: 64px;
+      width: 58px;
       height: 3px;
       background: var(--gold);
       margin: 7px auto 0;
@@ -264,8 +264,8 @@
     .list-sub-text {
       margin: 8px 0 0;
       color: var(--ink-secondary);
-      font-size: 14.5px;
-      line-height: 1.45;
+      font-size: 15.5px;
+      line-height: 1.62;
     }
 
     .add-niti-btn {
@@ -480,7 +480,7 @@
       margin: 0;
       flex: 1;
       min-width: 0;
-      font-size: 18px;
+      font-size: 18.5px;
       font-weight: bold;
       color: var(--ink-primary);
       line-height: 1.3;
@@ -497,7 +497,7 @@
       gap: 5px;
       border-radius: 999px;
       padding: 3px 11px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: bold;
       color: #FFFFFF;
       white-space: nowrap;
@@ -861,17 +861,20 @@
       border: 1px solid rgba(255, 212, 59, 0.55);
       color: #FFFFFF;
       font-size: 18px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
       cursor: pointer;
-      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.25s ease;
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .modal-close:hover,
-    .modal-close:active,
     .modal-close:focus-visible {
       color: var(--maroon-deep);
       background: var(--gold-bright);
       border-color: var(--gold-bright);
-      transform: rotate(90deg);
       outline: none;
     }
 
@@ -981,15 +984,16 @@
         flex-direction: column;
         align-items: flex-start;
         background: var(--nav-bg-start);
+        border-top: 2px solid var(--gold-bright);
         border-left: 1.5px solid var(--gold-bright);
         border-bottom: 1.5px solid var(--gold-bright);
         position: fixed;
-        top: 74px;
+        top: 72px;
         right: -100%;
         width: max-content;
         min-width: 195px;
         max-width: 82vw;
-        max-height: calc(100dvh - 74px);
+        max-height: calc(100dvh - 72px);
         overflow-y: auto;
         padding: 18px 20px calc(24px + env(safe-area-inset-bottom));
         gap: 10px;
@@ -1041,8 +1045,8 @@
       }
 
       .right-section {
-        top: 66px;
-        max-height: calc(100dvh - 66px);
+        top: 64px;
+        max-height: calc(100dvh - 64px);
       }
 
       .page-shell {
@@ -1102,12 +1106,15 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="../../../css/portal-theme.css?v=13">
 </head>
-<body>
-  <nav class="golden-navbar">
-    <div class="left-section">
-      <img src="jaga3.png" alt="ଜଗନ୍ନାଥ ଲୋଗୋ" class="logo">
-      <span class="logo-text">ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ</span>
+<body class="has-two-level-nav">
+  <nav class="golden-navbar" aria-label="ପ୍ରଶାସନିକ ନେଭିଗେସନ୍">
+    <div class="nav-brand-row">
+      <div class="left-section">
+        <img src="jaga3.png" alt="ଜଗନ୍ନାଥ ଲୋଗୋ" class="logo" onerror="this.onerror=null;this.src='../../../images/srimandir.jpg';">
+        <span class="logo-text">ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ</span>
+      </div>
     </div>
 
     <input type="checkbox" id="menu-toggle">
@@ -1118,15 +1125,17 @@
       </svg>
     </label>
 
-    <ul class="right-section">
-      <li><button type="button" class="nav-tab-btn" data-tab="home" onclick="switchTab('home')"><i class="fa fa-home"></i><span>ମୁଖ୍ୟ ପୃଷ୍ଠା</span></button></li>
-      <li><button type="button" class="nav-tab-btn" data-tab="niti" onclick="switchTab('niti')"><i class="fa fa-bell"></i><span>ଆଜିର ନୀତି</span></button></li>
-      <li><button type="button" class="nav-tab-btn" data-tab="mahaprasada" onclick="switchTab('mahaprasada')"><i class="fa fa-utensils"></i><span>ମହାପ୍ରସାଦ</span></button></li>
-      <li><button type="button" class="nav-tab-btn" data-tab="darshana" onclick="switchTab('darshana')"><i class="fa fa-gopuram"></i><span>ଦର୍ଶନ</span></button></li>
-      <li><button type="button" class="nav-tab-btn" data-tab="notice" onclick="switchTab('notice')"><i class="fa fa-bullhorn"></i><span>ସୂଚନା</span></button></li>
-      <li><button type="button" class="nav-tab-btn" data-tab="hundi" onclick="switchTab('hundi')"><i class="fa fa-coins"></i><span>ହୁଣ୍ଡି ସଂଗ୍ରହ</span></button></li>
-      <li><button type="button" class="nav-tab-btn" onclick="openLangModal()"><i class="fa fa-globe"></i><span id="navLangLabel">ଭାଷା</span></button></li>
-    </ul>
+    <div class="nav-menu-row">
+      <ul class="right-section">
+        <li><button type="button" class="nav-tab-btn" data-tab="home" onclick="switchTab('home')"><i class="fa fa-home"></i><span>ମୁଖ୍ୟ ପୃଷ୍ଠା</span></button></li>
+        <li><button type="button" class="nav-tab-btn" data-tab="niti" onclick="switchTab('niti')"><i class="fa fa-bell"></i><span>ଆଜିର ନୀତି</span></button></li>
+        <li><button type="button" class="nav-tab-btn" data-tab="mahaprasada" onclick="switchTab('mahaprasada')"><i class="fa fa-utensils"></i><span>ମହାପ୍ରସାଦ</span></button></li>
+        <li><button type="button" class="nav-tab-btn" data-tab="darshana" onclick="switchTab('darshana')"><i class="fa fa-gopuram"></i><span>ଦର୍ଶନ</span></button></li>
+        <li><button type="button" class="nav-tab-btn" data-tab="notice" onclick="switchTab('notice')"><i class="fa fa-bullhorn"></i><span>ସୂଚନା</span></button></li>
+        <li><button type="button" class="nav-tab-btn" data-tab="hundi" onclick="switchTab('hundi')"><i class="fa fa-coins"></i><span>ହୁଣ୍ଡି ସଂଗ୍ରହ</span></button></li>
+        <li><button type="button" class="nav-tab-btn" onclick="openLangModal()"><i class="fa fa-globe"></i><span id="navLangLabel">ଭାଷା</span></button></li>
+      </ul>
+    </div>
   </nav>
 
   <main class="page-shell">
@@ -1277,8 +1286,7 @@
         </button>
       </div>
       <div class="modal-footer">
-        <button type="button" class="action-btn soft" onclick="closeLangModal()">ବାତିଲ୍</button>
-        <button type="button" class="action-btn" onclick="applyLangModal()">ନିଶ୍ଚିତ</button>
+        <button type="button" class="action-btn" onclick="applyLangModal()">ଠିକ୍ ଅଛି</button>
       </div>
     </div>
   </div>
@@ -1305,10 +1313,27 @@
 
   <div id="toast" class="toast"></div>
 
-  <footer class="temple-footer">
-    <div class="footer-title">ଜୟ ଜଗନ୍ନାଥ 🙏</div>
-    <div class="footer-disclaimer">
-      ଏହି ପୃଷ୍ଠା କେବଳ ସୂଚନା ଓ ଭକ୍ତି ଉଦ୍ଦେଶ୍ୟରେ ପ୍ରସ୍ତୁତ; ନୀତି ସ୍ଥିତି ଓ ସମୟ ଡ୍ୟାସବୋର୍ଡ୍ ଅନୁଯାୟୀ ନିୟନ୍ତ୍ରିତ।
+  <footer id="footer" class="temple-footer portal-footer">
+    <div class="footer-inner">
+      <div class="footer-grid footer-grid-single">
+        <div class="footer-col footer-col-contact">
+          <h3 class="footer-col-heading">ଅଫିସିଆଲ୍ ଯୋଗାଯୋଗ (ସନ୍ଦର୍ଭ)</h3>
+          <p class="footer-contact-note">ଶ୍ରୀଜଗନ୍ନାଥ ମନ୍ଦିର ପ୍ରଶାସନ, ପୁରୀ (ଅଫିସିଆଲ୍ କାର୍ଯ୍ୟାଳୟ):</p>
+          <ul class="footer-contact-list">
+            <li><i class="fa-solid fa-globe" aria-hidden="true"></i><a href="https://www.shreejagannatha.in" target="_blank" rel="noopener noreferrer">www.shreejagannatha.in</a></li>
+            <li><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:jagannatha.or@nic.in">jagannatha.or@nic.in</a></li>
+            <li><i class="fa-solid fa-phone" aria-hidden="true"></i><span>(୦୬୭୫୨) ୨୨୨୦୧</span></li>
+            <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>ଜରୁରୀକାଳୀନ ସହାୟତା: ୧୧୨</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <div class="footer-brand-title">ଜୟ ଜଗନ୍ନାଥ 🙏</div>
+        <p class="footer-copyright">ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ — ଭକ୍ତି ଓ ତଥ୍ୟ ପୋର୍ଟାଲ୍</p>
+      </div>
     </div>
   </footer>
 
@@ -2194,5 +2219,6 @@
 
     renderAll();
   </script>
+  <script src="../../../js/portal-nav.js" defer></script>
 </body>
 </html>

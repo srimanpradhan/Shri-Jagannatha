@@ -53,7 +53,7 @@
       scroll-behavior: smooth;
     }
 
-    .golden-navbar {
+    .top-header-bar {
       position: fixed;
       top: 0;
       left: 0;
@@ -62,218 +62,44 @@
       z-index: 1000;
       background: linear-gradient(100deg, var(--nav-bg-start) 0%, var(--nav-bg-mid) 52%, var(--nav-bg-end) 100%);
       border-bottom: 2px solid var(--gold-bright);
-      padding: 10px 20px;
+      padding: 10px 18px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       box-shadow: 0 6px 20px rgba(24, 3, 3, 0.24);
     }
 
-    .left-section {
-      display: flex;
+    .header-back-btn {
+      color: var(--gold-bright);
+      text-decoration: none;
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .left-section .logo {
-      width: 46px;
-      height: 46px;
+      justify-content: center;
+      font-size: 20px;
       flex-shrink: 0;
-      border: 2px solid var(--gold-bright);
-      border-radius: 50%;
-      box-shadow: 0 0 12px rgba(255, 212, 59, 0.4);
-      object-fit: cover;
+      background: transparent;
+      border: none;
+      padding: 2px 4px;
+      transition: color 0.2s ease, transform 0.2s ease;
     }
 
-    .left-section .logo-text {
+    .header-back-btn:hover,
+    .header-back-btn:focus-visible {
+      color: #FFFFFF;
+      transform: translateX(-2px);
+      outline: none;
+    }
+
+    .header-page-title {
+      margin: 0;
       color: var(--gold-bright);
       font-size: clamp(20px, 2.3vw, 25px);
       font-weight: bold;
       letter-spacing: 0.2px;
-      line-height: 1.2;
+      line-height: 1.25;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    .right-section {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .right-section li a {
-      color: var(--gold-bright);
-      font-size: 16.5px;
-      font-weight: bold;
-      text-decoration: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      line-height: 1.25;
-      white-space: nowrap;
-      transition: color 0.22s ease, transform 0.2s ease;
-    }
-
-    .right-section li a i,
-    .right-section li a span {
-      color: inherit;
-      transition: color 0.22s ease;
-    }
-
-    .right-section li a i {
-      font-size: 18px;
-      margin-bottom: 4px;
-    }
-
-    .right-section li a:hover,
-    .right-section li a:focus-visible {
-      color: #FFFFFF;
-      transform: translateY(-2px);
-    }
-
-    .lang-btn {
-      background: transparent;
-      border: none;
-      color: var(--gold-bright);
-      font-size: 16.5px;
-      font-weight: bold;
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      line-height: 1.25;
-      white-space: nowrap;
-      padding: 0;
-      gap: 0;
-      transition: color 0.22s ease, transform 0.2s ease;
-    }
-
-    .lang-btn i,
-    .lang-btn span {
-      color: inherit;
-      transition: color 0.22s ease;
-    }
-
-    .lang-btn i {
-      font-size: 18px;
-      margin-bottom: 4px;
-    }
-
-    .lang-btn:hover,
-    .lang-btn:focus-visible {
-      color: #FFFFFF;
-      transform: translateY(-2px);
-    }
-
-    .lang-popup {
-      position: fixed;
-      left: 50%;
-      bottom: 0;
-      transform: translate(-50%, 200vh);
-      width: calc(100% - 32px);
-      max-width: 360px;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border-hairline);
-      border-radius: 18px 18px 0 0;
-      box-shadow: 0 -8px 28px rgba(31, 26, 28, 0.16);
-      padding: 18px 20px calc(18px + env(safe-area-inset-bottom));
-      transition: transform 0.3s ease;
-      z-index: 9999;
-    }
-
-    .lang-popup.show {
-      transform: translate(-50%, 0);
-    }
-
-    .popup-content {
-      text-align: center;
-    }
-
-    .popup-content h3 {
-      margin: 0 0 12px;
-      color: var(--maroon);
-      font-size: 18.5px;
-    }
-
-    .popup-options {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .popup-options button {
-      background-color: var(--maroon);
-      color: #FFFFFF;
-      border: 1px solid var(--gold);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 15.5px;
-      font-weight: bold;
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .popup-options button:hover,
-    .popup-options button:active,
-    .popup-options button:focus-visible,
-    .popup-options button.is-pressed {
-      background-color: var(--maroon-deep);
-      transform: scale(0.98);
-      box-shadow: 0 4px 12px rgba(31, 26, 28, 0.2);
-    }
-
-    #menu-toggle {
-      display: none;
-    }
-
-    .hamburger {
-      display: none;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .hamburger svg {
-      height: 2.35em;
-      transition: transform 500ms cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .line {
-      fill: none;
-      stroke: var(--gold-bright);
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-width: 3;
-      transition: stroke 0.22s ease,
-                  stroke-dasharray 500ms cubic-bezier(0.4, 0, 0.2, 1),
-                  stroke-dashoffset 500ms cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .hamburger:hover .line {
-      stroke: #FFFFFF;
-    }
-
-    .line-top-bottom {
-      stroke-dasharray: 12 63;
-    }
-
-    #menu-toggle:checked + .hamburger svg {
-      transform: rotate(-45deg);
-    }
-
-    #menu-toggle:checked + .hamburger svg .line-top-bottom {
-      stroke-dasharray: 20 300;
-      stroke-dashoffset: -32.42;
     }
 
     .page-shell {
@@ -293,9 +119,9 @@
       padding: 18px 20px;
       box-shadow: var(--shadow-soft);
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
     }
 
     .back-home-link {
@@ -324,34 +150,34 @@
     }
 
     .page-title-group {
-      text-align: center;
-      flex: 1;
+      text-align: left;
+      width: 100%;
       min-width: 0;
     }
 
     .page-title {
       margin: 0;
       color: var(--maroon);
-      font-size: clamp(22px, 2.6vw, 27px);
+      font-size: clamp(21px, 2.4vw, 25px);
       font-weight: bold;
-      line-height: 1.28;
+      line-height: 1.3;
     }
 
     .page-title::after {
       content: "";
       display: block;
-      width: 64px;
+      width: 58px;
       height: 3px;
       background: var(--gold);
-      margin: 7px auto 0;
+      margin: 7px 0 0;
       border-radius: 999px;
     }
 
     .list-sub-text {
       margin: 8px 0 0;
       color: var(--ink-secondary);
-      font-size: 14.5px;
-      line-height: 1.45;
+      font-size: 15.5px;
+      line-height: 1.62;
     }
 
     .timeline-card {
@@ -481,7 +307,7 @@
 
     .niti-item-title {
       margin: 0;
-      font-size: 18px;
+      font-size: 18.5px;
       font-weight: bold;
       color: var(--ink-primary);
       line-height: 1.3;
@@ -499,7 +325,7 @@
       gap: 5px;
       border-radius: 999px;
       padding: 3px 11px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: bold;
       color: #FFFFFF;
       white-space: nowrap;
@@ -621,7 +447,7 @@
 
     .modal-title {
       margin: 0;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: bold;
       line-height: 1.3;
     }
@@ -640,14 +466,14 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .modal-close:hover,
     .modal-close:focus-visible {
       background: var(--gold-bright);
       color: var(--maroon-deep);
-      transform: rotate(90deg);
+      border-color: var(--gold-bright);
       outline: none;
     }
 
@@ -705,7 +531,7 @@
       border: 1px solid var(--gold);
       border-radius: 10px;
       padding: 8px 20px;
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: bold;
       font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
       cursor: pointer;
@@ -742,79 +568,11 @@
       line-height: 1.55;
     }
 
-    @media (max-width: 1056px) {
-      .hamburger {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .right-section {
-        flex-direction: column;
-        align-items: flex-start;
-        background: var(--nav-bg-start);
-        border-left: 1.5px solid var(--gold-bright);
-        border-bottom: 1.5px solid var(--gold-bright);
-        position: fixed;
-        top: 74px;
-        right: -100%;
-        width: max-content;
-        min-width: 185px;
-        max-width: 82vw;
-        max-height: calc(100dvh - 74px);
-        overflow-y: auto;
-        padding: 18px 20px calc(24px + env(safe-area-inset-bottom));
-        gap: 12px;
-        border-bottom-left-radius: 18px;
-        z-index: 999;
-        transition: right 0.3s ease;
-        box-shadow: -4px 8px 20px rgba(24, 3, 3, 0.32);
-      }
-
-      #menu-toggle:checked ~ .right-section {
-        right: 0;
-      }
-
-      .right-section li {
-        width: 100%;
-      }
-
-      .right-section li a,
-      .lang-btn {
-        width: 100%;
-        flex-direction: row;
-        gap: 12px;
-        font-size: 16px;
-        padding: 8px 6px;
-        text-align: left;
-      }
-
-      .right-section li a i,
-      .lang-btn i {
-        margin-bottom: 0;
-        width: 22px;
-        text-align: center;
-      }
-    }
-
     @media (max-width: 560px) {
-      .golden-navbar {
+      .top-header-bar {
         height: 66px;
         padding: 8px 14px;
-      }
-
-      .left-section .logo {
-        width: 40px;
-        height: 40px;
-      }
-
-      .left-section .logo-text {
-        font-size: 20px;
-      }
-
-      .right-section {
-        top: 66px;
-        max-height: calc(100dvh - 66px);
+        gap: 10px;
       }
 
       .page-shell {
@@ -862,42 +620,13 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="../../css/portal-theme.css?v=13">
 </head>
 <body>
-  <nav class="golden-navbar">
-    <div class="left-section">
-      <img src="jaga3.png" alt="Jagannath Logo" class="logo">
-      <span class="logo-text">ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ</span>
-    </div>
-
-    <input type="checkbox" id="menu-toggle">
-    <label class="hamburger" for="menu-toggle" aria-label="Toggle Menu">
-      <svg viewBox="0 0 32 32">
-        <path class="line line-top-bottom" d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"></path>
-        <path class="line" d="M7 16 27 16"></path>
-      </svg>
-    </label>
-
-    <ul class="right-section">
-      <li><a href="home.html"><i class="fa fa-home"></i><span>ମୁଖ୍ୟ ପୃଷ୍ଠା</span></a></li>
-      <li><a href="niti.html"><i class="fa fa-bell"></i><span>ନିତ୍ୟ ସେବା</span></a></li>
-      <li><a href="web5.html"><i class="fa fa-om"></i><span>ସମ୍ପୂର୍ଣ୍ଣ ତଥ୍ୟ</span></a></li>
-      <li><a href="web16.html"><i class="fa fa-comments"></i><span>ଚାଟ୍ ବୋଟ୍</span></a></li>
-      <li><a href="web23.html"><i class="fa fa-spa"></i><span>ସେବକ</span></a></li>
-      <li><a href="web22.html"><i class="fa fa-dove"></i><span>ବେଶ</span></a></li>
-      <li><a href="#" id="lang-btn" class="lang-btn"><i class="fa fa-globe"></i><span>ଭାଷା</span></a></li>
-    </ul>
-  </nav>
-
-  <div class="lang-popup" id="lang-popup">
-    <div class="popup-content">
-      <h3>🌺 ଭାଷା ବଦଳାନ୍ତୁ</h3>
-      <div class="popup-options">
-        <button type="button" class="lang-option-btn" data-url="web7.html">हिंदी</button>
-        <button type="button" class="lang-option-btn" data-url="web6.html">English</button>
-      </div>
-    </div>
-  </div>
+  <header class="top-header-bar">
+    <a href="home.html" id="backHomeLink" class="header-back-btn" aria-label="Back to Home"><i class="fa-solid fa-chevron-left"></i></a>
+    <h1 class="header-page-title">ଆଜିର ନୀତି</h1>
+  </header>
 
   <main class="page-shell">
     <section class="page-head-card">
@@ -931,10 +660,27 @@
     </div>
   </div>
 
-  <footer class="temple-footer">
-    <div class="footer-title">ଜୟ ଜଗନ୍ନାଥ 🙏</div>
-    <div class="footer-disclaimer">
-      ଏହି ପୃଷ୍ଠା କେବଳ ସୂଚନା ଓ ଭକ୍ତି ଉଦ୍ଦେଶ୍ୟରେ ପ୍ରସ୍ତୁତ; ନୀତି ସ୍ଥିତି ଓ ସମୟ ଡ୍ୟାସବୋର୍ଡ୍ ଅନୁଯାୟୀ ନିୟନ୍ତ୍ରିତ।
+  <footer id="footer" class="temple-footer portal-footer">
+    <div class="footer-inner">
+      <div class="footer-grid footer-grid-single">
+        <div class="footer-col footer-col-contact">
+          <h3 class="footer-col-heading">ଅଫିସିଆଲ୍ ଯୋଗାଯୋଗ (ସନ୍ଦର୍ଭ)</h3>
+          <p class="footer-contact-note">ଶ୍ରୀଜଗନ୍ନାଥ ମନ୍ଦିର ପ୍ରଶାସନ, ପୁରୀ (ଅଫିସିଆଲ୍ କାର୍ଯ୍ୟାଳୟ):</p>
+          <ul class="footer-contact-list">
+            <li><i class="fa-solid fa-globe" aria-hidden="true"></i><a href="https://www.shreejagannatha.in" target="_blank" rel="noopener noreferrer">www.shreejagannatha.in</a></li>
+            <li><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:jagannatha.or@nic.in">jagannatha.or@nic.in</a></li>
+            <li><i class="fa-solid fa-phone" aria-hidden="true"></i><span>(୦୬୭୫୨) ୨୨୨୦୧</span></li>
+            <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>ଜରୁରୀକାଳୀନ ସହାୟତା: ୧୧୨</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <div class="footer-brand-title">ଜୟ ଜଗନ୍ନାଥ 🙏</div>
+        <p class="footer-copyright">ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ — ଭକ୍ତି ଓ ତଥ୍ୟ ପୋର୍ଟାଲ୍</p>
+      </div>
     </div>
   </footer>
 
@@ -1254,38 +1000,6 @@
       });
     }
 
-    const langBtn = document.getElementById("lang-btn");
-    const popup = document.getElementById("lang-popup");
-    const menuToggle = document.getElementById("menu-toggle");
-
-    langBtn.addEventListener("click", function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      popup.classList.toggle("show");
-    });
-
-    window.addEventListener("click", function (e) {
-      if (!popup.contains(e.target) && !langBtn.contains(e.target)) {
-        popup.classList.remove("show");
-      }
-    });
-
-    document.querySelectorAll(".lang-option-btn").forEach((btn) => {
-      btn.addEventListener("click", function () {
-        const targetUrl = this.getAttribute("data-url");
-        this.classList.add("is-pressed");
-        setTimeout(() => {
-          window.location.href = targetUrl;
-        }, 140);
-      });
-    });
-
-    document.querySelectorAll(".right-section li a:not(#lang-btn)").forEach((link) => {
-      link.addEventListener("click", function () {
-        if (menuToggle) menuToggle.checked = false;
-      });
-    });
-
     nitiModalClose.addEventListener("click", closeNitiPopup);
     nitiModalOk.addEventListener("click", closeNitiPopup);
     nitiModalBackdrop.addEventListener("click", function (e) {
@@ -1293,12 +1007,8 @@
     });
 
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        if (nitiModalBackdrop.classList.contains("show")) {
-          closeNitiPopup();
-        } else if (popup.classList.contains("show")) {
-          popup.classList.remove("show");
-        }
+      if (e.key === "Escape" && nitiModalBackdrop.classList.contains("show")) {
+        closeNitiPopup();
       }
     });
 
