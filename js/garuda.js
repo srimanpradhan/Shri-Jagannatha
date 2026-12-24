@@ -170,7 +170,7 @@
   const DEFAULT_CONFIG = Object.freeze({
     apiBaseUrl: "",
     chatEndpoint: "/api/garuda/chat",
-    timeoutMs: 15000,
+    timeoutMs: 70000,
     language: activeLanguage
   });
 
@@ -191,15 +191,17 @@
     const safe = [];
     for (let i = 0; i < rawSources.length; i++) {
       const item = rawSources[i];
-      if (!item || typeof item.url !== "string") continue;
+      const rawUrl = typeof item === "string" ? item : item && item.url;
+      if (typeof rawUrl !== "string" || !rawUrl.trim()) continue;
       let parsedUrl = null;
       try {
-        parsedUrl = new URL(item.url.trim(), window.location.href);
+        parsedUrl = new URL(rawUrl.trim(), window.location.href);
       } catch (_err) {
         continue;
       }
       if (parsedUrl.protocol !== "https:" && parsedUrl.protocol !== "http:") continue;
-      const title = typeof item.title === "string" && item.title.trim()
+      const title = item && typeof item === "object" &&
+        typeof item.title === "string" && item.title.trim()
         ? item.title.trim()
         : parsedUrl.hostname;
       safe.push({ title, url: parsedUrl.href });
@@ -252,7 +254,7 @@
      * Request:  { "message": "user question", "language": "or" | "hi" | "en" }
      * Response: { "success": true, "answer": "response text" }
      */
-    async sendMessage(userMessage) {
+    async sendMessage(userMessage, history, externalSignal) {
       const message = String(userMessage == null ? "" : userMessage).trim();
       if (!message) {
         return { success: false, errorCode: "NO_SEARCH_RESULT", errorMessage: mapErrorMessage("NO_SEARCH_RESULT", 0) };
@@ -274,6 +276,13 @@
 
       const timeoutMs = Number(this.config.timeoutMs) > 0 ? Number(this.config.timeoutMs) : DEFAULT_CONFIG.timeoutMs;
       const controller = typeof AbortController === "function" ? new AbortController() : null;
+      const abortFromSession = () => {
+        if (controller && !controller.signal.aborted) controller.abort();
+      };
+      if (externalSignal) {
+        if (externalSignal.aborted) abortFromSession();
+        else externalSignal.addEventListener("abort", abortFromSession, { once: true });
+      }
       const timerId = controller
         ? window.setTimeout(() => controller.abort(), timeoutMs)
         : null;
@@ -283,7 +292,7 @@
         const response = await fetch(url, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ message, language }),
+          body: JSON.stringify({ message, language, history: Array.isArray(history) ? history.slice(-19) : [] }),
           signal: controller ? controller.signal : undefined
         });
 
@@ -324,17 +333,21 @@
           return {
             success: true,
             answer: data.answer.trim(),
-            sources: sanitizeSources(data.sources)
+            sources: sanitizeSources(data.sourceUrls || data.sources)
           };
         }
 
         return { success: false, errorCode: "NO_SEARCH_RESULT", errorMessage: mapErrorMessage("NO_SEARCH_RESULT", response.status) };
       } catch (_err) {
+        if (externalSignal && externalSignal.aborted) {
+          return { success: false, errorCode: "REQUEST_ABORTED", errorMessage: "" };
+        }
         const isOffline = typeof navigator !== "undefined" && navigator.onLine === false;
         const code = isOffline ? "NETWORK_OFFLINE" : "API_FAILURE";
         return { success: false, errorCode: code, errorMessage: mapErrorMessage(code, 0) };
       } finally {
         if (timerId !== null) window.clearTimeout(timerId);
+        if (externalSignal) externalSignal.removeEventListener("abort", abortFromSession);
       }
     }
   };
@@ -565,6 +578,9 @@
       isMaximized: false,
       isBusy: false
     };
+
+    // Temporary in-memory conversation; never persisted.
+    const conversationHistory = [];
 
     uiRefs = {
       root, scrim, launcher, win, title, subtitle,
@@ -958,8 +974,8 @@
         retryBtn.className = "garuda-retry-btn";
         retryBtn.textContent = getActiveText().retryLabel;
         retryBtn.addEventListener("click", () => {
-          if (state.isBusy) return;
-          appendOptionsListMessage();
+          if (state.isBusy || !state.isOpen) return;
+          sendUserMessage(opts.retryText, true);
         });
         stack.appendChild(retryBtn);
       }
@@ -1013,7 +1029,7 @@
 
     async function sendUserMessage(rawText, isRetry) {
       const userQuestion = String(rawText == null ? "" : rawText).trim();
-      if (!userQuestion || state.isBusy) return;
+      if (!userQuestion || state.isBusy || !state.isOpen) return;
 
       if (!isRetry) {
         appendMessageBubble("user", userQuestion, { timestamp: new Date() });
@@ -1024,33 +1040,43 @@
       state.isBusy = true;
       updateSendState();
 
+      const requestController = new AbortController();
+      const requestHistory = conversationHistory.slice(-19);
       const typingRow = showTypingIndicator();
 
       try {
-        const result = await GarudaAPI.sendMessage(userQuestion);
+        const result = await GarudaAPI.sendMessage(
+          userQuestion,
+          requestHistory,
+          requestController.signal
+        );
 
-        if (typingRow && typingRow.parentNode) {
-          typingRow.parentNode.removeChild(typingRow);
-        }
 
-        const replyTime = new Date();
+        if (typingRow && typingRow.parentNode) typingRow.parentNode.removeChild(typingRow);
+
         if (result && result.success === true && result.answer) {
           appendMessageBubble("assistant", result.answer, {
-            timestamp: replyTime,
+            timestamp: new Date(),
             sources: result.sources
           });
-        } else {
+
+          conversationHistory.push(
+            { role: "user", content: userQuestion },
+            { role: "assistant", content: result.answer }
+          );
+          if (conversationHistory.length > 20) {
+            conversationHistory.splice(0, conversationHistory.length - 20);
+          }
+        } else if (!result || result.errorCode !== "REQUEST_ABORTED") {
           const msg = (result && result.errorMessage) || getActiveText().errors.API_FAILURE;
           appendMessageBubble("assistant", msg, {
-            timestamp: replyTime,
+            timestamp: new Date(),
             isError: true,
             retryText: userQuestion
           });
         }
       } catch (_err) {
-        if (typingRow && typingRow.parentNode) {
-          typingRow.parentNode.removeChild(typingRow);
-        }
+        if (typingRow && typingRow.parentNode) typingRow.parentNode.removeChild(typingRow);
         appendMessageBubble("assistant", getActiveText().errors.API_FAILURE, {
           timestamp: new Date(),
           isError: true,
@@ -1061,9 +1087,7 @@
         updateSendState();
         applyViewportLayout();
         scrollToBottom();
-        if (state.isOpen && !isCoarsePointer()) {
-          input.focus({ preventScroll: true });
-        }
+        if (state.isOpen && !isCoarsePointer()) input.focus({ preventScroll: true });
       }
     }
 
@@ -1098,6 +1122,9 @@
       if (document.activeElement === input) {
         input.blur();
       }
+
+      // Hide the chat without clearing the current conversation.
+      // Pending requests continue and their replies remain in the chat.
       state.isOpen = false;
       document.body.classList.remove("garuda-open");
       document.body.classList.remove("garuda-maximized");
@@ -1107,6 +1134,7 @@
       win.classList.remove("is-open");
       win.setAttribute("aria-modal", "false");
       clearViewportInlineStyles();
+
       if (!isCoarsePointer()) {
         launcher.focus({ preventScroll: true });
       }
