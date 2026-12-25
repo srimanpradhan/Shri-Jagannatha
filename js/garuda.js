@@ -801,11 +801,19 @@
       }
 
       const KEYBOARD_THRESHOLD = 100;
-      const layoutHeight = Math.max(window.innerHeight || 0, (document.documentElement && document.documentElement.clientHeight) || 0);
+      const innerH = Math.round(window.innerHeight || 0);
+      const layoutHeight = Math.max(innerH, (document.documentElement && document.documentElement.clientHeight) || 0);
       const heightDelta = Math.max(0, layoutHeight - vpHeight);
       const shrinkFromBaseline = Math.max(0, baselineInnerHeight - vpHeight);
+      const layoutShrank = Math.max(0, baselineInnerHeight - innerH) > KEYBOARD_THRESHOLD;
+      const vvBottomInset = vv ? Math.max(0, Math.round(innerH - (vpTop + vpHeight))) : 0;
+      /* When resizes-content shrinks window.innerHeight, ignore small toolbar/nav-bar mismatches in visualViewport */
+      const effectiveBottomInset = layoutShrank
+        ? (vvBottomInset > 150 ? vvBottomInset : 0)
+        : vvBottomInset;
       const keyboardLikelyOpen =
         (heightDelta > KEYBOARD_THRESHOLD) ||
+        layoutShrank ||
         (isCoarsePointer() && inputFocused && shrinkFromBaseline > 80);
       const justOpenedKeyboard = keyboardLikelyOpen && !wasKeyboardOpen;
       const viewportShrankWhileOpen = keyboardLikelyOpen && vpHeight < lastKeyboardVpHeight - 4;
@@ -819,10 +827,21 @@
       if (mobileMode || landscapeMode) {
         win.classList.toggle("is-keyboard-open", keyboardLikelyOpen);
         win.classList.remove("is-viewport-clamped");
-        win.style.right = "auto";
-        win.style.bottom = "auto";
 
         if (state.isMaximized) {
+          if (keyboardLikelyOpen) {
+            win.style.top = (layoutShrank ? 0 : vpTop) + "px";
+            win.style.bottom = effectiveBottomInset + "px";
+            win.style.left = (layoutShrank ? 0 : vpLeft) + "px";
+            win.style.right = "0px";
+            win.style.width = "auto";
+            win.style.height = "auto";
+            win.style.maxHeight = "none";
+            if (justOpenedKeyboard || viewportShrankWhileOpen) scrollToBottom();
+            return;
+          }
+          win.style.right = "auto";
+          win.style.bottom = "auto";
           win.style.top = vpTop + "px";
           win.style.left = vpLeft + "px";
           win.style.width = vpWidth + "px";
@@ -839,19 +858,30 @@
           const sidePad = 6;
           const leftPad = Math.max(sidePad, safe.left);
           const rightPad = Math.max(sidePad, safe.right);
-          const availW = Math.max(220, vpWidth - leftPad - rightPad);
-          const availH = Math.max(120, vpHeight - topPad - bottomGap);
-          const panelW = landscapeMode ? Math.min(420, availW) : availW;
-          const leftPos = landscapeMode ? (vpLeft + vpWidth - rightPad - panelW) : (vpLeft + leftPad);
 
-          win.style.top = (vpTop + topPad) + "px";
-          win.style.left = leftPos + "px";
-          win.style.width = panelW + "px";
-          win.style.height = availH + "px";
-          win.style.maxHeight = availH + "px";
+          win.style.top = ((layoutShrank ? 0 : vpTop) + topPad) + "px";
+          win.style.bottom = (bottomGap + effectiveBottomInset) + "px";
+          win.style.height = "auto";
+          win.style.maxHeight = "none";
+
+          if (landscapeMode) {
+            const availW = Math.max(220, vpWidth - leftPad - rightPad);
+            const panelW = Math.min(420, availW);
+            win.style.right = rightPad + "px";
+            win.style.left = "auto";
+            win.style.width = panelW + "px";
+          } else {
+            win.style.left = ((layoutShrank ? 0 : vpLeft) + leftPad) + "px";
+            win.style.right = rightPad + "px";
+            win.style.width = "auto";
+          }
+
           if (justOpenedKeyboard || viewportShrankWhileOpen) scrollToBottom();
           return;
         }
+
+        win.style.right = "auto";
+        win.style.bottom = "auto";
 
         const sideBase = 8;
         const leftPad = sideBase + safe.left;
@@ -1475,6 +1505,7 @@
       keyboardTimers.push(window.setTimeout(() => { applyViewportLayout(); scrollToBottom(); }, 180));
       keyboardTimers.push(window.setTimeout(() => { applyViewportLayout(); scrollToBottom(); }, 340));
       keyboardTimers.push(window.setTimeout(() => { applyViewportLayout(); scrollToBottom(); }, 520));
+      keyboardTimers.push(window.setTimeout(() => { applyViewportLayout(); scrollToBottom(); }, 720));
     });
 
     input.addEventListener("blur", () => {
