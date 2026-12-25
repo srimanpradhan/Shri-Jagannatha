@@ -620,7 +620,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="../../css/portal-theme.css?v=13">
+  <link rel="stylesheet" href="../../css/common.css?v=20">
 </head>
 <body>
   <header class="top-header-bar">
@@ -685,7 +685,8 @@
   </footer>
 
   <script>
-    const MANUAL_STORAGE_KEY = "sri_mandira_manual_niti_state_v1";
+    const PORTAL_STORAGE_KEY = "sri_mandira_portal_data_v1";
+    let backendLoaded = false;
 
     const DEFAULT_NITI_ITEMS = [
       {
@@ -879,13 +880,32 @@
         .replace(/'/g, "&#39;");
     }
 
-    function loadManualItems() {
+    function normalizeCachedItem(item, idx) {
+      if (window.PortalAPI && window.PortalAPI.mapNitiItemFromApi) {
+        return window.PortalAPI.mapNitiItemFromApi(item, idx);
+      }
+      const startTime = item.startTime || (item.startH ? `${item.startH}:${item.startM || "00"} ${item.startP || ""}`.trim() : "--:--");
+      const endTime = item.endTime || (item.endH ? `${item.endH}:${item.endM || "00"} ${item.endP || ""}`.trim() : "--:--");
+      const state = item.state || (item.status === "ଚାଲୁଅଛି" ? "live" : (item.status === "ଆଗାମୀ" ? "upcoming" : (item.status === "ସମ୍ପୂର୍ଣ୍ଣ" ? "done" : "pending")));
+      return {
+        id: item.id || `niti_${idx}`,
+        title: item.title || "ନୀତି",
+        startTime,
+        endTime,
+        state,
+        photo: item.photo || "../../images/srimandir.jpg",
+        info: item.info || item.infoHtml || ""
+      };
+    }
+
+    function loadFallbackItems() {
       try {
-        const raw = localStorage.getItem(MANUAL_STORAGE_KEY);
+        const raw = localStorage.getItem(PORTAL_STORAGE_KEY);
         if (!raw) return DEFAULT_NITI_ITEMS;
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length) return parsed;
-        if (parsed && Array.isArray(parsed.items) && parsed.items.length) return parsed.items;
+        if (parsed && Array.isArray(parsed.niti) && parsed.niti.length) {
+          return parsed.niti.map(normalizeCachedItem).filter(Boolean);
+        }
         return DEFAULT_NITI_ITEMS;
       } catch (_) {
         return DEFAULT_NITI_ITEMS;
@@ -933,7 +953,7 @@
     const nitiModalClose = document.getElementById("nitiModalClose");
     const nitiModalOk = document.getElementById("nitiModalOk");
 
-    let currentItems = loadManualItems();
+    let currentItems = loadFallbackItems();
 
     function extractPlainInfo(item) {
       const raw = item.info !== undefined ? item.info : (item.infoHtml || "");
@@ -957,8 +977,14 @@
       document.body.style.overflow = "";
     }
 
-    function renderNitiTimeline() {
-      currentItems = loadManualItems();
+    function renderNitiTimeline(itemsOverride, isBackendEmpty) {
+      if (isBackendEmpty) {
+        currentItems = [];
+        timelineListEl.innerHTML = `<div class="timeline-row"><div class="niti-item-box"><p class="niti-info-text">ବର୍ତ୍ତମାନ କୌଣସି ପ୍ରକାଶିତ ନୀତି ଉପଲବ୍ଧ ନାହିଁ।</p></div></div>`;
+        return;
+      }
+
+      currentItems = Array.isArray(itemsOverride) ? itemsOverride : loadFallbackItems();
 
       timelineListEl.innerHTML = currentItems.map((item, idx) => {
         const meta = getStateMeta(item.state);
@@ -1000,6 +1026,24 @@
       });
     }
 
+    async function loadNitiFromBackend() {
+      const api = window.PortalAPI;
+      if (!api) {
+        renderNitiTimeline();
+        return;
+      }
+      const isOccasional = window.location.hash === "#occasional";
+      const segment = isOccasional ? "occasional" : ((document.documentElement.getAttribute("lang") || "or").toLowerCase());
+      const res = await api.getPublishedNitiItems(segment);
+      if (res && res.ok && Array.isArray(res.data) && res.data.length > 0) {
+        backendLoaded = true;
+        const mapped = res.data.map((item, idx) => api.mapNitiItemFromApi(item, idx)).filter(Boolean);
+        renderNitiTimeline(mapped, false);
+        return;
+      }
+      renderNitiTimeline();
+    }
+
     nitiModalClose.addEventListener("click", closeNitiPopup);
     nitiModalOk.addEventListener("click", closeNitiPopup);
     nitiModalBackdrop.addEventListener("click", function (e) {
@@ -1013,12 +1057,19 @@
     });
 
     window.addEventListener("storage", function (e) {
-      if (e.key === MANUAL_STORAGE_KEY) {
+      if (!backendLoaded && e.key === PORTAL_STORAGE_KEY) {
         renderNitiTimeline();
       }
     });
 
-    renderNitiTimeline();
+    window.addEventListener("hashchange", loadNitiFromBackend);
+
+    window.addEventListener("DOMContentLoaded", function () {
+      renderNitiTimeline();
+      loadNitiFromBackend();
+    });
   </script>
+  <script src="../../js/portal-config.js?v=2" defer></script>
+  <script src="../../js/portal-api.js?v=1" defer></script>
 </body>
 </html>

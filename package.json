@@ -9,7 +9,7 @@
     "dev": "node server.js",
     "start": "node server.js",
     "build": "node --check server.js",
-    "lint": "node --check server.js"
+    "lint": "node --check server.js && node --check js/portal-config.js && node --check js/portal-api.js && node --check js/portal-nav.js && node --check js/garuda.js"
   },
   "dependencies": {
     "express": "^4.21.2"

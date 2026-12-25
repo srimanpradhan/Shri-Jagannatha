@@ -3,8 +3,8 @@
  * --------------------------------------------------------------------------
  * Pure vanilla JavaScript with zero external dependencies.
  * Connects to the existing Spring Boot backend via POST /api/garuda/chat:
- *   Request:  { "message": "user question", "language": "or" }
- *   Response: { "success": true, "answer": "response text" }
+ *   Request:  { "message": "user question", "language": "or", "history": [{ "role": "user"|"assistant", "content": "..." }] }
+ *   Response: { "success": true, "answer": "response text", "source": "...", "sourceUrls": ["https://..."] }
  * Never generates fake AI responses.
  */
 (function () {
@@ -17,7 +17,7 @@
   const BRAND_NAMES = Object.freeze({
     or: "ଗରୁଡ଼",
     hi: "गरुड़",
-    en: "GARUDA"
+    en: "Garuda"
   });
 
   const LOCALES = Object.freeze({
@@ -31,7 +31,7 @@
         "ଶ୍ରୀଜଗନ୍ନାଥ ଧାମକୁ ଆପଣଙ୍କୁ ସ୍ୱାଗତ। ମୁଁ ଗରୁଡ଼। ଆପଣ କ'ଣ ଜାଣିବାକୁ ଚାହାଁନ୍ତି?",
       placeholder: "ଗରୁଡ଼ଙ୍କୁ କିଛି ବି ପଚାରନ୍ତୁ...",
       loading: "ଉତ୍ତର ପ୍ରସ୍ତୁତ ହେଉଛି...",
-      openLabel: "ଗରୁଡ଼ ମାର୍ଗଦର୍ଶକ ଖୋଲନ୍ତୁ",
+      openLabel: "ଗରୁଡ଼ ସହାୟକ ଖୋଲନ୍ତୁ",
       closeLabel: "ବନ୍ଦ କରନ୍ତୁ",
       maximizeLabel: "ବଡ଼ କରନ୍ତୁ",
       minimizeLabel: "ଛୋଟ କରନ୍ତୁ",
@@ -39,7 +39,7 @@
       retryLabel: "ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ",
       chooseOptionLabel: "ବିକଳ୍ପ ଚୟନ କରନ୍ତୁ",
       sourcesLabel: "ଉତ୍ସ:",
-      dialogLabel: "ଗରୁଡ଼ ମାର୍ଗଦର୍ଶକ",
+      dialogLabel: "ଗରୁଡ଼ ସହାୟକ",
       digits: Object.freeze(["୦", "୧", "୨", "୩", "୪", "୫", "୬", "୭", "୮", "୯"]),
       suggestions: Object.freeze([
         "ଦର୍ଶନ ସ୍ଥିତି",
@@ -59,13 +59,13 @@
       code: "hi",
       brandName: BRAND_NAMES.hi,
       title: BRAND_NAMES.hi,
-      subtitle: "आपका श्रीजगन्नाथ धाम वर्चुअल गाइड",
+      subtitle: "आपका ज्ञान और आध्यात्मिक सहायक",
       greeting: "जय जगन्नाथ 🙏",
       welcomeMessage:
         "श्रीजगन्नाथ धाम में आपका स्वागत है। मैं गरुड़ हूँ। आप क्या जानना चाहते हैं?",
       placeholder: "गरुड़ से कुछ भी पूछें...",
       loading: "उत्तर तैयार हो रहा है...",
-      openLabel: "गरुड़ गाइड खोलें",
+      openLabel: "गरुड़ सहायक खोलें",
       closeLabel: "बंद करें",
       maximizeLabel: "बड़ा करें",
       minimizeLabel: "छोटा करें",
@@ -73,7 +73,7 @@
       retryLabel: "पुनः प्रयास करें",
       chooseOptionLabel: "विकल्प चुनें",
       sourcesLabel: "स्रोत:",
-      dialogLabel: "गरुड़ गाइड",
+      dialogLabel: "गरुड़ सहायक",
       digits: null,
       suggestions: Object.freeze([
         "दर्शन स्थिति",
@@ -93,13 +93,13 @@
       code: "en",
       brandName: BRAND_NAMES.en,
       title: BRAND_NAMES.en,
-      subtitle: "Your Shri Jagannath Dham Virtual Guide",
+      subtitle: "Knowledge & Spiritual AI Assistant",
       greeting: "Jay Jagannath 🙏",
       welcomeMessage:
         "Welcome to Shri Jagannath Dham. I am GARUDA. What would you like to know?",
-      placeholder: "Ask GARUDA anything...",
+      placeholder: "Ask Garuda anything...",
       loading: "Preparing answer...",
-      openLabel: "Open GARUDA guide",
+      openLabel: "Open Garuda assistant",
       closeLabel: "Close",
       maximizeLabel: "Maximize",
       minimizeLabel: "Restore",
@@ -107,7 +107,7 @@
       retryLabel: "Try again",
       chooseOptionLabel: "Choose an option",
       sourcesLabel: "Sources:",
-      dialogLabel: "GARUDA virtual guide",
+      dialogLabel: "Garuda AI assistant",
       digits: null,
       suggestions: Object.freeze([
         "Darshan Status",
@@ -167,10 +167,20 @@
    *    or:
    *      window.GarudaAPI.configure({ apiBaseUrl: "https://your-spring-boot-host" });
    * ------------------------------------------------------------------------ */
+  const SHARED_PORTAL = window.PORTAL_CONFIG && typeof window.PORTAL_CONFIG === "object"
+    ? window.PORTAL_CONFIG
+    : null;
+
   const DEFAULT_CONFIG = Object.freeze({
-    apiBaseUrl: "",
-    chatEndpoint: "/api/garuda/chat",
-    timeoutMs: 70000,
+    apiBaseUrl: (SHARED_PORTAL && typeof SHARED_PORTAL.apiBaseUrl === "string")
+      ? SHARED_PORTAL.apiBaseUrl
+      : "https://shri-jagannatha-backend.onrender.com",
+    chatEndpoint: (SHARED_PORTAL && SHARED_PORTAL.endpoints && typeof SHARED_PORTAL.endpoints.garudaChat === "string")
+      ? SHARED_PORTAL.endpoints.garudaChat
+      : "/api/garuda/chat",
+    timeoutMs: (SHARED_PORTAL && Number(SHARED_PORTAL.timeoutMs) > 0)
+      ? Math.max(Number(SHARED_PORTAL.timeoutMs), 60000)
+      : 60000,
     language: activeLanguage
   });
 
@@ -186,27 +196,137 @@
     return errors.API_FAILURE;
   }
 
+  const BLOCKED_SOURCE_PATH_RE = /\/(?:admin(?:\/|\.html|$)|login(?:\/|\?|$)|logout(?:\/|\?|$)|api(?:\/|$)|internal(?:\/|$)|private(?:\/|$))|\.(?:env|json|xml|properties|yml|yaml|java|class|sql|key|pem)(?:$|\?)/i;
+
+  function isSafeInlineUrl(rawUrl) {
+    if (typeof rawUrl !== "string" || !rawUrl.trim()) return "";
+    try {
+      const parsed = new URL(rawUrl.trim(), window.location.href);
+      if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return "";
+      if (BLOCKED_SOURCE_PATH_RE.test(parsed.pathname || "/")) return "";
+      return parsed.href;
+    } catch (_err) {
+      return "";
+    }
+  }
+
+  function isPermittedSourceUrl(parsedUrl) {
+    if (!parsedUrl) return false;
+    if (parsedUrl.protocol !== "https:" && parsedUrl.protocol !== "http:") return false;
+    const host = (parsedUrl.hostname || "").toLowerCase();
+    const path = parsedUrl.pathname || "/";
+    if (BLOCKED_SOURCE_PATH_RE.test(path)) return false;
+
+    /* 1. Official Shri Jagannath Temple website */
+    if (host === "shreejagannatha.in" || host.endsWith(".shreejagannatha.in")) return true;
+
+    /* 2. Public pages on this same Shri Jagannatha Dham website */
+    try {
+      const pageHost = new URL(window.location.href).hostname.toLowerCase();
+      if (host === pageHost) return true;
+    } catch (_err) {
+      // Fall through
+    }
+    if (host === "srimanpradhan.github.io" && /^\/Shri-Jagannatha(\/|$)/i.test(path)) return true;
+
+    /* 3. Creator portfolio returned by the backend */
+    if (host === "shrimanpradhan.com.np" || host.endsWith(".shrimanpradhan.com.np")) return true;
+
+    return false;
+  }
+
   function sanitizeSources(rawSources) {
     if (!Array.isArray(rawSources)) return [];
     const safe = [];
+    const seen = new Set();
     for (let i = 0; i < rawSources.length; i++) {
       const item = rawSources[i];
-      const rawUrl = typeof item === "string" ? item : item && item.url;
-      if (typeof rawUrl !== "string" || !rawUrl.trim()) continue;
+      const rawUrl = typeof item === "string"
+        ? item
+        : (item && typeof item.url === "string" ? item.url : "");
+      if (!rawUrl.trim()) continue;
       let parsedUrl = null;
       try {
         parsedUrl = new URL(rawUrl.trim(), window.location.href);
       } catch (_err) {
         continue;
       }
-      if (parsedUrl.protocol !== "https:" && parsedUrl.protocol !== "http:") continue;
-      const title = item && typeof item === "object" &&
-        typeof item.title === "string" && item.title.trim()
+      if (!isPermittedSourceUrl(parsedUrl)) continue;
+      if (seen.has(parsedUrl.href)) continue;
+      seen.add(parsedUrl.href);
+      const rawTitle = (item && typeof item === "object" && typeof item.title === "string")
         ? item.title.trim()
-        : parsedUrl.hostname;
+        : "";
+      let title = rawTitle;
+      if (!title) {
+        const cleanPath = (parsedUrl.pathname || "").replace(/\/+$/, "");
+        const lastSegment = cleanPath ? cleanPath.split("/").pop() : "";
+        title = lastSegment || parsedUrl.hostname;
+      }
       safe.push({ title, url: parsedUrl.href });
     }
     return safe;
+  }
+
+  /* Live-verified backend limits: <= 600 chars per history message, <= 16 total turns */
+  const MAX_HISTORY_MESSAGES = 12;
+  const MAX_HISTORY_CONTENT_CHARS = 580;
+  const LINK_REQUEST_RE = /\b(?:link|links|url|website|webpage|page|pages|source|sources|site|portfolio)\b|ଲିଙ୍କ|ୱେବସାଇଟ|ପୃଷ୍ଠା|ଉତ୍ସ|लिंक|वेबसाइट|स्रोत|पृष्ठ/i;
+  const PAGE_LANGUAGE_NAMES = Object.freeze({ or: "Odia", hi: "Hindi", en: "English" });
+  let conversationHistory = [];
+
+  function buildBehaviorRuleHistory(languageCode) {
+    const langName = PAGE_LANGUAGE_NAMES[languageCode] || "Odia";
+    return [
+      {
+        role: "user",
+        content:
+          "Accuracy rules: Put truth over fluency. Clearly separate: (1) Verified facts (reliable history, official docs, science, primary texts), (2) Traditional beliefs, (3) Folklore/legends (not proven history), (4) Interpretations/opinions (differing views), (5) Unverified claims. Never treat these as equal. Never invent quotes, dates, stats, citations, or sources. Cite scripture, chapter, verse, or tradition only if verified; explain disagreements fairly; prefer primary/reputable sources; say clearly when unverified."
+      },
+      {
+        role: "assistant",
+        content:
+          "Understood. In " +
+          langName +
+          ", I will distinguish verified facts, traditional beliefs, folklore/legends, interpretations, and unverified claims fairly, prefer primary/reputable sources, explain disagreements, never invent citations or dates, and state clearly when something cannot be verified."
+      },
+      {
+        role: "user",
+        content:
+          "Clarification rule: If my message is unclear, incomplete, gibberish, or hard to understand, do NOT list topics you can answer, do NOT repeat any introduction or welcome message, and do NOT use emojis. Ask ONLY one short, polite, humble clarification question in " +
+          langName +
+          " (if only one part is unclear, ask only about that part). If my message is understandable, answer it directly without asking for clarification."
+      },
+      {
+        role: "assistant",
+        content:
+          "Understood. When a message is unclear or incomplete, I will ask only one short, natural clarification question in " +
+          langName +
+          " with no topic list, no repeated welcome, and no emojis. When it is clear, I will answer directly."
+      }
+    ];
+  }
+
+  function truncateHistoryContent(text) {
+    if (text.length <= MAX_HISTORY_CONTENT_CHARS) return text;
+    const sliced = text.slice(0, MAX_HISTORY_CONTENT_CHARS - 1);
+    const lastSpace = sliced.lastIndexOf(" ");
+    const safeEnd = lastSpace > MAX_HISTORY_CONTENT_CHARS * 0.6 ? lastSpace : sliced.length;
+    return sliced.slice(0, safeEnd).trimEnd() + "…";
+  }
+
+  function sanitizeHistory(rawHistory) {
+    if (!Array.isArray(rawHistory)) return [];
+    const cleaned = [];
+    for (let i = 0; i < rawHistory.length; i++) {
+      const turn = rawHistory[i];
+      if (!turn || typeof turn !== "object") continue;
+      const role = turn.role === "assistant" ? "assistant" : (turn.role === "user" ? "user" : "");
+      const rawContent = typeof turn.content === "string" ? turn.content.trim() : "";
+      if (!role || !rawContent) continue;
+      cleaned.push({ role, content: truncateHistoryContent(rawContent) });
+    }
+    return cleaned.slice(-MAX_HISTORY_MESSAGES);
   }
 
   const GarudaAPI = {
@@ -242,6 +362,19 @@
     },
 
     buildUrl() {
+      const hasCustomOverride = Boolean(
+        window.GARUDA_CONFIG &&
+        typeof window.GARUDA_CONFIG.apiBaseUrl === "string" &&
+        window.GARUDA_CONFIG.apiBaseUrl.trim()
+      ) || (
+        typeof this.config.apiBaseUrl === "string" &&
+        this.config.apiBaseUrl.trim() &&
+        SHARED_PORTAL &&
+        this.config.apiBaseUrl !== SHARED_PORTAL.apiBaseUrl
+      );
+      if (!hasCustomOverride && SHARED_PORTAL && typeof SHARED_PORTAL.buildApiUrl === "function") {
+        return SHARED_PORTAL.buildApiUrl("garudaChat");
+      }
       const base = String(this.config.apiBaseUrl || "").trim().replace(/\/+$/, "");
       if (!base) return "";
       const rawPath = String(this.config.chatEndpoint || DEFAULT_CONFIG.chatEndpoint).trim();
@@ -249,12 +382,20 @@
       return base + path;
     },
 
+    getHistory() {
+      return conversationHistory.slice();
+    },
+
+    clearHistory() {
+      conversationHistory = [];
+    },
+
     /**
      * Sends a message to POST /api/garuda/chat.
-     * Request:  { "message": "user question", "language": "or" | "hi" | "en" }
-     * Response: { "success": true, "answer": "response text" }
+     * Request:  { "message": "user question", "language": "or"|"hi"|"en", "history": [{ "role", "content" }] }
+     * Response: { "success": true, "answer": "response text", "source": "...", "sourceUrls": ["..."] }
      */
-    async sendMessage(userMessage, history, externalSignal) {
+    async sendMessage(userMessage, historyOverride) {
       const message = String(userMessage == null ? "" : userMessage).trim();
       if (!message) {
         return { success: false, errorCode: "NO_SEARCH_RESULT", errorMessage: mapErrorMessage("NO_SEARCH_RESULT", 0) };
@@ -276,23 +417,18 @@
 
       const timeoutMs = Number(this.config.timeoutMs) > 0 ? Number(this.config.timeoutMs) : DEFAULT_CONFIG.timeoutMs;
       const controller = typeof AbortController === "function" ? new AbortController() : null;
-      const abortFromSession = () => {
-        if (controller && !controller.signal.aborted) controller.abort();
-      };
-      if (externalSignal) {
-        if (externalSignal.aborted) abortFromSession();
-        else externalSignal.addEventListener("abort", abortFromSession, { once: true });
-      }
       const timerId = controller
         ? window.setTimeout(() => controller.abort(), timeoutMs)
         : null;
 
       try {
         const language = normalizeLanguageCode(this.config.language) || activeLanguage;
+        const userHistory = sanitizeHistory(historyOverride !== undefined ? historyOverride : conversationHistory);
+        const history = buildBehaviorRuleHistory(language).concat(userHistory);
         const response = await fetch(url, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ message, language, history: Array.isArray(history) ? history.slice(-19) : [] }),
+          body: JSON.stringify({ message, language, history }),
           signal: controller ? controller.signal : undefined
         });
 
@@ -330,24 +466,28 @@
         }
 
         if (typeof data.answer === "string" && data.answer.trim()) {
+          const answer = data.answer.trim();
+          const combinedSources = []
+            .concat(Array.isArray(data.sourceUrls) ? data.sourceUrls : [])
+            .concat(Array.isArray(data.sources) ? data.sources : []);
+          const sanitizedSources = sanitizeSources(combinedSources);
+          const userAskedForLinks = LINK_REQUEST_RE.test(message);
+          const sources = userAskedForLinks ? sanitizedSources : [];
           return {
             success: true,
-            answer: data.answer.trim(),
-            sources: sanitizeSources(data.sourceUrls || data.sources)
+            answer,
+            source: typeof data.source === "string" ? data.source.trim() : "",
+            sources
           };
         }
 
         return { success: false, errorCode: "NO_SEARCH_RESULT", errorMessage: mapErrorMessage("NO_SEARCH_RESULT", response.status) };
       } catch (_err) {
-        if (externalSignal && externalSignal.aborted) {
-          return { success: false, errorCode: "REQUEST_ABORTED", errorMessage: "" };
-        }
         const isOffline = typeof navigator !== "undefined" && navigator.onLine === false;
         const code = isOffline ? "NETWORK_OFFLINE" : "API_FAILURE";
         return { success: false, errorCode: code, errorMessage: mapErrorMessage(code, 0) };
       } finally {
         if (timerId !== null) window.clearTimeout(timerId);
-        if (externalSignal) externalSignal.removeEventListener("abort", abortFromSession);
       }
     }
   };
@@ -399,7 +539,7 @@
   })();
 
   function resolveGarudaEmblemSrc() {
-    const relativeFromScript = "../src/assets/images/garuda_dev_emblem_1797943491941.jpg";
+    const relativeFromScript = "../images/logo/garuda-logo.jpg";
     if (CURRENT_SCRIPT_SRC) {
       try {
         return new URL(relativeFromScript, CURRENT_SCRIPT_SRC).href;
@@ -407,7 +547,7 @@
         // Fall through to relative page path
       }
     }
-    return "../../src/assets/images/garuda_dev_emblem_1797943491941.jpg";
+    return "../../images/logo/garuda-logo.jpg";
   }
 
   const GARUDA_EMBLEM_SRC = resolveGarudaEmblemSrc();
@@ -579,9 +719,6 @@
       isBusy: false
     };
 
-    // Temporary in-memory conversation; never persisted.
-    const conversationHistory = [];
-
     uiRefs = {
       root, scrim, launcher, win, title, subtitle,
       sizeToggle, closeBtn, body, welcome, greeting,
@@ -597,6 +734,7 @@
     let viewportRaf = 0;
     let baselineInnerHeight = window.innerHeight;
     let lastViewportWidth = window.innerWidth;
+    let lastKeyboardVpHeight = window.innerHeight;
     let wasKeyboardOpen = false;
     let keyboardTimers = [];
 
@@ -662,14 +800,17 @@
         baselineInnerHeight = vpHeight;
       }
 
-      const KEYBOARD_THRESHOLD = 140;
-      const heightDelta = Math.max(0, window.innerHeight - vpHeight);
+      const KEYBOARD_THRESHOLD = 100;
+      const layoutHeight = Math.max(window.innerHeight || 0, (document.documentElement && document.documentElement.clientHeight) || 0);
+      const heightDelta = Math.max(0, layoutHeight - vpHeight);
       const shrinkFromBaseline = Math.max(0, baselineInnerHeight - vpHeight);
       const keyboardLikelyOpen =
         (heightDelta > KEYBOARD_THRESHOLD) ||
-        (isCoarsePointer() && inputFocused && shrinkFromBaseline > KEYBOARD_THRESHOLD);
+        (isCoarsePointer() && inputFocused && shrinkFromBaseline > 80);
       const justOpenedKeyboard = keyboardLikelyOpen && !wasKeyboardOpen;
+      const viewportShrankWhileOpen = keyboardLikelyOpen && vpHeight < lastKeyboardVpHeight - 4;
       wasKeyboardOpen = keyboardLikelyOpen;
+      lastKeyboardVpHeight = vpHeight;
 
       const safe = getSafeAreaInsets();
       const mobileMode = isMobileViewport();
@@ -687,25 +828,28 @@
           win.style.width = vpWidth + "px";
           win.style.height = vpHeight + "px";
           win.style.maxHeight = vpHeight + "px";
-          if (justOpenedKeyboard) scrollToBottom();
+          if (justOpenedKeyboard || viewportShrankWhileOpen) scrollToBottom();
           return;
         }
 
         if (keyboardLikelyOpen) {
-          const pad = 6;
-          const leftPad = Math.max(pad, safe.left);
-          const rightPad = Math.max(pad, safe.right);
+          const topPad = 6;
+          /* 2px outer offset + 8px composer bottom padding = 10px input-to-keyboard gap */
+          const bottomGap = 2;
+          const sidePad = 6;
+          const leftPad = Math.max(sidePad, safe.left);
+          const rightPad = Math.max(sidePad, safe.right);
           const availW = Math.max(220, vpWidth - leftPad - rightPad);
-          const availH = Math.max(120, vpHeight - pad * 2);
+          const availH = Math.max(120, vpHeight - topPad - bottomGap);
           const panelW = landscapeMode ? Math.min(420, availW) : availW;
           const leftPos = landscapeMode ? (vpLeft + vpWidth - rightPad - panelW) : (vpLeft + leftPad);
 
-          win.style.top = (vpTop + pad) + "px";
+          win.style.top = (vpTop + topPad) + "px";
           win.style.left = leftPos + "px";
           win.style.width = panelW + "px";
           win.style.height = availH + "px";
           win.style.maxHeight = availH + "px";
-          if (justOpenedKeyboard) scrollToBottom();
+          if (justOpenedKeyboard || viewportShrankWhileOpen) scrollToBottom();
           return;
         }
 
@@ -884,40 +1028,197 @@
       }
     }
 
+    function appendInlineMarkdown(parent, rawText) {
+      const text = String(rawText || "");
+      const tokenRe = /(`[^`\n]+`)|(\[([^\]\n]+)\]\(([^)\s]+)\))|(\*\*([^*\n]+?)\*\*)|((?<![\w*])\*(?!\s|\*)([^*\n]+?)(?<!\s|\*)\*(?![\w*]))/g;
+      let lastIndex = 0;
+      let match;
+
+      while ((match = tokenRe.exec(text)) !== null) {
+        if (match.index > lastIndex) {
+          parent.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+        }
+
+        if (match[1]) {
+          const code = document.createElement("code");
+          code.className = "garuda-inline-code";
+          code.textContent = match[1].slice(1, -1);
+          parent.appendChild(code);
+        } else if (match[2]) {
+          const label = match[3];
+          const safeHref = isSafeInlineUrl(match[4]);
+          if (safeHref) {
+            const link = document.createElement("a");
+            link.className = "garuda-inline-link";
+            link.href = safeHref;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = label;
+            parent.appendChild(link);
+          } else {
+            parent.appendChild(document.createTextNode(label));
+          }
+        } else if (match[5]) {
+          const strong = document.createElement("strong");
+          appendInlineMarkdown(strong, match[6]);
+          parent.appendChild(strong);
+        } else if (match[7]) {
+          const em = document.createElement("em");
+          em.textContent = match[8];
+          parent.appendChild(em);
+        }
+
+        lastIndex = tokenRe.lastIndex;
+      }
+
+      if (lastIndex < text.length) {
+        parent.appendChild(document.createTextNode(text.slice(lastIndex)));
+      }
+    }
+
+    function splitTableRow(line) {
+      const trimmed = line.trim().replace(/^\|/, "").replace(/\|$/, "");
+      return trimmed.split("|").map((cell) => cell.trim());
+    }
+
+    function isTableSeparatorLine(line) {
+      const trimmed = line.trim();
+      return /^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?$/.test(trimmed);
+    }
+
     function renderFormattedBubbleContent(bubble, messageText, sources) {
       const lines = String(messageText || "").split(/\r?\n/);
       let currentList = null;
+      let currentListType = "";
       let paragraphLines = [];
+
+      function resetList() {
+        currentList = null;
+        currentListType = "";
+      }
 
       function flushParagraph() {
         if (!paragraphLines.length) return;
         const p = document.createElement("p");
-        p.textContent = paragraphLines.join("\n");
+        paragraphLines.forEach((line, idx) => {
+          if (idx > 0) p.appendChild(document.createElement("br"));
+          appendInlineMarkdown(p, line);
+        });
         bubble.appendChild(p);
         paragraphLines = [];
       }
 
-      for (let i = 0; i < lines.length; i++) {
-        const trimmed = lines[i].trim();
-        if (!trimmed) {
+      let i = 0;
+      while (i < lines.length) {
+        const rawLine = lines[i];
+        const trimmed = rawLine.trim();
+
+        // Fenced code blocks (```lang ... ```)
+        if (/^```/.test(trimmed)) {
           flushParagraph();
-          currentList = null;
+          resetList();
+          const codeLines = [];
+          i += 1;
+          while (i < lines.length && !/^```/.test(lines[i].trim())) {
+            codeLines.push(lines[i]);
+            i += 1;
+          }
+          if (i < lines.length) i += 1;
+          const pre = document.createElement("pre");
+          pre.className = "garuda-code-block";
+          const codeEl = document.createElement("code");
+          codeEl.textContent = codeLines.join("\n");
+          pre.appendChild(codeEl);
+          bubble.appendChild(pre);
           continue;
         }
-        const bulletMatch = trimmed.match(/^(?:[-•*]|\d+[.)])\s+(.*)$/);
-        if (bulletMatch) {
+
+        // Blank line
+        if (!trimmed) {
           flushParagraph();
-          if (!currentList) {
-            currentList = document.createElement("ul");
+          resetList();
+          i += 1;
+          continue;
+        }
+
+        // Markdown table
+        if (trimmed.indexOf("|") !== -1 && i + 1 < lines.length && isTableSeparatorLine(lines[i + 1])) {
+          flushParagraph();
+          resetList();
+          const headers = splitTableRow(rawLine);
+          i += 2;
+          const bodyRows = [];
+          while (i < lines.length && lines[i].trim().indexOf("|") !== -1) {
+            bodyRows.push(splitTableRow(lines[i]));
+            i += 1;
+          }
+          const wrap = document.createElement("div");
+          wrap.className = "garuda-table-wrap";
+          const table = document.createElement("table");
+          table.className = "garuda-table";
+          const thead = document.createElement("thead");
+          const headTr = document.createElement("tr");
+          headers.forEach((cell) => {
+            const th = document.createElement("th");
+            appendInlineMarkdown(th, cell);
+            headTr.appendChild(th);
+          });
+          thead.appendChild(headTr);
+          table.appendChild(thead);
+
+          if (bodyRows.length) {
+            const tbody = document.createElement("tbody");
+            bodyRows.forEach((rowCells) => {
+              const tr = document.createElement("tr");
+              rowCells.forEach((cell) => {
+                const td = document.createElement("td");
+                appendInlineMarkdown(td, cell);
+                tr.appendChild(td);
+              });
+              tbody.appendChild(tr);
+            });
+            table.appendChild(tbody);
+          }
+
+          wrap.appendChild(table);
+          bubble.appendChild(wrap);
+          continue;
+        }
+
+        // Markdown headings (# to ####)
+        const headingMatch = trimmed.match(/^#{1,4}\s+(.*)$/);
+        if (headingMatch) {
+          flushParagraph();
+          resetList();
+          const h = document.createElement("p");
+          h.className = "garuda-md-heading";
+          appendInlineMarkdown(h, headingMatch[1]);
+          bubble.appendChild(h);
+          i += 1;
+          continue;
+        }
+
+        // Bullet or numbered lists
+        const ulMatch = trimmed.match(/^[-•*]\s+(.*)$/);
+        const olMatch = trimmed.match(/^\d+[.)]\s+(.*)$/);
+        if (ulMatch || olMatch) {
+          flushParagraph();
+          const targetType = olMatch ? "ol" : "ul";
+          if (!currentList || currentListType !== targetType) {
+            currentList = document.createElement(targetType);
+            currentListType = targetType;
             bubble.appendChild(currentList);
           }
           const li = document.createElement("li");
-          li.textContent = bulletMatch[1];
+          appendInlineMarkdown(li, (ulMatch || olMatch)[1]);
           currentList.appendChild(li);
-        } else {
-          currentList = null;
-          paragraphLines.push(trimmed);
+          i += 1;
+          continue;
         }
+
+        resetList();
+        paragraphLines.push(trimmed);
+        i += 1;
       }
       flushParagraph();
 
@@ -974,7 +1275,7 @@
         retryBtn.className = "garuda-retry-btn";
         retryBtn.textContent = getActiveText().retryLabel;
         retryBtn.addEventListener("click", () => {
-          if (state.isBusy || !state.isOpen) return;
+          if (state.isBusy) return;
           sendUserMessage(opts.retryText, true);
         });
         stack.appendChild(retryBtn);
@@ -1029,7 +1330,7 @@
 
     async function sendUserMessage(rawText, isRetry) {
       const userQuestion = String(rawText == null ? "" : rawText).trim();
-      if (!userQuestion || state.isBusy || !state.isOpen) return;
+      if (!userQuestion || state.isBusy) return;
 
       if (!isRetry) {
         appendMessageBubble("user", userQuestion, { timestamp: new Date() });
@@ -1040,43 +1341,38 @@
       state.isBusy = true;
       updateSendState();
 
-      const requestController = new AbortController();
-      const requestHistory = conversationHistory.slice(-19);
       const typingRow = showTypingIndicator();
 
       try {
-        const result = await GarudaAPI.sendMessage(
-          userQuestion,
-          requestHistory,
-          requestController.signal
-        );
+        const result = await GarudaAPI.sendMessage(userQuestion, conversationHistory);
 
+        if (typingRow && typingRow.parentNode) {
+          typingRow.parentNode.removeChild(typingRow);
+        }
 
-        if (typingRow && typingRow.parentNode) typingRow.parentNode.removeChild(typingRow);
-
+        const replyTime = new Date();
         if (result && result.success === true && result.answer) {
+          conversationHistory.push({ role: "user", content: userQuestion });
+          conversationHistory.push({ role: "assistant", content: result.answer });
+          if (conversationHistory.length > MAX_HISTORY_MESSAGES) {
+            conversationHistory = conversationHistory.slice(-MAX_HISTORY_MESSAGES);
+          }
           appendMessageBubble("assistant", result.answer, {
-            timestamp: new Date(),
+            timestamp: replyTime,
             sources: result.sources
           });
-
-          conversationHistory.push(
-            { role: "user", content: userQuestion },
-            { role: "assistant", content: result.answer }
-          );
-          if (conversationHistory.length > 20) {
-            conversationHistory.splice(0, conversationHistory.length - 20);
-          }
-        } else if (!result || result.errorCode !== "REQUEST_ABORTED") {
+        } else {
           const msg = (result && result.errorMessage) || getActiveText().errors.API_FAILURE;
           appendMessageBubble("assistant", msg, {
-            timestamp: new Date(),
+            timestamp: replyTime,
             isError: true,
             retryText: userQuestion
           });
         }
       } catch (_err) {
-        if (typingRow && typingRow.parentNode) typingRow.parentNode.removeChild(typingRow);
+        if (typingRow && typingRow.parentNode) {
+          typingRow.parentNode.removeChild(typingRow);
+        }
         appendMessageBubble("assistant", getActiveText().errors.API_FAILURE, {
           timestamp: new Date(),
           isError: true,
@@ -1087,7 +1383,9 @@
         updateSendState();
         applyViewportLayout();
         scrollToBottom();
-        if (state.isOpen && !isCoarsePointer()) input.focus({ preventScroll: true });
+        if (state.isOpen && !isCoarsePointer()) {
+          input.focus({ preventScroll: true });
+        }
       }
     }
 
@@ -1122,9 +1420,6 @@
       if (document.activeElement === input) {
         input.blur();
       }
-
-      // Hide the chat without clearing the current conversation.
-      // Pending requests continue and their replies remain in the chat.
       state.isOpen = false;
       document.body.classList.remove("garuda-open");
       document.body.classList.remove("garuda-maximized");
@@ -1134,7 +1429,6 @@
       win.classList.remove("is-open");
       win.setAttribute("aria-modal", "false");
       clearViewportInlineStyles();
-
       if (!isCoarsePointer()) {
         launcher.focus({ preventScroll: true });
       }
@@ -1171,9 +1465,10 @@
     input.addEventListener("focus", () => {
       clearViewportTimers();
       scheduleViewportSync();
-      keyboardTimers.push(window.setTimeout(() => { applyViewportLayout(); scrollToBottom(); }, 100));
-      keyboardTimers.push(window.setTimeout(() => { applyViewportLayout(); scrollToBottom(); }, 260));
-      keyboardTimers.push(window.setTimeout(() => { applyViewportLayout(); scrollToBottom(); }, 450));
+      keyboardTimers.push(window.setTimeout(() => { applyViewportLayout(); scrollToBottom(); }, 60));
+      keyboardTimers.push(window.setTimeout(() => { applyViewportLayout(); scrollToBottom(); }, 180));
+      keyboardTimers.push(window.setTimeout(() => { applyViewportLayout(); scrollToBottom(); }, 340));
+      keyboardTimers.push(window.setTimeout(() => { applyViewportLayout(); scrollToBottom(); }, 520));
     });
 
     input.addEventListener("blur", () => {

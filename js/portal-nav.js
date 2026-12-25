@@ -235,6 +235,7 @@
         closeAllDropdowns(nav, isDesktop());
         if (menuToggle && menuToggle.checked) {
           menuToggle.checked = false;
+          menuToggle.dispatchEvent(new Event("change"));
         }
       }
     });
@@ -401,12 +402,36 @@
       }
     });
 
-    // Close open dropdowns when clicking outside the navbar
+    // Close open drawer & all nested sections/subsections when clicking anywhere outside the menu panel
     document.addEventListener("click", function (e) {
-      if (!nav.contains(e.target)) {
+      var target = e.target;
+      if (!target || typeof target.closest !== "function") return;
+
+      if (menuToggle && menuToggle.checked) {
+        var inDrawer = !!target.closest(".right-section");
+        var inToggle = !!target.closest(".hamburger, #menu-toggle, .nav-drawer-backdrop");
+        var inHeader = nav.contains(target) && !inDrawer && !inToggle;
+
+        if (inHeader) {
+          e.preventDefault();
+          e.stopPropagation();
+          return;
+        }
+
+        if (!inDrawer && !inToggle) {
+          e.preventDefault();
+          e.stopPropagation();
+          menuToggle.checked = false;
+          menuToggle.dispatchEvent(new Event("change"));
+          closeAllDropdowns(nav, false);
+          return;
+        }
+      }
+
+      if (!nav.contains(target)) {
         closeAllDropdowns(nav, false);
       }
-    });
+    }, true);
 
     // Close nested dropdowns whenever mobile hamburger drawer is closed
     if (menuToggle) {
@@ -440,6 +465,13 @@
       initNavbar(navs[i]);
     }
   }
+
+  window.PortalNav = {
+    init: initNavbar,
+    boot: boot,
+    closeAll: closeAllDropdowns,
+    markCurrentPage: markCurrentPage
+  };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);

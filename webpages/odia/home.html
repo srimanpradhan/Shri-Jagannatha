@@ -29,6 +29,26 @@
       --ink-secondary: #5E5356;
       --shadow-soft: 0 2px 10px rgba(31, 26, 28, 0.05);
       --shadow-lift: 0 8px 20px rgba(122, 21, 21, 0.10);
+      --font-display: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      --font-body: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      --text-brand: clamp(22px, 2.2vw, 29px);
+      --text-h1: clamp(21px, 2.4vw, 25px);
+      --text-h2: clamp(21px, 2.4vw, 25px);
+      --text-h3: 18px;
+      --text-h3-feature: 18.5px;
+      --text-nav: 15px;
+      --text-nav-sub: 14.5px;
+      --text-body: 15.5px;
+      --text-sub: 14px;
+      --text-btn-lg: 15px;
+      --text-btn: 14px;
+      --text-meta: 13.5px;
+      --text-pill: 12.5px;
+      --text-close: 20px;
+      --text-footer-brand: 18.5px;
+      --text-footer-h: 16px;
+      --text-footer: 14px;
+      --text-footer-note: 13.5px;
     }
 
     * {
@@ -888,7 +908,8 @@
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 212, 59, 0.55);
       color: #FFFFFF;
-      font-size: 18px;
+      font-size: var(--text-close);
+      line-height: 1;
       cursor: pointer;
       transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.25s ease;
     }
@@ -1531,7 +1552,7 @@
       }
 
       .section-heading {
-        font-size: 19px;
+        font-size: 18px;
       }
 
       .niti-slide-card {
@@ -1551,6 +1572,10 @@
 
       .niti-title {
         font-size: 16.5px;
+      }
+
+      .niti-meta-row {
+        font-size: 12.5px;
       }
 
       .square-actions-grid {
@@ -1693,13 +1718,21 @@
       }
 
       .card-popup-header {
-        font-size: 18px;
+        font-size: 17.5px;
         padding: 12px 15px;
       }
 
       .card-popup-close {
         width: 28px;
         height: 28px;
+        font-size: 18px;
+      }
+
+      .modal-title {
+        font-size: 17.5px;
+      }
+
+      .modal-close {
         font-size: 18px;
       }
 
@@ -1762,7 +1795,7 @@
       }
 
       .section-heading {
-        font-size: 20.5px;
+        font-size: 19.5px;
       }
 
       .niti-slide-card {
@@ -1781,7 +1814,16 @@
       }
 
       .niti-title {
-        font-size: 18.5px;
+        font-size: 16.5px;
+      }
+
+      .niti-meta-row {
+        font-size: 13px;
+      }
+
+      .niti-badge-upcoming,
+      .niti-status-pill {
+        font-size: 12px;
       }
 
       .square-actions-grid {
@@ -1805,7 +1847,7 @@
 
       .square-action-label {
         font-size: 12px;
-        line-height: 1.2;
+        line-height: 1.25;
       }
 
       .rect-card-full {
@@ -1867,12 +1909,30 @@
         font-size: 18px;
       }
 
+      .section-heading {
+        font-size: 17.5px;
+      }
+
+      .notice-header {
+        font-size: 16px;
+      }
+
+      .notice-body {
+        font-size: 14px;
+      }
+
       .niti-title {
-        font-size: 17px;
+        font-size: 16px;
+      }
+
+      .niti-meta-row {
+        font-size: 12.5px;
       }
 
       .square-action-label {
-        font-size: 11px;
+        font-size: 11.5px;
+        line-height: 1.28;
+        overflow-wrap: break-word;
       }
 
       .rect-title {
@@ -1883,7 +1943,17 @@
         font-size: 12px;
       }
 
-      .card-popup-header {
+      .app-tab-btn,
+      .nearby-slide-title {
+        font-size: 14px;
+      }
+
+      .bubble-label {
+        font-size: 12.5px;
+      }
+
+      .card-popup-header,
+      .modal-title {
         font-size: 16.5px;
         padding: 11px 12px;
       }
@@ -1891,6 +1961,10 @@
       .card-popup-content {
         font-size: 14px;
         padding: 12px;
+      }
+
+      .card-popup-btn {
+        font-size: 13.5px;
       }
     }
 
@@ -3274,9 +3348,117 @@
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 18px 20px;
       }
+
+      .temple-footer.portal-footer .footer-bottom .footer-disclaimer {
+        font-size: 14px;
+      }
+    }
+
+    /* Unified typography parity across scripts & remaining breakpoints */
+    :is(:lang(or), :lang(hi)) :is(
+      .section-heading,
+      .niti-title,
+      .rect-title,
+      .notice-header,
+      .modal-title,
+      .card-popup-header,
+      .nearby-slide-title
+    ) {
+      line-height: 1.32;
+    }
+
+    :is(:lang(or), :lang(hi)) :is(
+      .niti-badge-upcoming,
+      .niti-status-pill,
+      .app-tab-btn,
+      .show-more-btn,
+      .action-btn,
+      .card-popup-btn,
+      .lang-option-btn,
+      .helpline-call-btn
+    ) {
+      line-height: 1.3;
+    }
+
+    @media (min-width: 561px) and (max-width: 1056px) and (min-height: 521px) {
+      .section-heading {
+        font-size: clamp(20px, 2.3vw, 23px);
+      }
+
+      .app-tab-btn {
+        font-size: 15.5px;
+      }
+
+      .temple-footer.portal-footer .footer-brand-title {
+        font-size: 18px;
+      }
+
+      .temple-footer.portal-footer .footer-col-heading {
+        font-size: 15.5px;
+      }
+    }
+
+    @media (orientation: landscape) and (max-width: 960px) {
+      .modal-title {
+        font-size: 16.5px;
+      }
+
+      .modal-close {
+        font-size: 18px;
+      }
+
+      .card-popup-header {
+        font-size: 17.5px;
+      }
+
+      .card-popup-content {
+        font-size: 14px;
+      }
+
+      .app-tab-btn,
+      .nearby-slide-title {
+        font-size: 14.5px;
+      }
+
+      .temple-footer.portal-footer .footer-bottom .footer-disclaimer {
+        font-size: 12.5px;
+        line-height: 1.55;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .app-tab-btn,
+      .nearby-slide-title {
+        font-size: 15px;
+      }
+
+      .temple-footer.portal-footer .footer-bottom .footer-disclaimer {
+        font-size: 12.5px;
+        line-height: 1.55;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .temple-footer.portal-footer .footer-brand-title {
+        font-size: 15.5px;
+      }
+
+      .temple-footer.portal-footer .footer-col-heading {
+        font-size: 14.5px;
+      }
+
+      .temple-footer.portal-footer .footer-contact-list {
+        font-size: 13px;
+      }
+
+      .temple-footer.portal-footer .footer-contact-note,
+      .temple-footer.portal-footer .footer-bottom .footer-disclaimer,
+      .temple-footer.portal-footer .footer-copyright {
+        font-size: 12px;
+      }
     }
   </style>
-  <link rel="stylesheet" href="../../css/garuda.css?v=30">
+  <link rel="stylesheet" href="../../css/garuda.css?v=33">
 </head>
 
 <body>
@@ -3386,11 +3568,11 @@
           <span>ଓଡ଼ିଆ</span>
           <span class="lang-check" aria-hidden="true">✓</span>
         </button>
-        <button type="button" class="lang-option-btn" lang="hi" data-lang="hi" data-url="web7.html" onclick="pickLangOption(this)">
+        <button type="button" class="lang-option-btn" lang="hi" data-lang="hi" data-url="" disabled aria-disabled="true" title="ହିନ୍ଦୀ ପୃଷ୍ଠା ବର୍ତ୍ତମାନ ଉପଲବ୍ଧ ନାହିଁ">
           <span>हिन्दी</span>
           <span class="lang-check" aria-hidden="true">✓</span>
         </button>
-        <button type="button" class="lang-option-btn" lang="en" data-lang="en" data-url="web6.html" onclick="pickLangOption(this)">
+        <button type="button" class="lang-option-btn" lang="en" data-lang="en" data-url="" disabled aria-disabled="true" title="English page is not available yet">
           <span>English</span>
           <span class="lang-check" aria-hidden="true">✓</span>
         </button>
@@ -3612,7 +3794,10 @@
 
     let darshanaState = {
       status: "open",
-      type: "bahara"
+      type: "BAHARA_KATHA",
+      label: "ବାହାର କାଠ",
+      updatedAt: "",
+      loadedFromApi: false
     };
 
     let hundiState = {
@@ -3620,12 +3805,26 @@
       cash: 0,
       gold: { grams: 0, mg: 0 },
       silver: { grams: 0, mg: 0 },
-      hasData: false
+      title: "",
+      content: "",
+      updatedAt: "",
+      hasData: false,
+      loadedFromApi: false
     };
 
+    let publishedNotices = [];
+    let backendSyncState = {
+      nitiLoaded: false,
+      nitiEmpty: false,
+      darshanLoaded: false,
+      hundiLoaded: false,
+      noticesLoaded: false,
+      languagesLoaded: false
+    };
     let noticePhotoUrl = "";
     let lastShownNoticePhotoUrl = "";
     let selectedLangUrl = "home.html";
+    let selectedLangCode = "or";
 
     function parseDurationStringToMs(val) {
       if (typeof val !== "string") return null;
@@ -3669,14 +3868,21 @@
 
       if (!parsed || typeof parsed !== "object") return;
 
-      if (parsed.darshana && typeof parsed.darshana === "object") {
+      if (!backendSyncState.darshanLoaded && parsed.darshana && typeof parsed.darshana === "object") {
+        const rawType = String(parsed.darshana.rawType || parsed.darshana.type || "bahara").trim();
+        const mapped = (window.PortalAPI && window.PortalAPI.mapDarshanFromApi)
+          ? window.PortalAPI.mapDarshanFromApi({ status: parsed.darshana.status, darshanType: rawType })
+          : null;
         darshanaState = {
           status: parsed.darshana.status === "closed" ? "closed" : "open",
-          type: parsed.darshana.type === "bhitara" ? "bhitara" : "bahara"
+          type: mapped ? mapped.rawType : rawType,
+          label: mapped ? mapped.label : (rawType === "bhitara" ? "ଭିତର କାଠ" : "ବାହାର କାଠ"),
+          updatedAt: "",
+          loadedFromApi: false
         };
       }
 
-      const hundiSource = parsed.hundi || parsed.hundiCollection || parsed.hundiData;
+      const hundiSource = !backendSyncState.hundiLoaded ? (parsed.hundi || parsed.hundiCollection || parsed.hundiData) : null;
       if (hundiSource && typeof hundiSource === "object") {
         const dateVal = typeof hundiSource.date === "string"
           ? hundiSource.date.trim()
@@ -3684,96 +3890,280 @@
         const cashVal = Math.max(0, Number(hundiSource.cash ?? hundiSource.amount ?? hundiSource.collection ?? hundiSource.total) || 0);
         const goldVal = normalizeWeight(hundiSource.gold);
         const silverVal = normalizeWeight(hundiSource.silver);
-        const hasData = Boolean(dateVal) || cashVal > 0 || goldVal.grams > 0 || goldVal.mg > 0 || silverVal.grams > 0 || silverVal.mg > 0;
+        const hasText = Boolean((hundiSource.title || "").trim() || (hundiSource.content || "").trim());
+        const hasData = hasText || Boolean(dateVal) || cashVal > 0 || goldVal.grams > 0 || goldVal.mg > 0 || silverVal.grams > 0 || silverVal.mg > 0;
 
         hundiState = {
           date: dateVal,
           cash: cashVal,
           gold: goldVal,
           silver: silverVal,
-          hasData
+          title: typeof hundiSource.title === "string" ? hundiSource.title.trim() : "",
+          content: typeof hundiSource.content === "string" ? hundiSource.content.trim() : "",
+          updatedAt: typeof hundiSource.updatedAt === "string" ? hundiSource.updatedAt : "",
+          hasData,
+          loadedFromApi: false
         };
       }
 
-      const curSource = parsed.currentNiti || parsed.nitiCurrent || (parsed.niti && parsed.niti.current);
-      if (curSource && typeof curSource === "object") {
-        if (typeof curSource.title === "string" && curSource.title.trim()) {
-          liveNitiConfig.current.title = curSource.title.trim();
-        }
-        if (typeof curSource.badge === "string" && curSource.badge.trim()) {
-          liveNitiConfig.current.badge = curSource.badge.trim();
-        }
-        if (curSource.badgeType === "live" || curSource.badgeType === "upcoming") {
-          liveNitiConfig.current.badgeType = curSource.badgeType;
-        }
-        const timeText = curSource.startTimeLabel || curSource.startTime || curSource.time;
-        if (typeof timeText === "string" && timeText.trim()) {
-          liveNitiConfig.current.startTimeLabel = timeText.trim().startsWith("ଆରମ୍ଭ ସମୟ")
-            ? timeText.trim()
-            : `ଆରମ୍ଭ ସମୟ: ${timeText.trim()}`;
-        }
+      if (!backendSyncState.nitiLoaded && Array.isArray(parsed.niti) && parsed.niti.length) {
+        applyNitiArrayToSlider(parsed.niti);
+      }
 
-        const startMs = Number(curSource.startedAtMs ?? curSource.startTimestamp ?? curSource.startTimeMs);
-        if (Number.isFinite(startMs) && startMs > 0) {
-          liveNitiConfig.current.startedAtMs = startMs;
-        } else {
-          liveNitiConfig.current.startedAtMs = null;
-          let baseMs = null;
-          if (Number.isFinite(Number(curSource.elapsedMs)) && Number(curSource.elapsedMs) >= 0) {
-            baseMs = Number(curSource.elapsedMs);
-          } else if (Number.isFinite(Number(curSource.baseElapsedMs)) && Number(curSource.baseElapsedMs) >= 0) {
-            baseMs = Number(curSource.baseElapsedMs);
+      if (!backendSyncState.nitiLoaded && !Array.isArray(parsed.niti)) {
+        const curSource = parsed.currentNiti || parsed.nitiCurrent || (parsed.niti && parsed.niti.current);
+        if (curSource && typeof curSource === "object") {
+          if (typeof curSource.title === "string" && curSource.title.trim()) {
+            liveNitiConfig.current.title = curSource.title.trim();
+          }
+          if (typeof curSource.badge === "string" && curSource.badge.trim()) {
+            liveNitiConfig.current.badge = curSource.badge.trim();
+          }
+          if (curSource.badgeType === "live" || curSource.badgeType === "upcoming") {
+            liveNitiConfig.current.badgeType = curSource.badgeType;
+          }
+          const timeText = curSource.startTimeLabel || curSource.startTime || curSource.time;
+          if (typeof timeText === "string" && timeText.trim()) {
+            liveNitiConfig.current.startTimeLabel = timeText.trim().startsWith("ଆରମ୍ଭ ସମୟ")
+              ? timeText.trim()
+              : `ଆରମ୍ଭ ସମୟ: ${timeText.trim()}`;
+          }
+
+          const startMs = Number(curSource.startedAtMs ?? curSource.startTimestamp ?? curSource.startTimeMs);
+          if (Number.isFinite(startMs) && startMs > 0) {
+            liveNitiConfig.current.startedAtMs = startMs;
           } else {
-            baseMs = parseDurationStringToMs(curSource.elapsed || curSource.timer || curSource.duration);
+            liveNitiConfig.current.startedAtMs = null;
+            let baseMs = null;
+            if (Number.isFinite(Number(curSource.elapsedMs)) && Number(curSource.elapsedMs) >= 0) {
+              baseMs = Number(curSource.elapsedMs);
+            } else if (Number.isFinite(Number(curSource.baseElapsedMs)) && Number(curSource.baseElapsedMs) >= 0) {
+              baseMs = Number(curSource.baseElapsedMs);
+            } else {
+              baseMs = parseDurationStringToMs(curSource.elapsed || curSource.timer || curSource.duration);
+            }
+            if (baseMs !== null) {
+              liveNitiConfig.current.baseElapsedMs = baseMs;
+              const savedAt = Number(curSource.updatedAtMs ?? parsed.updatedAtMs ?? parsed.savedAt ?? Date.now());
+              liveNitiConfig.current.updatedAtMs = Number.isFinite(savedAt) && savedAt > 0 ? savedAt : Date.now();
+            }
           }
-          if (baseMs !== null) {
-            liveNitiConfig.current.baseElapsedMs = baseMs;
-            const savedAt = Number(curSource.updatedAtMs ?? parsed.updatedAtMs ?? parsed.savedAt ?? Date.now());
-            liveNitiConfig.current.updatedAtMs = Number.isFinite(savedAt) && savedAt > 0 ? savedAt : Date.now();
+        }
+
+        const nxtSource = parsed.nextNiti || parsed.nitiNext || (parsed.niti && parsed.niti.next);
+        if (nxtSource && typeof nxtSource === "object") {
+          if (typeof nxtSource.title === "string" && nxtSource.title.trim()) {
+            liveNitiConfig.next.title = nxtSource.title.trim();
+          }
+          if (typeof nxtSource.badge === "string" && nxtSource.badge.trim()) {
+            liveNitiConfig.next.badge = nxtSource.badge.trim();
+          }
+          if (nxtSource.badgeType === "live" || nxtSource.badgeType === "upcoming") {
+            liveNitiConfig.next.badgeType = nxtSource.badgeType;
+          }
+          const dateText = nxtSource.dateLabel || nxtSource.date || nxtSource.time;
+          if (typeof dateText === "string" && dateText.trim()) {
+            liveNitiConfig.next.dateLabel = dateText.trim();
+          }
+          if (typeof nxtSource.statusText === "string") {
+            liveNitiConfig.next.statusText = nxtSource.statusText.trim();
           }
         }
-      }
 
-      const nxtSource = parsed.nextNiti || parsed.nitiNext || (parsed.niti && parsed.niti.next);
-      if (nxtSource && typeof nxtSource === "object") {
-        if (typeof nxtSource.title === "string" && nxtSource.title.trim()) {
-          liveNitiConfig.next.title = nxtSource.title.trim();
+        const spcSource = parsed.specialNiti || parsed.nitiSpecial || (parsed.niti && parsed.niti.special);
+        if (spcSource && typeof spcSource === "object") {
+          liveNitiConfig.special.enabled = Boolean(spcSource.enabled);
+          if (typeof spcSource.title === "string") liveNitiConfig.special.title = spcSource.title.trim();
+          if (typeof spcSource.badge === "string" && spcSource.badge.trim()) liveNitiConfig.special.badge = spcSource.badge.trim();
+          if (spcSource.badgeType === "live" || spcSource.badgeType === "upcoming") liveNitiConfig.special.badgeType = spcSource.badgeType;
+          const spcDate = spcSource.dateLabel || spcSource.date || spcSource.time;
+          if (typeof spcDate === "string") liveNitiConfig.special.dateLabel = spcDate.trim();
+          if (typeof spcSource.statusText === "string") liveNitiConfig.special.statusText = spcSource.statusText.trim();
         }
-        if (typeof nxtSource.badge === "string" && nxtSource.badge.trim()) {
-          liveNitiConfig.next.badge = nxtSource.badge.trim();
-        }
-        if (nxtSource.badgeType === "live" || nxtSource.badgeType === "upcoming") {
-          liveNitiConfig.next.badgeType = nxtSource.badgeType;
-        }
-        const dateText = nxtSource.dateLabel || nxtSource.date || nxtSource.time;
-        if (typeof dateText === "string" && dateText.trim()) {
-          liveNitiConfig.next.dateLabel = dateText.trim();
-        }
-        if (typeof nxtSource.statusText === "string") {
-          liveNitiConfig.next.statusText = nxtSource.statusText.trim();
+
+        const cmpSource = parsed.completeNiti || parsed.nitiComplete || (parsed.niti && parsed.niti.complete);
+        if (cmpSource && typeof cmpSource === "object" && typeof cmpSource.title === "string" && cmpSource.title.trim()) {
+          liveNitiConfig.complete.title = cmpSource.title.trim();
         }
       }
 
-      const spcSource = parsed.specialNiti || parsed.nitiSpecial || (parsed.niti && parsed.niti.special);
-      if (spcSource && typeof spcSource === "object") {
-        liveNitiConfig.special.enabled = Boolean(spcSource.enabled);
-        if (typeof spcSource.title === "string") liveNitiConfig.special.title = spcSource.title.trim();
-        if (typeof spcSource.badge === "string" && spcSource.badge.trim()) liveNitiConfig.special.badge = spcSource.badge.trim();
-        if (spcSource.badgeType === "live" || spcSource.badgeType === "upcoming") liveNitiConfig.special.badgeType = spcSource.badgeType;
-        const spcDate = spcSource.dateLabel || spcSource.date || spcSource.time;
-        if (typeof spcDate === "string") liveNitiConfig.special.dateLabel = spcDate.trim();
-        if (typeof spcSource.statusText === "string") liveNitiConfig.special.statusText = spcSource.statusText.trim();
+      if (!backendSyncState.noticesLoaded) {
+        if (parsed.notice && typeof parsed.notice === "object" && typeof parsed.notice.photo === "string") {
+          noticePhotoUrl = parsed.notice.photo.trim();
+        } else if (typeof parsed.noticePhoto === "string") {
+          noticePhotoUrl = parsed.noticePhoto.trim();
+        }
+      }
+    }
+
+    function applyNitiArrayToSlider(rawItems) {
+      if (!Array.isArray(rawItems) || !rawItems.length) {
+        // Keep the original Niti cards visible when backend has no published Niti items yet
+        return;
+      }
+      const mapped = rawItems.map((item, idx) => {
+        if (window.PortalAPI && window.PortalAPI.mapNitiItemFromApi) {
+          return window.PortalAPI.mapNitiItemFromApi(item, idx);
+        }
+        return {
+          title: item.title || item.name || "",
+          status: item.status || "",
+          state: item.status === "ଚାଲୁଅଛି" ? "live" : (item.status === "ଆଗାମୀ" ? "upcoming" : "pending"),
+          startTime: item.startTime || (item.startH ? `${item.startH}:${item.startM || "00"} ${item.startP || ""}`.trim() : ""),
+          nitiType: item.nitiType || "DAILY"
+        };
+      }).filter(Boolean);
+
+      const liveItem = mapped.find((n) => n.state === "live") || mapped[0];
+      const nextItem = mapped.find((n) => n !== liveItem && (n.state === "upcoming" || n.state === "pending"));
+      const specialItem = mapped.find((n) => /SPECIAL|OCCASIONAL/i.test(n.nitiType || ""));
+
+      if (liveItem && liveItem.title) {
+        liveNitiConfig.current.title = liveItem.title;
+        liveNitiConfig.current.badge = liveItem.status || "ଚାଲୁଅଛି";
+        liveNitiConfig.current.badgeType = liveItem.state === "upcoming" ? "upcoming" : "live";
+        liveNitiConfig.current.startTimeLabel = liveItem.startTime
+          ? `ଆରମ୍ଭ ସମୟ: ${liveItem.startTime}`
+          : "ଆରମ୍ଭ ସମୟ: —";
+        const apiStartMs = Number(liveItem.raw && (liveItem.raw.startedAtMs ?? liveItem.raw.startTimestamp ?? liveItem.raw.startTimeMs));
+        liveNitiConfig.current.startedAtMs = (Number.isFinite(apiStartMs) && apiStartMs > 0) ? apiStartMs : null;
+        liveNitiConfig.current.baseElapsedMs = null;
+        liveNitiConfig.current.updatedAtMs = null;
+      } else {
+        liveNitiConfig.current.title = "";
+        liveNitiConfig.current.startTimeLabel = "ଆରମ୍ଭ ସମୟ: —";
+        liveNitiConfig.current.startedAtMs = null;
+        liveNitiConfig.current.baseElapsedMs = null;
+        liveNitiConfig.current.updatedAtMs = null;
       }
 
-      const cmpSource = parsed.completeNiti || parsed.nitiComplete || (parsed.niti && parsed.niti.complete);
-      if (cmpSource && typeof cmpSource === "object" && typeof cmpSource.title === "string" && cmpSource.title.trim()) {
-        liveNitiConfig.complete.title = cmpSource.title.trim();
+      if (nextItem && nextItem.title) {
+        liveNitiConfig.next.title = nextItem.title;
+        liveNitiConfig.next.badge = nextItem.status || "ଆଗାମୀ";
+        liveNitiConfig.next.badgeType = nextItem.state === "live" ? "live" : "upcoming";
+        liveNitiConfig.next.dateLabel = nextItem.startTime || "—";
+        liveNitiConfig.next.statusText = nextItem.status || "";
+      } else {
+        liveNitiConfig.next.title = "";
       }
 
-      if (parsed.notice && typeof parsed.notice === "object" && typeof parsed.notice.photo === "string") {
-        noticePhotoUrl = parsed.notice.photo.trim();
-      } else if (typeof parsed.noticePhoto === "string") {
-        noticePhotoUrl = parsed.noticePhoto.trim();
+      if (specialItem && specialItem.title && specialItem !== liveItem) {
+        liveNitiConfig.special.enabled = true;
+        liveNitiConfig.special.title = specialItem.title;
+        liveNitiConfig.special.badge = "ବିଶେଷ ନୀତି";
+        liveNitiConfig.special.badgeType = specialItem.state === "live" ? "live" : "upcoming";
+        liveNitiConfig.special.dateLabel = specialItem.startTime || "—";
+        liveNitiConfig.special.statusText = specialItem.status || "";
+      } else {
+        liveNitiConfig.special.enabled = false;
+      }
+    }
+
+    function formatIsoDateForOdia(rawDate) {
+      if (!rawDate) return "—";
+      const dPart = String(rawDate).trim().split("T")[0];
+      return formatHundiDateDDMMYYYY(dPart);
+    }
+
+    async function syncAllFromBackend() {
+      const api = window.PortalAPI;
+      if (!api) return;
+      const activeLang = (document.documentElement.getAttribute("lang") || "or").toLowerCase();
+
+      const results = await Promise.allSettled([
+        api.getDarshanStatus(),
+        api.getPublishedNitiItems(activeLang),
+        api.getPublishedHundi(),
+        api.getPublishedNotices(),
+        api.getLanguages()
+      ]);
+
+      // 1. Darshan status
+      if (results[0].status === "fulfilled" && results[0].value && results[0].value.ok && results[0].value.data) {
+        const mappedDarshan = api.mapDarshanFromApi(results[0].value.data);
+        if (mappedDarshan) {
+          darshanaState = { ...mappedDarshan, loadedFromApi: true };
+          backendSyncState.darshanLoaded = true;
+        }
+      }
+
+      // 2. Daily Niti items (published)
+      if (results[1].status === "fulfilled" && results[1].value && results[1].value.ok && Array.isArray(results[1].value.data)) {
+        backendSyncState.nitiLoaded = true;
+        backendSyncState.nitiEmpty = results[1].value.data.length === 0;
+        applyNitiArrayToSlider(results[1].value.data);
+      }
+
+      // 3. Hundi published
+      if (results[2].status === "fulfilled" && results[2].value && results[2].value.ok && Array.isArray(results[2].value.data)) {
+        backendSyncState.hundiLoaded = true;
+        const filtered = api.filterByLanguage(results[2].value.data, activeLang);
+        const latest = filtered[0];
+        if (latest) {
+          const hasNumeric = Number(latest.cash) > 0 || Number(latest.gold?.grams) > 0 || Number(latest.silver?.grams) > 0;
+          hundiState = {
+            date: latest.date || (latest.updatedAt ? String(latest.updatedAt).split("T")[0] : ""),
+            cash: Math.max(0, Number(latest.cash) || 0),
+            gold: normalizeWeight(latest.gold),
+            silver: normalizeWeight(latest.silver),
+            title: typeof latest.title === "string" ? latest.title.trim() : "",
+            content: typeof latest.content === "string" ? latest.content.trim() : "",
+            updatedAt: typeof latest.updatedAt === "string" ? latest.updatedAt : "",
+            hasData: hasNumeric || Boolean(latest.title || latest.content),
+            loadedFromApi: true
+          };
+        } else {
+          hundiState = { date: "", cash: 0, gold: { grams: 0, mg: 0 }, silver: { grams: 0, mg: 0 }, title: "", content: "", updatedAt: "", hasData: false, loadedFromApi: true };
+        }
+      }
+
+      // 4. Published notices
+      if (results[3].status === "fulfilled" && results[3].value && results[3].value.ok && Array.isArray(results[3].value.data)) {
+        backendSyncState.noticesLoaded = true;
+        publishedNotices = api.filterByLanguage(results[3].value.data, activeLang);
+        const firstWithPhoto = publishedNotices.find((n) => n && (n.imageUrl || n.photoUrl || n.mediaUrl || n.photo));
+        if (firstWithPhoto) {
+          noticePhotoUrl = api.resolveMediaUrl(firstWithPhoto.imageUrl || firstWithPhoto.photoUrl || firstWithPhoto.mediaUrl || firstWithPhoto.photo);
+        } else {
+          noticePhotoUrl = "";
+        }
+        updateNoticePopupContent();
+      }
+
+      // 5. Languages from backend
+      if (results[4].status === "fulfilled" && results[4].value && results[4].value.ok && Array.isArray(results[4].value.data) && results[4].value.data.length) {
+        backendSyncState.languagesLoaded = true;
+        const langRegistry = (window.PORTAL_CONFIG && window.PORTAL_CONFIG.languages) || {};
+        LANGUAGE_OPTIONS.length = 0;
+        results[4].value.data
+          .filter((item) => item && item.isActive !== false && item.languageCode)
+          .forEach((item) => {
+            const code = String(item.languageCode).trim().toLowerCase();
+            const localInfo = langRegistry[code];
+            const available = Boolean(localInfo && localInfo.available && code === "or");
+            LANGUAGE_OPTIONS.push({
+              label: item.nativeName || item.languageName || code.toUpperCase(),
+              lang: code,
+              url: available ? "home.html" : "",
+              available
+            });
+          });
+      }
+
+      renderNitiSlides();
+      checkAndLaunchNoticePhoto();
+    }
+
+    function updateNoticePopupContent() {
+      if (!popupData.suchana) return;
+      if (publishedNotices.length > 0) {
+        popupData.suchana.text = publishedNotices.map((n) => {
+          const title = escapeHtml(n.title || "ସୂଚନା");
+          const body = escapeHtml(n.content || n.description || "");
+          const photo = (window.PortalAPI && window.PortalAPI.resolveMediaUrl(n.imageUrl || n.photoUrl || n.mediaUrl || n.photo || "")) || "";
+          const imgHtml = photo ? `<p><img src="${escapeHtml(photo)}" alt="${title}" class="card-popup-photo"></p>` : "";
+          return `<h4>${title}</h4>${body ? `<p>${body}</p>` : ""}${imgHtml}`;
+        }).join("");
       }
     }
 
@@ -3788,15 +4178,16 @@
     }
 
     function buildHundiPopupHtml() {
-      const dateText = formatHundiDateDDMMYYYY(hundiState.date);
-      if (!hundiState.hasData) {
+      const hasNumeric = hundiState.cash > 0 || hundiState.gold.grams > 0 || hundiState.gold.mg > 0 || hundiState.silver.grams > 0 || hundiState.silver.mg > 0;
+      if (!hasNumeric) {
         return `
           <div class="hundi-hybrid-list">
-            <div class="hundi-hybrid-box hundi-hybrid-box--date">ତାରିଖ: ${escapeHtml(dateText)}</div>
+            <div class="hundi-hybrid-box hundi-hybrid-box--date">ତାରିଖ: —</div>
             <div class="hundi-hybrid-box hundi-hybrid-box--empty">ଆଜି ପାଇଁ କୌଣସି ହୁଣ୍ଡି ସଂଗ୍ରହ ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।</div>
           </div>
         `;
       }
+      const dateText = formatIsoDateForOdia(hundiState.date || hundiState.updatedAt);
       return `
         <div class="hundi-hybrid-list">
           <div class="hundi-hybrid-box hundi-hybrid-box--date">ତାରିଖ: ${escapeHtml(dateText)}</div>
@@ -3807,12 +4198,22 @@
       `;
     }
 
-    function openDarshanaPopup() {
+    async function openDarshanaPopup() {
       syncAllFromDashboard();
-      const kathaText = darshanaState.type === "bhitara" ? "ଭିତର କାଠ" : "ବାହାର କାଠ";
+      if (window.PortalAPI) {
+        const res = await window.PortalAPI.getDarshanStatus();
+        if (res && res.ok && res.data) {
+          const mapped = window.PortalAPI.mapDarshanFromApi(res.data);
+          if (mapped) {
+            darshanaState = { ...mapped, loadedFromApi: true };
+            backendSyncState.darshanLoaded = true;
+          }
+        }
+      }
+      const kathaText = darshanaState.label || (darshanaState.type === "bhitara" ? "ଭିତର କାଠ" : "ବାହାର କାଠ");
       const popupHtml = darshanaState.status === "closed"
         ? `<p class="darshana-popup-status">ଦର୍ଶନ ବନ୍ଦ ଅଛି</p>`
-        : `<p class="darshana-popup-status">ଦର୍ଶନ ଚାଲୁଅଛି:<span class="darshana-popup-sub">${kathaText}</span></p>`;
+        : `<p class="darshana-popup-status">ଦର୍ଶନ ଚାଲୁଅଛି:<span class="darshana-popup-sub">${escapeHtml(kathaText)}</span></p>`;
 
       cardIcon.className = "fa-solid fa-gopuram";
       cardTitle.textContent = "ଦର୍ଶନ";
@@ -3948,10 +4349,9 @@
     }, 1000);
 
     const LANGUAGE_OPTIONS = [
-      { label: "ଓଡ଼ିଆ", lang: "or", url: "home.html" },
-      { label: "हिन्दी", lang: "hi", url: "web7.html" },
-      { label: "English", lang: "en", url: "web6.html" }
-      // Future languages can be appended here without changing modal logic
+      { label: "ଓଡ଼ିଆ", lang: "or", url: "home.html", available: true },
+      { label: "हिन्दी", lang: "hi", url: "", available: false },
+      { label: "English", lang: "en", url: "", available: false }
     ];
 
     const langModal = document.getElementById("langModal");
@@ -3961,10 +4361,12 @@
     function renderLangOptions() {
       if (!langOptionsList) return;
       const activeLang = (document.documentElement.getAttribute("lang") || "or").toLowerCase();
-      langOptionsList.innerHTML = LANGUAGE_OPTIONS.map((opt, idx) => {
-        const isSelected = opt.url === selectedLangUrl || (idx === 0 && !LANGUAGE_OPTIONS.some((o) => o.url === selectedLangUrl) && opt.lang === activeLang);
+      langOptionsList.innerHTML = LANGUAGE_OPTIONS.map((opt) => {
+        const isAvailable = opt.available !== false && Boolean(opt.url);
+        const isSelected = isAvailable && (opt.lang === selectedLangCode || (opt.lang === activeLang && !selectedLangCode));
+        const unavailableAttr = isAvailable ? "" : ` disabled aria-disabled="true" title="ଏହି ଭାଷାର ପୃଷ୍ଠା ବର୍ତ୍ତମାନ ଉପଲବ୍ଧ ନାହିଁ"`;
         return `
-          <button type="button" class="lang-option-btn${isSelected ? " selected" : ""}" lang="${escapeHtml(opt.lang)}" data-lang="${escapeHtml(opt.lang)}" data-url="${escapeHtml(opt.url)}" onclick="pickLangOption(this)">
+          <button type="button" class="lang-option-btn${isSelected ? " selected" : ""}" lang="${escapeHtml(opt.lang)}" data-lang="${escapeHtml(opt.lang)}" data-url="${escapeHtml(opt.url || "")}"${unavailableAttr} onclick="pickLangOption(this)">
             <span>${escapeHtml(opt.label)}</span>
             <span class="lang-check" aria-hidden="true">✓</span>
           </button>
@@ -3983,10 +4385,14 @@
     }
 
     function pickLangOption(btn) {
+      if (!btn || btn.disabled || btn.getAttribute("aria-disabled") === "true") return;
+      const nextUrl = btn.getAttribute("data-url") || "";
+      if (!nextUrl) return;
       document.querySelectorAll("#langModal .lang-option-btn").forEach((b) => {
         b.classList.toggle("selected", b === btn);
       });
-      selectedLangUrl = btn.getAttribute("data-url") || "home.html";
+      selectedLangUrl = nextUrl;
+      selectedLangCode = btn.getAttribute("data-lang") || "or";
     }
 
     function closeLangModal(ev) {
@@ -4048,7 +4454,7 @@
       const items = nearbyData[tabKey] || nearbyData.temples;
       nearbySlideTrack.innerHTML = items.map((item) => `
         <div class="nearby-slide-card">
-          <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.name)}" onerror="this.src='../../images/srimandir.jpg'">
+          <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.name)}" decoding="async" onerror="this.onerror=null;this.src='../../images/srimandir.jpg';">
           <div class="nearby-slide-title">${escapeHtml(item.name)}</div>
         </div>
       `).join("");
@@ -4363,12 +4769,13 @@
     function handleDashboardSync() {
       syncAllFromDashboard();
       renderNitiSlides();
-      checkAndLaunchNoticePhoto();
+      syncAllFromBackend();
     }
 
     window.addEventListener("storage", function (e) {
       if (e.key === PORTAL_STORAGE_KEY) {
-        handleDashboardSync();
+        syncAllFromDashboard();
+        renderNitiSlides();
       }
     });
 
@@ -4384,487 +4791,12 @@
       renderNitiSlides();
       renderNearbySlides("temples");
       renderEssentialsBubbles();
-      checkAndLaunchNoticePhoto();
+      syncAllFromBackend();
     });
   </script>
-  <script>
-/* ==========================================================================
-   Shri Jagannatha Dham — Progressive Navbar & Dropdown Enhancement
-   - Marks the current page link with aria-current="page" (skips SPA buttons)
-   - Supports future expandable .nav-dropdown & nested .nav-dropdown-sub menus
-   - Desktop: hover/focus/click + right-edge auto-flip (.align-left)
-   - Mobile (<= 1056px): accessible inline accordion inside #menu-toggle drawer
-   - Keyboard: Enter/Space/ArrowDown/ArrowUp/ArrowRight/ArrowLeft/Escape
-   - Uses event delegation so newly added menu items work automatically
-   ========================================================================== */
-(function () {
-  "use strict";
-
-  var DESKTOP_BREAKPOINT = 1056;
-  var EDGE_PADDING = 12;
-
-  function isDesktop() {
-    return window.innerWidth > DESKTOP_BREAKPOINT;
-  }
-
-  function getDirectToggle(item) {
-    if (!item) return null;
-    for (var i = 0; i < item.children.length; i++) {
-      var child = item.children[i];
-      if (
-        child.classList &&
-        (child.classList.contains("nav-dropdown-toggle") ||
-          child.classList.contains("nav-submenu-toggle"))
-      ) {
-        return child;
-      }
-    }
-    return null;
-  }
-
-  function getDirectMenu(item) {
-    if (!item) return null;
-    for (var i = 0; i < item.children.length; i++) {
-      var child = item.children[i];
-      if (child.classList && child.classList.contains("nav-dropdown-menu")) {
-        return child;
-      }
-    }
-    return null;
-  }
-
-  function getDirectMenuControls(menu) {
-    var controls = [];
-    if (!menu) return controls;
-    for (var i = 0; i < menu.children.length; i++) {
-      var li = menu.children[i];
-      if (!li || !li.children) continue;
-      for (var j = 0; j < li.children.length; j++) {
-        var el = li.children[j];
-        if (el.tagName === "A" || el.tagName === "BUTTON") {
-          controls.push(el);
-          break;
-        }
-      }
-    }
-    return controls;
-  }
-
-  function adjustMenuAlignment(item) {
-    if (!isDesktop() || !item) return;
-    var menu = getDirectMenu(item);
-    if (!menu) return;
-
-    item.classList.remove("align-left");
-    var rect = menu.getBoundingClientRect();
-    if (rect.width === 0) return;
-
-    if (rect.right > window.innerWidth - EDGE_PADDING) {
-      item.classList.add("align-left");
-    }
-  }
-
-  function closeDescendants(container) {
-    if (!container) return;
-    var nested = container.querySelectorAll(".nav-dropdown.open, .nav-dropdown-sub.open");
-    for (var i = 0; i < nested.length; i++) {
-      nested[i].classList.remove("open");
-      var t = getDirectToggle(nested[i]);
-      if (t) t.setAttribute("aria-expanded", "false");
-    }
-  }
-
-  function setItemOpen(item, open, dismiss) {
-    if (!item) return;
-    var toggle = getDirectToggle(item);
-
-    if (open) {
-      // Close sibling dropdowns at the same level so panels do not stack
-      var parent = item.parentElement;
-      if (parent) {
-        for (var i = 0; i < parent.children.length; i++) {
-          var sibling = parent.children[i];
-          if (
-            sibling !== item &&
-            sibling.classList &&
-            (sibling.classList.contains("nav-dropdown") ||
-              sibling.classList.contains("nav-dropdown-sub"))
-          ) {
-            setItemOpen(sibling, false, false);
-          }
-        }
-      }
-
-      item.removeAttribute("data-dismissed");
-      item.classList.add("open");
-      if (toggle) toggle.setAttribute("aria-expanded", "true");
-      adjustMenuAlignment(item);
-    } else {
-      closeDescendants(item);
-      item.classList.remove("open");
-      if (dismiss) {
-        item.setAttribute("data-dismissed", "true");
-      }
-      if (toggle) toggle.setAttribute("aria-expanded", "false");
-    }
-  }
-
-  function closeAllDropdowns(nav, dismiss) {
-    if (!nav) return;
-    var openItems = nav.querySelectorAll(".nav-dropdown.open, .nav-dropdown-sub.open");
-    for (var i = 0; i < openItems.length; i++) {
-      openItems[i].classList.remove("open");
-      if (dismiss) {
-        openItems[i].setAttribute("data-dismissed", "true");
-      }
-      var t = getDirectToggle(openItems[i]);
-      if (t) t.setAttribute("aria-expanded", "false");
-    }
-  }
-
-  function markCurrentPage(nav) {
-    var currentPath;
-    try {
-      currentPath = decodeURIComponent(window.location.pathname || "").replace(/\/+$/, "");
-    } catch (err) {
-      currentPath = (window.location.pathname || "").replace(/\/+$/, "");
-    }
-    if (!currentPath) return;
-
-    var links = nav.querySelectorAll(".right-section a[href]");
-    for (var i = 0; i < links.length; i++) {
-      var link = links[i];
-      var rawHref = (link.getAttribute("href") || "").trim();
-      if (
-        !rawHref ||
-        rawHref.charAt(0) === "#" ||
-        /^javascript:/i.test(rawHref) ||
-        /^mailto:/i.test(rawHref) ||
-        /^tel:/i.test(rawHref)
-      ) {
-        continue;
-      }
-
-      var resolved;
-      try {
-        resolved = new URL(rawHref, window.location.href);
-      } catch (err) {
-        continue;
-      }
-
-      if (resolved.origin !== window.location.origin) continue;
-      var targetPath;
-      try {
-        targetPath = decodeURIComponent(resolved.pathname || "").replace(/\/+$/, "");
-      } catch (err) {
-        targetPath = (resolved.pathname || "").replace(/\/+$/, "");
-      }
-
-      if (targetPath && targetPath === currentPath) {
-        link.setAttribute("aria-current", "page");
-
-        // Highlight ancestor dropdown toggles if this link sits inside a submenu
-        var ancestor = link.closest(".nav-dropdown-sub, .nav-dropdown");
-        while (ancestor && nav.contains(ancestor)) {
-          var ancestorToggle = getDirectToggle(ancestor);
-          if (ancestorToggle) ancestorToggle.classList.add("has-active-child");
-          ancestor = ancestor.parentElement
-            ? ancestor.parentElement.closest(".nav-dropdown-sub, .nav-dropdown")
-            : null;
-        }
-      }
-    }
-  }
-
-  function initNavbar(nav) {
-    if (!nav || nav.dataset.portalNavReady === "true") return;
-    nav.dataset.portalNavReady = "true";
-
-    markCurrentPage(nav);
-
-    var menuToggle = nav.querySelector("#menu-toggle");
-    var lastIsDesktop = isDesktop();
-
-    // Ensure every toggle starts with aria-expanded synced
-    var toggles = nav.querySelectorAll(".nav-dropdown-toggle, .nav-submenu-toggle");
-    for (var i = 0; i < toggles.length; i++) {
-      if (!toggles[i].hasAttribute("aria-expanded")) {
-        toggles[i].setAttribute("aria-expanded", "false");
-      }
-    }
-
-    // Delegated click handler for dropdown/submenu toggles & menu links/buttons
-    nav.addEventListener("click", function (e) {
-      var toggle = e.target.closest(".nav-dropdown-toggle, .nav-submenu-toggle");
-      if (toggle && nav.contains(toggle)) {
-        var item = toggle.closest(".nav-dropdown-sub, .nav-dropdown");
-        if (!item) return;
-
-        var isAnchor = toggle.tagName === "A";
-        var rawHref = isAnchor ? (toggle.getAttribute("href") || "").trim() : "";
-        var wasOpen = item.classList.contains("open");
-        var shouldIntercept = !isAnchor || !rawHref || rawHref === "#" || !wasOpen;
-
-        if (shouldIntercept) {
-          e.preventDefault();
-          e.stopPropagation();
-          if (wasOpen) {
-            // Clicking the currently open dropdown closes it (and prevents desktop hover/focus snap-back)
-            setItemOpen(item, false, isDesktop());
-          } else {
-            // Clicking a closed dropdown atomically closes siblings and opens the new one immediately
-            setItemOpen(item, true, false);
-          }
-        }
-        return;
-      }
-
-      // Close open menus when activating a normal link or action button inside a dropdown
-      var menuLink = e.target.closest(".nav-dropdown-menu a[href], .nav-dropdown-menu button.nav-menu-action");
-      if (menuLink && nav.contains(menuLink)) {
-        closeAllDropdowns(nav, isDesktop());
-        if (menuToggle && menuToggle.checked) {
-          menuToggle.checked = false;
-        }
-      }
-    });
-
-    // Desktop mouse hover: ensure only one main dropdown is open at a time and handle edge alignment
-    // Ignores touch/pen pointer events so taps on tablets/touch-laptops switch atomically via click
-    nav.addEventListener("pointerenter", function (e) {
-      if (!isDesktop() || (e.pointerType && e.pointerType !== "mouse")) return;
-      var item = e.target;
-      if (!item || !item.classList) return;
-      if (item.classList.contains("nav-dropdown") || item.classList.contains("nav-dropdown-sub")) {
-        if (!item.hasAttribute("data-dismissed")) {
-          var parent = item.parentElement;
-          if (parent) {
-            for (var i = 0; i < parent.children.length; i++) {
-              var sib = parent.children[i];
-              if (
-                sib !== item &&
-                sib.classList &&
-                (sib.classList.contains("nav-dropdown") || sib.classList.contains("nav-dropdown-sub")) &&
-                sib.classList.contains("open")
-              ) {
-                setItemOpen(sib, false, false);
-              }
-            }
-          }
-          adjustMenuAlignment(item);
-        }
-      }
-    }, true);
-
-    // On desktop mouse exit, clear dismissal and close section/subsection even if opened via click
-    nav.addEventListener("pointerleave", function (e) {
-      if (!isDesktop() || (e.pointerType && e.pointerType !== "mouse")) return;
-      var item = e.target;
-      if (!item || !item.classList) return;
-      if (item.classList.contains("nav-dropdown") || item.classList.contains("nav-dropdown-sub")) {
-        item.removeAttribute("data-dismissed");
-        if (item.classList.contains("open")) {
-          setItemOpen(item, false, false);
-        }
-      }
-    }, true);
-
-    nav.addEventListener("focusin", function (e) {
-      var item = e.target.closest(".nav-dropdown-sub, .nav-dropdown");
-      if (!item || !nav.contains(item)) return;
-      if (isDesktop()) {
-        adjustMenuAlignment(item);
-      }
-    });
-
-    // Close on keyboard focus exit WITHOUT racing touch taps or clicks switching between dropdown toggles
-    nav.addEventListener("focusout", function (e) {
-      var fromItem = e.target.closest(".nav-dropdown, .nav-dropdown-sub");
-      if (!fromItem || !nav.contains(fromItem)) return;
-      var next = e.relatedTarget;
-      if (!next) {
-        // Ignore null relatedTarget (common during mobile/tablet taps); outside-click handler handles closing
-        return;
-      }
-      if (fromItem.contains(next)) {
-        return;
-      }
-      fromItem.removeAttribute("data-dismissed");
-      // If moving to another dropdown toggle inside nav, let its click handler perform the atomic switch
-      if (nav.contains(next) && next.closest(".nav-dropdown-toggle, .nav-submenu-toggle")) {
-        return;
-      }
-      if (fromItem.classList.contains("open")) {
-        setItemOpen(fromItem, false, false);
-      }
-    });
-
-    // Keyboard navigation inside navbar and multi-level menus
-    nav.addEventListener("keydown", function (e) {
-      var key = e.key;
-      var target = e.target;
-
-      if (key === "Escape") {
-        var openSub = target.closest(".nav-dropdown-sub.open");
-        var openTop = target.closest(".nav-dropdown.open");
-        var hoveredOrFocused =
-          openSub ||
-          openTop ||
-          target.closest(".nav-dropdown-sub, .nav-dropdown") ||
-          nav.querySelector(".nav-dropdown-sub.open, .nav-dropdown.open");
-
-        if (hoveredOrFocused) {
-          var hadOpen =
-            hoveredOrFocused.classList.contains("open") ||
-            (isDesktop() &&
-              (hoveredOrFocused.matches(":hover") || hoveredOrFocused.matches(":focus-within")));
-          if (hadOpen) {
-            e.preventDefault();
-            e.stopPropagation();
-            setItemOpen(hoveredOrFocused, false, true);
-            var backToggle = getDirectToggle(hoveredOrFocused);
-            if (backToggle) backToggle.focus();
-          }
-        }
-        return;
-      }
-
-      if (target.classList && target.classList.contains("nav-dropdown-toggle")) {
-        var topItem = target.closest(".nav-dropdown");
-        var topMenu = getDirectMenu(topItem);
-        if ((key === "ArrowDown" || key === "ArrowUp") && topItem && topMenu) {
-          e.preventDefault();
-          setItemOpen(topItem, true, false);
-          var topControls = getDirectMenuControls(topMenu);
-          if (topControls.length) {
-            var idx = key === "ArrowDown" ? 0 : topControls.length - 1;
-            topControls[idx].focus();
-          }
-        }
-        return;
-      }
-
-      if (target.classList && target.classList.contains("nav-submenu-toggle")) {
-        var subItem = target.closest(".nav-dropdown-sub");
-        var subMenu = getDirectMenu(subItem);
-        var flipped = subItem && subItem.classList.contains("align-left");
-        var openKey = flipped ? "ArrowLeft" : "ArrowRight";
-
-        if (key === openKey && subItem && subMenu) {
-          e.preventDefault();
-          setItemOpen(subItem, true, false);
-          var subControls = getDirectMenuControls(subMenu);
-          if (subControls.length) subControls[0].focus();
-          return;
-        }
-      }
-
-      // Move between items inside an open dropdown or nested submenu
-      var currentMenu = target.closest(".nav-dropdown-menu");
-      if (currentMenu && nav.contains(currentMenu)) {
-        var siblings = getDirectMenuControls(currentMenu);
-        var currentIndex = siblings.indexOf(target);
-
-        if (key === "ArrowDown" && currentIndex !== -1) {
-          e.preventDefault();
-          siblings[(currentIndex + 1) % siblings.length].focus();
-          return;
-        }
-
-        if (key === "ArrowUp" && currentIndex !== -1) {
-          e.preventDefault();
-          siblings[(currentIndex - 1 + siblings.length) % siblings.length].focus();
-          return;
-        }
-
-        if (currentMenu.classList.contains("nav-submenu")) {
-          var parentSub = currentMenu.closest(".nav-dropdown-sub");
-          var subFlipped = parentSub && parentSub.classList.contains("align-left");
-          var closeKey = subFlipped ? "ArrowRight" : "ArrowLeft";
-          if (key === closeKey && parentSub) {
-            e.preventDefault();
-            setItemOpen(parentSub, false, false);
-            var parentSubToggle = getDirectToggle(parentSub);
-            if (parentSubToggle) parentSubToggle.focus();
-          }
-        }
-      }
-    });
-
-    // Close open drawer & all nested sections/subsections when clicking anywhere outside the menu panel
-    document.addEventListener("click", function (e) {
-      var target = e.target;
-      if (!target || typeof target.closest !== "function") return;
-
-      if (menuToggle && menuToggle.checked) {
-        var inDrawer = !!target.closest(".right-section");
-        var inToggle = !!target.closest(".hamburger, #menu-toggle, .nav-drawer-backdrop");
-        var inHeader = nav.contains(target) && !inDrawer && !inToggle;
-
-        if (inHeader) {
-          e.preventDefault();
-          e.stopPropagation();
-          return;
-        }
-
-        if (!inDrawer && !inToggle) {
-          e.preventDefault();
-          e.stopPropagation();
-          menuToggle.checked = false;
-          closeAllDropdowns(nav, false);
-          return;
-        }
-      }
-
-      if (!nav.contains(target)) {
-        closeAllDropdowns(nav, false);
-      }
-    }, true);
-
-    // Close nested dropdowns whenever mobile hamburger drawer is closed
-    if (menuToggle) {
-      menuToggle.addEventListener("change", function () {
-        if (!menuToggle.checked) {
-          closeAllDropdowns(nav, false);
-        }
-      });
-    }
-
-    // Handle breakpoint transitions and re-align open desktop menus on resize
-    window.addEventListener("resize", function () {
-      var nowDesktop = isDesktop();
-      if (nowDesktop !== lastIsDesktop) {
-        closeAllDropdowns(nav, false);
-        lastIsDesktop = nowDesktop;
-        return;
-      }
-      if (nowDesktop) {
-        var openItems = nav.querySelectorAll(".nav-dropdown.open, .nav-dropdown-sub.open");
-        for (var j = 0; j < openItems.length; j++) {
-          adjustMenuAlignment(openItems[j]);
-        }
-      }
-    });
-  }
-
-  function boot() {
-    var navs = document.querySelectorAll(".golden-navbar");
-    for (var i = 0; i < navs.length; i++) {
-      initNavbar(navs[i]);
-    }
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
-  } else {
-    boot();
-  }
-})();
-
-    window.GARUDA_CONFIG = {
-      apiBaseUrl: "https://shri-jagannatha-backend.onrender.com"
-    };
-  </script>
-  <script src="../../js/garuda.js?v=24" defer></script>
+  <script src="../../js/portal-config.js?v=2" defer></script>
+  <script src="../../js/portal-api.js?v=1" defer></script>
+  <script src="../../js/portal-nav.js?v=2" defer></script>
+  <script src="../../js/garuda.js?v=38" defer></script>
 </body>
 </html>

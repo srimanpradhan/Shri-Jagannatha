@@ -198,13 +198,17 @@ body.garuda-maximized {
 }
 
 .garuda-window.is-maximized.is-keyboard-open .garuda-composer {
-  padding-bottom: 8px;
+  padding-bottom: 10px;
 }
 
-/* Disable height transition while tracking live soft keyboard frames */
+/* Disable height transition & transform lag while tracking live soft keyboard frames */
 .garuda-window.is-keyboard-open,
 .garuda-window.is-viewport-clamped {
   transition: opacity 0.18s ease, visibility 0s linear 0s;
+}
+
+.garuda-window.is-open.is-keyboard-open {
+  transform: none;
 }
 
 /* Panel Header — mirrors home.html .card-popup-header exactly */
@@ -589,17 +593,124 @@ body.garuda-maximized {
 
 .garuda-bubble p + p,
 .garuda-bubble p + ul,
-.garuda-bubble ul + p {
+.garuda-bubble p + ol,
+.garuda-bubble ul + p,
+.garuda-bubble ol + p,
+.garuda-bubble p + .garuda-code-block,
+.garuda-bubble .garuda-code-block + p,
+.garuda-bubble p + .garuda-table-wrap,
+.garuda-bubble .garuda-table-wrap + p,
+.garuda-bubble ul + .garuda-code-block,
+.garuda-bubble ol + .garuda-code-block {
   margin-top: 8px;
 }
 
-.garuda-bubble ul {
+.garuda-bubble ul,
+.garuda-bubble ol {
   margin: 6px 0 0;
-  padding-left: 18px;
+  padding-left: 20px;
+  white-space: normal;
 }
 
 .garuda-bubble li + li {
   margin-top: 4px;
+}
+
+.garuda-bubble strong {
+  font-weight: bold;
+}
+
+.garuda-md-heading {
+  font-weight: bold;
+  color: var(--maroon-deep, #4C0909);
+  margin-top: 8px;
+}
+
+.garuda-md-heading:first-child {
+  margin-top: 0;
+}
+
+.garuda-inline-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.88em;
+  background: rgba(122, 21, 21, 0.08);
+  color: var(--maroon-deep, #4C0909);
+  padding: 1px 5px;
+  border-radius: 4px;
+  word-break: break-word;
+}
+
+.garuda-code-block {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #FAF6F2;
+  border: 1px solid var(--border-hairline, #E6E4EE);
+  color: var(--ink-primary, #1F1A1C);
+  overflow-x: auto;
+  max-width: 100%;
+  white-space: pre;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 12.5px;
+  line-height: 1.5;
+  -webkit-overflow-scrolling: touch;
+}
+
+.garuda-code-block code {
+  font-family: inherit;
+  font-size: inherit;
+  white-space: pre;
+}
+
+.garuda-table-wrap {
+  margin: 8px 0 0;
+  overflow-x: auto;
+  max-width: 100%;
+  white-space: normal;
+  border: 1px solid var(--border-hairline, #E6E4EE);
+  border-radius: 8px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.garuda-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.garuda-table th,
+.garuda-table td {
+  padding: 6px 9px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-hairline, #E6E4EE);
+  vertical-align: top;
+}
+
+.garuda-table th {
+  background: rgba(122, 21, 21, 0.06);
+  color: var(--maroon-deep, #4C0909);
+  font-weight: bold;
+}
+
+.garuda-table tr:last-child td {
+  border-bottom: none;
+}
+
+.garuda-inline-link {
+  color: var(--maroon, #7A1515);
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.garuda-inline-link:hover {
+  color: var(--maroon-deep, #4C0909);
+}
+
+.garuda-inline-link:focus-visible {
+  outline: 2px solid var(--gold, #E5A910);
+  outline-offset: 2px;
 }
 
 .garuda-sources {
@@ -828,6 +939,7 @@ body.garuda-maximized {
 }
 
 .garuda-input {
+  box-sizing: border-box;
   flex: 1 1 auto;
   min-width: 0;
   min-height: 44px;
@@ -836,12 +948,16 @@ body.garuda-maximized {
   border-radius: 10px;
   border: 1px solid var(--border-hairline, #E6E4EE);
   background: var(--bg-clean, #F9F9FB);
+  background-clip: padding-box;
   color: var(--ink-primary, #1F1A1C);
   font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
   font-size: 14.5px;
   line-height: 1.45;
   resize: none;
+  overflow-x: hidden;
   overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -849,6 +965,12 @@ body.garuda-maximized {
 
 .garuda-input::-webkit-scrollbar {
   display: none;
+}
+
+.garuda-input::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 .garuda-input::placeholder {
@@ -1062,6 +1184,10 @@ body.garuda-maximized {
   .garuda-window.is-keyboard-open .garuda-body {
     padding: 10px 10px;
     gap: 10px;
+    flex: 1 1 0%;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .garuda-window.is-keyboard-open .garuda-welcome {
@@ -1076,7 +1202,11 @@ body.garuda-maximized {
   }
 
   .garuda-window.is-keyboard-open .garuda-composer {
-    padding: 8px 10px;
+    padding: 8px 10px 8px;
+  }
+
+  .garuda-window.is-maximized.is-keyboard-open .garuda-composer {
+    padding: 8px 10px 10px;
   }
 
   .garuda-welcome {

@@ -617,7 +617,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="../../css/portal-theme.css?v=13">
+  <link rel="stylesheet" href="../../css/common.css?v=20">
 </head>
 <body>
   <header class="top-header-bar">
@@ -683,10 +683,7 @@
 
   <script>
     const STORAGE_KEY = "sri_mandira_portal_data_v1";
-    const API_CONFIG = {
-      enabled: true,
-      mahaprasadaUrl: "https://shri-jagannatha-backend.onrender.com/api/mahaprasada-items/published"
-    };
+    let backendLoaded = false;
 
     const ODIA_DIGITS = ["୦", "୧", "୨", "୩", "୪", "୫", "୬", "୭", "୮", "୯"];
     function toOdiaNum(val) {
@@ -820,64 +817,22 @@
 
     async function initMahaprasada() {
       renderMahaTimeline(loadLocalItems());
+      const api = window.PortalAPI;
+      if (!api) return;
 
-      if (!API_CONFIG.enabled) return;
+      const activeLang = (document.documentElement.getAttribute("lang") || "or").toLowerCase();
+      const itemsRes = await api.getPublishedMahaprasadaItems();
 
-      try {
-        const res = await fetch(API_CONFIG.mahaprasadaUrl);
-
-        if (!res.ok) {
-          console.error("Mahaprasada API error:", res.status);
+      if (itemsRes && itemsRes.ok && Array.isArray(itemsRes.data) && itemsRes.data.length) {
+        backendLoaded = true;
+        const filteredItems = api.filterByLanguage(itemsRes.data, activeLang);
+        const mapped = filteredItems.map((x, i) => api.mapMahaprasadaItemFromApi(x, i)).filter(Boolean);
+        if (mapped.length) {
+          renderMahaTimeline(mapped);
           return;
         }
-
-        const data = await res.json();
-
-        if (!Array.isArray(data) || !data.length) {
-          console.warn("Mahaprasada API returned no published items.");
-          return;
-        }
-
-        const statusMap = {
-          live: "ଚାଲୁଅଛି",
-          upcoming: "ଆଗାମୀ",
-          done: "ସମ୍ପୂର୍ଣ୍ଣ",
-          completed: "ସମ୍ପୂର୍ଣ୍ଣ",
-          pending: "ଅପେକ୍ଷାରତ"
-        };
-
-        const list = data
-          .filter(item => item && item.published)
-          .map((item, index) => {
-            const version = item.published;
-            const odia = (version.translations || [])
-              .find(t => Number(t.languageId) === 1);
-
-            if (!odia) return null;
-
-            const rawStatus = String(version.currentStatus || "")
-              .trim()
-              .toLowerCase();
-
-            return {
-              id: item.id,
-              no: item.sortOrder || index + 1,
-              title: odia.title || "ମହାପ୍ରସାଦ",
-              info: odia.info || "",
-              status: statusMap[rawStatus] || "ଅପେକ୍ଷାରତ",
-              startTime: version.startTime || "--:--",
-              endTime: version.endTime || "--:--",
-              photo: ""
-            };
-          })
-          .filter(Boolean);
-
-        if (list.length) {
-          renderMahaTimeline(list);
-        }
-      } catch (error) {
-        console.error("Mahaprasada API connection failed:", error);
       }
+      // Keep the 5 original Mahaprasada timeline boxes visible when backend has no published items yet
     }
 
     (function () {
@@ -908,12 +863,14 @@
     });
 
     window.addEventListener("storage", function (e) {
-      if (e.key === STORAGE_KEY) {
+      if (!backendLoaded && e.key === STORAGE_KEY) {
         renderMahaTimeline(loadLocalItems());
       }
     });
 
-    initMahaprasada();
+    window.addEventListener("DOMContentLoaded", initMahaprasada);
   </script>
+  <script src="../../js/portal-config.js?v=2" defer></script>
+  <script src="../../js/portal-api.js?v=1" defer></script>
 </body>
 </html>

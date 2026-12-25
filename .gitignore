@@ -1,8 +1,44 @@
+# Dependencies
 node_modules/
-home.html.garuda-backup
-*.language-backup
-*.backup
-*.before-hindi-fix
-garuda-*.txt
-garuda-*.json
+
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+credentials*.json
+secrets.*
+serviceAccountKey*.json
+
+# Logs and debug output
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build and runtime artifacts
+dist/
+build/
+.cache/
+tmp/
+*.tmp
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local tooling / platform cache
+.aistudio/
