@@ -3465,7 +3465,7 @@
   <nav class="golden-navbar" aria-label="ମୁଖ୍ୟ ନେଭିଗେସନ୍">
     <div class="nav-brand-row">
       <a href="home.html" class="left-section" aria-label="ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ — ମୁଖ୍ୟ ପୃଷ୍ଠା">
-        <img src="jaga3.png" alt="ଜଗନ୍ନାଥ ଲୋଗୋ" class="logo" onerror="this.onerror=null;this.src='../../images/srimandir.jpg';">
+        <img src="jaga3.png" alt="ଜଗନ୍ନାଥ ଲୋଗୋ" class="logo" onerror="this.onerror=null;this.src='../../images/logo/srimandir.jpg';">
         <span class="logo-text">ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ</span>
       </a>
     </div>
@@ -3584,7 +3584,7 @@
   </div>
 
   <section class="temple-banner">
-    <img src="../../images/srimandir.jpg" alt="ଶ୍ରୀ ମନ୍ଦିର, ପୁରୀ">
+    <img src="../../images/logo/srimandir.jpg" alt="ଶ୍ରୀ ମନ୍ଦିର, ପୁରୀ">
   </section>
 
   <section class="notice-container">
@@ -4422,10 +4422,10 @@
       temples: [
         { name: "ମାଉସୀ ମା ମନ୍ଦିର", img: "../../images/mausi_maa.jpg" },
         { name: "ଗୁଣ୍ଡିଚା ମନ୍ଦିର", img: "../../images/gundicha_mandir.jpg" },
-        { name: "ଶ୍ରୀମନ୍ଦିର", img: "../../images/srimandir.jpg" }
+        { name: "ଶ୍ରୀମନ୍ଦିର", img: "../../images/logo/srimandir.jpg" }
       ],
       rituals: [
-        { name: "ଶ୍ରୀମନ୍ଦିର ପରିସର", img: "../../images/srimandir.jpg" },
+        { name: "ଶ୍ରୀମନ୍ଦିର ପରିସର", img: "../../images/logo/srimandir.jpg" },
         { name: "ଗୁଣ୍ଡିଚା ମନ୍ଦିର", img: "../../images/gundicha_mandir.jpg" }
       ]
     };
@@ -4454,7 +4454,7 @@
       const items = nearbyData[tabKey] || nearbyData.temples;
       nearbySlideTrack.innerHTML = items.map((item) => `
         <div class="nearby-slide-card">
-          <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.name)}" decoding="async" onerror="this.onerror=null;this.src='../../images/srimandir.jpg';">
+          <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.name)}" decoding="async" onerror="this.onerror=null;this.src='../../images/logo/srimandir.jpg';">
           <div class="nearby-slide-title">${escapeHtml(item.name)}</div>
         </div>
       `).join("");
@@ -4797,6 +4797,6 @@
   <script src="../../js/portal-config.js?v=2" defer></script>
   <script src="../../js/portal-api.js?v=1" defer></script>
   <script src="../../js/portal-nav.js?v=2" defer></script>
-  <script src="../../js/garuda.js?v=38" defer></script>
+  <script src="../../js/garuda.js?v=39" defer></script>
 </body>
 </html>

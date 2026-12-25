@@ -647,7 +647,7 @@
       </div>
       <div class="modal-body">
         <div class="modal-card">
-          <img id="mahaModalPhoto" src="../../images/srimandir.jpg" alt="ମହାପ୍ରସାଦ ଫଟୋ" class="niti-photo" onerror="this.src='../../images/srimandir.jpg'">
+          <img id="mahaModalPhoto" src="../../images/logo/srimandir.jpg" alt="ମହାପ୍ରସାଦ ଫଟୋ" class="niti-photo" onerror="this.src='../../images/logo/srimandir.jpg'">
           <p class="niti-info-text" id="mahaModalInfo"></p>
         </div>
       </div>
@@ -691,11 +691,11 @@
     }
 
     const DEFAULT_MAHA_ITEMS = [
-      { id: "m-1", no: 1, title: "ସକାଳ ଧୂପ ପୂଜା", status: "ଚାଲୁଅଛି", startH: "01", startM: "05", startP: "PM", endH: "01", endM: "15", endP: "PM", photo: "../../images/srimandir.jpg", info: "ସକାଳ ଧୂପ ପୂଜା ଓ ମହାପ୍ରସାଦ ସେବା।" },
-      { id: "m-2", no: 2, title: "ପ୍ରଥମ ଭୋଗ ମଣ୍ଡପ ପୂଜା", status: "ଅପେକ୍ଷାରତ", startH: "02", startM: "00", startP: "PM", endH: "02", endM: "30", endP: "PM", photo: "../../images/srimandir.jpg", info: "ପ୍ରଥମ ଭୋଗ ମଣ୍ଡପ ପୂଜା।" },
-      { id: "m-3", no: 3, title: "ମଧ୍ୟାହ୍ନ ଧୂପ ପୂଜା", status: "ଅପେକ୍ଷାରତ", startH: "03", startM: "00", startP: "PM", endH: "03", endM: "30", endP: "PM", photo: "../../images/srimandir.jpg", info: "ମଧ୍ୟାହ୍ନ ଧୂପ ପୂଜା।" },
-      { id: "m-4", no: 4, title: "ଦ୍ୱିତୀୟ ଭୋଗ ମଣ୍ଡପ ପୂଜା", status: "ଅପେକ୍ଷାରତ", startH: "04", startM: "30", startP: "PM", endH: "05", endM: "00", endP: "PM", photo: "../../images/srimandir.jpg", info: "ଦ୍ୱିତୀୟ ଭୋଗ ମଣ୍ଡପ ପୂଜା।" },
-      { id: "m-5", no: 5, title: "ସନ୍ଧ୍ୟା ଧୂପ ପୂଜା", status: "ଅପେକ୍ଷାରତ", startH: "07", startM: "30", startP: "PM", endH: "08", endM: "00", endP: "PM", photo: "../../images/srimandir.jpg", info: "ସନ୍ଧ୍ୟା ଧୂପ ପୂଜା।" }
+      { id: "m-1", no: 1, title: "ସକାଳ ଧୂପ ପୂଜା", status: "ଚାଲୁଅଛି", startH: "01", startM: "05", startP: "PM", endH: "01", endM: "15", endP: "PM", photo: "../../images/logo/srimandir.jpg", info: "ସକାଳ ଧୂପ ପୂଜା ଓ ମହାପ୍ରସାଦ ସେବା।" },
+      { id: "m-2", no: 2, title: "ପ୍ରଥମ ଭୋଗ ମଣ୍ଡପ ପୂଜା", status: "ଅପେକ୍ଷାରତ", startH: "02", startM: "00", startP: "PM", endH: "02", endM: "30", endP: "PM", photo: "../../images/logo/srimandir.jpg", info: "ପ୍ରଥମ ଭୋଗ ମଣ୍ଡପ ପୂଜା।" },
+      { id: "m-3", no: 3, title: "ମଧ୍ୟାହ୍ନ ଧୂପ ପୂଜା", status: "ଅପେକ୍ଷାରତ", startH: "03", startM: "00", startP: "PM", endH: "03", endM: "30", endP: "PM", photo: "../../images/logo/srimandir.jpg", info: "ମଧ୍ୟାହ୍ନ ଧୂପ ପୂଜା।" },
+      { id: "m-4", no: 4, title: "ଦ୍ୱିତୀୟ ଭୋଗ ମଣ୍ଡପ ପୂଜା", status: "ଅପେକ୍ଷାରତ", startH: "04", startM: "30", startP: "PM", endH: "05", endM: "00", endP: "PM", photo: "../../images/logo/srimandir.jpg", info: "ଦ୍ୱିତୀୟ ଭୋଗ ମଣ୍ଡପ ପୂଜା।" },
+      { id: "m-5", no: 5, title: "ସନ୍ଧ୍ୟା ଧୂପ ପୂଜା", status: "ଅପେକ୍ଷାରତ", startH: "07", startM: "30", startP: "PM", endH: "08", endM: "00", endP: "PM", photo: "../../images/logo/srimandir.jpg", info: "ସନ୍ଧ୍ୟା ଧୂପ ପୂଜା।" }
     ];
 
     function escapeHtml(value) {
@@ -758,7 +758,7 @@
     function openMahaPopup(item) {
       const title = (item.isCustom ? item.customTitle : item.title) || "ମହାପ୍ରସାଦ ବିବରଣୀ";
       mahaModalTitle.textContent = title;
-      mahaModalPhoto.src = (item.photo && item.photo.trim()) ? item.photo.trim() : "../../images/srimandir.jpg";
+      mahaModalPhoto.src = (item.photo && item.photo.trim()) ? item.photo.trim() : "../../images/logo/srimandir.jpg";
       mahaModalPhoto.alt = title;
       mahaModalInfo.textContent = item.info || "";
 
