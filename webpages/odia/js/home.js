@@ -1,0 +1,1053 @@
+const PORTAL_STORAGE_KEY = "sri_mandira_portal_data_v1";
+const NITI_TARGET_PAGE = "niti.html";
+const DEFAULT_INITIAL_TIMER_MS = (33 * 60 + 32) * 1000;
+const pageBootMs = Date.now();
+
+const ODIA_DIGITS = ["୦","୧","୨","୩","୪","୫","୬","୭","୮","୯"];
+function toOdiaNum(val) {
+  return String(val ?? "").replace(/\d/g, (d) => ODIA_DIGITS[Number(d)]);
+}
+
+function escapeHtml(val) {
+  return String(val ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+const liveNitiConfig = {
+  current: {
+    badge: "ଚାଲୁଅଛି",
+    badgeType: "live",
+    title: "ଭିତର ଶୋଧ",
+    startTimeLabel: "ଆରମ୍ଭ ସମୟ: 06:32 AM",
+    startedAtMs: null,
+    baseElapsedMs: DEFAULT_INITIAL_TIMER_MS,
+    updatedAtMs: pageBootMs,
+    link: NITI_TARGET_PAGE
+  },
+  next: {
+    badge: "ଆଗାମୀ",
+    badgeType: "upcoming",
+    title: "ମଙ୍ଗଳ ଆଳତି",
+    dateLabel: "12 Dec 2026",
+    statusText: "ଆରମ୍ଭ ହୋଇନାହିଁ",
+    link: NITI_TARGET_PAGE
+  },
+  special: {
+    enabled: false,
+    badge: "ବିଶେଷ ନୀତି",
+    badgeType: "upcoming",
+    title: "",
+    dateLabel: "",
+    statusText: "",
+    link: NITI_TARGET_PAGE
+  },
+  complete: {
+    title: "ସମ୍ପୂର୍ଣ୍ଣ ନୀତିକାନ୍ତି",
+    link: NITI_TARGET_PAGE
+  }
+};
+
+let darshanaState = {
+  status: "open",
+  type: "BAHARA_KATHA",
+  label: "ବାହାର କାଠ",
+  updatedAt: "",
+  loadedFromApi: false
+};
+
+let hundiState = {
+  date: "",
+  cash: 0,
+  gold: { grams: 0, mg: 0 },
+  silver: { grams: 0, mg: 0 },
+  title: "",
+  content: "",
+  updatedAt: "",
+  hasData: false,
+  loadedFromApi: false
+};
+
+let publishedNotices = [];
+let backendSyncState = {
+  nitiLoaded: false,
+  nitiEmpty: false,
+  darshanLoaded: false,
+  hundiLoaded: false,
+  noticesLoaded: false,
+  languagesLoaded: false
+};
+let noticePhotoUrl = "";
+let lastShownNoticePhotoUrl = "";
+let selectedLangUrl = "home.html";
+let selectedLangCode = "or";
+
+function parseDurationStringToMs(val) {
+  if (typeof val !== "string") return null;
+  const parts = val.trim().split(":").map((n) => Number(n));
+  if (parts.some((n) => !Number.isFinite(n) || n < 0)) return null;
+  if (parts.length === 3) {
+    return ((parts[0] * 3600) + (parts[1] * 60) + parts[2]) * 1000;
+  }
+  if (parts.length === 2) {
+    return ((parts[0] * 60) + parts[1]) * 1000;
+  }
+  return null;
+}
+
+function normalizeWeight(w) {
+  const grams = Math.max(0, Math.floor(Number(w?.grams) || 0));
+  const mg = Math.min(999, Math.max(0, Math.floor(Number(w?.mg) || 0)));
+  return { grams, mg };
+}
+
+function formatOdiaCash(amount) {
+  const num = Math.max(0, Number(amount) || 0);
+  return "₹" + toOdiaNum(num.toLocaleString("en-IN"));
+}
+
+function formatOdiaWeight(w) {
+  const clean = normalizeWeight(w);
+  return `${toOdiaNum(clean.grams)} ଗ୍ରାମ ${toOdiaNum(clean.mg)} ମିଲିଗ୍ରାମ`;
+}
+
+function syncAllFromDashboard() {
+  let parsed = null;
+  try {
+    const raw = localStorage.getItem(PORTAL_STORAGE_KEY);
+    if (raw) {
+      parsed = JSON.parse(raw);
+    }
+  } catch (err) {
+    console.error(err);
+  }
+
+  if (!parsed || typeof parsed !== "object") return;
+
+  if (!backendSyncState.darshanLoaded && parsed.darshana && typeof parsed.darshana === "object") {
+    const rawType = String(parsed.darshana.rawType || parsed.darshana.type || "bahara").trim();
+    const mapped = (window.PortalAPI && window.PortalAPI.mapDarshanFromApi)
+      ? window.PortalAPI.mapDarshanFromApi({ status: parsed.darshana.status, darshanType: rawType })
+      : null;
+    darshanaState = {
+      status: parsed.darshana.status === "closed" ? "closed" : "open",
+      type: mapped ? mapped.rawType : rawType,
+      label: mapped ? mapped.label : (rawType === "bhitara" ? "ଭିତର କାଠ" : "ବାହାର କାଠ"),
+      updatedAt: "",
+      loadedFromApi: false
+    };
+  }
+
+  const hundiSource = !backendSyncState.hundiLoaded ? (parsed.hundi || parsed.hundiCollection || parsed.hundiData) : null;
+  if (hundiSource && typeof hundiSource === "object") {
+    const dateVal = typeof hundiSource.date === "string"
+      ? hundiSource.date.trim()
+      : (typeof hundiSource.dateLabel === "string" ? hundiSource.dateLabel.trim() : "");
+    const cashVal = Math.max(0, Number(hundiSource.cash ?? hundiSource.amount ?? hundiSource.collection ?? hundiSource.total) || 0);
+    const goldVal = normalizeWeight(hundiSource.gold);
+    const silverVal = normalizeWeight(hundiSource.silver);
+    const hasText = Boolean((hundiSource.title || "").trim() || (hundiSource.content || "").trim());
+    const hasData = hasText || Boolean(dateVal) || cashVal > 0 || goldVal.grams > 0 || goldVal.mg > 0 || silverVal.grams > 0 || silverVal.mg > 0;
+
+    hundiState = {
+      date: dateVal,
+      cash: cashVal,
+      gold: goldVal,
+      silver: silverVal,
+      title: typeof hundiSource.title === "string" ? hundiSource.title.trim() : "",
+      content: typeof hundiSource.content === "string" ? hundiSource.content.trim() : "",
+      updatedAt: typeof hundiSource.updatedAt === "string" ? hundiSource.updatedAt : "",
+      hasData,
+      loadedFromApi: false
+    };
+  }
+
+  if (!backendSyncState.nitiLoaded && Array.isArray(parsed.niti) && parsed.niti.length) {
+    applyNitiArrayToSlider(parsed.niti);
+  }
+
+  if (!backendSyncState.nitiLoaded && !Array.isArray(parsed.niti)) {
+    const curSource = parsed.currentNiti || parsed.nitiCurrent || (parsed.niti && parsed.niti.current);
+    if (curSource && typeof curSource === "object") {
+      if (typeof curSource.title === "string" && curSource.title.trim()) {
+        liveNitiConfig.current.title = curSource.title.trim();
+      }
+      if (typeof curSource.badge === "string" && curSource.badge.trim()) {
+        liveNitiConfig.current.badge = curSource.badge.trim();
+      }
+      if (curSource.badgeType === "live" || curSource.badgeType === "upcoming") {
+        liveNitiConfig.current.badgeType = curSource.badgeType;
+      }
+      const timeText = curSource.startTimeLabel || curSource.startTime || curSource.time;
+      if (typeof timeText === "string" && timeText.trim()) {
+        liveNitiConfig.current.startTimeLabel = timeText.trim().startsWith("ଆରମ୍ଭ ସମୟ")
+          ? timeText.trim()
+          : `ଆରମ୍ଭ ସମୟ: ${timeText.trim()}`;
+      }
+
+      const startMs = Number(curSource.startedAtMs ?? curSource.startTimestamp ?? curSource.startTimeMs);
+      if (Number.isFinite(startMs) && startMs > 0) {
+        liveNitiConfig.current.startedAtMs = startMs;
+      } else {
+        liveNitiConfig.current.startedAtMs = null;
+        let baseMs = null;
+        if (Number.isFinite(Number(curSource.elapsedMs)) && Number(curSource.elapsedMs) >= 0) {
+          baseMs = Number(curSource.elapsedMs);
+        } else if (Number.isFinite(Number(curSource.baseElapsedMs)) && Number(curSource.baseElapsedMs) >= 0) {
+          baseMs = Number(curSource.baseElapsedMs);
+        } else {
+          baseMs = parseDurationStringToMs(curSource.elapsed || curSource.timer || curSource.duration);
+        }
+        if (baseMs !== null) {
+          liveNitiConfig.current.baseElapsedMs = baseMs;
+          const savedAt = Number(curSource.updatedAtMs ?? parsed.updatedAtMs ?? parsed.savedAt ?? Date.now());
+          liveNitiConfig.current.updatedAtMs = Number.isFinite(savedAt) && savedAt > 0 ? savedAt : Date.now();
+        }
+      }
+    }
+
+    const nxtSource = parsed.nextNiti || parsed.nitiNext || (parsed.niti && parsed.niti.next);
+    if (nxtSource && typeof nxtSource === "object") {
+      if (typeof nxtSource.title === "string" && nxtSource.title.trim()) {
+        liveNitiConfig.next.title = nxtSource.title.trim();
+      }
+      if (typeof nxtSource.badge === "string" && nxtSource.badge.trim()) {
+        liveNitiConfig.next.badge = nxtSource.badge.trim();
+      }
+      if (nxtSource.badgeType === "live" || nxtSource.badgeType === "upcoming") {
+        liveNitiConfig.next.badgeType = nxtSource.badgeType;
+      }
+      const dateText = nxtSource.dateLabel || nxtSource.date || nxtSource.time;
+      if (typeof dateText === "string" && dateText.trim()) {
+        liveNitiConfig.next.dateLabel = dateText.trim();
+      }
+      if (typeof nxtSource.statusText === "string") {
+        liveNitiConfig.next.statusText = nxtSource.statusText.trim();
+      }
+    }
+
+    const spcSource = parsed.specialNiti || parsed.nitiSpecial || (parsed.niti && parsed.niti.special);
+    if (spcSource && typeof spcSource === "object") {
+      liveNitiConfig.special.enabled = Boolean(spcSource.enabled);
+      if (typeof spcSource.title === "string") liveNitiConfig.special.title = spcSource.title.trim();
+      if (typeof spcSource.badge === "string" && spcSource.badge.trim()) liveNitiConfig.special.badge = spcSource.badge.trim();
+      if (spcSource.badgeType === "live" || spcSource.badgeType === "upcoming") liveNitiConfig.special.badgeType = spcSource.badgeType;
+      const spcDate = spcSource.dateLabel || spcSource.date || spcSource.time;
+      if (typeof spcDate === "string") liveNitiConfig.special.dateLabel = spcDate.trim();
+      if (typeof spcSource.statusText === "string") liveNitiConfig.special.statusText = spcSource.statusText.trim();
+    }
+
+    const cmpSource = parsed.completeNiti || parsed.nitiComplete || (parsed.niti && parsed.niti.complete);
+    if (cmpSource && typeof cmpSource === "object" && typeof cmpSource.title === "string" && cmpSource.title.trim()) {
+      liveNitiConfig.complete.title = cmpSource.title.trim();
+    }
+  }
+
+  if (!backendSyncState.noticesLoaded) {
+    if (parsed.notice && typeof parsed.notice === "object" && typeof parsed.notice.photo === "string") {
+      noticePhotoUrl = parsed.notice.photo.trim();
+    } else if (typeof parsed.noticePhoto === "string") {
+      noticePhotoUrl = parsed.noticePhoto.trim();
+    }
+  }
+}
+
+function applyNitiArrayToSlider(rawItems) {
+  if (!Array.isArray(rawItems) || !rawItems.length) {
+    // Keep the original Niti cards visible when backend has no published Niti items yet
+    return;
+  }
+  const mapped = rawItems.map((item, idx) => {
+    if (window.PortalAPI && window.PortalAPI.mapNitiItemFromApi) {
+      return window.PortalAPI.mapNitiItemFromApi(item, idx);
+    }
+    return {
+      title: item.title || item.name || "",
+      status: item.status || "",
+      state: item.status === "ଚାଲୁଅଛି" ? "live" : (item.status === "ଆଗାମୀ" ? "upcoming" : "pending"),
+      startTime: item.startTime || (item.startH ? `${item.startH}:${item.startM || "00"} ${item.startP || ""}`.trim() : ""),
+      nitiType: item.nitiType || "DAILY"
+    };
+  }).filter(Boolean);
+
+  const liveItem = mapped.find((n) => n.state === "live") || mapped[0];
+  const nextItem = mapped.find((n) => n !== liveItem && (n.state === "upcoming" || n.state === "pending"));
+  const specialItem = mapped.find((n) => /SPECIAL|OCCASIONAL/i.test(n.nitiType || ""));
+
+  if (liveItem && liveItem.title) {
+    liveNitiConfig.current.title = liveItem.title;
+    liveNitiConfig.current.badge = liveItem.status || "ଚାଲୁଅଛି";
+    liveNitiConfig.current.badgeType = liveItem.state === "upcoming" ? "upcoming" : "live";
+    liveNitiConfig.current.startTimeLabel = liveItem.startTime
+      ? `ଆରମ୍ଭ ସମୟ: ${liveItem.startTime}`
+      : "ଆରମ୍ଭ ସମୟ: —";
+    const apiStartMs = Number(liveItem.raw && (liveItem.raw.startedAtMs ?? liveItem.raw.startTimestamp ?? liveItem.raw.startTimeMs));
+    liveNitiConfig.current.startedAtMs = (Number.isFinite(apiStartMs) && apiStartMs > 0) ? apiStartMs : null;
+    liveNitiConfig.current.baseElapsedMs = null;
+    liveNitiConfig.current.updatedAtMs = null;
+  } else {
+    liveNitiConfig.current.title = "";
+    liveNitiConfig.current.startTimeLabel = "ଆରମ୍ଭ ସମୟ: —";
+    liveNitiConfig.current.startedAtMs = null;
+    liveNitiConfig.current.baseElapsedMs = null;
+    liveNitiConfig.current.updatedAtMs = null;
+  }
+
+  if (nextItem && nextItem.title) {
+    liveNitiConfig.next.title = nextItem.title;
+    liveNitiConfig.next.badge = nextItem.status || "ଆଗାମୀ";
+    liveNitiConfig.next.badgeType = nextItem.state === "live" ? "live" : "upcoming";
+    liveNitiConfig.next.dateLabel = nextItem.startTime || "—";
+    liveNitiConfig.next.statusText = nextItem.status || "";
+  } else {
+    liveNitiConfig.next.title = "";
+  }
+
+  if (specialItem && specialItem.title && specialItem !== liveItem) {
+    liveNitiConfig.special.enabled = true;
+    liveNitiConfig.special.title = specialItem.title;
+    liveNitiConfig.special.badge = "ବିଶେଷ ନୀତି";
+    liveNitiConfig.special.badgeType = specialItem.state === "live" ? "live" : "upcoming";
+    liveNitiConfig.special.dateLabel = specialItem.startTime || "—";
+    liveNitiConfig.special.statusText = specialItem.status || "";
+  } else {
+    liveNitiConfig.special.enabled = false;
+  }
+}
+
+function formatIsoDateForOdia(rawDate) {
+  if (!rawDate) return "—";
+  const dPart = String(rawDate).trim().split("T")[0];
+  return formatHundiDateDDMMYYYY(dPart);
+}
+
+async function syncAllFromBackend() {
+  const api = window.PortalAPI;
+  if (!api) return;
+  const activeLang = (document.documentElement.getAttribute("lang") || "or").toLowerCase();
+
+  const results = await Promise.allSettled([
+    api.getDarshanStatus(),
+    api.getPublishedNitiItems(activeLang),
+    api.getPublishedHundi(),
+    api.getPublishedNotices(),
+    api.getLanguages()
+  ]);
+
+  // 1. Darshan status
+  if (results[0].status === "fulfilled" && results[0].value && results[0].value.ok && results[0].value.data) {
+    const mappedDarshan = api.mapDarshanFromApi(results[0].value.data);
+    if (mappedDarshan) {
+      darshanaState = { ...mappedDarshan, loadedFromApi: true };
+      backendSyncState.darshanLoaded = true;
+    }
+  }
+
+  // 2. Daily Niti items (published)
+  if (results[1].status === "fulfilled" && results[1].value && results[1].value.ok && Array.isArray(results[1].value.data)) {
+    backendSyncState.nitiLoaded = true;
+    backendSyncState.nitiEmpty = results[1].value.data.length === 0;
+    applyNitiArrayToSlider(results[1].value.data);
+  }
+
+  // 3. Hundi published
+  if (results[2].status === "fulfilled" && results[2].value && results[2].value.ok && Array.isArray(results[2].value.data)) {
+    backendSyncState.hundiLoaded = true;
+    const filtered = api.filterByLanguage(results[2].value.data, activeLang);
+    const latest = filtered[0];
+    if (latest) {
+      const hasNumeric = Number(latest.cash) > 0 || Number(latest.gold?.grams) > 0 || Number(latest.silver?.grams) > 0;
+      hundiState = {
+        date: latest.date || (latest.updatedAt ? String(latest.updatedAt).split("T")[0] : ""),
+        cash: Math.max(0, Number(latest.cash) || 0),
+        gold: normalizeWeight(latest.gold),
+        silver: normalizeWeight(latest.silver),
+        title: typeof latest.title === "string" ? latest.title.trim() : "",
+        content: typeof latest.content === "string" ? latest.content.trim() : "",
+        updatedAt: typeof latest.updatedAt === "string" ? latest.updatedAt : "",
+        hasData: hasNumeric || Boolean(latest.title || latest.content),
+        loadedFromApi: true
+      };
+    } else {
+      hundiState = { date: "", cash: 0, gold: { grams: 0, mg: 0 }, silver: { grams: 0, mg: 0 }, title: "", content: "", updatedAt: "", hasData: false, loadedFromApi: true };
+    }
+  }
+
+  // 4. Published notices
+  if (results[3].status === "fulfilled" && results[3].value && results[3].value.ok && Array.isArray(results[3].value.data)) {
+    backendSyncState.noticesLoaded = true;
+    publishedNotices = api.filterByLanguage(results[3].value.data, activeLang);
+    const firstWithPhoto = publishedNotices.find((n) => n && (n.imageUrl || n.photoUrl || n.mediaUrl || n.photo));
+    if (firstWithPhoto) {
+      noticePhotoUrl = api.resolveMediaUrl(firstWithPhoto.imageUrl || firstWithPhoto.photoUrl || firstWithPhoto.mediaUrl || firstWithPhoto.photo);
+    } else {
+      noticePhotoUrl = "";
+    }
+    updateNoticePopupContent();
+  }
+
+  // 5. Languages from backend
+  if (results[4].status === "fulfilled" && results[4].value && results[4].value.ok && Array.isArray(results[4].value.data) && results[4].value.data.length) {
+    backendSyncState.languagesLoaded = true;
+    const langRegistry = (window.PORTAL_CONFIG && window.PORTAL_CONFIG.languages) || {};
+    LANGUAGE_OPTIONS.length = 0;
+    results[4].value.data
+      .filter((item) => item && item.isActive !== false && item.languageCode)
+      .forEach((item) => {
+        const code = String(item.languageCode).trim().toLowerCase();
+        const localInfo = langRegistry[code];
+        const available = Boolean(localInfo && localInfo.available && code === "or");
+        LANGUAGE_OPTIONS.push({
+          label: item.nativeName || item.languageName || code.toUpperCase(),
+          lang: code,
+          url: available ? "home.html" : "",
+          available
+        });
+      });
+  }
+
+  renderNitiSlides();
+  checkAndLaunchNoticePhoto();
+}
+
+function updateNoticePopupContent() {
+  if (!popupData.suchana) return;
+  if (publishedNotices.length > 0) {
+    popupData.suchana.text = publishedNotices.map((n) => {
+      const title = escapeHtml(n.title || "ସୂଚନା");
+      const body = escapeHtml(n.content || n.description || "");
+      const photo = (window.PortalAPI && window.PortalAPI.resolveMediaUrl(n.imageUrl || n.photoUrl || n.mediaUrl || n.photo || "")) || "";
+      const imgHtml = photo ? `<p><img src="${escapeHtml(photo)}" alt="${title}" class="card-popup-photo"></p>` : "";
+      return `<h4>${title}</h4>${body ? `<p>${body}</p>` : ""}${imgHtml}`;
+    }).join("");
+  }
+}
+
+function formatHundiDateDDMMYYYY(rawDate) {
+  if (!rawDate) return "—";
+  const match = String(rawDate).trim().match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+  if (!match) return toOdiaNum(rawDate);
+  const dd = match[3].padStart(2, "0");
+  const mm = match[2].padStart(2, "0");
+  const yyyy = match[1];
+  return toOdiaNum(`${dd}/${mm}/${yyyy}`);
+}
+
+function buildHundiPopupHtml() {
+  const hasNumeric = hundiState.cash > 0 || hundiState.gold.grams > 0 || hundiState.gold.mg > 0 || hundiState.silver.grams > 0 || hundiState.silver.mg > 0;
+  if (!hasNumeric) {
+    return `
+      <div class="hundi-hybrid-list">
+        <div class="hundi-hybrid-box hundi-hybrid-box--date">ତାରିଖ: —</div>
+        <div class="hundi-hybrid-box hundi-hybrid-box--empty">ଆଜି ପାଇଁ କୌଣସି ହୁଣ୍ଡି ସଂଗ୍ରହ ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।</div>
+      </div>
+    `;
+  }
+  const dateText = formatIsoDateForOdia(hundiState.date || hundiState.updatedAt);
+  return `
+    <div class="hundi-hybrid-list">
+      <div class="hundi-hybrid-box hundi-hybrid-box--date">ତାରିଖ: ${escapeHtml(dateText)}</div>
+      <div class="hundi-hybrid-box"><strong>ଟଙ୍କା:</strong> ${escapeHtml(formatOdiaCash(hundiState.cash))}</div>
+      <div class="hundi-hybrid-box"><strong>ସୁନା:</strong> ${escapeHtml(formatOdiaWeight(hundiState.gold))}</div>
+      <div class="hundi-hybrid-box"><strong>ରୂପା:</strong> ${escapeHtml(formatOdiaWeight(hundiState.silver))}</div>
+    </div>
+  `;
+}
+
+async function openDarshanaPopup() {
+  syncAllFromDashboard();
+  if (window.PortalAPI) {
+    const res = await window.PortalAPI.getDarshanStatus();
+    if (res && res.ok && res.data) {
+      const mapped = window.PortalAPI.mapDarshanFromApi(res.data);
+      if (mapped) {
+        darshanaState = { ...mapped, loadedFromApi: true };
+        backendSyncState.darshanLoaded = true;
+      }
+    }
+  }
+  const kathaText = darshanaState.label || (darshanaState.type === "bhitara" ? "ଭିତର କାଠ" : "ବାହାର କାଠ");
+  const popupHtml = darshanaState.status === "closed"
+    ? `<p class="darshana-popup-status">ଦର୍ଶନ ବନ୍ଦ ଅଛି</p>`
+    : `<p class="darshana-popup-status">ଦର୍ଶନ ଚାଲୁଅଛି:<span class="darshana-popup-sub">${escapeHtml(kathaText)}</span></p>`;
+
+  cardIcon.className = "fa-solid fa-gopuram";
+  cardTitle.textContent = "ଦର୍ଶନ";
+  cardText.classList.remove("photo-only");
+  cardText.innerHTML = popupHtml;
+  cardBackdrop.classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+
+const nitiSlideTrack = document.getElementById("nitiSlideTrack");
+
+function getCardArrowSvg() {
+  return `
+    <svg class="niti-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="9 6 15 12 9 18"></polyline>
+    </svg>
+  `;
+}
+
+function formatElapsed(ms) {
+  const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+  const hours = toOdiaNum(String(Math.floor(totalSeconds / 3600)).padStart(2, "0"));
+  const minutes = toOdiaNum(String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0"));
+  const seconds = toOdiaNum(String(totalSeconds % 60).padStart(2, "0"));
+  return `${hours}:${minutes}:${seconds}`;
+}
+
+function getCurrentElapsedText() {
+  const startMs = Number(liveNitiConfig.current.startedAtMs);
+  if (Number.isFinite(startMs) && startMs > 0) {
+    return formatElapsed(Date.now() - startMs);
+  }
+  const anchorMs = Number(liveNitiConfig.current.updatedAtMs || pageBootMs);
+  const elapsedSinceAnchor = Math.max(0, Date.now() - anchorMs);
+  return formatElapsed((liveNitiConfig.current.baseElapsedMs ?? DEFAULT_INITIAL_TIMER_MS) + elapsedSinceAnchor);
+}
+
+function renderNitiSlides() {
+  const cards = [];
+  const cur = liveNitiConfig.current;
+  const nxt = liveNitiConfig.next;
+  const spc = liveNitiConfig.special;
+  const cmp = liveNitiConfig.complete;
+  const arrowSvg = getCardArrowSvg();
+
+  if (cur && cur.title) {
+    const curBadgeClass = cur.badgeType === "upcoming" ? "niti-badge-upcoming" : "niti-badge-live";
+    cards.push(`
+      <a href="${NITI_TARGET_PAGE}" class="niti-slide-card">
+        <div class="niti-top-row">
+          <span class="${curBadgeClass}">${escapeHtml(cur.badge || "ଚାଲୁଅଛି")}</span>
+        </div>
+        <div class="niti-main-row">
+          <div class="niti-title-wrap">
+            <h3 class="niti-title">${escapeHtml(cur.title)}</h3>
+            <div class="niti-title-line"></div>
+          </div>
+          ${arrowSvg}
+        </div>
+        <div class="niti-meta-row">
+          <span class="niti-meta-item"><i class="fa-regular fa-calendar"></i> ${escapeHtml(toOdiaNum(cur.startTimeLabel || ""))}</span>
+          <span class="niti-meta-item niti-live-timer" id="liveElapsedTimer"><i class="fa-regular fa-clock"></i> ${escapeHtml(getCurrentElapsedText())}</span>
+        </div>
+      </a>
+    `);
+  }
+
+  if (spc && spc.enabled && spc.title) {
+    const spcBadgeClass = spc.badgeType === "live" ? "niti-badge-live" : "niti-badge-upcoming";
+    cards.push(`
+      <a href="${NITI_TARGET_PAGE}" class="niti-slide-card">
+        <div class="niti-top-row">
+          <span class="${spcBadgeClass}">${escapeHtml(spc.badge || "ବିଶେଷ ନୀତି")}</span>
+        </div>
+        <div class="niti-main-row">
+          <div class="niti-title-wrap">
+            <h3 class="niti-title">${escapeHtml(spc.title)}</h3>
+            <div class="niti-title-line"></div>
+          </div>
+          ${arrowSvg}
+        </div>
+        <div class="niti-meta-row">
+          <span class="niti-meta-item"><i class="fa-regular fa-calendar"></i> ${escapeHtml(toOdiaNum(spc.dateLabel || ""))}</span>
+          ${spc.statusText ? `<span class="niti-status-pill">${escapeHtml(spc.statusText)}</span>` : ""}
+        </div>
+      </a>
+    `);
+  }
+
+  if (nxt && nxt.title) {
+    const nxtBadgeClass = nxt.badgeType === "live" ? "niti-badge-live" : "niti-badge-upcoming";
+    cards.push(`
+      <a href="${NITI_TARGET_PAGE}" class="niti-slide-card">
+        <div class="niti-top-row">
+          <span class="${nxtBadgeClass}">${escapeHtml(nxt.badge || "ଆଗାମୀ")}</span>
+        </div>
+        <div class="niti-main-row">
+          <div class="niti-title-wrap">
+            <h3 class="niti-title">${escapeHtml(nxt.title)}</h3>
+            <div class="niti-title-line"></div>
+          </div>
+          ${arrowSvg}
+        </div>
+        <div class="niti-meta-row">
+          <span class="niti-meta-item"><i class="fa-regular fa-calendar"></i> ${escapeHtml(toOdiaNum(nxt.dateLabel || ""))}</span>
+          ${nxt.statusText ? `<span class="niti-status-pill">${escapeHtml(nxt.statusText)}</span>` : ""}
+        </div>
+      </a>
+    `);
+  }
+
+  if (cmp && cmp.title) {
+    cards.push(`
+      <a href="${NITI_TARGET_PAGE}" class="niti-slide-card complete-card">
+        <div class="niti-main-row">
+          <div class="niti-title-wrap">
+            <h3 class="niti-title">${escapeHtml(cmp.title)}</h3>
+          </div>
+          ${arrowSvg}
+        </div>
+      </a>
+    `);
+  }
+
+  nitiSlideTrack.innerHTML = cards.join("");
+}
+
+setInterval(() => {
+  const timerEl = document.getElementById("liveElapsedTimer");
+  if (timerEl) {
+    timerEl.innerHTML = `<i class="fa-regular fa-clock"></i> ${escapeHtml(getCurrentElapsedText())}`;
+  }
+}, 1000);
+
+const LANGUAGE_OPTIONS = [
+  { label: "ଓଡ଼ିଆ", lang: "or", url: "home.html", available: true },
+  { label: "हिन्दी", lang: "hi", url: "", available: false },
+  { label: "English", lang: "en", url: "", available: false }
+];
+
+const langModal = document.getElementById("langModal");
+const langOptionsList = document.getElementById("langOptionsList");
+const menuToggle = document.getElementById("menu-toggle");
+
+function renderLangOptions() {
+  if (!langOptionsList) return;
+  const activeLang = (document.documentElement.getAttribute("lang") || "or").toLowerCase();
+  langOptionsList.innerHTML = LANGUAGE_OPTIONS.map((opt) => {
+    const isAvailable = opt.available !== false && Boolean(opt.url);
+    const isSelected = isAvailable && (opt.lang === selectedLangCode || (opt.lang === activeLang && !selectedLangCode));
+    const unavailableAttr = isAvailable ? "" : ` disabled aria-disabled="true" title="ଏହି ଭାଷାର ପୃଷ୍ଠା ବର୍ତ୍ତମାନ ଉପଲବ୍ଧ ନାହିଁ"`;
+    return `
+      <button type="button" class="lang-option-btn${isSelected ? " selected" : ""}" lang="${escapeHtml(opt.lang)}" data-lang="${escapeHtml(opt.lang)}" data-url="${escapeHtml(opt.url || "")}"${unavailableAttr} onclick="pickLangOption(this)">
+        <span>${escapeHtml(opt.label)}</span>
+        <span class="lang-check" aria-hidden="true">✓</span>
+      </button>
+    `;
+  }).join("");
+}
+
+function openLangModal() {
+  if (document.activeElement) document.activeElement.blur();
+  if (menuToggle && menuToggle.checked) {
+    menuToggle.checked = false;
+    menuToggle.dispatchEvent(new Event("change"));
+  }
+  renderLangOptions();
+  langModal.classList.add("show");
+}
+
+function pickLangOption(btn) {
+  if (!btn || btn.disabled || btn.getAttribute("aria-disabled") === "true") return;
+  const nextUrl = btn.getAttribute("data-url") || "";
+  if (!nextUrl) return;
+  document.querySelectorAll("#langModal .lang-option-btn").forEach((b) => {
+    b.classList.toggle("selected", b === btn);
+  });
+  selectedLangUrl = nextUrl;
+  selectedLangCode = btn.getAttribute("data-lang") || "or";
+}
+
+function closeLangModal(ev) {
+  if (!ev || ev.target.id === "langModal") {
+    langModal.classList.remove("show");
+  }
+}
+
+function applyLangModal() {
+  const targetUrl = selectedLangUrl;
+  langModal.classList.remove("show");
+  if (targetUrl) {
+    window.location.href = targetUrl;
+  }
+}
+
+document.querySelectorAll(".right-section li a").forEach((link) => {
+  link.addEventListener("click", function () {
+    if (menuToggle && menuToggle.checked) {
+      menuToggle.checked = false;
+      menuToggle.dispatchEvent(new Event("change"));
+    }
+  });
+});
+
+const nearbyData = {
+  temples: [
+    { name: "ମାଉସୀ ମା ମନ୍ଦିର", img: "../../../images/mausi_maa.jpg" },
+    { name: "ଗୁଣ୍ଡିଚା ମନ୍ଦିର", img: "../../../images/gundicha_mandir.jpg" },
+    { name: "ଶ୍ରୀମନ୍ଦିର", img: "../../../images/logo/srimandir.jpg" }
+  ],
+  rituals: [
+    { name: "ଶ୍ରୀମନ୍ଦିର ପରିସର", img: "../../../images/logo/srimandir.jpg" },
+    { name: "ଗୁଣ୍ଡିଚା ମନ୍ଦିର", img: "../../../images/gundicha_mandir.jpg" }
+  ]
+};
+
+const essentialsData = [
+  { label: "ବିଶେଷ ସକ୍ଷମ ବ୍ୟକ୍ତି", icon: "fa-solid fa-wheelchair", popup: "divyanga" },
+  { label: "ଜରୁରୀକାଳୀନ ଯୋଗାଯୋଗ", icon: "fa-solid fa-phone", popup: "emergency" },
+  { label: "ଲାଇଫ୍ ଗାର୍ଡ୍‌ଙ୍କ ଯୋଗାଯୋଗ", icon: "fa-solid fa-life-ring", href: "lifeguard-booth.html" },
+  { label: "ହଜିବା ଓ ଖୋଜିବା କେନ୍ଦ୍ର", icon: "fa-solid fa-magnifying-glass", href: "lost-found.html" },
+  { label: "ପାନୀୟ ଜଳ", icon: "fa-solid fa-glass-water", href: "drinking-water.html" },
+  { label: "ଶୌଚାଳୟ", icon: "fa-solid fa-restroom", href: "toilet.html" },
+  { label: "ବେଳାଭୂମି", icon: "fa-solid fa-umbrella-beach", href: "beach.html" },
+  { label: "ଏଟିଏମ୍", icon: "fa-solid fa-money-check-dollar", href: "atm.html" },
+  { label: "ଯାତାୟତ ମାର୍ଗ", icon: "fa-solid fa-map", href: "https://maps.app.goo.gl/PYmTmsGauCtLrB3b8", external: true },
+  { label: "ପେଟ୍ରୋଲ୍ ପମ୍ପ", icon: "fa-solid fa-gas-pump", href: "petrol-pump.html" },
+  { label: "ବସ୍ ଷ୍ଟାଣ୍ଡ୍/ରେଳ ଷ୍ଟେସନ୍", icon: "fa-solid fa-train-tram", href: "bus-railway.html" },
+  { label: "ଚାର୍ଜିଂ ଷ୍ଟାସନ୍", icon: "fa-solid fa-charging-station", href: "charging-station.html" }
+];
+
+const nearbySlideTrack = document.getElementById("nearbySlideTrack");
+const essentialsBubbleGrid = document.getElementById("essentialsBubbleGrid");
+const showMoreEssentialsBtn = document.getElementById("showMoreEssentialsBtn");
+let isEssentialsExpanded = false;
+
+function renderNearbySlides(tabKey) {
+  const items = nearbyData[tabKey] || nearbyData.temples;
+  nearbySlideTrack.innerHTML = items.map((item) => `
+    <div class="nearby-slide-card">
+      <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.name)}" decoding="async" onerror="this.onerror=null;this.src='../../../images/logo/srimandir.jpg';">
+      <div class="nearby-slide-title">${escapeHtml(item.name)}</div>
+    </div>
+  `).join("");
+  nearbySlideTrack.scrollLeft = 0;
+}
+
+const BASE_ESSENTIALS_VISIBLE = 9;
+const showMoreEssentialsWrap = showMoreEssentialsBtn ? showMoreEssentialsBtn.parentElement : null;
+let lastEssentialsCols = 0;
+
+function getEssentialsColumnCount() {
+  if (!essentialsBubbleGrid) return 3;
+  const computed = window.getComputedStyle(essentialsBubbleGrid).gridTemplateColumns || "";
+  if (!computed || computed === "none") return 3;
+  const tracks = computed.trim().split(/\s+/).filter(Boolean);
+  return Math.max(1, tracks.length);
+}
+
+function getEssentialsCollapsedLimit(total, cols) {
+  if (total <= 0) return 0;
+  const safeCols = Math.max(1, cols);
+  if (total < safeCols) return total;
+  const target = Math.min(BASE_ESSENTIALS_VISIBLE, total);
+  const balanced = Math.floor(target / safeCols) * safeCols;
+  return balanced > 0 ? balanced : safeCols;
+}
+
+function applyEssentialsVisibility(force) {
+  if (!essentialsBubbleGrid || !showMoreEssentialsBtn) return;
+  const items = essentialsBubbleGrid.children;
+  const total = items.length;
+  const cols = getEssentialsColumnCount();
+  if (!force && cols === lastEssentialsCols) return;
+  lastEssentialsCols = cols;
+
+  const collapsedLimit = getEssentialsCollapsedLimit(total, cols);
+  const hasOverflow = total > collapsedLimit;
+
+  for (let i = 0; i < total; i++) {
+    const shouldHide = !isEssentialsExpanded && hasOverflow && i >= collapsedLimit;
+    items[i].classList.toggle("hidden-item", shouldHide);
+  }
+
+  if (showMoreEssentialsWrap) {
+    showMoreEssentialsWrap.style.display = hasOverflow ? "" : "none";
+  }
+  if (!hasOverflow && isEssentialsExpanded) {
+    isEssentialsExpanded = false;
+  }
+  showMoreEssentialsBtn.classList.toggle("expanded", isEssentialsExpanded);
+  showMoreEssentialsBtn.setAttribute("aria-expanded", String(isEssentialsExpanded));
+}
+
+function renderEssentialsBubbles() {
+  essentialsBubbleGrid.innerHTML = essentialsData.map((box) => {
+    if (box.href) {
+      const targetAttr = box.external ? ` target="_blank" rel="noopener noreferrer"` : "";
+      return `
+        <a href="${escapeHtml(box.href)}"${targetAttr} class="bubble-item">
+          <span class="bubble-circle"><i class="${escapeHtml(box.icon)}"></i></span>
+          <span class="bubble-label">${escapeHtml(box.label)}</span>
+        </a>
+      `;
+    }
+    return `
+      <button type="button" class="bubble-item" data-popup="${escapeHtml(box.popup)}">
+        <span class="bubble-circle"><i class="${escapeHtml(box.icon)}"></i></span>
+        <span class="bubble-label">${escapeHtml(box.label)}</span>
+      </button>
+    `;
+  }).join("");
+
+  essentialsBubbleGrid.querySelectorAll(".bubble-item[data-popup]").forEach((btn) => {
+    btn.addEventListener("click", function () {
+      openCardPopup(this.getAttribute("data-popup"));
+    });
+  });
+
+  applyEssentialsVisibility(true);
+}
+
+document.querySelectorAll(".app-tab-btn").forEach((btn) => {
+  btn.addEventListener("click", function () {
+    document.querySelectorAll(".app-tab-btn").forEach((b) => b.classList.remove("active"));
+    this.classList.add("active");
+    renderNearbySlides(this.getAttribute("data-tab"));
+  });
+});
+
+showMoreEssentialsBtn.addEventListener("click", function () {
+  isEssentialsExpanded = !isEssentialsExpanded;
+  applyEssentialsVisibility(true);
+});
+
+window.addEventListener("resize", function () { applyEssentialsVisibility(false); });
+window.addEventListener("orientationchange", function () { applyEssentialsVisibility(true); });
+window.addEventListener("load", function () { applyEssentialsVisibility(true); });
+if (typeof ResizeObserver === "function" && essentialsBubbleGrid) {
+  new ResizeObserver(function () { applyEssentialsVisibility(false); }).observe(essentialsBubbleGrid);
+}
+
+const popupData = {
+  divyanga: {
+    icon: "fa-solid fa-wheelchair",
+    title: "ବିଶେଷ ସକ୍ଷମ ଓ ବରିଷ୍ଠ ନାଗରିକ",
+    text: `
+      <div class="accessible-popup-box">
+        <div class="accessible-popup-icon"><i class="fa-solid fa-wheelchair" aria-hidden="true"></i></div>
+        <h3 class="accessible-popup-heading">ବିଶେଷ ସକ୍ଷମ ଓ ବରିଷ୍ଠ ନାଗରିକ</h3>
+        <p class="accessible-popup-copy">ବରିଷ୍ଠ ନାଗରିକ ଏବଂ ଶାରୀରିକ ଅକ୍ଷମ ଲୋକଙ୍କୁ ପରିବହନ ପାଇଁ ଜଗନ୍ନାଥ ବଲ୍ଲଭ ପାର୍କିଂ ସ୍ଥାନ (ମାର୍କେଟ୍ ଛକ) ରୁ ମନ୍ଦିର ପୂର୍ବ ଦ୍ୱାର (ସିଂହ ଦ୍ୱାର) / ଉତ୍ତର ଦ୍ୱାର ପର୍ଯ୍ୟନ୍ତ ମାଗଣା ବ୍ୟାଟେରୀ ଚାଳିତ ଯାନବାହାନ ସେବା ଉପଲବ୍ଧ ।</p>
+      </div>
+    `
+  },
+  emergency: {
+    icon: "fa-solid fa-phone",
+    title: "ଜରୁରୀକାଳୀନ ଯୋଗାଯୋଗ",
+    text: `
+      <div class="helpline-list">
+        <div class="helpline-row">
+          <div class="helpline-info">
+            <div class="helpline-name">ପୋଲିସ</div>
+            <div class="helpline-num">${toOdiaNum("112")}</div>
+          </div>
+          <a href="tel:112" class="helpline-call-btn" aria-label="ପୋଲିସ"><i class="fa-solid fa-phone"></i></a>
+        </div>
+        <div class="helpline-row">
+          <div class="helpline-info">
+            <div class="helpline-name">ଆମ୍ବୁଲାନ୍ସ</div>
+            <div class="helpline-num">${toOdiaNum("112")}</div>
+          </div>
+          <a href="tel:112" class="helpline-call-btn" aria-label="ଆମ୍ବୁଲାନ୍ସ"><i class="fa-solid fa-phone"></i></a>
+        </div>
+        <div class="helpline-row">
+          <div class="helpline-info">
+            <div class="helpline-name">ଅଗ୍ନିଶମ ସେବା</div>
+            <div class="helpline-num">${toOdiaNum("112")}</div>
+          </div>
+          <a href="tel:112" class="helpline-call-btn" aria-label="ଅଗ୍ନିଶମ ସେବା"><i class="fa-solid fa-phone"></i></a>
+        </div>
+        <div class="helpline-row">
+          <div class="helpline-info">
+            <div class="helpline-name">ବୟସ୍କ ବ୍ୟକ୍ତିଙ୍କ ପାଇଁ ହେଲ୍ପଲାଇନ୍</div>
+            <div class="helpline-num">${toOdiaNum("1090")}</div>
+          </div>
+          <a href="tel:1090" class="helpline-call-btn" aria-label="ବୟସ୍କ ବ୍ୟକ୍ତିଙ୍କ ପାଇଁ ହେଲ୍ପଲାଇନ୍"><i class="fa-solid fa-phone"></i></a>
+        </div>
+        <div class="helpline-row">
+          <div class="helpline-info">
+            <div class="helpline-name">ଶିଶୁଙ୍କ ପାଇଁ ହେଲ୍ପଲାଇନ୍</div>
+            <div class="helpline-num">${toOdiaNum("1098")}</div>
+          </div>
+          <a href="tel:1098" class="helpline-call-btn" aria-label="ଶିଶୁଙ୍କ ପାଇଁ ହେଲ୍ପଲାଇନ୍"><i class="fa-solid fa-phone"></i></a>
+        </div>
+        <div class="helpline-row">
+          <div class="helpline-info">
+            <div class="helpline-name">ମହିଳାଙ୍କ ହେଲ୍ପଲାଇନ୍</div>
+            <div class="helpline-num">${toOdiaNum("1091")}</div>
+          </div>
+          <a href="tel:1091" class="helpline-call-btn" aria-label="ମହିଳାଙ୍କ ହେଲ୍ପଲାଇନ୍"><i class="fa-solid fa-phone"></i></a>
+        </div>
+        <div class="helpline-row">
+          <div class="helpline-info">
+            <div class="helpline-name">ଲାଇଫ୍ ଗାର୍ଡ୍</div>
+            <div class="helpline-num">${toOdiaNum("8260777771")}</div>
+          </div>
+          <a href="tel:8260777771" class="helpline-call-btn" aria-label="ଲାଇଫ୍ ଗାର୍ଡ୍"><i class="fa-solid fa-phone"></i></a>
+        </div>
+        <div class="helpline-row">
+          <div class="helpline-info">
+            <div class="helpline-name">ଜାତୀୟ ରାଜପଥ ହେଲ୍ପଲାଇନ୍</div>
+            <div class="helpline-num">${toOdiaNum("1033")}</div>
+          </div>
+          <a href="tel:1033" class="helpline-call-btn" aria-label="ଜାତୀୟ ରାଜପଥ ହେଲ୍ପଲାଇନ୍"><i class="fa-solid fa-phone"></i></a>
+        </div>
+      </div>
+    `
+  },
+  suchana: {
+    icon: "fa fa-bullhorn",
+    title: "ସୂଚନା ଫଳକ",
+    text: `
+      <p>ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ସ୍ୱତନ୍ତ୍ର ସାମୟିକ ଘୋଷଣା ବା ପରିବର୍ତ୍ତନ ଅପଡେଟ୍ ହୋଇନାହିଁ। ସାଧାରଣ ଦିନମାନଙ୍କରେ ଶ୍ରୀମନ୍ଦିରର ଦୈନିକ ନୀତିକାନ୍ତି ଓ ଦର୍ଶନ ବ୍ୟବସ୍ଥା ନିୟମିତ ଭାବେ ଚାଲିଥାଏ।</p>
+      <p>କୌଣସି ଜରୁରୀ, ପର୍ବପର୍ବାଣୀ ବା ସାମୟିକ ବନ୍ଦ ସମ୍ବନ୍ଧୀୟ ସୂଚନା ପାଇଁ ସର୍ବଦା ଶ୍ରୀମନ୍ଦିର ପ୍ରଶାସନର ଅଫିସିଆଲ୍ ସୂଚନା ଓ ୱେବସାଇଟ୍ (shreejagannatha.in) ଯାଞ୍ଚ କରନ୍ତୁ।</p>
+    `
+  },
+  dana: {
+    icon: "fa fa-landmark",
+    title: "ଦାନ କରନ୍ତୁ",
+    text: `
+      <p>ଆପଣ ଶ୍ରୀ ଜଗନ୍ନାଥ ମନ୍ଦିରର ସରକାରୀ ୱେବସାଇଟ୍ ମାଧ୍ୟମରେ ଅନଲାଇନରେ ଦାନ କରିପାରିବେ।</p>
+      <p><strong>ଦାନ ବିଷୟରେ ଅଧିକ ସୂଚନା ପାଇଁ, ଦୟାକରି ଯୋଗାଯୋଗ କରନ୍ତୁ:</strong></p>
+      <p><a href="https://www.shreejagannatha.in" target="_blank" rel="noopener noreferrer">www.shreejagannatha.in</a><br>ଇମେଲ୍: jagannatha.or@nic.in<br>ଫୋନ୍ : (୦୬୭୫୨) ୨୨୨୦୧</p>
+      <p>ପୁରୀର ଗ୍ରାଣ୍ଡ୍ ରୋଡରେ ଥିବା ମୁଖ୍ୟ କାର୍ଯ୍ୟାଳୟର ଦାନ ପ୍ରକୋଷ୍ଠ ଶାଖା କାର୍ଯ୍ୟାଳୟ, ଶ୍ରୀଜଗନ୍ନାଥ ମନ୍ଦିର, ପୁରୀ।</p>
+      <p>ଶ୍ରୀ ଜଗନ୍ନାଥ ମନ୍ଦିରର ସୂଚନା କେନ୍ଦ୍ର:<br>(କ) ସିଂହଦ୍ୱାର, ପୁରୀ<br>(ଖ) ଗୁଣ୍ଡିଚା ମନ୍ଦିର, ପୁରୀ<br>(ଗ) ରେଳ ଷ୍ଟେସନ୍, ପୁରୀ<br>(ଘ) ଜୟଦେବ ଭବନ, ସଚିବାଳୟ ମାର୍ଗ, ଭୁବନେଶ୍ୱର</p>
+    `
+  },
+  hundi: {
+    icon: "fa fa-coins",
+    title: "ହୁଣ୍ଡି ସଂଗ୍ରହ",
+    text: buildHundiPopupHtml()
+  },
+  jatri: {
+    icon: "fa fa-info-circle",
+    title: "ଯାତ୍ରୀ ସୂଚନା",
+    text: `
+      <h3 class="popup-main-heading">ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ ପୁରୀରେ କରିବା ଓ ନକରିବା କାମ</h3>
+
+      <h4>କରନ୍ତୁ:</h4>
+      <ul class="do-list">
+        <li>ଶ୍ରୀମନ୍ଦିରରେ ଶାନ୍ତି ଓ ସୁବ୍ୟବସ୍ଥିତ ଦର୍ଶନ ପାଇଁ ଶୃଙ୍ଖଳାବଦ୍ଧ ଭାବେ ଧାଡ଼ିରେ ଆସନ୍ତୁ।</li>
+        <li>ଶ୍ରୀଜଗନ୍ନାଥ ମନ୍ଦିରରେ ପ୍ରାଚୀନ ରୀତି ଓ ପ୍ରଥାକୁ ସମ୍ମାନ ଦିଅନ୍ତୁ ଏବଂ ସହ-ତୀର୍ଥଯାତ୍ରୀ ଭକ୍ତ ମାନଙ୍କ ମଧ୍ୟରେ ଧାର୍ମିକ ଭାବନାକୁ ପ୍ରୋତ୍ସାହିତ କରନ୍ତୁ।</li>
+        <li>ମନ୍ଦିର ଭିତରେ ପୂର୍ଣ୍ଣ ନିରବତା ପାଳନ କରନ୍ତୁ।</li>
+        <li>ମନ୍ଦିର ପରିସରରେ ଥିବା ହୁଣ୍ଡି ଓ ଶାଖା କାର୍ଯ୍ୟାଳୟରେ ଆପଣଙ୍କର ଦାନ ଅର୍ପଣ କରନ୍ତୁ।</li>
+        <li>ଶ୍ରୀଜଗନ୍ନାଥ ମନ୍ଦିର ପରିସରକୁ ପରିଷ୍କାର ରଖନ୍ତୁ।</li>
+        <li>ସ୍ନାନ ଓ ଶୌଚ କରି ସଫା ପୋଷାକ ପିନ୍ଧି ମନ୍ଦିରରେ ପ୍ରବେଶ କରନ୍ତୁ।</li>
+        <li>ପକେଟମାର ଓ ମାଙ୍କଡ଼ମାନଙ୍କଠାରୁ ସତର୍କ ରୁହନ୍ତୁ।</li>
+      </ul>
+
+      <h4>କରନ୍ତୁ ନାହିଁ:</h4>
+      <ul class="dont-list">
+        <li>ଦେବତାଙ୍କ ଦର୍ଶନ ସମୟରେ ମଦ ବା ଅନ୍ୟ କୌଣସି ମାଦକ ଦ୍ରବ୍ୟ ସେବନ କରିବା ନିଷିଦ୍ଧ।</li>
+        <li>ମନ୍ଦିର ପରିସରକୁ ମାଂସାହାର କରି ଯିବା ନିଷିଦ୍ଧ।</li>
+        <li>ମନ୍ଦିର ପରିସରକୁ ରନ୍ଧା ଖାଦ୍ୟ ନେଇଯିବା ନିଷିଦ୍ଧ।</li>
+        <li>ମନ୍ଦିର ପରିସରରେ ଭିକ୍ଷାବୃତ୍ତି କରିବା ଅନୁଚିତ।</li>
+        <li>ମନ୍ଦିର ପରିସରରେ ଛେପ ପକାଇବା କିମ୍ବା ଅସଭ୍ୟ ଆଚରଣ କରିବା ନିଷିଦ୍ଧ।</li>
+        <li>ଜଳକୁ ନଷ୍ଟ କରନ୍ତୁ ନାହିଁ।</li>
+        <li>ମନ୍ଦିର ପରିସରରେ ଛେପ ପକାଇବା, ପରିସ୍ରା କରିବା ବା ଶୌଚ କରିବା ନିଷିଦ୍ଧ ଅଟେ।</li>
+        <li>ମନ୍ଦିର ପରିସର ଭିତରେ ଏବଂ ଚାରିପାଖରେ ଜୋତା ଓ ଚମଡ଼ା ଜିନିଷ ବ୍ୟବହାର ନିଷିଦ୍ଧ ଅଟେ।</li>
+        <li>ମନ୍ଦିର ପରିସରକୁ ଛତା, ମୋବାଇଲ୍ ଫୋନ୍, ଇଲେକ୍ଟ୍ରୋନିକ୍ ଉପକରଣ, ଚମଡ଼ା ଜିନିଷ ଇତ୍ୟାଦି ସାଙ୍ଗରେ ନେଇଯିବାକୁ ନିଷିଦ୍ଧ ଅଟେ।</li>
+        <li>ମନ୍ଦିର ପରିସର ମଧ୍ୟରେ ଟୋପି ପିନ୍ଧନ୍ତୁ ନାହିଁ।</li>
+      </ul>
+    `
+  }
+};
+
+const cardBackdrop = document.getElementById("cardPopupBackdrop");
+const cardIcon = document.getElementById("cardPopupIcon");
+const cardTitle = document.getElementById("cardPopupTitle");
+const cardText = document.getElementById("cardPopupText");
+const cardClose = document.getElementById("cardPopupClose");
+const cardOk = document.getElementById("cardPopupOk");
+
+function openCardPopup(key) {
+  syncAllFromDashboard();
+  if (popupData.hundi) {
+    popupData.hundi.text = buildHundiPopupHtml();
+  }
+  const data = popupData[key];
+  if (!data) return;
+  cardIcon.className = data.icon;
+  cardTitle.textContent = data.title;
+  cardText.classList.remove("photo-only");
+  cardText.innerHTML = data.text;
+  cardBackdrop.classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+
+function openNoticePhotoPopup(photoSrc) {
+  cardIcon.className = "fa fa-bullhorn";
+  cardTitle.textContent = "ସୂଚନା ଫଳକ";
+  cardText.classList.add("photo-only");
+  cardText.innerHTML = `<img src="${escapeHtml(photoSrc)}" alt="ସୂଚନା ଫଳକ ଫଟୋ" class="card-popup-photo">`;
+  cardBackdrop.classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+
+function closeCardPopup() {
+  cardBackdrop.classList.remove("show");
+  document.body.style.overflow = "";
+}
+
+document.querySelectorAll("[data-popup]").forEach((el) => {
+  if (el.classList.contains("bubble-item")) return;
+  el.addEventListener("click", function (e) {
+    if (this.tagName === "A") e.preventDefault();
+    openCardPopup(this.getAttribute("data-popup"));
+  });
+});
+
+cardClose.addEventListener("click", closeCardPopup);
+cardOk.addEventListener("click", closeCardPopup);
+
+cardBackdrop.addEventListener("click", function (e) {
+  if (e.target === cardBackdrop) {
+    closeCardPopup();
+  }
+});
+
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") {
+    if (cardBackdrop.classList.contains("show")) {
+      closeCardPopup();
+    }
+    if (langModal.classList.contains("show")) {
+      langModal.classList.remove("show");
+    }
+  }
+});
+
+function checkAndLaunchNoticePhoto() {
+  const cleanPath = (noticePhotoUrl || "").trim();
+  if (!cleanPath || cleanPath === lastShownNoticePhotoUrl) return;
+
+  const probe = new Image();
+  probe.onload = function () {
+    lastShownNoticePhotoUrl = cleanPath;
+    openNoticePhotoPopup(cleanPath);
+  };
+  probe.src = cleanPath;
+}
+
+function handleDashboardSync() {
+  syncAllFromDashboard();
+  renderNitiSlides();
+  syncAllFromBackend();
+}
+
+window.addEventListener("storage", function (e) {
+  if (e.key === PORTAL_STORAGE_KEY) {
+    syncAllFromDashboard();
+    renderNitiSlides();
+  }
+});
+
+window.addEventListener("focus", handleDashboardSync);
+document.addEventListener("visibilitychange", function () {
+  if (!document.hidden) {
+    handleDashboardSync();
+  }
+});
+
+window.addEventListener("DOMContentLoaded", function () {
+  syncAllFromDashboard();
+  renderNitiSlides();
+  renderNearbySlides("temples");
+  renderEssentialsBubbles();
+  syncAllFromBackend();
+});

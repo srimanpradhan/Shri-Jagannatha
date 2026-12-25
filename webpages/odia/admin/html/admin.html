@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ପ୍ରଶାସନିକ ପରିଚାଳନା ଫଳକ</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../../../../css/common.css?v=20">
+</head>
+<body class="has-two-level-nav">
+  <nav class="golden-navbar" aria-label="ପ୍ରଶାସନିକ ନେଭିଗେସନ୍">
+    <div class="nav-brand-row">
+      <div class="left-section">
+        <img src="jaga3.png" alt="ଜଗନ୍ନାଥ ଲୋଗୋ" class="logo" onerror="this.onerror=null;this.src='../../../../images/logo/srimandir.jpg';">
+        <span class="logo-text">ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ</span>
+      </div>
+    </div>
+
+    <input type="checkbox" id="menu-toggle">
+    <label class="hamburger" for="menu-toggle" aria-label="ମେନୁ ଖୋଲନ୍ତୁ">
+      <svg viewBox="0 0 32 32">
+        <path class="line line-top-bottom" d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"></path>
+        <path class="line" d="M7 16 27 16"></path>
+      </svg>
+    </label>
+
+    <div class="nav-menu-row">
+      <ul class="right-section">
+        <li><button type="button" class="nav-tab-btn" data-tab="home" onclick="switchTab('home')"><i class="fa fa-home"></i><span>ମୁଖ୍ୟ ପୃଷ୍ଠା</span></button></li>
+        <li><button type="button" class="nav-tab-btn" data-tab="niti" onclick="switchTab('niti')"><i class="fa fa-bell"></i><span>ଆଜିର ନୀତି</span></button></li>
+        <li><button type="button" class="nav-tab-btn" data-tab="mahaprasada" onclick="switchTab('mahaprasada')"><i class="fa fa-utensils"></i><span>ମହାପ୍ରସାଦ</span></button></li>
+        <li><button type="button" class="nav-tab-btn" data-tab="darshana" onclick="switchTab('darshana')"><i class="fa fa-gopuram"></i><span>ଦର୍ଶନ</span></button></li>
+        <li><button type="button" class="nav-tab-btn" data-tab="notice" onclick="switchTab('notice')"><i class="fa fa-bullhorn"></i><span>ସୂଚନା</span></button></li>
+        <li><button type="button" class="nav-tab-btn" data-tab="hundi" onclick="switchTab('hundi')"><i class="fa fa-coins"></i><span>ହୁଣ୍ଡି ସଂଗ୍ରହ</span></button></li>
+        <li><button type="button" class="nav-tab-btn" onclick="openLangModal()"><i class="fa fa-globe"></i><span id="navLangLabel">ଭାଷା</span></button></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page-shell">
+    <section class="page-head-card">
+      <button type="button" class="back-home-btn" id="backHomeBtn" onclick="switchTab('home')" style="display:none;">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>ମୁଖ୍ୟ ପୃଷ୍ଠା</span>
+      </button>
+
+      <div class="page-title-group">
+        <h1 class="page-title" id="pageHeading">ପ୍ରଶାସନିକ ପରିଚାଳନା ଫଳକ</h1>
+        <p class="list-sub-text" id="pageSubheading">ଶ୍ରୀ ଜଗନ୍ନାଥ ଧାମ ୱେବସାଇଟ ର ପରିଚାଳନା ପାଇଁ ଏକ ବ୍ୟବସ୍ଥିତ ଓ ସୁଗମ କେନ୍ଦ୍ର ।</p>
+      </div>
+
+      <button type="button" class="add-niti-btn" id="topAddBtn" onclick="openAddItemModal()" style="display:none;">+ ନୀତି ଯୋଡ଼ନ୍ତୁ</button>
+      <button type="button" class="action-btn soft" id="adminLogoutBtn" onclick="handleAdminLogout()" style="display:none;">ଲଗ୍‌ଆଉଟ୍</button>
+    </section>
+
+    <section id="adminAuthGate" class="panel active" aria-label="ପ୍ରଶାସକ ଲଗ୍‌ଇନ୍">
+      <div class="timeline-card">
+        <div class="grid-2">
+          <div class="field">
+            <label for="adminUsername">ୟୁଜରନେମ୍</label>
+            <input type="text" id="adminUsername" autocomplete="username" placeholder="Username">
+          </div>
+          <div class="field">
+            <label for="adminPassword">ପାସୱାର୍ଡ</label>
+            <input type="password" id="adminPassword" autocomplete="current-password" placeholder="Password">
+          </div>
+        </div>
+        <div id="adminAuthMessage" class="file-label" style="max-width:none;"></div>
+        <div class="editor-actions">
+          <button type="button" class="action-btn" id="adminLoginBtn" onclick="handleAdminLogin()">ଲଗ୍‌ଇନ୍</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-home" class="panel">
+      <div class="timeline-card">
+        <div class="overview-grid" id="homeOverviewGrid"></div>
+      </div>
+    </section>
+
+    <section id="panel-niti" class="panel">
+      <div class="timeline-card" aria-label="ନୀତିକାନ୍ତି ତାଲିକା">
+        <div class="timeline-list" id="nitiTimelineList"></div>
+      </div>
+    </section>
+
+    <section id="panel-mahaprasada" class="panel">
+      <div class="timeline-card" aria-label="ମହାପ୍ରସାଦ ତାଲିକା">
+        <div class="timeline-list" id="mahaprasadaTimelineList"></div>
+      </div>
+    </section>
+
+    <section id="panel-darshana" class="panel">
+      <div class="timeline-card">
+        <div class="grid-2">
+          <div class="field">
+            <label>ଦର୍ଶନ ସ୍ଥିତି</label>
+            <select id="dsStatus" onchange="onDarshanaStatusChange(this.value)">
+              <option value="open">ଚାଲୁଅଛି</option>
+              <option value="closed">ବନ୍ଦ ଅଛି</option>
+            </select>
+          </div>
+          <div class="field" id="dsTypeField">
+            <label>ଦର୍ଶନ ପ୍ରକାର</label>
+            <select id="dsType" onchange="onDarshanaTypeChange(this.value)">
+              <option value="SAHANAMELA">ସାହାଣମେଲା ଦର୍ଶନ</option>
+              <option value="BAHARA_KATHA">ବାହାର କାଠ</option>
+              <option value="BHITARA_KATHA">ଭିତର କାଠ</option>
+            </select>
+          </div>
+        </div>
+        <div class="darshana-preview-box" id="dsPreviewBox"></div>
+      </div>
+    </section>
+
+    <section id="panel-notice" class="panel">
+      <div class="timeline-card">
+        <div class="single-photo-stage">
+          <div class="photo-row">
+            <label class="upload-btn">
+              <i class="fa fa-upload"></i> ସୂଚନା ଫଟୋ ବାଛନ୍ତୁ
+              <input type="file" accept="image/*" id="noticePhotoInput" onchange="onNoticePhoto(this)">
+            </label>
+            <button type="button" class="action-btn soft" onclick="clearNoticePhoto()">ହଟାନ୍ତୁ</button>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="noticeTitle">ଶୀର୍ଷକ</label>
+              <input type="text" id="noticeTitle" placeholder="ସୂଚନା ଶୀର୍ଷକ" oninput="onNoticeFieldChange('title', this.value)">
+            </div>
+            <div class="field">
+              <label for="noticePublished">ପ୍ରକାଶନ ସ୍ଥିତି</label>
+              <select id="noticePublished" onchange="onNoticeFieldChange('isPublished', this.value === 'true')">
+                <option value="true">ପ୍ରକାଶିତ</option>
+                <option value="false">ଅପ୍ରକାଶିତ</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="noticeContent">ବିବରଣୀ</label>
+            <textarea id="noticeContent" placeholder="ସୂଚନା ବିବରଣୀ" oninput="onNoticeFieldChange('content', this.value)"></textarea>
+          </div>
+          <div id="noticePhotoPreviewWrap"></div>
+          <div id="noticeRecordsList" class="file-label" style="max-width:none;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-hundi" class="panel">
+      <div class="timeline-card">
+        <div class="grid-2">
+          <div class="field">
+            <label>ତାରିଖ</label>
+            <input type="date" id="hundiDate" onchange="onHundiDateChange(this.value)">
+          </div>
+          <div class="field">
+            <label for="hundiPublished">ପ୍ରକାଶନ ସ୍ଥିତି</label>
+            <select id="hundiPublished" onchange="onHundiMetaChange('isPublished', this.value === 'true')">
+              <option value="true">ପ୍ରକାଶିତ</option>
+              <option value="false">ଅପ୍ରକାଶିତ</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="hundiTitle">ଶୀର୍ଷକ</label>
+            <input type="text" id="hundiTitle" placeholder="ହୁଣ୍ଡି ଶୀର୍ଷକ" oninput="onHundiMetaChange('title', this.value)">
+          </div>
+          <div class="field">
+            <label for="hundiContent">ବିବରଣୀ</label>
+            <input type="text" id="hundiContent" placeholder="ହୁଣ୍ଡି ସୂଚନା" oninput="onHundiMetaChange('content', this.value)">
+          </div>
+        </div>
+
+        <div class="hundi-item-card">
+          <div class="hundi-item-title"><i class="fa-solid fa-indian-rupee-sign"></i><span>ଟଙ୍କା</span></div>
+          <div class="field">
+            <label>ପରିମାଣ (₹)</label>
+            <input type="number" min="0" step="1" id="hundiCash" placeholder="୦" oninput="onHundiCashInput(this.value)">
+          </div>
+        </div>
+
+        <div class="hundi-item-card">
+          <div class="hundi-item-title"><i class="fa-solid fa-coins"></i><span>ସୁନା</span></div>
+          <div class="hundi-weight-grid">
+            <div class="field">
+              <label>ଗ୍ରାମ</label>
+              <input type="number" min="0" step="1" id="goldGrams" placeholder="୦" oninput="onHundiWeightInput('gold', 'grams', this.value)">
+            </div>
+            <div class="field">
+              <label>ମିଲିଗ୍ରାମ</label>
+              <input type="number" min="0" max="999" step="1" id="goldMg" placeholder="୦" oninput="onHundiWeightInput('gold', 'mg', this.value)">
+            </div>
+          </div>
+        </div>
+
+        <div class="hundi-item-card">
+          <div class="hundi-item-title"><i class="fa-solid fa-ring"></i><span>ରୂପା</span></div>
+          <div class="hundi-weight-grid">
+            <div class="field">
+              <label>ଗ୍ରାମ</label>
+              <input type="number" min="0" step="1" id="silverGrams" placeholder="୦" oninput="onHundiWeightInput('silver', 'grams', this.value)">
+            </div>
+            <div class="field">
+              <label>ମିଲିଗ୍ରାମ</label>
+              <input type="number" min="0" max="999" step="1" id="silverMg" placeholder="୦" oninput="onHundiWeightInput('silver', 'mg', this.value)">
+            </div>
+          </div>
+        </div>
+
+        <div class="darshana-preview-box" id="hundiPreviewBox"></div>
+      </div>
+    </section>
+
+    <div class="save-only-wrap">
+      <button type="button" class="main-save-btn" onclick="saveAll()">
+        <i class="fa-solid fa-floppy-disk"></i>
+        <span>ସେଭ୍</span>
+      </button>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="langModal" onclick="closeLangModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="modal-title">ଭାଷା ବାଛନ୍ତୁ</h3>
+        <button type="button" class="modal-close" onclick="closeLangModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <button type="button" class="lang-option-btn" data-lang="or" onclick="pickLang('or')">
+          <span>ଓଡ଼ିଆ</span>
+          <span class="lang-check">✓</span>
+        </button>
+        <button type="button" class="lang-option-btn" data-lang="hi" onclick="pickLang('hi')">
+          <span>हिन्दी</span>
+          <span class="lang-check">✓</span>
+        </button>
+        <button type="button" class="lang-option-btn" data-lang="en" onclick="pickLang('en')">
+          <span>English</span>
+          <span class="lang-check">✓</span>
+        </button>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="action-btn" onclick="applyLangModal()">ଠିକ୍ ଅଛି</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="addNitiModal" onclick="closeAddModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="modal-title">କେଉଁ ନମ୍ବରରେ ଯୋଡ଼ିବେ?</h3>
+        <button type="button" class="modal-close" onclick="closeAddModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label>ନମ୍ବର</label>
+          <select id="insertPositionSelect" onchange="onModalPosSelect(this.value)"></select>
+          <input type="number" id="insertCustomPosInput" min="1" placeholder="କଷ୍ଟମ୍ ନମ୍ବର ଲେଖନ୍ତୁ" style="display:none;" oninput="onModalCustomPosInput(this.value)">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="action-btn soft" onclick="closeAddModal()">ବାତିଲ୍</button>
+        <button type="button" class="action-btn" onclick="confirmAddItem()">ଯୋଡ଼ନ୍ତୁ</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <footer id="footer" class="temple-footer portal-footer">
+    <div class="footer-inner">
+      <div class="footer-grid footer-grid-single">
+        <div class="footer-col footer-col-contact">
+          <h3 class="footer-col-heading">ଅଫିସିଆଲ୍ ଯୋଗାଯୋଗ (ସନ୍ଦର୍ଭ)</h3>
+          <p class="footer-contact-note">ଶ୍ରୀଜଗନ୍ନାଥ ମନ୍ଦିର ପ୍ରଶାସନ, ପୁରୀ (ଅଫିସିଆଲ୍ କାର୍ଯ୍ୟାଳୟ):</p>
+          <ul class="footer-contact-list">
+            <li><i class="fa-solid fa-globe" aria-hidden="true"></i><a href="https://www.shreejagannatha.in" target="_blank" rel="noopener noreferrer">www.shreejagannatha.in</a></li>
+            <li><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:jagannatha.or@nic.in">jagannatha.or@nic.in</a></li>
+            <li><i class="fa-solid fa-phone" aria-hidden="true"></i><span>(୦୬୭୫୨) ୨୨୨୦୧</span></li>
+            <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>ଜରୁରୀକାଳୀନ ସହାୟତା: ୧୧୨</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <div class="footer-brand-title">ଜୟ ଜଗନ୍ନାଥ 🙏</div>
+        <p class="footer-copyright">ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ — ଭକ୍ତି ଓ ତଥ୍ୟ ପୋର୍ଟାଲ୍</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/admin.js"></script>
+  <script src="../../../../js/portal-config.js?v=2" defer></script>
+  <script src="../../../../js/portal-api.js?v=1" defer></script>
+  <script src="../../../../js/portal-nav.js?v=2" defer></script>
+</body>
+</html>

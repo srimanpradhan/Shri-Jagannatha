@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ଶ୍ରୀଜଗନ୍ନାଥ - ମହାପ୍ରସାଦ</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/mahaprasada.css">
+  <link rel="stylesheet" href="../../../css/common.css?v=20">
+</head>
+<body>
+  <header class="top-header-bar">
+    <a href="home.html" id="backHomeLink" class="header-back-btn" aria-label="Back to Home"><i class="fa-solid fa-chevron-left"></i></a>
+    <h1 class="header-page-title">ମହାପ୍ରସାଦ</h1>
+  </header>
+
+  <main class="page-shell">
+    <section class="page-head-card">
+      <a href="home.html" class="back-home-link"><i class="fa-solid fa-arrow-left"></i><span>ମୁଖ୍ୟ ପୃଷ୍ଠା</span></a>
+      <div class="page-title-group">
+        <h1 class="page-title">ମହାପ୍ରସାଦ</h1>
+        <p class="list-sub-text">ଏଠାରେ ଶ୍ରୀମନ୍ଦିରର ମହାପ୍ରସାଦ ତାଲିକା ଓ ସମୟସୂଚୀ ଦେଖନ୍ତୁ।</p>
+      </div>
+    </section>
+
+    <section class="timeline-card" aria-label="ମହାପ୍ରସାଦ ତାଲିକା">
+      <div class="timeline-list" id="mahaTimelineList"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="mahaModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="mahaModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="modal-title" id="mahaModalTitle">ମହାପ୍ରସାଦ ବିବରଣୀ</h2>
+        <button type="button" class="modal-close" id="mahaModalClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-card">
+          <img id="mahaModalPhoto" src="../../../images/logo/srimandir.jpg" alt="ମହାପ୍ରସାଦ ଫଟୋ" class="niti-photo" onerror="this.src='../../../images/logo/srimandir.jpg'">
+          <p class="niti-info-text" id="mahaModalInfo"></p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="modal-btn" id="mahaModalOk">ଠିକ୍ ଅଛି</button>
+      </div>
+    </div>
+  </div>
+
+  <footer id="footer" class="temple-footer portal-footer">
+    <div class="footer-inner">
+      <div class="footer-grid footer-grid-single">
+        <div class="footer-col footer-col-contact">
+          <h3 class="footer-col-heading">ଅଫିସିଆଲ୍ ଯୋଗାଯୋଗ (ସନ୍ଦର୍ଭ)</h3>
+          <p class="footer-contact-note">ଶ୍ରୀଜଗନ୍ନାଥ ମନ୍ଦିର ପ୍ରଶାସନ, ପୁରୀ (ଅଫିସିଆଲ୍ କାର୍ଯ୍ୟାଳୟ):</p>
+          <ul class="footer-contact-list">
+            <li><i class="fa-solid fa-globe" aria-hidden="true"></i><a href="https://www.shreejagannatha.in" target="_blank" rel="noopener noreferrer">www.shreejagannatha.in</a></li>
+            <li><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:jagannatha.or@nic.in">jagannatha.or@nic.in</a></li>
+            <li><i class="fa-solid fa-phone" aria-hidden="true"></i><span>(୦୬୭୫୨) ୨୨୨୦୧</span></li>
+            <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>ଜରୁରୀକାଳୀନ ସହାୟତା: ୧୧୨</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <div class="footer-brand-title">ଜୟ ଜଗନ୍ନାଥ 🙏</div>
+        <p class="footer-copyright">ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ — ଭକ୍ତି ଓ ତଥ୍ୟ ପୋର୍ଟାଲ୍</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/mahaprasada.js"></script>
+  <script src="../../../js/portal-config.js?v=2" defer></script>
+  <script src="../../../js/portal-api.js?v=1" defer></script>
+</body>
+</html>

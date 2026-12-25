@@ -547,7 +547,7 @@
         // Fall through to relative page path
       }
     }
-    return "../../images/logo/garuda-logo.jpg";
+    return "../../../images/logo/garuda-logo.jpg";
   }
 
   const GARUDA_EMBLEM_SRC = resolveGarudaEmblemSrc();

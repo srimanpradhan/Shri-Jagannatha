@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ବସ୍‌ ଷ୍ଟାଣ୍ଡ ଏବଂ ରେଳ ଷ୍ଟେସନ - ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/bus-railway.css">
+  <link rel="stylesheet" href="../../../css/common.css?v=20">
+</head>
+<body>
+  <header class="top-header-bar">
+    <a href="home.html" id="backHomeLink" class="header-back-btn" aria-label="Back to Home"><i class="fa-solid fa-chevron-left"></i></a>
+    <h1 class="header-page-title">ବସ୍‌ ଷ୍ଟାଣ୍ଡ ଏବଂ ରେଳ ଷ୍ଟେସନ</h1>
+  </header>
+
+  <main class="page-wrapper">
+    <section class="page-header-card">
+      <h2 class="page-heading">ବସ୍‌ ଷ୍ଟାଣ୍ଡ ଏବଂ ରେଳ ଷ୍ଟେସନ</h2>
+      <p class="page-subheading">ନିକଟତମ ବସ୍‌ ଷ୍ଟାଣ୍ଡ ଏବଂ ରେଳ ଷ୍ଟେସନ ।</p>
+    </section>
+
+    <div class="tab-switch-card" role="tablist" aria-label="ଯାତାୟାତ କେନ୍ଦ୍ର ଚୟନ">
+      <button type="button" id="tabBus" class="tab-btn active" role="tab" aria-selected="true" aria-controls="busList" data-target="busList">
+        <i class="fa-solid fa-bus"></i><span>ବସ୍‌ ଷ୍ଟାଣ୍ଡ</span>
+      </button>
+      <button type="button" id="tabRailway" class="tab-btn" role="tab" aria-selected="false" aria-controls="railwayList" data-target="railwayList">
+        <i class="fa-solid fa-train"></i><span>ରେଳ ଷ୍ଟେସନ</span>
+      </button>
+    </div>
+
+    <section id="busList" class="station-list" role="tabpanel" aria-labelledby="tabBus">
+      <a href="https://www.google.com/maps/search/?api=1&query=Puri+Bus+Stand+Puri" target="_blank" rel="noopener noreferrer" class="station-card">
+        <img src="../../../images/bus_puri.jpg" alt="ପୁରୀ ବସ୍‌ ଷ୍ଟାଣ୍ଡ" class="station-img" onerror="this.src='../../../images/logo/srimandir.jpg'">
+        <div class="station-content">
+          <h3 class="station-title">ପୁରୀ ବସ୍‌ ଷ୍ଟାଣ୍ଡ</h3>
+          <p class="station-address"><i class="fa-solid fa-location-dot"></i><span>ଗୁଣ୍ଡିଚା ମନ୍ଦିର ପାଖରେ, ପୁରୀ, ୭୫୨୦୦୨</span></p>
+        </div>
+        <span class="station-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Malatipatpur+Bus+Stand+Puri" target="_blank" rel="noopener noreferrer" class="station-card">
+        <img src="../../../images/bus_malatipatpur.jpg" alt="ମାଳତୀପାଟପୁର ବସ୍‌ ଷ୍ଟାଣ୍ଡ" class="station-img" onerror="this.src='../../../images/logo/srimandir.jpg'">
+        <div class="station-content">
+          <h3 class="station-title">ମାଳତୀପାଟପୁର ବସ୍‌ ଷ୍ଟାଣ୍ଡ</h3>
+          <p class="station-address"><i class="fa-solid fa-location-dot"></i><span>ମାଳତୀପାଟପୁର, ପୁରୀ, ୭୫୨୦୦୨</span></p>
+        </div>
+        <span class="station-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Talabania+Bus+Stand+Puri" target="_blank" rel="noopener noreferrer" class="station-card">
+        <img src="../../../images/bus_talabania.jpg" alt="ତାଳବଣିଆ ବସ୍‌ ଷ୍ଟାଣ୍ଡ" class="station-img" onerror="this.src='../../../images/logo/srimandir.jpg'">
+        <div class="station-content">
+          <h3 class="station-title">ତାଳବଣିଆ ବସ୍‌ ଷ୍ଟାଣ୍ଡ</h3>
+          <p class="station-address"><i class="fa-solid fa-location-dot"></i><span>ପୁରୁଷୋତ୍ତମ ନଗର, ପୁରୀ, ୭୫୨୦୦୩</span></p>
+        </div>
+        <span class="station-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+    </section>
+
+    <section id="railwayList" class="station-list" role="tabpanel" aria-labelledby="tabRailway" hidden>
+      <a href="https://www.google.com/maps/search/?api=1&query=Malatipatpur+Railway+Station+Puri" target="_blank" rel="noopener noreferrer" class="station-card">
+        <img src="../../../images/rail_malatipatpur.jpg" alt="ମାଳତୀପାଟପୁର ରେଳ ଷ୍ଟେସନ" class="station-img" onerror="this.src='../../../images/logo/srimandir.jpg'">
+        <div class="station-content">
+          <h3 class="station-title">ମାଳତୀପାଟପୁର ରେଳ ଷ୍ଟେସନ</h3>
+          <p class="station-address"><i class="fa-solid fa-location-dot"></i><span>ଭୁବନେଶ୍ୱର ପୁରୀ ହାଇୱେ, ଚନ୍ଦନପୁର, ପୁରୀ, ୭୫୨୦୦୨</span></p>
+        </div>
+        <span class="station-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Puri+Railway+Station+Puri" target="_blank" rel="noopener noreferrer" class="station-card">
+        <img src="../../../images/rail_puri.jpg" alt="ପୁରୀ ରେଳ ଷ୍ଟେସନ" class="station-img" onerror="this.src='../../../images/logo/srimandir.jpg'">
+        <div class="station-content">
+          <h3 class="station-title">ପୁରୀ ରେଳ ଷ୍ଟେସନ</h3>
+          <p class="station-address"><i class="fa-solid fa-location-dot"></i><span>ରେଡ କ୍ରସ ରୋଡ଼, ପୁରୀ, ୭୫୨୦୦୨</span></p>
+        </div>
+        <span class="station-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+    </section>
+  </main>
+
+  <footer id="footer" class="temple-footer portal-footer">
+    <div class="footer-inner">
+      <div class="footer-grid footer-grid-single">
+        <div class="footer-col footer-col-contact">
+          <h3 class="footer-col-heading">ଅଫିସିଆଲ୍ ଯୋଗାଯୋଗ (ସନ୍ଦର୍ଭ)</h3>
+          <p class="footer-contact-note">ଶ୍ରୀଜଗନ୍ନାଥ ମନ୍ଦିର ପ୍ରଶାସନ, ପୁରୀ (ଅଫିସିଆଲ୍ କାର୍ଯ୍ୟାଳୟ):</p>
+          <ul class="footer-contact-list">
+            <li><i class="fa-solid fa-globe" aria-hidden="true"></i><a href="https://www.shreejagannatha.in" target="_blank" rel="noopener noreferrer">www.shreejagannatha.in</a></li>
+            <li><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:jagannatha.or@nic.in">jagannatha.or@nic.in</a></li>
+            <li><i class="fa-solid fa-phone" aria-hidden="true"></i><span>(୦୬୭୫୨) ୨୨୨୦୧</span></li>
+            <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>ଜରୁରୀକାଳୀନ ସହାୟତା: ୧୧୨</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <div class="footer-brand-title">ଜୟ ଜଗନ୍ନାଥ 🙏</div>
+        <p class="footer-copyright">ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ — ଭକ୍ତି ଓ ତଥ୍ୟ ପୋର୍ଟାଲ୍</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/bus-railway.js"></script>
+</body>
+</html>

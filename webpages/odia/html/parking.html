@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ପାର୍କିଂ - ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/parking.css">
+  <link rel="stylesheet" href="../../../css/common.css?v=20">
+</head>
+<body>
+  <header class="top-header-bar">
+    <a href="home.html" id="backHomeLink" class="header-back-btn" aria-label="Back to Home"><i class="fa-solid fa-chevron-left"></i></a>
+    <h1 class="header-page-title">ପାର୍କିଂ</h1>
+  </header>
+
+  <main class="page-wrapper">
+    <section class="page-header-card">
+      <h2 class="page-heading">ଯାନବାହାନ ପାର୍କିଂ ସ୍ଥଳ</h2>
+      <p class="page-subheading">ଆପଣ ଆପଣଙ୍କର ଦୁଇ ଏବଂ ଚାରି ଚକିଆ ଯାନ ନିମ୍ନଲିଖିତ ପାର୍କିଂ ସ୍ଥାନଗୁଡ଼ିକରେ ପାର୍କ କରିପାରିବେ ।</p>
+    </section>
+
+    <div class="tab-switch-card" role="tablist" aria-label="ଯାନବାହାନ ପ୍ରକାର ଚୟନ">
+      <button type="button" id="tabFourWheeler" class="tab-btn active" role="tab" aria-selected="true" aria-controls="fourWheelerList" data-target="fourWheelerList">
+        <i class="fa-solid fa-car"></i><span>ଚାରି ଚକିଆ</span>
+      </button>
+      <button type="button" id="tabTwoWheeler" class="tab-btn" role="tab" aria-selected="false" aria-controls="twoWheelerList" data-target="twoWheelerList">
+        <i class="fa-solid fa-motorcycle"></i><span>ଦୁଇ ଚକିଆ</span>
+      </button>
+    </div>
+
+    <section id="fourWheelerList" class="station-list" role="tabpanel" aria-labelledby="tabFourWheeler">
+      <a href="https://www.google.com/maps/search/?api=1&query=Jagannath+Ballav+Parking+Complex+Chandan+Chakata+Puri" target="_blank" rel="noopener noreferrer" class="station-card">
+        <img src="../../../images/parking_jb_complex.jpg" alt="ଜଗନ୍ନାଥ ବଲ୍ଲଭ ପାର୍କିଂ କମ୍ପ୍ଲେକ୍ସ" class="station-img" onerror="this.src='../../../images/logo/srimandir.jpg'">
+        <div class="station-content">
+          <h3 class="station-title">ଜଗନ୍ନାଥ ବଲ୍ଲଭ ପାର୍କିଂ କମ୍ପ୍ଲେକ୍ସ</h3>
+          <p class="station-address"><i class="fa-solid fa-location-dot"></i><span>ଚନ୍ଦନଚକଡ଼ା ପାଖ, ପୁରୀ</span></p>
+        </div>
+        <span class="station-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Jagannath+Ballav+Parking+Benu+Pokhari+Puri" target="_blank" rel="noopener noreferrer" class="station-card">
+        <img src="../../../images/parking_jb_benupokhari.jpg" alt="ଜଗନ୍ନାଥ ବଲ୍ଲଭ ପାର୍କିଂ" class="station-img" onerror="this.src='../../../images/logo/srimandir.jpg'">
+        <div class="station-content">
+          <h3 class="station-title">ଜଗନ୍ନାଥ ବଲ୍ଲଭ ପାର୍କିଂ</h3>
+          <p class="station-address"><i class="fa-solid fa-location-dot"></i><span>ବେଣୁ ପୋଖରୀ ପାଖ, ପୁରୀ</span></p>
+        </div>
+        <span class="station-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Puri+Municipality+Market+Parking+Grand+Road+Puri" target="_blank" rel="noopener noreferrer" class="station-card">
+        <img src="../../../images/parking_municipality_market.jpg" alt="ପୁରୀ ମ୍ୟୁନିସିପାଲିଟି ମାର୍କେଟ୍ ପାର୍କିଂ" class="station-img" onerror="this.src='../../../images/logo/srimandir.jpg'">
+        <div class="station-content">
+          <h3 class="station-title">ପୁରୀ ମ୍ୟୁନିସିପାଲିଟି ମାର୍କେଟ୍ ପାର୍କିଂ</h3>
+          <p class="station-address"><i class="fa-solid fa-location-dot"></i><span>ଗ୍ରାଣ୍ଡ ରୋଡ଼, ପୁରୀ</span></p>
+        </div>
+        <span class="station-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Purusottama+Car+Parking+Hospital+Road+Puri" target="_blank" rel="noopener noreferrer" class="station-card">
+        <img src="../../../images/parking_purusottama.jpg" alt="ପୁରୁଷୋତ୍ତମ କାର ପାର୍କିଂ" class="station-img" onerror="this.src='../../../images/logo/srimandir.jpg'">
+        <div class="station-content">
+          <h3 class="station-title">ପୁରୁଷୋତ୍ତମ କାର ପାର୍କିଂ</h3>
+          <p class="station-address"><i class="fa-solid fa-location-dot"></i><span>ହସ୍ପିଟାଲ୍ ପାଖ, ପୁରୀ</span></p>
+        </div>
+        <span class="station-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Mahodadhi+Market+Complex+Ranumati+Road+Puri" target="_blank" rel="noopener noreferrer" class="station-card">
+        <img src="../../../images/parking_mahodadhi.jpg" alt="ମହୋଦଧି ମାର୍କେଟ୍ କମ୍ପ୍ଲେକ୍ସ" class="station-img" onerror="this.src='../../../images/logo/srimandir.jpg'">
+        <div class="station-content">
+          <h3 class="station-title">ମହୋଦଧି ମାର୍କେଟ୍ କମ୍ପ୍ଲେକ୍ସ</h3>
+          <p class="station-address"><i class="fa-solid fa-location-dot"></i><span>ମାଛ ମାର୍କେଟ୍, ରାଣୁମତୀ ରୋଡ଼, ପୁରୀ</span></p>
+        </div>
+        <span class="station-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Blue+Flag+Beach+Parking+Subash+Bose+Square+Puri" target="_blank" rel="noopener noreferrer" class="station-card">
+        <img src="../../../images/parking_blue_flag.jpg" alt="ବ୍ଲୁ ଫ୍ଲାଗ ବିଚ୍" class="station-img" onerror="this.src='../../../images/logo/srimandir.jpg'">
+        <div class="station-content">
+          <h3 class="station-title">ବ୍ଲୁ ଫ୍ଲାଗ ବିଚ୍</h3>
+          <p class="station-address"><i class="fa-solid fa-location-dot"></i><span>ସୁବାସ ବୋଷ ଛକ, ପୁରୀ</span></p>
+        </div>
+        <span class="station-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Jatrika+Parking+Bada+Khunta+Puri" target="_blank" rel="noopener noreferrer" class="station-card">
+        <img src="../../../images/parking_jatrika.jpg" alt="ଯାତ୍ରୀକା ପାର୍କିଂ" class="station-img" onerror="this.src='../../../images/logo/srimandir.jpg'">
+        <div class="station-content">
+          <h3 class="station-title">ଯାତ୍ରୀକା ପାର୍କିଂ</h3>
+          <p class="station-address"><i class="fa-solid fa-location-dot"></i><span>ବଡ଼ ଖୁଣ୍ଟ ପାଖ, ପୁରୀ</span></p>
+        </div>
+        <span class="station-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+    </section>
+
+    <section id="twoWheelerList" class="station-list" role="tabpanel" aria-labelledby="tabTwoWheeler" hidden>
+      <a href="https://www.google.com/maps/search/?api=1&query=Jagannath+Ballav+Parking+Benu+Pokhari+Puri" target="_blank" rel="noopener noreferrer" class="station-card">
+        <img src="../../../images/parking_jb_benupokhari.jpg" alt="ଜଗନ୍ନାଥ ବଲ୍ଲଭ ପାର୍କିଂ" class="station-img" onerror="this.src='../../../images/logo/srimandir.jpg'">
+        <div class="station-content">
+          <h3 class="station-title">ଜଗନ୍ନାଥ ବଲ୍ଲଭ ପାର୍କିଂ</h3>
+          <p class="station-address"><i class="fa-solid fa-location-dot"></i><span>ବେଣୁ ପୋଖରୀ ପାଖ, ପୁରୀ</span></p>
+        </div>
+        <span class="station-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Puri+Municipality+Market+Parking+Grand+Road+Puri" target="_blank" rel="noopener noreferrer" class="station-card">
+        <img src="../../../images/parking_municipality_market.jpg" alt="ପୁରୀ ମ୍ୟୁନିସିପାଲିଟି ମାର୍କେଟ୍ ପାର୍କିଂ" class="station-img" onerror="this.src='../../../images/logo/srimandir.jpg'">
+        <div class="station-content">
+          <h3 class="station-title">ପୁରୀ ମ୍ୟୁନିସିପାଲିଟି ମାର୍କେଟ୍ ପାର୍କିଂ</h3>
+          <p class="station-address"><i class="fa-solid fa-location-dot"></i><span>ଗ୍ରାଣ୍ଡ ରୋଡ଼, ପୁରୀ</span></p>
+        </div>
+        <span class="station-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Mahodadhi+Market+Complex+Ranumati+Road+Puri" target="_blank" rel="noopener noreferrer" class="station-card">
+        <img src="../../../images/parking_mahodadhi.jpg" alt="ମହୋଦଧି ମାର୍କେଟ୍ କମ୍ପ୍ଲେକ୍ସ" class="station-img" onerror="this.src='../../../images/logo/srimandir.jpg'">
+        <div class="station-content">
+          <h3 class="station-title">ମହୋଦଧି ମାର୍କେଟ୍ କମ୍ପ୍ଲେକ୍ସ</h3>
+          <p class="station-address"><i class="fa-solid fa-location-dot"></i><span>ମାଛ ମାର୍କେଟ୍, ରାଣୁମତୀ ରୋଡ଼, ପୁରୀ</span></p>
+        </div>
+        <span class="station-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Blue+Flag+Beach+Parking+Subash+Bose+Square+Puri" target="_blank" rel="noopener noreferrer" class="station-card">
+        <img src="../../../images/parking_blue_flag.jpg" alt="ବ୍ଲୁ ଫ୍ଲାଗ ବିଚ୍" class="station-img" onerror="this.src='../../../images/logo/srimandir.jpg'">
+        <div class="station-content">
+          <h3 class="station-title">ବ୍ଲୁ ଫ୍ଲାଗ ବିଚ୍</h3>
+          <p class="station-address"><i class="fa-solid fa-location-dot"></i><span>ସୁବାସ ବୋଷ ଛକ, ପୁରୀ</span></p>
+        </div>
+        <span class="station-map-badge" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      </a>
+    </section>
+  </main>
+
+  <footer id="footer" class="temple-footer portal-footer">
+    <div class="footer-inner">
+      <div class="footer-grid footer-grid-single">
+        <div class="footer-col footer-col-contact">
+          <h3 class="footer-col-heading">ଅଫିସିଆଲ୍ ଯୋଗାଯୋଗ (ସନ୍ଦର୍ଭ)</h3>
+          <p class="footer-contact-note">ଶ୍ରୀଜଗନ୍ନାଥ ମନ୍ଦିର ପ୍ରଶାସନ, ପୁରୀ (ଅଫିସିଆଲ୍ କାର୍ଯ୍ୟାଳୟ):</p>
+          <ul class="footer-contact-list">
+            <li><i class="fa-solid fa-globe" aria-hidden="true"></i><a href="https://www.shreejagannatha.in" target="_blank" rel="noopener noreferrer">www.shreejagannatha.in</a></li>
+            <li><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:jagannatha.or@nic.in">jagannatha.or@nic.in</a></li>
+            <li><i class="fa-solid fa-phone" aria-hidden="true"></i><span>(୦୬୭୫୨) ୨୨୨୦୧</span></li>
+            <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>ଜରୁରୀକାଳୀନ ସହାୟତା: ୧୧୨</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <div class="footer-brand-title">ଜୟ ଜଗନ୍ନାଥ 🙏</div>
+        <p class="footer-copyright">ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ — ଭକ୍ତି ଓ ତଥ୍ୟ ପୋର୍ଟାଲ୍</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/parking.js"></script>
+</body>
+</html>

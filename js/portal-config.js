@@ -25,7 +25,7 @@
   });
 
   var LANGUAGES = Object.freeze({
-    or: Object.freeze({ code: "or", label: "ଓଡ଼ିଆ", dir: "webpages/odia", homeFile: "home.html", available: true }),
+    or: Object.freeze({ code: "or", label: "ଓଡ଼ିଆ", dir: "webpages/odia/html", homeFile: "home.html", available: true }),
     hi: Object.freeze({ code: "hi", label: "हिन्दी", dir: "webpages/hindi", homeFile: "home.html", available: false }),
     en: Object.freeze({ code: "en", label: "English", dir: "webpages/english", homeFile: "home.html", available: false })
   });

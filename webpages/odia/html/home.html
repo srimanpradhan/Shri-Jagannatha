@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ଶ୍ରୀଜଗନ୍ନାଥ - ମୁଖ୍ୟ ପୃଷ୍ଠା</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <link rel="stylesheet" href="../../../css/garuda.css?v=33">
+</head>
+
+<body>
+  <nav class="golden-navbar" aria-label="ମୁଖ୍ୟ ନେଭିଗେସନ୍">
+    <div class="nav-brand-row">
+      <a href="home.html" class="left-section" aria-label="ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ — ମୁଖ୍ୟ ପୃଷ୍ଠା">
+        <img src="jaga3.png" alt="ଜଗନ୍ନାଥ ଲୋଗୋ" class="logo" onerror="this.onerror=null;this.src='../../../images/logo/srimandir.jpg';">
+        <span class="logo-text">ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ</span>
+      </a>
+    </div>
+
+    <input type="checkbox" id="menu-toggle" aria-label="ମେନୁ ଟୋଗଲ୍">
+    <label class="hamburger" for="menu-toggle" aria-label="ମେନୁ ଖୋଲନ୍ତୁ">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path class="line line-top-bottom" d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"></path>
+        <path class="line" d="M7 16 27 16"></path>
+      </svg>
+    </label>
+    <label class="nav-drawer-backdrop" for="menu-toggle" aria-hidden="true"></label>
+
+    <div class="nav-menu-row">
+      <ul class="right-section">
+        <li class="nav-item" data-nav-key="complete-info">
+          <a href="web5.html"><i class="fa-solid fa-om" aria-hidden="true"></i><span>ସମ୍ପୂର୍ଣ୍ଣ ତଥ୍ୟ</span></a>
+        </li>
+
+        <li class="nav-item nav-dropdown" data-nav-key="traditions">
+          <button type="button" class="nav-tab-btn nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">
+            <i class="fa-solid fa-bell" aria-hidden="true"></i><span>ପରମ୍ପରା</span>
+            <i class="fa-solid fa-chevron-down nav-caret" aria-hidden="true"></i>
+          </button>
+          <ul class="nav-dropdown-menu" role="menu">
+            <li class="nav-dropdown-sub" role="none">
+              <button type="button" class="nav-submenu-toggle" aria-expanded="false" aria-haspopup="true">
+                <span>ନୀତି</span>
+                <i class="fa-solid fa-chevron-right nav-caret" aria-hidden="true"></i>
+              </button>
+              <ul class="nav-dropdown-menu nav-submenu" role="menu">
+                <li role="none"><a role="menuitem" href="niti.html"><span>ଦୈନିକ ନୀତି</span></a></li>
+                <li role="none"><a role="menuitem" href="niti.html#occasional"><span>ସାମୟିକ ନୀତି</span></a></li>
+              </ul>
+            </li>
+            <li class="nav-dropdown-sub" role="none">
+              <button type="button" class="nav-submenu-toggle" aria-expanded="false" aria-haspopup="true">
+                <span>ପ୍ରମୁଖ ପର୍ବପର୍ବାଣୀ</span>
+                <i class="fa-solid fa-chevron-right nav-caret" aria-hidden="true"></i>
+              </button>
+              <ul class="nav-dropdown-menu nav-submenu" role="menu">
+                <li role="none"><a role="menuitem" href="parba-parbani.html#ratha-yatra"><span>ରଥଯାତ୍ରା</span></a></li>
+                <li role="none"><a role="menuitem" href="parba-parbani.html#nabakalebara"><span>ନବକଳେବର</span></a></li>
+                <li role="none"><a role="menuitem" href="parba-parbani.html"><span>ଅନ୍ୟାନ୍ୟ ପର୍ବପର୍ବାଣୀ</span></a></li>
+              </ul>
+            </li>
+            <li role="none"><a role="menuitem" href="web23.html"><span>ସେବକ</span></a></li>
+            <li role="none"><a role="menuitem" href="web22.html"><span>ବେଶ</span></a></li>
+            <li role="none"><a role="menuitem" href="parba-parbani.html#calendar"><span>ପର୍ବପର୍ବାଣୀ କ୍ୟାଲେଣ୍ଡର</span></a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item nav-dropdown" data-nav-key="visitor-services">
+          <button type="button" class="nav-tab-btn nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">
+            <i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i><span>ପରିଦର୍ଶକ ସେବା</span>
+            <i class="fa-solid fa-chevron-down nav-caret" aria-hidden="true"></i>
+          </button>
+          <ul class="nav-dropdown-menu" role="menu">
+            <li role="none"><button type="button" role="menuitem" class="nav-menu-action" onclick="openDarshanaPopup()"><span>ଦର୍ଶନ ବ୍ୟବସ୍ଥା</span></button></li>
+            <li role="none"><a role="menuitem" href="#nearbyPlacesSection"><span>ମନ୍ଦିର ଗ୍ୟାଲେରୀ</span></a></li>
+            <li role="none"><a role="menuitem" href="#sangeet" data-pending-page="true"><span>ସଙ୍ଗୀତ</span></a></li>
+            <li role="none"><a role="menuitem" href="https://stayatpurijagannatha.in/" target="_blank" rel="noopener noreferrer"><span>ଭକ୍ତ ନିବାସ</span></a></li>
+            <li role="none"><a role="menuitem" href="parking.html"><span>ପାର୍କିଂ ବ୍ୟବସ୍ଥା</span></a></li>
+            <li role="none"><button type="button" role="menuitem" class="nav-menu-action" onclick="openCardPopup('suchana')"><span>ଜୋତା ଷ୍ଟାଣ୍ଡ</span></button></li>
+            <li role="none"><a role="menuitem" href="#ratha-samagri" data-pending-page="true"><span>ରଥ ସାମଗ୍ରୀ ବିକ୍ରୟ</span></a></li>
+            <li role="none"><button type="button" role="menuitem" class="nav-menu-action" onclick="openCardPopup('dana')"><span>ଅନଲାଇନ୍ ଦାନ</span></button></li>
+            <li role="none"><button type="button" role="menuitem" class="nav-menu-action" onclick="openCardPopup('hundi')"><span>ହୁଣ୍ଡି ସଂଗ୍ରହ</span></button></li>
+          </ul>
+        </li>
+
+        <li class="nav-item" data-nav-key="management">
+          <a href="../admin/html/admin.html"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>ପରିଚାଳନା</span></a>
+        </li>
+
+        <li class="nav-item" data-nav-key="chatbot">
+          <button type="button" class="nav-tab-btn" id="nav-chatbot-btn" aria-haspopup="dialog" aria-controls="garudaWindow" aria-expanded="false">
+            <i class="fa-solid fa-comments" aria-hidden="true"></i><span>ଚାଟ୍‌ବଟ୍</span>
+          </button>
+        </li>
+
+        <li class="nav-item" data-nav-key="quiz">
+          <a href="quiz.html"><i class="fa-solid fa-circle-question" aria-hidden="true"></i><span>ଜ୍ଞାନ ପରୀକ୍ଷା</span></a>
+        </li>
+
+        <li class="nav-item" data-nav-key="language">
+          <button type="button" class="nav-tab-btn" id="lang-btn" onclick="openLangModal()" aria-haspopup="dialog" aria-controls="langModal">
+            <i class="fa-solid fa-globe" aria-hidden="true"></i><span>ଭାଷା</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="modal-backdrop" id="langModal" role="dialog" aria-modal="true" aria-labelledby="langModalTitle" onclick="closeLangModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="modal-title" id="langModalTitle">ଭାଷା ବାଛନ୍ତୁ</h3>
+        <button type="button" class="modal-close" aria-label="ବନ୍ଦ କରନ୍ତୁ" onclick="closeLangModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="langOptionsList">
+        <button type="button" class="lang-option-btn selected" lang="or" data-lang="or" data-url="home.html" onclick="pickLangOption(this)">
+          <span>ଓଡ଼ିଆ</span>
+          <span class="lang-check" aria-hidden="true">✓</span>
+        </button>
+        <button type="button" class="lang-option-btn" lang="hi" data-lang="hi" data-url="" disabled aria-disabled="true" title="ହିନ୍ଦୀ ପୃଷ୍ଠା ବର୍ତ୍ତମାନ ଉପଲବ୍ଧ ନାହିଁ">
+          <span>हिन्दी</span>
+          <span class="lang-check" aria-hidden="true">✓</span>
+        </button>
+        <button type="button" class="lang-option-btn" lang="en" data-lang="en" data-url="" disabled aria-disabled="true" title="English page is not available yet">
+          <span>English</span>
+          <span class="lang-check" aria-hidden="true">✓</span>
+        </button>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="action-btn" onclick="applyLangModal()">ଠିକ୍ ଅଛି</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="temple-banner">
+    <img src="../../../images/logo/srimandir.jpg" alt="ଶ୍ରୀ ମନ୍ଦିର, ପୁରୀ">
+  </section>
+
+  <section class="notice-container">
+    <div class="notice-board">
+      <div class="notice-header">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>ସ୍ପଷ୍ଟୀକରଣ</span>
+      </div>
+      <div class="notice-body">
+        <ul>
+          <li><strong>ସୂଚନା:</strong> ଏହା ଶ୍ରୀମନ୍ଦିର ପ୍ରଶାସନର ଅଫିସିଆଲ୍ ୱେବସାଇଟ୍ ନୁହେଁ; ଏହି ୱେବସାଇଟ୍ କେବଳ ଭକ୍ତି ଓ ତଥ୍ୟ ପ୍ରଦାନ ଉଦ୍ଦେଶ୍ୟରେ ପ୍ରସ୍ତୁତ କରାଯାଇଛି। ଶ୍ରୀମନ୍ଦିର ପ୍ରଶାସନର ଅଫିସିଆଲ୍ ତଥ୍ୟ ପାଇଁ <a href="https://shreejagannatha.in" target="_blank" rel="noopener noreferrer">shreejagannatha.in</a> ପରିଦର୍ଶନ କରନ୍ତୁ।</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <main class="app-content-wrapper">
+    <section class="section-block" aria-label="ନୀତି ବିବରଣୀ">
+      <h2 class="section-heading"><a href="niti.html" class="section-heading-link">ନୀତି</a></h2>
+      <div class="slide-track" id="nitiSlideTrack"></div>
+    </section>
+
+    <section class="section-block" aria-label="ମୁଖ୍ୟ ବିକଳ୍ପ">
+      <div class="square-actions-grid">
+        <button type="button" class="square-action-btn" id="darshanActionBtn" onclick="openDarshanaPopup()">
+          <div class="square-icon-box"><i class="fa-solid fa-gopuram"></i></div>
+          <span class="square-action-label">ଦର୍ଶନ</span>
+        </button>
+
+        <a href="mahaprasada.html" class="square-action-btn">
+          <div class="square-icon-box"><i class="fa-solid fa-bowl-rice"></i></div>
+          <span class="square-action-label">ମହାପ୍ରସାଦ</span>
+        </a>
+
+        <a href="parba-parbani.html" class="square-action-btn">
+          <div class="square-icon-box"><i class="fa-solid fa-om"></i></div>
+          <span class="square-action-label">ପର୍ବପର୍ବାଣି</span>
+        </a>
+
+        <button type="button" class="square-action-btn" data-popup="jatri">
+          <div class="square-icon-box"><i class="fa-solid fa-circle-check"></i></div>
+          <span class="square-action-label">ଯାତ୍ରୀ ସୂଚନା</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section-block" aria-label="ତୀର୍ଥଯାତ୍ରୀ ସୁବିଧା">
+      <div class="utility-rects-wrap">
+        <a href="https://stayatpurijagannatha.in/" target="_blank" rel="noopener noreferrer" class="rect-card-full">
+          <div class="rect-text-col">
+            <h3 class="rect-title">ଭକ୍ତ ନିବାସ</h3>
+            <p class="rect-sub">ତୀର୍ଥଯାତ୍ରୀମାନଙ୍କ ପାଇଁ ମନ୍ଦିର ପାଖରେ ରହିବା ସ୍ଥାନ</p>
+          </div>
+          <div class="rect-icon-badge"><i class="fa-solid fa-hotel"></i></div>
+        </a>
+
+        <div class="rect-grid-two">
+          <a href="parking.html" class="rect-card-half">
+            <div class="rect-text-col">
+              <h3 class="rect-title">ପାର୍କିଂ</h3>
+              <p class="rect-sub">୨, ୩, ୪ ଚକିଆ</p>
+            </div>
+            <div class="rect-icon-badge"><i class="fa-solid fa-square-parking"></i></div>
+          </a>
+
+          <button type="button" class="rect-card-half" data-popup="suchana">
+            <div class="rect-text-col">
+              <h3 class="rect-title">ଜୋତା ଷ୍ଟାଣ୍ଡ୍</h3>
+              <p class="rect-sub">ନିଃଶୁଳ୍କ ସେବା</p>
+            </div>
+            <div class="rect-icon-badge"><i class="fa-solid fa-shoe-prints"></i></div>
+          </button>
+
+          <button type="button" class="rect-card-half" data-popup="dana">
+            <div class="rect-text-col">
+              <h3 class="rect-title">ଅନଲାଇନ୍ ଦାନ</h3>
+              <p class="rect-sub">ଦାନ କରନ୍ତୁ</p>
+            </div>
+            <div class="rect-icon-badge"><i class="fa-solid fa-hand-holding-heart"></i></div>
+          </button>
+
+          <button type="button" class="rect-card-half" data-popup="hundi">
+            <div class="rect-text-col">
+              <h3 class="rect-title">ହୁଣ୍ଡି ସଂଗ୍ରହ</h3>
+              <p class="rect-sub">ଏବେ ଦେଖନ୍ତୁ</p>
+            </div>
+            <div class="rect-icon-badge"><i class="fa-solid fa-box"></i></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block clean-surface-group" id="nearbyPlacesSection" aria-label="ନିକଟସ୍ଥ ଧାର୍ମିକ ସ୍ଥଳ">
+      <h2 class="section-heading">ନିକଟସ୍ଥ ଧାର୍ମିକ ସ୍ଥଳ</h2>
+      <div class="app-tab-bar" role="tablist">
+        <button type="button" class="app-tab-btn active" data-tab="temples">ମନ୍ଦିର</button>
+        <button type="button" class="app-tab-btn" data-tab="rituals">ନୀତିକାନ୍ତି ସ୍ଥଳ</button>
+      </div>
+      <div class="slide-track" id="nearbySlideTrack"></div>
+    </section>
+
+    <section class="section-block clean-surface-group" aria-label="ଯାତ୍ରୀ ତଥା ଭକ୍ତମାନଙ୍କ ଆବଶ୍ୟକତା">
+      <h2 class="section-heading">ଯାତ୍ରୀ ତଥା ଭକ୍ତମାନଙ୍କ ଆବଶ୍ୟକତା</h2>
+      <div class="bubble-grid" id="essentialsBubbleGrid"></div>
+      <div class="show-more-wrap">
+        <button type="button" class="show-more-btn" id="showMoreEssentialsBtn" aria-expanded="false" aria-label="ଅଧିକ ଦେଖନ୍ତୁ">
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <div class="card-popup-backdrop" id="cardPopupBackdrop" role="dialog" aria-modal="true" aria-labelledby="cardPopupTitle">
+    <div class="card-popup-box">
+      <div class="card-popup-header">
+        <span class="card-popup-title-wrap">
+          <i id="cardPopupIcon" class="fa fa-bullhorn" aria-hidden="true"></i>
+          <span id="cardPopupTitle">ସୂଚନା</span>
+        </span>
+        <button type="button" class="card-popup-close" id="cardPopupClose" aria-label="ବନ୍ଦ କରନ୍ତୁ">&times;</button>
+      </div>
+      <div class="card-popup-body">
+        <div class="card-popup-content" id="cardPopupText"></div>
+      </div>
+      <div class="card-popup-footer">
+        <button type="button" class="card-popup-btn" id="cardPopupOk">ଠିକ୍ ଅଛି</button>
+      </div>
+    </div>
+  </div>
+
+  <footer id="footer" class="temple-footer portal-footer">
+    <div class="footer-inner">
+      <div class="footer-grid footer-grid-single">
+        <div class="footer-col footer-col-contact">
+          <h3 class="footer-col-heading">ଅଫିସିଆଲ୍ ଯୋଗାଯୋଗ (ସନ୍ଦର୍ଭ)</h3>
+          <p class="footer-contact-note">ଶ୍ରୀଜଗନ୍ନାଥ ମନ୍ଦିର ପ୍ରଶାସନ, ପୁରୀ (ଅଫିସିଆଲ୍ କାର୍ଯ୍ୟାଳୟ):</p>
+          <ul class="footer-contact-list">
+            <li><i class="fa-solid fa-globe" aria-hidden="true"></i><a href="https://www.shreejagannatha.in" target="_blank" rel="noopener noreferrer">www.shreejagannatha.in</a></li>
+            <li><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:jagannatha.or@nic.in">jagannatha.or@nic.in</a></li>
+            <li><i class="fa-solid fa-phone" aria-hidden="true"></i><span>(୦୬୭୫୨) ୨୨୨୦୧</span></li>
+            <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>ଜରୁରୀକାଳୀନ ସହାୟତା: ୧୧୨</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <div class="footer-brand-title">ଜୟ ଜଗନ୍ନାଥ 🙏</div>
+        <p class="footer-copyright">ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ — ଭକ୍ତି ଓ ତଥ୍ୟ ପୋର୍ଟାଲ୍</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/home.js"></script>
+  <script src="../../../js/portal-config.js?v=2" defer></script>
+  <script src="../../../js/portal-api.js?v=1" defer></script>
+  <script src="../../../js/portal-nav.js?v=2" defer></script>
+  <script src="../../../js/garuda.js?v=41" defer></script>
+</body>
+</html>

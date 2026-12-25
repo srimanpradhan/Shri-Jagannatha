@@ -4,9 +4,16 @@ Static multi-page web portal for Shri Jagannatha Dham, Puri, compatible with Git
 
 ## Project Structure
 
-- `index.html` — Landing intro page redirecting to `webpages/odia/home.html`.
+- `index.html` — Landing intro page redirecting to `webpages/odia/html/home.html`.
 - `webpages/`
-  - `odia/` — Active Odia pages (`home.html`, utility pages, and `admin/admin.html`).
+  - `odia/`
+    - `html/` — Active Odia HTML pages (`home.html`, `niti.html`, `mahaprasada.html`, utility pages).
+    - `css/` — Page-specific Odia stylesheets (one `.css` file per page).
+    - `js/` — Page-specific Odia scripts (one `.js` file per page).
+    - `admin/`
+      - `html/admin.html` — Admin dashboard HTML.
+      - `css/admin.css` — Admin dashboard stylesheet.
+      - `js/admin.js` — Admin dashboard script.
   - `hindi/` & `english/` — Reserved directories for future Hindi and English pages.
 - `css/`
   - `common.css` — Shared portal theme styles for subpages.
@@ -27,8 +34,8 @@ Static multi-page web portal for Shri Jagannatha Dham, Puri, compatible with Git
 
 ## Adding Future Pages or Languages
 
-1. Place new pages inside `webpages/odia/`, `webpages/hindi/`, or `webpages/english/` with `<html lang="or|hi|en">`.
-2. Reuse shared stylesheets and scripts with relative paths (e.g., `../../css/common.css`, `../../js/portal-config.js`, `../../js/portal-api.js`, `../../js/portal-nav.js`, and optionally `../../css/garuda.css` and `../../js/garuda.js`).
+1. Place each page's files under `webpages/<language>/html/`, `webpages/<language>/css/`, and `webpages/<language>/js/` (and `admin/{html,css,js}/` if applicable).
+2. Reference page-specific assets via `../css/<page>.css` and `../js/<page>.js`, and shared root assets via `../../../css/...`, `../../../js/...`, and `../../../images/...` (`../../../../` for `admin/html/admin.html`).
 3. Keep all private API keys and backend credentials on the server environment only — never in frontend files.
 
 ## Local Development
