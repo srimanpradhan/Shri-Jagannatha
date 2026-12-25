@@ -1405,6 +1405,7 @@
       updateSizeToggleUI();
       document.body.classList.add("garuda-open");
       launcher.setAttribute("aria-expanded", "true");
+      if (navChatbotBtn) navChatbotBtn.setAttribute("aria-expanded", "true");
       win.setAttribute("aria-hidden", "false");
       win.classList.add("is-open");
       applyViewportLayout();
@@ -1425,6 +1426,7 @@
       document.body.classList.remove("garuda-maximized");
       document.documentElement.classList.remove("garuda-maximized");
       launcher.setAttribute("aria-expanded", "false");
+      if (navChatbotBtn) navChatbotBtn.setAttribute("aria-expanded", "false");
       win.setAttribute("aria-hidden", "true");
       win.classList.remove("is-open");
       win.setAttribute("aria-modal", "false");
@@ -1445,7 +1447,11 @@
     }
 
     // Event wiring (attached once per page lifecycle)
+    const navChatbotBtn = document.getElementById("nav-chatbot-btn");
     launcher.addEventListener("click", openChat);
+    if (navChatbotBtn) {
+      navChatbotBtn.addEventListener("click", openChat);
+    }
     closeBtn.addEventListener("click", closeChat);
     scrim.addEventListener("click", closeChat);
     sizeToggle.addEventListener("click", toggleSize);
