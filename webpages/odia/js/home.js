@@ -456,30 +456,89 @@ function buildHundiPopupHtml() {
   `;
 }
 
-async function openDarshanaPopup() {
-  syncAllFromDashboard();
-  if (window.PortalAPI) {
-    const res = await window.PortalAPI.getDarshanStatus();
-    if (res && res.ok && res.data) {
-      const mapped = window.PortalAPI.mapDarshanFromApi(res.data);
-      if (mapped) {
-        darshanaState = { ...mapped, loadedFromApi: true };
-        backendSyncState.darshanLoaded = true;
-      }
-    }
+let activePopupKind = "";
+let darshanaRefreshSeq = 0;
+
+function buildDarshanaPopupHtml(viewState) {
+  if (viewState === "loading") {
+    return `<p class="darshana-popup-status">ଦର୍ଶନ ସ୍ଥିତି ଲୋଡ୍ ହେଉଛି...</p>`;
   }
-  const kathaText = darshanaState.label || (darshanaState.type === "bhitara" ? "ଭିତର କାଠ" : "ବାହାର କାଠ");
-  const popupHtml = darshanaState.status === "closed"
+  if (viewState === "error") {
+    return `<p class="darshana-popup-status">ଦର୍ଶନ ସୂଚନା ବର୍ତ୍ତମାନ ଉପଲବ୍ଧ ନାହିଁ।</p>`;
+  }
+  const rawType = String(darshanaState.type || darshanaState.rawType || "").trim().toUpperCase();
+  const kathaText = darshanaState.label || (
+    rawType === "BHITARA" || rawType === "BHITARA_KATHA"
+      ? "ଭିତର କାଠ"
+      : (rawType === "SAHANAMELA" ? "ସାହାଣ ମେଳା ଦର୍ଶନ" : "ବାହାର କାଠ")
+  );
+  return darshanaState.status === "closed"
     ? `<p class="darshana-popup-status">ଦର୍ଶନ ବନ୍ଦ ଅଛି</p>`
     : `<p class="darshana-popup-status">ଦର୍ଶନ ଚାଲୁଅଛି:<span class="darshana-popup-sub">${escapeHtml(kathaText)}</span></p>`;
-
-  cardIcon.className = "fa-solid fa-gopuram";
-  cardTitle.textContent = "ଦର୍ଶନ";
-  cardText.classList.remove("photo-only");
-  cardText.innerHTML = popupHtml;
-  cardBackdrop.classList.add("show");
-  document.body.style.overflow = "hidden";
 }
+
+function renderDarshanaPopupContent(viewState) {
+  const popupBackdrop = document.getElementById("cardPopupBackdrop");
+  const popupIcon = document.getElementById("cardPopupIcon");
+  const popupTitle = document.getElementById("cardPopupTitle");
+  const popupText = document.getElementById("cardPopupText");
+  if (!popupBackdrop || !popupIcon || !popupTitle || !popupText) return false;
+
+  popupIcon.className = "fa-solid fa-gopuram";
+  popupTitle.textContent = "ଦର୍ଶନ";
+  popupText.classList.remove("photo-only");
+  popupText.innerHTML = buildDarshanaPopupHtml(viewState);
+  return true;
+}
+
+function openDarshanaPopup() {
+  activePopupKind = "darshana";
+  const reqId = ++darshanaRefreshSeq;
+
+  const popupBackdrop = document.getElementById("cardPopupBackdrop");
+  const initialMode = backendSyncState.darshanLoaded ? "ready" : "loading";
+  if (!renderDarshanaPopupContent(initialMode) || !popupBackdrop) return;
+
+  popupBackdrop.classList.add("show");
+  document.body.style.overflow = "hidden";
+
+  if (window.PortalAPI && typeof window.PortalAPI.getDarshanStatus === "function") {
+    Promise.resolve(window.PortalAPI.getDarshanStatus())
+      .then((res) => {
+        if (reqId !== darshanaRefreshSeq || activePopupKind !== "darshana" || !popupBackdrop.classList.contains("show")) {
+          if (res && res.ok && res.data) {
+            const lateMapped = window.PortalAPI.mapDarshanFromApi(res.data);
+            if (lateMapped) {
+              darshanaState = { ...lateMapped, loadedFromApi: true };
+              backendSyncState.darshanLoaded = true;
+            }
+          }
+          return;
+        }
+        if (res && res.ok && res.data) {
+          const mapped = window.PortalAPI.mapDarshanFromApi(res.data);
+          if (mapped) {
+            darshanaState = { ...mapped, loadedFromApi: true };
+            backendSyncState.darshanLoaded = true;
+            renderDarshanaPopupContent("ready");
+            return;
+          }
+        }
+        if (!backendSyncState.darshanLoaded) {
+          renderDarshanaPopupContent("error");
+        }
+      })
+      .catch(() => {
+        if (reqId === darshanaRefreshSeq && activePopupKind === "darshana" && popupBackdrop.classList.contains("show") && !backendSyncState.darshanLoaded) {
+          renderDarshanaPopupContent("error");
+        }
+      });
+  } else if (!backendSyncState.darshanLoaded) {
+    renderDarshanaPopupContent("error");
+  }
+}
+
+window.openDarshanaPopup = openDarshanaPopup;
 
 const nitiSlideTrack = document.getElementById("nitiSlideTrack");
 
@@ -962,6 +1021,7 @@ function openCardPopup(key) {
   }
   const data = popupData[key];
   if (!data) return;
+  activePopupKind = "card";
   cardIcon.className = data.icon;
   cardTitle.textContent = data.title;
   cardText.classList.remove("photo-only");
@@ -971,6 +1031,7 @@ function openCardPopup(key) {
 }
 
 function openNoticePhotoPopup(photoSrc) {
+  activePopupKind = "notice-photo";
   cardIcon.className = "fa fa-bullhorn";
   cardTitle.textContent = "ସୂଚନା ଫଳକ";
   cardText.classList.add("photo-only");
@@ -980,6 +1041,7 @@ function openNoticePhotoPopup(photoSrc) {
 }
 
 function closeCardPopup() {
+  activePopupKind = "";
   cardBackdrop.classList.remove("show");
   document.body.style.overflow = "";
 }

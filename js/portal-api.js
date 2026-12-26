@@ -341,7 +341,7 @@
   // Shared DTO mappers used across home.html, niti.html, mahaprasada.html, and admin.html
   function mapDarshanLabel(rawType) {
     var upper = String(rawType || "").trim().toUpperCase();
-    if (upper === "SAHANAMELA") return "ସାହାଣମେଲା ଦର୍ଶନ";
+    if (upper === "SAHANAMELA") return "ସାହାଣ ମେଳା ଦର୍ଶନ";
     if (upper === "BHITARA" || upper === "BHITARA_KATHA") return "ଭିତର କାଠ";
     if (upper === "BAHARA" || upper === "BAHARA_KATHA") return "ବାହାର କାଠ";
     if (!upper) return "ଦର୍ଶନ";
