@@ -3458,3 +3458,97 @@ body::-webkit-scrollbar,
     font-size: 12px;
   }
 }
+
+/* ============================================================================
+ * App-style text/content opacity hover override (reversible)
+ * Keeps card boxes completely calm (no gold border, lift, or shadow jump)
+ * and applies subtle native-app opacity feedback to inner content only.
+ * Remove this block to restore the previous whole-box hover design.
+ * ============================================================================ */
+.niti-slide-card,
+.square-action-btn,
+.rect-card-full,
+.rect-card-half,
+.nearby-slide-card,
+.bubble-item {
+  transition: none;
+}
+
+.niti-slide-card > *,
+.square-action-btn > *,
+.rect-card-full > *,
+.rect-card-half > *,
+.nearby-slide-card > *,
+.bubble-item > * {
+  transition: opacity 0.16s ease;
+}
+
+.niti-slide-card:hover,
+.niti-slide-card:active,
+.niti-slide-card:focus-visible,
+.square-action-btn:hover,
+.square-action-btn:active,
+.square-action-btn:focus-visible,
+.rect-card-full:hover,
+.rect-card-full:active,
+.rect-card-full:focus-visible,
+.rect-card-half:hover,
+.rect-card-half:active,
+.rect-card-half:focus-visible,
+.nearby-slide-card:hover,
+.nearby-slide-card:active {
+  transform: none;
+  box-shadow: var(--shadow-soft);
+  border-color: var(--border-hairline);
+}
+
+.bubble-item:hover,
+.bubble-item:active,
+.bubble-item:focus-visible {
+  transform: none;
+}
+
+.bubble-item:hover .bubble-circle,
+.bubble-item:active .bubble-circle,
+.bubble-item:focus-visible .bubble-circle {
+  background: var(--surface-gold-light);
+  border-color: var(--border-gold-soft);
+  color: var(--maroon);
+}
+
+@media (min-width: 1057px) {
+  .bubble-item:hover,
+  .bubble-item:active,
+  .bubble-item:focus-visible {
+    border-color: var(--border-hairline);
+    box-shadow: none;
+  }
+}
+
+@media (hover: hover) {
+  .niti-slide-card:hover > *,
+  .square-action-btn:hover > *,
+  .rect-card-full:hover > *,
+  .rect-card-half:hover > *,
+  .bubble-item:hover > * {
+    opacity: 0.52;
+  }
+}
+
+.niti-slide-card:active > *,
+.square-action-btn:active > *,
+.rect-card-full:active > *,
+.rect-card-half:active > *,
+.bubble-item:active > * {
+  opacity: 0.36;
+}
+
+.niti-slide-card:focus-visible,
+.square-action-btn:focus-visible,
+.rect-card-full:focus-visible,
+.rect-card-half:focus-visible,
+.bubble-item:focus-visible {
+  outline: 2px solid rgba(122, 21, 21, 0.35);
+  outline-offset: 2px;
+}
+

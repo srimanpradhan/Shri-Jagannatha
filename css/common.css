@@ -3047,3 +3047,47 @@ body:not(.is-homepage) .toast {
     font-size: 16px;
   }
 }
+
+/* ============================================================================
+ * 15. App-style text/content opacity hover override (reversible)
+ * Keeps subpage card boxes completely calm (no gold border, lift, or shadow
+ * jump) and applies subtle native-app opacity feedback to clickable card
+ * content only. Remove this block to restore the previous box-hover design.
+ * ============================================================================ */
+body:not(.is-homepage) :is(.station-card, .atm-card, .water-card, .pump-card, .toilet-card, .niti-item-box, .beach-card, .center-card, .booth-card) {
+  transition: none;
+}
+
+body:not(.is-homepage) :is(.station-card, .atm-card, .water-card, .pump-card, .toilet-card, .niti-item-box) > * {
+  transition: opacity 0.16s ease;
+}
+
+body:not(.is-homepage) :is(.station-card, .atm-card, .water-card, .pump-card, .toilet-card, .niti-item-box, .beach-card, .center-card, .booth-card):is(:hover, :active, :focus-visible) {
+  transform: none;
+  box-shadow: var(--shadow-soft);
+  border-color: var(--border-hairline);
+  background: var(--surface-white);
+}
+
+body:not(.is-homepage) .timeline-row.is-live .niti-item-box:is(:hover, :active, :focus-visible) {
+  border: 2px solid var(--live-green);
+  border-left: 6px solid var(--live-green);
+  background: linear-gradient(120deg, #F3FCF6 0%, #FFFFFF 100%);
+  box-shadow: 0 8px 22px rgba(30, 142, 62, 0.14);
+}
+
+@media (hover: hover) {
+  body:not(.is-homepage) :is(.station-card, .atm-card, .water-card, .pump-card, .toilet-card, .niti-item-box):hover > * {
+    opacity: 0.52;
+  }
+}
+
+body:not(.is-homepage) :is(.station-card, .atm-card, .water-card, .pump-card, .toilet-card, .niti-item-box):active > * {
+  opacity: 0.36;
+}
+
+body:not(.is-homepage) :is(.station-card, .atm-card, .water-card, .pump-card, .toilet-card, .niti-item-box):focus-visible {
+  outline: 2px solid rgba(122, 21, 21, 0.35);
+  outline-offset: 2px;
+}
+
