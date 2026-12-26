@@ -369,22 +369,33 @@ body.garuda-maximized {
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
+  overflow-anchor: none;
   padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 12px;
   background: var(--bg-clean, #F9F9FB);
-  scrollbar-width: thin;
-  scrollbar-color: var(--border-gold-soft, #F0D996) transparent;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 .garuda-body::-webkit-scrollbar {
-  width: 6px;
+  display: none;
+  width: 0;
+  height: 0;
 }
 
-.garuda-body::-webkit-scrollbar-thumb {
-  background: var(--border-gold-soft, #F0D996);
-  border-radius: 3px;
+.garuda-window,
+.garuda-window * {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.garuda-window::-webkit-scrollbar,
+.garuda-window *::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 /* Welcome Screen — flex-shrink: 0 and normal flow prevent top emblem clipping */
@@ -956,15 +967,11 @@ body.garuda-maximized {
   resize: none;
   overflow-x: hidden;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   scrollbar-width: none;
   -ms-overflow-style: none;
   transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.garuda-input::-webkit-scrollbar {
-  display: none;
 }
 
 .garuda-input::-webkit-scrollbar {

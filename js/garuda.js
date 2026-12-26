@@ -735,8 +735,14 @@
     let baselineInnerHeight = window.innerHeight;
     let lastViewportWidth = window.innerWidth;
     let lastKeyboardVpHeight = window.innerHeight;
+    let lastInnerHeight = window.innerHeight;
     let wasKeyboardOpen = false;
     let keyboardTimers = [];
+    let scrollRestoreTimers = [];
+    let shouldStickToBottom = true;
+    let savedDistanceFromBottom = 0;
+    let lastLayoutChangeAt = 0;
+    let userTouchingBody = false;
 
     function isMobileViewport() {
       return window.innerWidth <= 600;
@@ -745,6 +751,12 @@
     function isCoarsePointer() {
       return Boolean(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
     }
+
+    function syncEnterKeyHint() {
+      input.setAttribute("enterkeyhint", isCoarsePointer() ? "enter" : "send");
+    }
+
+    syncEnterKeyHint();
 
     function isCompactLandscape() {
       return window.innerHeight <= 500 && window.innerWidth <= 960 && isCoarsePointer();
@@ -764,6 +776,47 @@
       while (keyboardTimers.length) {
         window.clearTimeout(keyboardTimers.pop());
       }
+    }
+
+    function clearScrollRestoreTimers() {
+      while (scrollRestoreTimers.length) {
+        window.clearTimeout(scrollRestoreTimers.pop());
+      }
+    }
+
+    function captureBodyScrollState() {
+      if (!state.isOpen || messagesEl.children.length === 0) return;
+      const maxScroll = Math.max(0, body.scrollHeight - body.clientHeight);
+      if (maxScroll <= 0) {
+        shouldStickToBottom = true;
+        savedDistanceFromBottom = 0;
+        return;
+      }
+      const dist = Math.max(0, maxScroll - body.scrollTop);
+      savedDistanceFromBottom = dist;
+      shouldStickToBottom = dist <= 120;
+    }
+
+    function restoreBodyScrollPosition() {
+      if (!state.isOpen) return;
+      if (messagesEl.children.length === 0) {
+        body.scrollTop = 0;
+        return;
+      }
+      if (shouldStickToBottom) {
+        body.scrollTop = body.scrollHeight;
+      } else {
+        const maxScroll = Math.max(0, body.scrollHeight - body.clientHeight);
+        body.scrollTop = Math.max(0, maxScroll - savedDistanceFromBottom);
+      }
+    }
+
+    function scheduleScrollRestore() {
+      clearScrollRestoreTimers();
+      window.requestAnimationFrame(restoreBodyScrollPosition);
+      [80, 220, 380, 540].forEach((delay) => {
+        scrollRestoreTimers.push(window.setTimeout(restoreBodyScrollPosition, delay));
+      });
     }
 
     function clearViewportInlineStyles() {
@@ -816,9 +869,18 @@
         layoutShrank ||
         (isCoarsePointer() && inputFocused && shrinkFromBaseline > 80);
       const justOpenedKeyboard = keyboardLikelyOpen && !wasKeyboardOpen;
+      const justClosedKeyboard = !keyboardLikelyOpen && wasKeyboardOpen;
       const viewportShrankWhileOpen = keyboardLikelyOpen && vpHeight < lastKeyboardVpHeight - 4;
+      const viewportGrew = vpHeight > lastKeyboardVpHeight + 4;
+      const innerHeightGrew = innerH > lastInnerHeight + 4;
+      const layoutChanged = justOpenedKeyboard || justClosedKeyboard || viewportShrankWhileOpen || viewportGrew || Math.abs(innerH - lastInnerHeight) > 4;
+      const shouldRestoreOnExpand = messagesEl.children.length > 0 && (justClosedKeyboard || viewportGrew || innerHeightGrew);
+      if (layoutChanged) {
+        lastLayoutChangeAt = Date.now();
+      }
       wasKeyboardOpen = keyboardLikelyOpen;
       lastKeyboardVpHeight = vpHeight;
+      lastInnerHeight = innerH;
 
       const safe = getSafeAreaInsets();
       const mobileMode = isMobileViewport();
@@ -838,6 +900,7 @@
             win.style.height = "auto";
             win.style.maxHeight = "none";
             if (justOpenedKeyboard || viewportShrankWhileOpen) scrollToBottom();
+            else if (shouldRestoreOnExpand) scheduleScrollRestore();
             return;
           }
           win.style.right = "auto";
@@ -848,6 +911,7 @@
           win.style.height = vpHeight + "px";
           win.style.maxHeight = vpHeight + "px";
           if (justOpenedKeyboard || viewportShrankWhileOpen) scrollToBottom();
+          else if (shouldRestoreOnExpand) scheduleScrollRestore();
           return;
         }
 
@@ -877,6 +941,7 @@
           }
 
           if (justOpenedKeyboard || viewportShrankWhileOpen) scrollToBottom();
+          else if (shouldRestoreOnExpand) scheduleScrollRestore();
           return;
         }
 
@@ -913,6 +978,7 @@
         win.style.width = Math.max(220, vpWidth - leftPad - rightPad) + "px";
         win.style.height = Math.round(targetH) + "px";
         win.style.maxHeight = maxH + "px";
+        if (shouldRestoreOnExpand) scheduleScrollRestore();
         return;
       }
 
@@ -941,8 +1007,10 @@
         win.style.height = availH + "px";
         win.style.maxHeight = availH + "px";
         if (justOpenedKeyboard) scrollToBottom();
+        else if (shouldRestoreOnExpand) scheduleScrollRestore();
       } else {
         clearViewportInlineStyles();
+        if (shouldRestoreOnExpand) scheduleScrollRestore();
       }
     }
 
@@ -959,18 +1027,32 @@
     }
 
     function autoResizeInput() {
+      const prevScrollTop = input.scrollTop;
+      const wasAtBottom = input.scrollHeight - input.scrollTop - input.clientHeight <= 4;
       input.style.height = "auto";
       const vv = window.visualViewport;
       const vpHeight = Math.round(vv ? vv.height : window.innerHeight);
-      const compact = isMobileViewport() || isCompactLandscape();
-      const baseMax = compact ? 92 : 108;
-      const maxH = Math.min(baseMax, Math.max(42, Math.floor(vpHeight * 0.25)));
-      const minH = compact ? 42 : 44;
+      const compactLandscape = isCompactLandscape();
+      const mobile = isMobileViewport();
+      const baseMax = compactLandscape ? 76 : (mobile ? 92 : 108);
+      const minH = compactLandscape ? 40 : (mobile ? 42 : 44);
+      const maxH = Math.min(baseMax, Math.max(minH, Math.floor(vpHeight * 0.25)));
       const nextHeight = Math.min(maxH, Math.max(minH, input.scrollHeight));
       input.style.height = nextHeight + "px";
+      if (input.scrollHeight > nextHeight) {
+        const atEnd = typeof input.selectionEnd === "number" && input.selectionEnd === input.value.length;
+        if (wasAtBottom && atEnd && document.activeElement === input) {
+          input.scrollTop = input.scrollHeight;
+        } else if (prevScrollTop > 0) {
+          input.scrollTop = prevScrollTop;
+        }
+      }
     }
 
     function scrollToBottom() {
+      shouldStickToBottom = true;
+      savedDistanceFromBottom = 0;
+      clearScrollRestoreTimers();
       window.requestAnimationFrame(() => {
         if (messagesEl.children.length === 0) {
           body.scrollTop = 0;
@@ -1430,9 +1512,12 @@
 
       baselineInnerHeight = window.innerHeight;
       lastViewportWidth = window.innerWidth;
+      lastKeyboardVpHeight = Math.round((window.visualViewport && window.visualViewport.height) || window.innerHeight);
+      lastInnerHeight = window.innerHeight;
       wasKeyboardOpen = false;
       state.isOpen = true;
       updateSizeToggleUI();
+      syncEnterKeyHint();
       document.body.classList.add("garuda-open");
       launcher.setAttribute("aria-expanded", "true");
       if (navChatbotBtn) navChatbotBtn.setAttribute("aria-expanded", "true");
@@ -1448,6 +1533,7 @@
     function closeChat() {
       if (!state.isOpen) return;
       clearViewportTimers();
+      clearScrollRestoreTimers();
       if (document.activeElement === input) {
         input.blur();
       }
@@ -1508,15 +1594,36 @@
       keyboardTimers.push(window.setTimeout(() => { applyViewportLayout(); scrollToBottom(); }, 720));
     });
 
+    body.addEventListener("touchstart", () => {
+      userTouchingBody = true;
+      clearScrollRestoreTimers();
+    }, { passive: true });
+    body.addEventListener("touchend", () => { userTouchingBody = false; }, { passive: true });
+    body.addEventListener("touchcancel", () => { userTouchingBody = false; }, { passive: true });
+    body.addEventListener("wheel", () => {
+      clearScrollRestoreTimers();
+    }, { passive: true });
+    body.addEventListener("scroll", () => {
+      if (userTouchingBody || (Date.now() - lastLayoutChangeAt > 180)) {
+        captureBodyScrollState();
+      }
+    }, { passive: true });
+
     input.addEventListener("blur", () => {
       clearViewportTimers();
+      if (!state.isOpen) return;
+      lastLayoutChangeAt = Date.now();
+      if (messagesEl.children.length > 0) {
+        scheduleScrollRestore();
+      }
       keyboardTimers.push(window.setTimeout(applyViewportLayout, 120));
       keyboardTimers.push(window.setTimeout(applyViewportLayout, 300));
       keyboardTimers.push(window.setTimeout(applyViewportLayout, 500));
     });
 
     input.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" && !e.shiftKey) {
+      if (e.isComposing || e.keyCode === 229) return;
+      if (e.key === "Enter" && !e.shiftKey && !isCoarsePointer()) {
         e.preventDefault();
         if (!sendBtn.disabled) {
           sendUserMessage(input.value, false);
@@ -1553,8 +1660,10 @@
     }
 
     window.addEventListener("resize", () => {
+      syncEnterKeyHint();
       if (state.isOpen) {
         updateSizeToggleUI();
+        if (input.value.length > 0) autoResizeInput();
         scheduleViewportSync();
       }
     });
@@ -1562,15 +1671,18 @@
     window.addEventListener("orientationchange", () => {
       baselineInnerHeight = window.innerHeight;
       lastViewportWidth = window.innerWidth;
+      lastInnerHeight = window.innerHeight;
       clearViewportTimers();
       window.setTimeout(() => {
         baselineInnerHeight = window.innerHeight;
         lastViewportWidth = window.innerWidth;
+        lastInnerHeight = window.innerHeight;
         if (state.isOpen) {
           updateSizeToggleUI();
           autoResizeInput();
           applyViewportLayout();
-          scrollToBottom();
+          if (messagesEl.children.length > 0) scheduleScrollRestore();
+          else scrollToBottom();
         }
       }, 220);
     });
