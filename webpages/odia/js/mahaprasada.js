@@ -61,7 +61,38 @@ function loadLocalItems() {
   return DEFAULT_MAHA_ITEMS;
 }
 
+function formatScheduleDate(rawDate) {
+  const value = String(rawDate || "").trim();
+  if (!value) return "--:--";
+  const match = value.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+  if (!match) return toOdiaNum(value);
+  return toOdiaNum(`${match[3].padStart(2, "0")}/${match[2].padStart(2, "0")}/${match[1]}`);
+}
+
+function readStoredMahaDate() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return "";
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed.mahaDate === "string" ? parsed.mahaDate.trim() : "";
+  } catch (_) {
+    return "";
+  }
+}
+
+function extractBackendDate(items) {
+  if (!Array.isArray(items)) return "";
+  for (const item of items) {
+    const raw = item && (item.scheduleDate || item.mahaDate || item.mahaprasadaDate || item.date);
+    if (raw && String(raw).trim()) return String(raw).trim();
+  }
+  return "";
+}
+
+let backendMahaDate = "";
+
 const timelineListEl = document.getElementById("mahaTimelineList");
+const mahaDateTextEl = document.getElementById("mahaDateText");
 const mahaModalBackdrop = document.getElementById("mahaModalBackdrop");
 const mahaModalTitle = document.getElementById("mahaModalTitle");
 const mahaModalPhoto = document.getElementById("mahaModalPhoto");
@@ -69,7 +100,83 @@ const mahaModalInfo = document.getElementById("mahaModalInfo");
 const mahaModalClose = document.getElementById("mahaModalClose");
 const mahaModalOk = document.getElementById("mahaModalOk");
 
-let currentItems = loadLocalItems();
+function renderMahaDate(rawDateOverride) {
+  if (!mahaDateTextEl) return;
+  const span = mahaDateTextEl.querySelector("span") || mahaDateTextEl;
+  const rawDate = rawDateOverride !== undefined
+    ? rawDateOverride
+    : (backendMahaDate || readStoredMahaDate());
+  span.textContent = `ତାରିଖ: ${formatScheduleDate(rawDate)}`;
+}
+
+let currentItems = [];
+let userHasScrolled = false;
+let hasAutoScrolled = false;
+
+const EMPTY_MAHA_MESSAGE = "ବର୍ତ୍ତମାନ ସର୍ବସାଧାରଣଙ୍କ ନିମନ୍ତେ ମହାପ୍ରସାଦ ଉପଲବ୍ଧ ନାହିଁ।";
+
+function markUserScrolled() {
+  userHasScrolled = true;
+}
+
+window.addEventListener("touchstart", markUserScrolled, { passive: true, once: true });
+window.addEventListener("wheel", markUserScrolled, { passive: true, once: true });
+window.addEventListener("keydown", markUserScrolled, { passive: true, once: true });
+
+function scrollToCurrentMahaprasada() {
+  if (hasAutoScrolled || userHasScrolled || !timelineListEl) return;
+  const liveRow = timelineListEl.querySelector(".timeline-row.is-live");
+  if (!liveRow) return;
+  hasAutoScrolled = true;
+  const doScroll = () => {
+    if (userHasScrolled) return;
+    if (typeof liveRow.scrollIntoView === "function") {
+      liveRow.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  };
+  if (typeof requestAnimationFrame === "function") {
+    requestAnimationFrame(() => requestAnimationFrame(doScroll));
+  } else {
+    doScroll();
+  }
+}
+
+function renderMahaLoadingSkeleton(count = 4) {
+  currentItems = [];
+  if (!timelineListEl) return;
+  timelineListEl.setAttribute("aria-busy", "true");
+  const rows = [];
+  for (let i = 0; i < count; i++) {
+    rows.push(`
+      <div class="timeline-row sj-skeleton-row" aria-hidden="true">
+        <div class="node-col">
+          <span class="sj-skeleton-block sj-skeleton-circle"></span>
+        </div>
+        <div class="niti-item-box sj-skeleton-card">
+          <div class="niti-item-top">
+            <span class="sj-skeleton-block sj-skeleton-title"></span>
+            <span class="sj-skeleton-block sj-skeleton-pill"></span>
+          </div>
+          <div class="niti-time-line">
+            <span class="sj-skeleton-block sj-skeleton-line"></span>
+            <span class="sj-skeleton-block sj-skeleton-line is-short"></span>
+          </div>
+        </div>
+        <div class="right-mark-col">
+          <span class="sj-skeleton-block sj-skeleton-circle is-sm"></span>
+        </div>
+      </div>
+    `);
+  }
+  timelineListEl.innerHTML = rows.join("");
+}
+
+function renderMahaEmpty(message) {
+  currentItems = [];
+  if (!timelineListEl) return;
+  timelineListEl.removeAttribute("aria-busy");
+  timelineListEl.innerHTML = `<p class="empty-state-message" role="status">${escapeHtml(message)}</p>`;
+}
 
 function openMahaPopup(item) {
   const title = (item.isCustom ? item.customTitle : item.title) || "ମହାପ୍ରସାଦ ବିବରଣୀ";
@@ -88,7 +195,13 @@ function closeMahaPopup() {
 }
 
 function renderMahaTimeline(items) {
-  currentItems = Array.isArray(items) && items.length ? items : DEFAULT_MAHA_ITEMS;
+  if (!Array.isArray(items) || !items.length) {
+    renderMahaEmpty(EMPTY_MAHA_MESSAGE);
+    return;
+  }
+
+  currentItems = items;
+  if (timelineListEl) timelineListEl.removeAttribute("aria-busy");
 
   timelineListEl.innerHTML = currentItems.map((item, idx) => {
     const meta = getStatusMeta(item.status);
@@ -129,12 +242,21 @@ function renderMahaTimeline(items) {
       if (found) openMahaPopup(found);
     });
   });
+
+  scrollToCurrentMahaprasada();
 }
 
 async function initMahaprasada() {
-  renderMahaTimeline(loadLocalItems());
+  renderMahaDate();
+  renderMahaLoadingSkeleton(4);
   const api = window.PortalAPI;
-  if (!api) return;
+  if (!api) {
+    backendLoaded = false;
+    backendMahaDate = "";
+    renderMahaDate();
+    renderMahaEmpty(EMPTY_MAHA_MESSAGE);
+    return;
+  }
 
   const activeLang = (document.documentElement.getAttribute("lang") || "or").toLowerCase();
   const itemsRes = await api.getPublishedMahaprasadaItems();
@@ -142,13 +264,18 @@ async function initMahaprasada() {
   if (itemsRes && itemsRes.ok && Array.isArray(itemsRes.data) && itemsRes.data.length) {
     backendLoaded = true;
     const filteredItems = api.filterByLanguage(itemsRes.data, activeLang);
+    backendMahaDate = extractBackendDate(filteredItems);
+    renderMahaDate();
     const mapped = filteredItems.map((x, i) => api.mapMahaprasadaItemFromApi(x, i)).filter(Boolean);
     if (mapped.length) {
       renderMahaTimeline(mapped);
       return;
     }
   }
-  // Keep the 5 original Mahaprasada timeline boxes visible when backend has no published items yet
+  backendLoaded = false;
+  backendMahaDate = "";
+  renderMahaDate();
+  renderMahaEmpty(EMPTY_MAHA_MESSAGE, false);
 }
 
 (function () {
@@ -179,8 +306,8 @@ document.addEventListener("keydown", function (e) {
 });
 
 window.addEventListener("storage", function (e) {
-  if (!backendLoaded && e.key === STORAGE_KEY) {
-    renderMahaTimeline(loadLocalItems());
+  if (e.key === STORAGE_KEY || e.key === null) {
+    if (!backendMahaDate) renderMahaDate();
   }
 });
 

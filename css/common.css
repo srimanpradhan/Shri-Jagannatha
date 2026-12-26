@@ -3091,3 +3091,302 @@ body:not(.is-homepage) :is(.station-card, .atm-card, .water-card, .pump-card, .t
   outline-offset: 2px;
 }
 
+/* ============================================================================
+ * 16. Shared content-shaped loading skeletons (no rotating spinners)
+ * ============================================================================ */
+@keyframes sjSkeletonShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.sj-skeleton-block {
+  display: block;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #F3EADF 25%, #FCF7F0 50%, #F3EADF 75%);
+  background-size: 200% 100%;
+  animation: sjSkeletonShimmer 1.4s ease-in-out infinite;
+}
+
+.sj-skeleton-row {
+  pointer-events: none;
+}
+
+.sj-skeleton-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+
+.sj-skeleton-circle.is-sm {
+  width: 28px;
+  height: 28px;
+}
+
+.sj-skeleton-card {
+  cursor: default;
+  pointer-events: none;
+}
+
+.sj-skeleton-title {
+  width: 56%;
+  height: 20px;
+}
+
+.sj-skeleton-pill {
+  width: 68px;
+  height: 24px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.sj-skeleton-line {
+  width: 66%;
+  height: 13px;
+}
+
+.sj-skeleton-line.is-short {
+  width: 52%;
+}
+
+.sj-skeleton-summary {
+  pointer-events: none;
+  cursor: default;
+  min-height: 76px;
+  justify-content: center;
+  gap: 10px;
+}
+
+.niti-photo,
+.card-popup-photo,
+.single-photo-preview,
+.beach-hero-img,
+.thumb-btn img,
+.booth-img,
+.station-img,
+.center-img,
+img[data-sj-img-state="loading"],
+img[data-sj-img-state="skeleton"] {
+  background: linear-gradient(90deg, #F3EADF 25%, #FCF7F0 50%, #F3EADF 75%);
+  background-size: 200% 100%;
+  animation: sjSkeletonShimmer 1.4s ease-in-out infinite;
+}
+
+img[data-sj-img-state="loaded"] {
+  animation: none;
+  background: transparent;
+}
+
+img[data-sj-img-state="skeleton"] {
+  color: transparent;
+  font-size: 0;
+}
+
+.sj-nav-skeleton-overlay {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 64px;
+  bottom: 0;
+  z-index: 880;
+  background: var(--bg-clean, #FCF8F3);
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease;
+}
+
+.sj-nav-skeleton-overlay.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sj-nav-skeleton-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sj-nav-skeleton-head {
+  background: var(--surface-white, #FFFFFF);
+  border: 1px solid var(--border-hairline, #EDE0CC);
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sj-nav-skel-title {
+  width: 44%;
+  max-width: 260px;
+  height: 22px;
+}
+
+.sj-nav-skel-sub {
+  width: 72%;
+  max-width: 440px;
+  height: 14px;
+}
+
+.sj-nav-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.sj-nav-skel-card {
+  background: var(--surface-white, #FFFFFF);
+  border: 1px solid var(--border-hairline, #EDE0CC);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sj-nav-skel-media {
+  width: 100%;
+  height: 120px;
+  border-radius: 12px;
+}
+
+.sj-nav-skel-line {
+  width: 78%;
+  height: 14px;
+}
+
+.sj-nav-skel-line.is-short {
+  width: 52%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sj-skeleton-block,
+  .niti-photo,
+  .card-popup-photo,
+  .single-photo-preview,
+  .beach-hero-img,
+  .thumb-btn img,
+  .booth-img,
+  .station-img,
+  .center-img,
+  img[data-sj-img-state="loading"],
+  img[data-sj-img-state="skeleton"],
+  html[data-sj-dom-state="loading"] *,
+  html[data-sj-fonts-state="loading"] i[class*="fa-"],
+  html[data-sj-fonts-state="fallback"] i[class*="fa-"] {
+    animation: none !important;
+  }
+}
+
+/* ============================================================================
+ * 17. Independent per-element skeletons (header, nav, body, popups, footer)
+ *     Each resource clears on its own — one slow item never blocks the page.
+ * ============================================================================ */
+
+/* A. Initial DOM text/structure shimmer (clears immediately on DOMContentLoaded) */
+html[data-sj-dom-state="loading"] body :is(h1, h2, h3, h4, h5, h6, p, li, label, span, a, button, input, select, textarea):not(:has(div, img, h1, h2, h3, h4, h5, h6, p, ul, ol, i, svg, span, a)):not(.sj-skeleton-block):not(.sj-nav-skeleton-overlay *),
+html[data-sj-dom-state="loading"] body [data-sj-skel="bar"]:not(.sj-nav-skeleton-overlay *),
+html[data-sj-dom-state="loading"] body [data-sj-skel="text-block"]:not(.sj-nav-skeleton-overlay *) {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  background: linear-gradient(90deg, #F3EADF 25%, #FCF7F0 50%, #F3EADF 75%) !important;
+  background-size: 200% 100% !important;
+  animation: sjSkeletonShimmer 1.4s ease-in-out infinite !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: 6px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Soft translucent shimmer on dark/gold header, nav, and footer */
+html[data-sj-dom-state="loading"] :is(header, nav, footer) :is(h1, h2, h3, h4, p, li, label, span, a, button):not(:has(div, img, h1, h2, h3, h4, p, ul, ol, i, svg, span, a)):not(.sj-skeleton-block),
+html[data-sj-dom-state="loading"] :is(header, nav, footer) [data-sj-skel="bar"],
+html[data-sj-dom-state="loading"] :is(header, nav, footer) [data-sj-skel="text-block"] {
+  background: linear-gradient(90deg, rgba(255, 248, 232, 0.18) 25%, rgba(255, 248, 232, 0.36) 50%, rgba(255, 248, 232, 0.18) 75%) !important;
+  background-size: 200% 100% !important;
+}
+
+html[data-sj-dom-state="loading"] body [data-sj-skel="text-block"] * {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-sj-dom-state="loading"] body [data-sj-skel="icon-box"] {
+  background: linear-gradient(90deg, #F3EADF 25%, #FCF7F0 50%, #F3EADF 75%) !important;
+  background-size: 200% 100% !important;
+  animation: sjSkeletonShimmer 1.4s ease-in-out infinite !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-sj-dom-state="loading"] body [data-sj-skel="icon-box"] * {
+  opacity: 0 !important;
+}
+
+/* B. Independent Font Awesome icon shimmer (never blocks text/cards/links) */
+html[data-sj-dom-state="loading"] body :is(i, svg):not(.sj-skeleton-block):not(.hamburger svg),
+html[data-sj-fonts-state="loading"] body i[class*="fa-"],
+html[data-sj-fonts-state="fallback"] body i[class*="fa-"] {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  fill: transparent !important;
+  stroke: transparent !important;
+  background: linear-gradient(90deg, #F3EADF 25%, #FCF7F0 50%, #F3EADF 75%) !important;
+  background-size: 200% 100% !important;
+  animation: sjSkeletonShimmer 1.4s ease-in-out infinite !important;
+  border-radius: 50% !important;
+  display: inline-block;
+  min-width: 1em;
+  min-height: 1em;
+}
+
+html[data-sj-dom-state="loading"] :is(header, nav, footer) :is(i, svg):not(.hamburger svg),
+html[data-sj-fonts-state="loading"] :is(header, nav, footer) i[class*="fa-"],
+html[data-sj-fonts-state="fallback"] :is(header, nav, footer) i[class*="fa-"] {
+  background: linear-gradient(90deg, rgba(255, 248, 232, 0.2) 25%, rgba(255, 248, 232, 0.4) 50%, rgba(255, 248, 232, 0.2) 75%) !important;
+  background-size: 200% 100% !important;
+}
+
+html[data-sj-fonts-state="fallback"] body i[class*="fa-"] {
+  animation: none !important;
+}
+
+/* C. Independent per-image shimmer (header/nav logos, body, and popups) */
+html[data-sj-dom-state="loading"] body img,
+img[data-sj-img-state="loading"],
+img[data-sj-img-state="skeleton"] {
+  object-position: -99999px 0 !important;
+  background: linear-gradient(90deg, #F3EADF 25%, #FCF7F0 50%, #F3EADF 75%) !important;
+  background-size: 200% 100% !important;
+  animation: sjSkeletonShimmer 1.4s ease-in-out infinite !important;
+  color: transparent !important;
+  font-size: 0 !important;
+}
+
+html[data-sj-dom-state="loading"] :is(header, nav, footer) img,
+:is(header, nav, footer) img[data-sj-img-state="loading"],
+:is(header, nav, footer) img[data-sj-img-state="skeleton"] {
+  background: linear-gradient(90deg, rgba(255, 248, 232, 0.2) 25%, rgba(255, 248, 232, 0.4) 50%, rgba(255, 248, 232, 0.2) 75%) !important;
+  background-size: 200% 100% !important;
+}
+
+img[data-sj-img-state="loaded"] {
+  animation: none !important;
+  background: transparent !important;
+}
+
+/* Any dynamic API container marked aria-busy="true" remains non-interactive only by itself */
+[aria-busy="true"] {
+  pointer-events: none;
+}
+
+
+
+

@@ -5,8 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>ପ୍ରଶାସନିକ ପରିଚାଳନା ଫଳକ</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="../css/admin.css">
-  <link rel="stylesheet" href="../../../../css/common.css?v=22">
+  <link rel="stylesheet" href="../css/admin.css?v=3">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://shri-jagannatha-backend.onrender.com" crossorigin>
+  <script>document.documentElement.setAttribute("data-sj-dom-state","loading");</script>
+  <link rel="stylesheet" href="../../../../css/common.css?v=28">
 </head>
 <body class="has-two-level-nav">
   <nav class="golden-navbar" aria-label="ପ୍ରଶାସନିକ ନେଭିଗେସନ୍">
@@ -75,19 +78,53 @@
 
     <section id="panel-home" class="panel">
       <div class="timeline-card">
-        <div class="overview-grid" id="homeOverviewGrid"></div>
+        <div class="overview-grid" id="homeOverviewGrid" aria-busy="true">
+          <div class="home-summary-card sj-skeleton-summary" aria-hidden="true"><div class="home-card-top"><span class="sj-skeleton-block sj-skeleton-title"></span><span class="sj-skeleton-block sj-skeleton-pill"></span></div><span class="sj-skeleton-block sj-skeleton-line"></span></div>
+          <div class="home-summary-card sj-skeleton-summary" aria-hidden="true"><div class="home-card-top"><span class="sj-skeleton-block sj-skeleton-title"></span><span class="sj-skeleton-block sj-skeleton-pill"></span></div><span class="sj-skeleton-block sj-skeleton-line"></span></div>
+          <div class="home-summary-card sj-skeleton-summary" aria-hidden="true"><div class="home-card-top"><span class="sj-skeleton-block sj-skeleton-title"></span><span class="sj-skeleton-block sj-skeleton-pill"></span></div><span class="sj-skeleton-block sj-skeleton-line"></span></div>
+          <div class="home-summary-card sj-skeleton-summary" aria-hidden="true"><div class="home-card-top"><span class="sj-skeleton-block sj-skeleton-title"></span><span class="sj-skeleton-block sj-skeleton-pill"></span></div><span class="sj-skeleton-block sj-skeleton-line"></span></div>
+          <div class="home-summary-card sj-skeleton-summary" aria-hidden="true"><div class="home-card-top"><span class="sj-skeleton-block sj-skeleton-title"></span><span class="sj-skeleton-block sj-skeleton-pill"></span></div><span class="sj-skeleton-block sj-skeleton-line"></span></div>
+        </div>
       </div>
     </section>
 
     <section id="panel-niti" class="panel">
       <div class="timeline-card" aria-label="ନୀତିକାନ୍ତି ତାଲିକା">
-        <div class="timeline-list" id="nitiTimelineList"></div>
+        <div class="schedule-date-bar">
+          <div class="field">
+            <label for="nitiScheduleDate">ନୀତି ତାରିଖ</label>
+            <input type="date" id="nitiScheduleDate" onchange="onScheduleDateChange('niti', this.value)">
+          </div>
+          <div class="schedule-date-actions">
+            <span class="schedule-date-preview" id="nitiScheduleDatePreview"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <span>ତାରିଖ: --:--</span></span>
+            <button type="button" class="action-btn soft" onclick="clearScheduleDate('niti')">ହଟାନ୍ତୁ</button>
+          </div>
+        </div>
+        <div class="timeline-list" id="nitiTimelineList" aria-busy="true">
+          <div class="timeline-row sj-skeleton-row" aria-hidden="true"><div class="node-col"><span class="sj-skeleton-block sj-skeleton-circle"></span></div><div class="niti-item-box sj-skeleton-card"><div class="niti-item-top"><span class="sj-skeleton-block sj-skeleton-title"></span><span class="sj-skeleton-block sj-skeleton-pill"></span></div><div class="niti-time-line"><span class="sj-skeleton-block sj-skeleton-line"></span><span class="sj-skeleton-block sj-skeleton-line is-short"></span></div></div><div class="right-mark-col"><span class="sj-skeleton-block sj-skeleton-circle is-sm"></span></div></div>
+          <div class="timeline-row sj-skeleton-row" aria-hidden="true"><div class="node-col"><span class="sj-skeleton-block sj-skeleton-circle"></span></div><div class="niti-item-box sj-skeleton-card"><div class="niti-item-top"><span class="sj-skeleton-block sj-skeleton-title"></span><span class="sj-skeleton-block sj-skeleton-pill"></span></div><div class="niti-time-line"><span class="sj-skeleton-block sj-skeleton-line"></span><span class="sj-skeleton-block sj-skeleton-line is-short"></span></div></div><div class="right-mark-col"><span class="sj-skeleton-block sj-skeleton-circle is-sm"></span></div></div>
+          <div class="timeline-row sj-skeleton-row" aria-hidden="true"><div class="node-col"><span class="sj-skeleton-block sj-skeleton-circle"></span></div><div class="niti-item-box sj-skeleton-card"><div class="niti-item-top"><span class="sj-skeleton-block sj-skeleton-title"></span><span class="sj-skeleton-block sj-skeleton-pill"></span></div><div class="niti-time-line"><span class="sj-skeleton-block sj-skeleton-line"></span><span class="sj-skeleton-block sj-skeleton-line is-short"></span></div></div><div class="right-mark-col"><span class="sj-skeleton-block sj-skeleton-circle is-sm"></span></div></div>
+        </div>
       </div>
     </section>
 
     <section id="panel-mahaprasada" class="panel">
       <div class="timeline-card" aria-label="ମହାପ୍ରସାଦ ତାଲିକା">
-        <div class="timeline-list" id="mahaprasadaTimelineList"></div>
+        <div class="schedule-date-bar">
+          <div class="field">
+            <label for="mahaScheduleDate">ମହାପ୍ରସାଦ ତାରିଖ</label>
+            <input type="date" id="mahaScheduleDate" onchange="onScheduleDateChange('mahaprasada', this.value)">
+          </div>
+          <div class="schedule-date-actions">
+            <span class="schedule-date-preview" id="mahaScheduleDatePreview"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <span>ତାରିଖ: --:--</span></span>
+            <button type="button" class="action-btn soft" onclick="clearScheduleDate('mahaprasada')">ହଟାନ୍ତୁ</button>
+          </div>
+        </div>
+        <div class="timeline-list" id="mahaprasadaTimelineList" aria-busy="true">
+          <div class="timeline-row sj-skeleton-row" aria-hidden="true"><div class="node-col"><span class="sj-skeleton-block sj-skeleton-circle"></span></div><div class="niti-item-box sj-skeleton-card"><div class="niti-item-top"><span class="sj-skeleton-block sj-skeleton-title"></span><span class="sj-skeleton-block sj-skeleton-pill"></span></div><div class="niti-time-line"><span class="sj-skeleton-block sj-skeleton-line"></span><span class="sj-skeleton-block sj-skeleton-line is-short"></span></div></div><div class="right-mark-col"><span class="sj-skeleton-block sj-skeleton-circle is-sm"></span></div></div>
+          <div class="timeline-row sj-skeleton-row" aria-hidden="true"><div class="node-col"><span class="sj-skeleton-block sj-skeleton-circle"></span></div><div class="niti-item-box sj-skeleton-card"><div class="niti-item-top"><span class="sj-skeleton-block sj-skeleton-title"></span><span class="sj-skeleton-block sj-skeleton-pill"></span></div><div class="niti-time-line"><span class="sj-skeleton-block sj-skeleton-line"></span><span class="sj-skeleton-block sj-skeleton-line is-short"></span></div></div><div class="right-mark-col"><span class="sj-skeleton-block sj-skeleton-circle is-sm"></span></div></div>
+          <div class="timeline-row sj-skeleton-row" aria-hidden="true"><div class="node-col"><span class="sj-skeleton-block sj-skeleton-circle"></span></div><div class="niti-item-box sj-skeleton-card"><div class="niti-item-top"><span class="sj-skeleton-block sj-skeleton-title"></span><span class="sj-skeleton-block sj-skeleton-pill"></span></div><div class="niti-time-line"><span class="sj-skeleton-block sj-skeleton-line"></span><span class="sj-skeleton-block sj-skeleton-line is-short"></span></div></div><div class="right-mark-col"><span class="sj-skeleton-block sj-skeleton-circle is-sm"></span></div></div>
+        </div>
       </div>
     </section>
 
@@ -294,9 +331,10 @@
     </div>
   </footer>
 
-  <script src="../js/admin.js"></script>
+  <script src="../js/admin.js?v=3"></script>
   <script src="../../../../js/portal-config.js?v=2" defer></script>
   <script src="../../../../js/portal-api.js?v=2" defer></script>
   <script src="../../../../js/portal-nav.js?v=2" defer></script>
+  <script src="../../../../js/portal-skeleton.js?v=3" defer></script>
 </body>
 </html>

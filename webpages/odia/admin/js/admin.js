@@ -1,6 +1,7 @@
 const PORTAL_CACHE_KEY = "sri_mandira_portal_data_v1";
 let isAuthenticated = false;
 let backendSynced = false;
+let isBackendLoading = false;
 let noticesList = [];
 let hundiRecords = [];
 let mahaprasadaInfoRecords = [];
@@ -338,16 +339,24 @@ async function loadAllFromBackend() {
   const api = window.PortalAPI;
   if (!api) return;
 
-  const [darshanRes, nitiRes, mahaInfoRes, mahaItemsRes, hundiRes, noticesRes, mediaRes, langRes] = await Promise.all([
-    api.getDarshanStatus(),
-    api.listAdminNitiItems(),
-    api.listAdminMahaprasada(),
-    api.listAdminMahaprasadaItems(),
-    api.listAdminHundi(),
-    api.listNotices(),
-    api.listMedia(),
-    api.getLanguages()
-  ]);
+  isBackendLoading = true;
+  if (!backendSynced) renderAll();
+
+  let darshanRes, nitiRes, mahaInfoRes, mahaItemsRes, hundiRes, noticesRes, mediaRes, langRes;
+  try {
+    [darshanRes, nitiRes, mahaInfoRes, mahaItemsRes, hundiRes, noticesRes, mediaRes, langRes] = await Promise.all([
+      api.getDarshanStatus(),
+      api.listAdminNitiItems(),
+      api.listAdminMahaprasada(),
+      api.listAdminMahaprasadaItems(),
+      api.listAdminHundi(),
+      api.listNotices(),
+      api.listMedia(),
+      api.getLanguages()
+    ]);
+  } finally {
+    isBackendLoading = false;
+  }
 
   if ([nitiRes, mahaInfoRes, mahaItemsRes, hundiRes, noticesRes, mediaRes].some((r) => r && r.unauthenticated)) {
     setAuthUi(false, "ପ୍ରଶାସନିକ ତଥ୍ୟ ଦେଖିବା ପାଇଁ ଦୟାକରି ଲଗ୍‌ଇନ୍ କରନ୍ତୁ।");
@@ -928,6 +937,67 @@ function formatHundiDateDDMMYYYY(rawDate) {
   return toOdiaNum(`${dd}/${mm}/${yyyy}`);
 }
 
+function getScheduleDateKey(listKey) {
+  return listKey === "mahaprasada" ? "mahaDate" : "nitiDate";
+}
+
+function loadScheduleDate(listKey) {
+  try {
+    const raw = localStorage.getItem(PORTAL_CACHE_KEY);
+    if (!raw) return "";
+    const parsed = JSON.parse(raw);
+    const key = getScheduleDateKey(listKey);
+    return parsed && typeof parsed[key] === "string" ? parsed[key].trim() : "";
+  } catch (_) {
+    return "";
+  }
+}
+
+function saveScheduleDate(listKey, rawValue) {
+  const key = getScheduleDateKey(listKey);
+  const value = String(rawValue || "").trim();
+  try {
+    const raw = localStorage.getItem(PORTAL_CACHE_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    const next = (parsed && typeof parsed === "object" && !Array.isArray(parsed)) ? parsed : {};
+    if (value) {
+      next[key] = value;
+    } else {
+      delete next[key];
+    }
+    localStorage.setItem(PORTAL_CACHE_KEY, JSON.stringify(next));
+  } catch (_) {}
+}
+
+function renderScheduleDateControls() {
+  const configs = [
+    { listKey: "niti", inputId: "nitiScheduleDate", previewId: "nitiScheduleDatePreview" },
+    { listKey: "mahaprasada", inputId: "mahaScheduleDate", previewId: "mahaScheduleDatePreview" }
+  ];
+  configs.forEach(({ listKey, inputId, previewId }) => {
+    const val = loadScheduleDate(listKey);
+    const inputEl = document.getElementById(inputId);
+    const previewEl = document.getElementById(previewId);
+    if (inputEl && inputEl.value !== val) inputEl.value = val;
+    if (previewEl) {
+      const span = previewEl.querySelector("span") || previewEl;
+      span.textContent = val ? `ତାରିଖ: ${formatHundiDateDDMMYYYY(val)}` : "ତାରିଖ: --:--";
+    }
+  });
+}
+
+function onScheduleDateChange(listKey, value) {
+  saveScheduleDate(listKey, value);
+  renderScheduleDateControls();
+  notify(value
+    ? (listKey === "mahaprasada" ? "ମହାପ୍ରସାଦ ତାରିଖ ସେଭ୍ ହେଲା (ଏହି ବ୍ରାଉଜରରେ)" : "ନୀତି ତାରିଖ ସେଭ୍ ହେଲା (ଏହି ବ୍ରାଉଜରରେ)")
+    : "ତାରିଖ ହଟାଗଲା");
+}
+
+function clearScheduleDate(listKey) {
+  onScheduleDateChange(listKey, "");
+}
+
 function renderHundiSection() {
   const h = state.hundi || DEFAULT_STATE.hundi;
   document.getElementById("hundiDate").value = h.date || "";
@@ -992,6 +1062,22 @@ function fmtTime(h, m, p) {
 }
 
 function renderHomeOverview() {
+  const grid = document.getElementById("homeOverviewGrid");
+  if (isBackendLoading && !backendSynced && grid) {
+    grid.setAttribute("aria-busy", "true");
+    grid.innerHTML = Array.from({ length: 5 }).map(() => `
+      <div class="home-summary-card sj-skeleton-summary" aria-hidden="true">
+        <div class="home-card-top">
+          <span class="sj-skeleton-block sj-skeleton-title"></span>
+          <span class="sj-skeleton-block sj-skeleton-pill"></span>
+        </div>
+        <span class="sj-skeleton-block sj-skeleton-line"></span>
+      </div>
+    `).join("");
+    return;
+  }
+  if (grid) grid.removeAttribute("aria-busy");
+
   const liveNiti = state.niti.find((n) => n.status === "ଚାଲୁଅଛି") || state.niti[0];
   const liveMaha = state.mahaprasada.find((m) => m.status === "ଚାଲୁଅଛି") || state.mahaprasada[0];
   const dsLabel = (window.PortalAPI && window.PortalAPI.mapDarshanLabel)
@@ -1017,7 +1103,6 @@ function renderHomeOverview() {
   const hundiBadgeText = hasHundiData ? "✓" : "-";
   const hundiSubText = `${formatOdiaCash(h.cash)} • ସୁନା ${formatOdiaWeight(h.gold)} • ରୂପା ${formatOdiaWeight(h.silver)}`;
 
-  const grid = document.getElementById("homeOverviewGrid");
   grid.innerHTML = `
     <button type="button" class="home-summary-card" onclick="switchTab('niti')">
       <div class="home-card-top">
@@ -1066,6 +1151,32 @@ function renderTimeline(listKey) {
   const catalog = listKey === "mahaprasada" ? MAHAPRASADA_CATALOG : NITI_CATALOG;
   const containerId = listKey === "mahaprasada" ? "mahaprasadaTimelineList" : "nitiTimelineList";
   const timelineListEl = document.getElementById(containerId);
+
+  if (isBackendLoading && !backendSynced && !list.length && timelineListEl) {
+    timelineListEl.setAttribute("aria-busy", "true");
+    timelineListEl.innerHTML = Array.from({ length: 3 }).map(() => `
+      <div class="timeline-row sj-skeleton-row" aria-hidden="true">
+        <div class="node-col">
+          <span class="sj-skeleton-block sj-skeleton-circle"></span>
+        </div>
+        <div class="niti-item-box sj-skeleton-card">
+          <div class="niti-item-top">
+            <span class="sj-skeleton-block sj-skeleton-title"></span>
+            <span class="sj-skeleton-block sj-skeleton-pill"></span>
+          </div>
+          <div class="niti-time-line">
+            <span class="sj-skeleton-block sj-skeleton-line"></span>
+            <span class="sj-skeleton-block sj-skeleton-line is-short"></span>
+          </div>
+        </div>
+        <div class="right-mark-col">
+          <span class="sj-skeleton-block sj-skeleton-circle is-sm"></span>
+        </div>
+      </div>
+    `).join("");
+    return;
+  }
+  if (timelineListEl) timelineListEl.removeAttribute("aria-busy");
 
   timelineListEl.innerHTML = list.map((item, idx) => {
     const isEditing = activeEdit.listKey === listKey && activeEdit.index === idx;
@@ -1206,6 +1317,7 @@ function renderSections() {
     previewWrap.innerHTML = `<div class="file-label" style="max-width:none;">କୌଣସି ଫଟୋ ଚୟନ ହୋଇନାହିଁ</div>`;
   }
 
+  renderScheduleDateControls();
   renderHundiSection();
 }
 

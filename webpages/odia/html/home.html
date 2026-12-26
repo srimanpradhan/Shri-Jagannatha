@@ -5,8 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
   <title>ଶ୍ରୀଜଗନ୍ନାଥ - ମୁଖ୍ୟ ପୃଷ୍ଠା</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="../css/home.css?v=3">
-  <link rel="stylesheet" href="../../../css/garuda.css?v=35">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://shri-jagannatha-backend.onrender.com" crossorigin>
+  <script>document.documentElement.setAttribute("data-sj-dom-state","loading");</script>
+  <link rel="stylesheet" href="../css/home.css?v=8">
+  <link rel="stylesheet" href="../../../css/garuda.css?v=36">
 </head>
 
 <body>
@@ -154,7 +157,18 @@
   <main class="app-content-wrapper">
     <section class="section-block" aria-label="ନୀତି ବିବରଣୀ">
       <h2 class="section-heading"><a href="niti.html" class="section-heading-link">ନୀତି</a></h2>
-      <div class="slide-track" id="nitiSlideTrack"></div>
+      <div class="slide-track" id="nitiSlideTrack" aria-busy="true">
+        <div class="niti-slide-card sj-skeleton-slide" aria-hidden="true">
+          <div class="niti-top-row"><span class="sj-skeleton-block sj-skeleton-badge"></span></div>
+          <div class="niti-main-row"><div class="niti-title-wrap"><span class="sj-skeleton-block sj-skeleton-slide-title"></span><span class="sj-skeleton-block sj-skeleton-slide-line"></span></div></div>
+          <div class="niti-meta-row"><span class="sj-skeleton-block sj-skeleton-meta"></span><span class="sj-skeleton-block sj-skeleton-meta is-short"></span></div>
+        </div>
+        <div class="niti-slide-card sj-skeleton-slide" aria-hidden="true">
+          <div class="niti-top-row"><span class="sj-skeleton-block sj-skeleton-badge"></span></div>
+          <div class="niti-main-row"><div class="niti-title-wrap"><span class="sj-skeleton-block sj-skeleton-slide-title"></span><span class="sj-skeleton-block sj-skeleton-slide-line"></span></div></div>
+          <div class="niti-meta-row"><span class="sj-skeleton-block sj-skeleton-meta"></span><span class="sj-skeleton-block sj-skeleton-meta is-short"></span></div>
+        </div>
+      </div>
     </section>
 
     <section class="section-block" aria-label="ମୁଖ୍ୟ ବିକଳ୍ପ">
@@ -233,12 +247,23 @@
         <button type="button" class="app-tab-btn active" data-tab="temples">ମନ୍ଦିର</button>
         <button type="button" class="app-tab-btn" data-tab="rituals">ନୀତିକାନ୍ତି ସ୍ଥଳ</button>
       </div>
-      <div class="slide-track" id="nearbySlideTrack"></div>
+      <div class="slide-track" id="nearbySlideTrack" aria-busy="true">
+        <div class="nearby-slide-card sj-skeleton-nearby" aria-hidden="true"><span class="sj-skeleton-block sj-skeleton-nearby-img"></span><span class="sj-skeleton-block sj-skeleton-nearby-title"></span></div>
+        <div class="nearby-slide-card sj-skeleton-nearby" aria-hidden="true"><span class="sj-skeleton-block sj-skeleton-nearby-img"></span><span class="sj-skeleton-block sj-skeleton-nearby-title"></span></div>
+        <div class="nearby-slide-card sj-skeleton-nearby" aria-hidden="true"><span class="sj-skeleton-block sj-skeleton-nearby-img"></span><span class="sj-skeleton-block sj-skeleton-nearby-title"></span></div>
+      </div>
     </section>
 
     <section class="section-block clean-surface-group" aria-label="ଯାତ୍ରୀ ତଥା ଭକ୍ତମାନଙ୍କ ଆବଶ୍ୟକତା">
       <h2 class="section-heading">ଯାତ୍ରୀ ତଥା ଭକ୍ତମାନଙ୍କ ଆବଶ୍ୟକତା</h2>
-      <div class="bubble-grid" id="essentialsBubbleGrid"></div>
+      <div class="bubble-grid" id="essentialsBubbleGrid" aria-busy="true">
+        <div class="bubble-item sj-skeleton-bubble" aria-hidden="true"><span class="sj-skeleton-block sj-skeleton-bubble-circle"></span><span class="sj-skeleton-block sj-skeleton-bubble-label"></span></div>
+        <div class="bubble-item sj-skeleton-bubble" aria-hidden="true"><span class="sj-skeleton-block sj-skeleton-bubble-circle"></span><span class="sj-skeleton-block sj-skeleton-bubble-label"></span></div>
+        <div class="bubble-item sj-skeleton-bubble" aria-hidden="true"><span class="sj-skeleton-block sj-skeleton-bubble-circle"></span><span class="sj-skeleton-block sj-skeleton-bubble-label"></span></div>
+        <div class="bubble-item sj-skeleton-bubble" aria-hidden="true"><span class="sj-skeleton-block sj-skeleton-bubble-circle"></span><span class="sj-skeleton-block sj-skeleton-bubble-label"></span></div>
+        <div class="bubble-item sj-skeleton-bubble" aria-hidden="true"><span class="sj-skeleton-block sj-skeleton-bubble-circle"></span><span class="sj-skeleton-block sj-skeleton-bubble-label"></span></div>
+        <div class="bubble-item sj-skeleton-bubble" aria-hidden="true"><span class="sj-skeleton-block sj-skeleton-bubble-circle"></span><span class="sj-skeleton-block sj-skeleton-bubble-label"></span></div>
+      </div>
       <div class="show-more-wrap">
         <button type="button" class="show-more-btn" id="showMoreEssentialsBtn" aria-expanded="false" aria-label="ଅଧିକ ଦେଖନ୍ତୁ">
           <i class="fa-solid fa-chevron-down"></i>
@@ -289,10 +314,11 @@
     </div>
   </footer>
 
-  <script src="../js/home.js?v=4"></script>
+  <script src="../js/home.js?v=8"></script>
   <script src="../../../js/portal-config.js?v=2" defer></script>
   <script src="../../../js/portal-api.js?v=2" defer></script>
   <script src="../../../js/portal-nav.js?v=2" defer></script>
-  <script src="../../../js/garuda.js?v=44" defer></script>
+  <script src="../../../js/garuda.js?v=45" defer></script>
+  <script src="../../../js/portal-skeleton.js?v=3" defer></script>
 </body>
 </html>

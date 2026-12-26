@@ -258,7 +258,43 @@ function getStateMeta(state) {
   };
 }
 
+const ODIA_DIGITS = ["୦", "୧", "୨", "୩", "୪", "୫", "୬", "୭", "୮", "୯"];
+function toOdiaNum(val) {
+  return String(val ?? "").replace(/\d/g, (d) => ODIA_DIGITS[Number(d)]);
+}
+
+function formatScheduleDate(rawDate) {
+  const value = String(rawDate || "").trim();
+  if (!value) return "--:--";
+  const match = value.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+  if (!match) return toOdiaNum(value);
+  return toOdiaNum(`${match[3].padStart(2, "0")}/${match[2].padStart(2, "0")}/${match[1]}`);
+}
+
+function readStoredNitiDate() {
+  try {
+    const raw = localStorage.getItem(PORTAL_STORAGE_KEY);
+    if (!raw) return "";
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed.nitiDate === "string" ? parsed.nitiDate.trim() : "";
+  } catch (_) {
+    return "";
+  }
+}
+
+function extractBackendDate(items) {
+  if (!Array.isArray(items)) return "";
+  for (const item of items) {
+    const raw = item && (item.scheduleDate || item.nitiDate || item.date);
+    if (raw && String(raw).trim()) return String(raw).trim();
+  }
+  return "";
+}
+
+let backendNitiDate = "";
+
 const timelineListEl = document.getElementById("nitiTimelineList");
+const nitiDateTextEl = document.getElementById("nitiDateText");
 const nitiModalBackdrop = document.getElementById("nitiModalBackdrop");
 const nitiModalTitle = document.getElementById("nitiModalTitle");
 const nitiModalPhoto = document.getElementById("nitiModalPhoto");
@@ -266,7 +302,83 @@ const nitiModalInfo = document.getElementById("nitiModalInfo");
 const nitiModalClose = document.getElementById("nitiModalClose");
 const nitiModalOk = document.getElementById("nitiModalOk");
 
-let currentItems = loadFallbackItems();
+function renderNitiDate(rawDateOverride) {
+  if (!nitiDateTextEl) return;
+  const span = nitiDateTextEl.querySelector("span") || nitiDateTextEl;
+  const rawDate = rawDateOverride !== undefined
+    ? rawDateOverride
+    : (backendNitiDate || readStoredNitiDate());
+  span.textContent = `ତାରିଖ: ${formatScheduleDate(rawDate)}`;
+}
+
+let currentItems = [];
+let userHasScrolled = false;
+let hasAutoScrolled = false;
+
+const EMPTY_NITI_MESSAGE = "ବର୍ତ୍ତମାନ କୌଣସି ନୀତି ଚାଲୁ ନାହିଁ।";
+
+function markUserScrolled() {
+  userHasScrolled = true;
+}
+
+window.addEventListener("touchstart", markUserScrolled, { passive: true, once: true });
+window.addEventListener("wheel", markUserScrolled, { passive: true, once: true });
+window.addEventListener("keydown", markUserScrolled, { passive: true, once: true });
+
+function scrollToCurrentNiti() {
+  if (hasAutoScrolled || userHasScrolled || !timelineListEl) return;
+  const liveRow = timelineListEl.querySelector(".timeline-row.is-live");
+  if (!liveRow) return;
+  hasAutoScrolled = true;
+  const doScroll = () => {
+    if (userHasScrolled) return;
+    if (typeof liveRow.scrollIntoView === "function") {
+      liveRow.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  };
+  if (typeof requestAnimationFrame === "function") {
+    requestAnimationFrame(() => requestAnimationFrame(doScroll));
+  } else {
+    doScroll();
+  }
+}
+
+function renderNitiLoadingSkeleton(count = 4) {
+  currentItems = [];
+  if (!timelineListEl) return;
+  timelineListEl.setAttribute("aria-busy", "true");
+  const rows = [];
+  for (let i = 0; i < count; i++) {
+    rows.push(`
+      <div class="timeline-row sj-skeleton-row" aria-hidden="true">
+        <div class="node-col">
+          <span class="sj-skeleton-block sj-skeleton-circle"></span>
+        </div>
+        <div class="niti-item-box sj-skeleton-card">
+          <div class="niti-item-top">
+            <span class="sj-skeleton-block sj-skeleton-title"></span>
+            <span class="sj-skeleton-block sj-skeleton-pill"></span>
+          </div>
+          <div class="niti-time-line">
+            <span class="sj-skeleton-block sj-skeleton-line"></span>
+            <span class="sj-skeleton-block sj-skeleton-line is-short"></span>
+          </div>
+        </div>
+        <div class="right-mark-col">
+          <span class="sj-skeleton-block sj-skeleton-circle is-sm"></span>
+        </div>
+      </div>
+    `);
+  }
+  timelineListEl.innerHTML = rows.join("");
+}
+
+function renderNitiEmpty(message) {
+  currentItems = [];
+  if (!timelineListEl) return;
+  timelineListEl.removeAttribute("aria-busy");
+  timelineListEl.innerHTML = `<p class="empty-state-message" role="status">${escapeHtml(message)}</p>`;
+}
 
 function extractPlainInfo(item) {
   const raw = item.info !== undefined ? item.info : (item.infoHtml || "");
@@ -290,14 +402,20 @@ function closeNitiPopup() {
   document.body.style.overflow = "";
 }
 
-function renderNitiTimeline(itemsOverride, isBackendEmpty) {
-  if (isBackendEmpty) {
-    currentItems = [];
-    timelineListEl.innerHTML = `<div class="timeline-row"><div class="niti-item-box"><p class="niti-info-text">ବର୍ତ୍ତମାନ କୌଣସି ପ୍ରକାଶିତ ନୀତି ଉପଲବ୍ଧ ନାହିଁ।</p></div></div>`;
+function renderNitiTimeline(itemsOverride, emptyMessage) {
+  if (emptyMessage) {
+    renderNitiEmpty(emptyMessage);
     return;
   }
 
-  currentItems = Array.isArray(itemsOverride) ? itemsOverride : loadFallbackItems();
+  const items = Array.isArray(itemsOverride) ? itemsOverride : [];
+  if (!items.length) {
+    renderNitiEmpty(EMPTY_NITI_MESSAGE);
+    return;
+  }
+
+  currentItems = items;
+  if (timelineListEl) timelineListEl.removeAttribute("aria-busy");
 
   timelineListEl.innerHTML = currentItems.map((item, idx) => {
     const meta = getStateMeta(item.state);
@@ -337,12 +455,17 @@ function renderNitiTimeline(itemsOverride, isBackendEmpty) {
       if (found) openNitiPopup(found);
     });
   });
+
+  scrollToCurrentNiti();
 }
 
 async function loadNitiFromBackend() {
   const api = window.PortalAPI;
   if (!api) {
-    renderNitiTimeline();
+    backendLoaded = false;
+    backendNitiDate = "";
+    renderNitiDate();
+    renderNitiEmpty(EMPTY_NITI_MESSAGE, false);
     return;
   }
   const isOccasional = window.location.hash === "#occasional";
@@ -350,11 +473,18 @@ async function loadNitiFromBackend() {
   const res = await api.getPublishedNitiItems(segment);
   if (res && res.ok && Array.isArray(res.data) && res.data.length > 0) {
     backendLoaded = true;
+    backendNitiDate = extractBackendDate(res.data);
+    renderNitiDate();
     const mapped = res.data.map((item, idx) => api.mapNitiItemFromApi(item, idx)).filter(Boolean);
-    renderNitiTimeline(mapped, false);
-    return;
+    if (mapped.length > 0) {
+      renderNitiTimeline(mapped);
+      return;
+    }
   }
-  renderNitiTimeline();
+  backendLoaded = false;
+  backendNitiDate = "";
+  renderNitiDate();
+  renderNitiEmpty(EMPTY_NITI_MESSAGE, false);
 }
 
 nitiModalClose.addEventListener("click", closeNitiPopup);
@@ -370,14 +500,19 @@ document.addEventListener("keydown", function (e) {
 });
 
 window.addEventListener("storage", function (e) {
-  if (!backendLoaded && e.key === PORTAL_STORAGE_KEY) {
-    renderNitiTimeline();
+  if (e.key === PORTAL_STORAGE_KEY || e.key === null) {
+    if (!backendNitiDate) renderNitiDate();
   }
 });
 
-window.addEventListener("hashchange", loadNitiFromBackend);
+window.addEventListener("hashchange", function () {
+  hasAutoScrolled = false;
+  userHasScrolled = false;
+  loadNitiFromBackend();
+});
 
 window.addEventListener("DOMContentLoaded", function () {
-  renderNitiTimeline();
+  renderNitiDate();
+  renderNitiLoadingSkeleton(4);
   loadNitiFromBackend();
 });

@@ -1420,17 +1420,13 @@
 
       const bubble = document.createElement("div");
       bubble.className = "garuda-bubble garuda-typing-bubble";
+      bubble.setAttribute("role", "status");
+      bubble.setAttribute("aria-busy", "true");
+      bubble.innerHTML =
+        '<span class="garuda-skeleton-line" aria-hidden="true"></span>' +
+        '<span class="garuda-skeleton-line is-mid" aria-hidden="true"></span>' +
+        '<span class="garuda-skeleton-line is-short" aria-hidden="true"></span>';
 
-      const label = document.createElement("span");
-      label.textContent = loadingText;
-
-      const dots = document.createElement("span");
-      dots.className = "garuda-typing-dots";
-      dots.setAttribute("aria-hidden", "true");
-      dots.innerHTML = "<span></span><span></span><span></span>";
-
-      bubble.appendChild(label);
-      bubble.appendChild(dots);
       stack.appendChild(bubble);
       row.appendChild(avatar);
       row.appendChild(stack);
