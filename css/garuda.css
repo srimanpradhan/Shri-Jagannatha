@@ -335,9 +335,9 @@ body.garuda-maximized {
   height: 32px;
   flex-shrink: 0;
   color: #FFFFFF;
-  font-family: Arial, sans-serif;
-  font-weight: normal;
-  font-size: 20px;
+  font-family: Arial, "Helvetica Neue", sans-serif;
+  font-weight: 600;
+  font-size: 19px;
   line-height: 1;
   display: inline-flex;
   align-items: center;
@@ -345,20 +345,34 @@ body.garuda-maximized {
   cursor: pointer;
   padding: 0;
   touch-action: manipulation;
-  transform-origin: center;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transform: rotate(0deg);
+  transform-origin: center center;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.garuda-close-btn:hover,
+@media (hover: hover) and (pointer: fine) {
+  .garuda-close-btn:hover {
+    background-color: var(--gold-bright, #FFD43B);
+    border-color: var(--gold-bright, #FFD43B);
+    color: var(--maroon-deep, #4C0909);
+    animation: portalCloseSpin 0.45s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+  }
+}
+
 .garuda-close-btn:active {
   background-color: var(--gold-bright, #FFD43B);
+  border-color: var(--gold-bright, #FFD43B);
   color: var(--maroon-deep, #4C0909);
-  transform: rotate(90deg) scale(1.05);
+  animation: portalCloseSpin 0.45s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
 }
 
 .garuda-close-btn:focus-visible {
+  background-color: var(--gold-bright, #FFD43B);
+  border-color: var(--gold-bright, #FFD43B);
+  color: var(--maroon-deep, #4C0909);
   outline: 2px solid var(--gold-bright, #FFD43B);
   outline-offset: 2px;
+  animation: portalCloseSpin 0.45s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
 }
 
 /* Scrollable Conversation Body — min-height: 0 ensures flex shrinking above keyboard */

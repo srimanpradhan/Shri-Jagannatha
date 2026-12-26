@@ -263,22 +263,60 @@ textarea:focus-visible {
 }
 
 .modal-close,
+.card-popup-close,
 body:not(.is-homepage) .card-popup-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 212, 59, 0.55);
+  color: #FFFFFF;
+  font-family: Arial, "Helvetica Neue", sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  line-height: 1;
   padding: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+  touch-action: manipulation;
   transform: rotate(0deg);
   transform-origin: center center;
   transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.modal-close:hover,
+@media (hover: hover) and (pointer: fine) {
+  .modal-close:hover,
+  .card-popup-close:hover,
+  body:not(.is-homepage) .card-popup-close:hover {
+    color: var(--maroon-deep, #4C0909);
+    background: var(--gold-bright, #FFD43B);
+    border-color: var(--gold-bright, #FFD43B);
+    animation: portalCloseSpin 0.45s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards !important;
+  }
+}
+
+.modal-close:active,
 .modal-close:focus-visible,
-body:not(.is-homepage) .card-popup-close:hover,
+.card-popup-close:active,
+.card-popup-close:focus-visible,
+body:not(.is-homepage) .card-popup-close:active,
 body:not(.is-homepage) .card-popup-close:focus-visible {
-  animation: portalCloseSpin 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards !important;
+  color: var(--maroon-deep, #4C0909);
+  background: var(--gold-bright, #FFD43B);
+  border-color: var(--gold-bright, #FFD43B);
+  outline: none;
+  animation: portalCloseSpin 0.45s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-close,
+  .card-popup-close,
+  .garuda-close-btn {
+    animation: none !important;
+  }
 }
 
 /* ==========================================================================
