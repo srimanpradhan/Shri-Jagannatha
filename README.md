@@ -25,7 +25,7 @@ Static multi-page web portal for Shri Jagannatha Dham, Puri, compatible with Git
   - `garuda.js` — Garuda chatbot frontend (`POST /api/garuda/chat`).
 - `images/`
   - `logo/garuda-logo.jpg` — Garuda emblem image used by the chatbot widget.
-  - `logo/srimandir.jpg` — Primary temple image and fallback image.
+  - `srimandir.jpg` — Primary temple image and fallback image.
   - *(Other site images are placed directly inside `images/`.)*
 - `audio/`
   - `intro_song.mp3` — Background audio referenced by `index.html`.

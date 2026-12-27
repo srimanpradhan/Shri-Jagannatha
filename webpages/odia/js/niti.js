@@ -175,7 +175,7 @@ function extractPlainInfo(item) {
 
 function openNitiPopup(item) {
   nitiModalTitle.textContent = item.title || "ନୀତି ବିବରଣୀ";
-  nitiModalPhoto.src = (item.photo && item.photo.trim()) ? item.photo.trim() : "../../../images/logo/srimandir.jpg";
+  nitiModalPhoto.src = (item.photo && item.photo.trim()) ? item.photo.trim() : "../../../images/srimandir.jpg";
   nitiModalPhoto.alt = item.title || "ନୀତି ଫଟୋ";
   nitiModalInfo.textContent = extractPlainInfo(item);
 

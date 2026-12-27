@@ -161,7 +161,7 @@ function renderMahaEmpty(message) {
 function openMahaPopup(item) {
   const title = (item.isCustom ? item.customTitle : item.title) || "ମହାପ୍ରସାଦ ବିବରଣୀ";
   mahaModalTitle.textContent = title;
-  mahaModalPhoto.src = (item.photo && item.photo.trim()) ? item.photo.trim() : "../../../images/logo/srimandir.jpg";
+  mahaModalPhoto.src = (item.photo && item.photo.trim()) ? item.photo.trim() : "../../../images/srimandir.jpg";
   mahaModalPhoto.alt = title;
   mahaModalInfo.textContent = item.info || "";
 

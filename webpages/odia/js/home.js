@@ -830,10 +830,10 @@ const nearbyData = {
   temples: [
     { name: "ମାଉସୀ ମା ମନ୍ଦିର", img: "../../../images/mausi_maa.jpg" },
     { name: "ଗୁଣ୍ଡିଚା ମନ୍ଦିର", img: "../../../images/gundicha_mandir.jpg" },
-    { name: "ଶ୍ରୀମନ୍ଦିର", img: "../../../images/logo/srimandir.jpg" }
+    { name: "ଶ୍ରୀମନ୍ଦିର", img: "../../../images/srimandir.jpg" }
   ],
   rituals: [
-    { name: "ଶ୍ରୀମନ୍ଦିର ପରିସର", img: "../../../images/logo/srimandir.jpg" },
+    { name: "ଶ୍ରୀମନ୍ଦିର ପରିସର", img: "../../../images/srimandir.jpg" },
     { name: "ଗୁଣ୍ଡିଚା ମନ୍ଦିର", img: "../../../images/gundicha_mandir.jpg" }
   ]
 };
@@ -863,7 +863,7 @@ function renderNearbySlides(tabKey) {
   nearbySlideTrack.removeAttribute("aria-busy");
   nearbySlideTrack.innerHTML = items.map((item) => `
     <div class="nearby-slide-card">
-      <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.name)}" decoding="async" onerror="this.onerror=null;this.src='../../../images/logo/srimandir.jpg';">
+      <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.name)}" decoding="async" onerror="this.onerror=null;this.src='../../../images/srimandir.jpg';">
       <div class="nearby-slide-title">${escapeHtml(item.name)}</div>
     </div>
   `).join("");
