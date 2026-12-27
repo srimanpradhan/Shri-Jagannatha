@@ -50,7 +50,7 @@ function toOdiaNum(val) {
 
 function formatScheduleDate(rawDate) {
   const value = String(rawDate || "").trim();
-  if (!value) return "--:--";
+  if (!value) return "_";
   const match = value.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
   if (!match) return toOdiaNum(value);
   return toOdiaNum(`${match[3].padStart(2, "0")}/${match[2].padStart(2, "0")}/${match[1]}`);

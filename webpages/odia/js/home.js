@@ -31,7 +31,7 @@ const liveNitiConfig = {
     badge: "ଆଗାମୀ",
     badgeType: "upcoming",
     title: "",
-    dateLabel: "--:--",
+    dateLabel: "_",
     statusText: "",
     link: NITI_TARGET_PAGE
   },
@@ -40,7 +40,7 @@ const liveNitiConfig = {
     badge: "ବିଶେଷ ନୀତି",
     badgeType: "upcoming",
     title: "",
-    dateLabel: "--:--",
+    dateLabel: "_",
     statusText: "",
     link: NITI_TARGET_PAGE
   },
@@ -150,11 +150,11 @@ function clearSliderNitiCards() {
   liveNitiConfig.current.baseElapsedMs = null;
   liveNitiConfig.current.updatedAtMs = null;
   liveNitiConfig.next.title = "";
-  liveNitiConfig.next.dateLabel = "--:--";
+  liveNitiConfig.next.dateLabel = "_";
   liveNitiConfig.next.statusText = "";
   liveNitiConfig.special.enabled = false;
   liveNitiConfig.special.title = "";
-  liveNitiConfig.special.dateLabel = "--:--";
+  liveNitiConfig.special.dateLabel = "_";
   liveNitiConfig.special.statusText = "";
 }
 
@@ -209,11 +209,11 @@ function applyNitiArrayToSlider(rawItems) {
     const nextBackendDate = nextItem.raw && (nextItem.raw.scheduleDate || nextItem.raw.nitiDate || nextItem.raw.date);
     liveNitiConfig.next.dateLabel = nextBackendDate
       ? formatIsoDateForOdia(nextBackendDate)
-      : (nextItem.startTime || "--:--");
+      : (nextItem.startTime || "_");
     liveNitiConfig.next.statusText = nextItem.status === "ଆଗାମୀ" ? "ଆରମ୍ଭ ହୋଇନାହିଁ" : (nextItem.status || "");
   } else {
     liveNitiConfig.next.title = "";
-    liveNitiConfig.next.dateLabel = "--:--";
+    liveNitiConfig.next.dateLabel = "_";
     liveNitiConfig.next.statusText = "";
   }
 
@@ -225,18 +225,18 @@ function applyNitiArrayToSlider(rawItems) {
     const spcBackendDate = specialItem.raw && (specialItem.raw.scheduleDate || specialItem.raw.nitiDate || specialItem.raw.date);
     liveNitiConfig.special.dateLabel = spcBackendDate
       ? formatIsoDateForOdia(spcBackendDate)
-      : (specialItem.startTime || "--:--");
+      : (specialItem.startTime || "_");
     liveNitiConfig.special.statusText = specialItem.status || "";
   } else {
     liveNitiConfig.special.enabled = false;
     liveNitiConfig.special.title = "";
-    liveNitiConfig.special.dateLabel = "--:--";
+    liveNitiConfig.special.dateLabel = "_";
     liveNitiConfig.special.statusText = "";
   }
 }
 
 function formatIsoDateForOdia(rawDate) {
-  if (!rawDate) return "--:--";
+  if (!rawDate) return "_";
   const dPart = String(rawDate).trim().split("T")[0];
   return formatHundiDateDDMMYYYY(dPart);
 }
@@ -466,7 +466,7 @@ function updateNoticePopupContent() {
 }
 
 function formatHundiDateDDMMYYYY(rawDate) {
-  if (!rawDate) return "--:--";
+  if (!rawDate) return "_";
   const match = String(rawDate).trim().match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
   if (!match) return toOdiaNum(rawDate);
   const dd = match[3].padStart(2, "0");
@@ -493,7 +493,7 @@ function buildHundiPopupHtml() {
       : "ବର୍ତ୍ତମାନ କୌଣସି ହୁଣ୍ଡି ସଂଗ୍ରହ ତଥ୍ୟ ଅପଡେଟ୍ ହୋଇନାହିଁ।";
     return `
       <div class="hundi-hybrid-list">
-        <div class="hundi-hybrid-box hundi-hybrid-box--date">ତାରିଖ: --:--</div>
+        <div class="hundi-hybrid-box hundi-hybrid-box--date">ତାରିଖ: _</div>
         <div class="hundi-hybrid-box hundi-hybrid-box--empty">${escapeHtml(emptyMsg)}</div>
       </div>
     `;
@@ -697,7 +697,7 @@ function renderNitiSlides() {
           ${arrowSvg}
         </div>
         <div class="niti-meta-row">
-          <span class="niti-meta-item"><i class="fa-regular fa-calendar"></i> ${escapeHtml(toOdiaNum(spc.dateLabel || "--:--"))}</span>
+          <span class="niti-meta-item"><i class="fa-regular fa-calendar"></i> ${escapeHtml(toOdiaNum(spc.dateLabel || "_"))}</span>
           ${spc.statusText ? `<span class="niti-status-pill">${escapeHtml(spc.statusText)}</span>` : ""}
         </div>
       </a>
@@ -719,7 +719,7 @@ function renderNitiSlides() {
           ${arrowSvg}
         </div>
         <div class="niti-meta-row">
-          <span class="niti-meta-item"><i class="fa-regular fa-calendar"></i> ${escapeHtml(toOdiaNum(nxt.dateLabel || "--:--"))}</span>
+          <span class="niti-meta-item"><i class="fa-regular fa-calendar"></i> ${escapeHtml(toOdiaNum(nxt.dateLabel || "_"))}</span>
           ${nxt.statusText ? `<span class="niti-status-pill">${escapeHtml(nxt.statusText)}</span>` : ""}
         </div>
       </a>

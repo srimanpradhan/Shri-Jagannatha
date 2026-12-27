@@ -928,7 +928,7 @@ function onHundiWeightInput(metalKey, unitKey, val) {
 }
 
 function formatHundiDateDDMMYYYY(rawDate) {
-  if (!rawDate) return "--:--";
+  if (!rawDate) return "_";
   const match = String(rawDate).trim().match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
   if (!match) return toOdiaNum(rawDate);
   const dd = match[3].padStart(2, "0");
@@ -981,7 +981,7 @@ function renderScheduleDateControls() {
     if (inputEl && inputEl.value !== val) inputEl.value = val;
     if (previewEl) {
       const span = previewEl.querySelector("span") || previewEl;
-      span.textContent = val ? `ତାରିଖ: ${formatHundiDateDDMMYYYY(val)}` : "ତାରିଖ: --:--";
+      span.textContent = val ? `ତାରିଖ: ${formatHundiDateDDMMYYYY(val)}` : "ତାରିଖ: _";
     }
   });
 }
