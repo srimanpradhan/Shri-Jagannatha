@@ -242,7 +242,7 @@ textarea:focus-visible {
  */
 
 @media (prefers-reduced-motion: reduce) {
-  *:not(.modal-close):not(.card-popup-close):not(.action-btn):not(.card-popup-btn),
+  *:not(.modal-close):not(.card-popup-close):not(.action-btn):not(.card-popup-btn):not(.dir-btn),
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
