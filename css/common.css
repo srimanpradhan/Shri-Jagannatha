@@ -272,8 +272,8 @@ body:not(.is-homepage) .card-popup-close {
   border: 1px solid rgba(255, 212, 59, 0.55);
   color: #FFFFFF;
   font-family: Arial, "Helvetica Neue", sans-serif;
-  font-size: 19px;
-  font-weight: 600;
+  font-size: 24px;
+  font-weight: 400;
   line-height: 1;
   display: inline-flex;
   align-items: center;
@@ -2393,7 +2393,7 @@ body:not(.is-homepage) .modal-title {
 }
 
 body:not(.is-homepage) .modal-close {
-  font-size: 19px;
+  font-size: 24px;
   line-height: 1;
 }
 
@@ -2702,7 +2702,7 @@ body:not(.is-homepage) .toast {
   }
 
   body:not(.is-homepage) .modal-close {
-    font-size: 19px;
+    font-size: 24px;
   }
 
   /* Keep footer proportional to compact landscape header/body */
@@ -2894,7 +2894,7 @@ body:not(.is-homepage) .toast {
   }
 
   body:not(.is-homepage) .modal-close {
-    font-size: 19px;
+    font-size: 24px;
   }
 
   body:not(.is-homepage) :is(.field label, .file-label, .upload-btn) {
@@ -3028,7 +3028,7 @@ body:not(.is-homepage) .toast {
   }
 
   body:not(.is-homepage) .modal-close {
-    font-size: 19px;
+    font-size: 24px;
   }
 
   body:not(.is-homepage) :is(
