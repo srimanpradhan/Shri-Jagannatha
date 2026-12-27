@@ -101,7 +101,7 @@ let userHasScrolled = false;
 let hasAutoScrolled = false;
 
 const EMPTY_NITI_MESSAGE = "ବର୍ତ୍ତମାନ କୌଣସି ନୀତି ଅପଡେଟ୍ ହୋଇନାହିଁ।";
-const UNAVAILABLE_NITI_MESSAGE = "ବର୍ତ୍ତମାନ ନୀତି ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ। ଦୟାକରି କିଛି ସମୟ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।";
+const UNAVAILABLE_NITI_MESSAGE = "ବର୍ତ୍ତମାନ ନୀତି ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।";
 
 function markUserScrolled() {
   userHasScrolled = true;

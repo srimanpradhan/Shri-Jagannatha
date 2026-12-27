@@ -928,7 +928,7 @@ function onHundiWeightInput(metalKey, unitKey, val) {
 }
 
 function formatHundiDateDDMMYYYY(rawDate) {
-  if (!rawDate) return "—";
+  if (!rawDate) return "--:--";
   const match = String(rawDate).trim().match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
   if (!match) return toOdiaNum(rawDate);
   const dd = match[3].padStart(2, "0");

@@ -236,7 +236,7 @@ function applyNitiArrayToSlider(rawItems) {
 }
 
 function formatIsoDateForOdia(rawDate) {
-  if (!rawDate) return "—";
+  if (!rawDate) return "--:--";
   const dPart = String(rawDate).trim().split("T")[0];
   return formatHundiDateDDMMYYYY(dPart);
 }
@@ -466,7 +466,7 @@ function updateNoticePopupContent() {
 }
 
 function formatHundiDateDDMMYYYY(rawDate) {
-  if (!rawDate) return "—";
+  if (!rawDate) return "--:--";
   const match = String(rawDate).trim().match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
   if (!match) return toOdiaNum(rawDate);
   const dd = match[3].padStart(2, "0");
@@ -489,11 +489,11 @@ function buildHundiPopupHtml() {
   const hasNumeric = hundiState.cash > 0 || hundiState.gold.grams > 0 || hundiState.gold.mg > 0 || hundiState.silver.grams > 0 || hundiState.silver.mg > 0;
   if (!hasNumeric) {
     const emptyMsg = backendSyncState.hundiFailed && !backendSyncState.hundiLoaded
-      ? "ବର୍ତ୍ତମାନ ହୁଣ୍ଡି ସଂଗ୍ରହ ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ। ଦୟାକରି କିଛି ସମୟ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+      ? "ବର୍ତ୍ତମାନ ହୁଣ୍ଡି ସଂଗ୍ରହ ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।"
       : "ବର୍ତ୍ତମାନ କୌଣସି ହୁଣ୍ଡି ସଂଗ୍ରହ ତଥ୍ୟ ଅପଡେଟ୍ ହୋଇନାହିଁ।";
     return `
       <div class="hundi-hybrid-list">
-        <div class="hundi-hybrid-box hundi-hybrid-box--date">ତାରିଖ: —</div>
+        <div class="hundi-hybrid-box hundi-hybrid-box--date">ତାରିଖ: --:--</div>
         <div class="hundi-hybrid-box hundi-hybrid-box--empty">${escapeHtml(emptyMsg)}</div>
       </div>
     `;
