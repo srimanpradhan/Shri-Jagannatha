@@ -376,6 +376,8 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  flex-wrap: wrap;
+  overflow-wrap: break-word;
 }
 
 .right-mark-col {
@@ -653,5 +655,32 @@ body {
 
   .niti-item-title {
     font-size: 16.5px;
+  }
+}
+
+@media (max-width: 360px) {
+  .timeline-row {
+    grid-template-columns: 28px minmax(0, 1fr) 26px;
+    gap: 6px;
+  }
+
+  .step-badge {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+
+  .right-status-icon {
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+  }
+
+  .niti-item-box {
+    padding: 10px 11px;
+  }
+
+  .niti-time-line {
+    font-size: 12.5px;
   }
 }

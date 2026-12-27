@@ -297,3 +297,16 @@ body {
     font-size: 14px;
   }
 }
+
+@media (max-width: 380px) {
+  .pump-card {
+    padding: 10px;
+    gap: 9px;
+  }
+
+  .pump-thumb-box {
+    width: 68px;
+    height: 66px;
+    font-size: 24px;
+  }
+}

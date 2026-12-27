@@ -371,3 +371,10 @@ body {
     padding: 8px 20px;
   }
 }
+
+@media (max-width: 420px) {
+  .beach-details-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}

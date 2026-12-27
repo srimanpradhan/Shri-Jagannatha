@@ -275,3 +275,16 @@ body {
     font-size: 14px;
   }
 }
+
+@media (max-width: 380px) {
+  .toilet-card {
+    padding: 10px;
+    gap: 9px;
+  }
+
+  .toilet-icon-box {
+    width: 62px;
+    height: 60px;
+    font-size: 22px;
+  }
+}

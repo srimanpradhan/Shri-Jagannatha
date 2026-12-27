@@ -275,3 +275,16 @@ body {
     font-size: 14px;
   }
 }
+
+@media (max-width: 380px) {
+  .water-card {
+    padding: 10px;
+    gap: 9px;
+  }
+
+  .water-icon-box {
+    width: 62px;
+    height: 60px;
+    font-size: 22px;
+  }
+}

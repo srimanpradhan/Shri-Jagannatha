@@ -2977,14 +2977,14 @@ body::-webkit-scrollbar,
   .temple-footer.portal-footer .footer-brand-title {
     font-size: 16.5px;
     letter-spacing: 0.15px;
-    white-space: nowrap;
-    flex-shrink: 0;
+    white-space: normal;
+    text-align: center;
   }
 
   .temple-footer.portal-footer .footer-copyright {
     font-size: 12.5px;
-    white-space: nowrap;
-    flex-shrink: 0;
+    white-space: normal;
+    text-align: center;
   }
 }
 
@@ -3683,8 +3683,15 @@ body::-webkit-scrollbar,
   width: 210px;
   min-width: 190px;
   max-width: 240px;
-  height: 152px;
-  min-height: 152px;
+  height: 148px;
+  min-height: 148px;
+}
+
+@media (max-width: 600px), (orientation: landscape) and (max-width: 960px) {
+  #nitiSlideTrack.slide-track.is-single-card .niti-slide-card.complete-card {
+    height: 138px;
+    min-height: 138px;
+  }
 }
 
 /* Body photo shimmer while images download */
@@ -3760,7 +3767,7 @@ img[data-sj-img-state="skeleton"] {
 
 .sj-nav-skeleton-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 14px;
 }
 

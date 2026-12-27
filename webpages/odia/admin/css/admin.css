@@ -232,7 +232,7 @@ html, body {
 .page-title-group {
   text-align: center;
   flex: 1;
-  min-width: 220px;
+  min-width: min(220px, 100%);
 }
 
 .page-title {
@@ -323,6 +323,7 @@ html, body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .home-card-title {
@@ -642,8 +643,13 @@ html, body {
 
 .hm-picker {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
+}
+
+.hm-picker select {
+  width: 100%;
+  min-width: 0;
 }
 
 .photo-row {
@@ -733,6 +739,7 @@ html, body {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .action-btn {
@@ -950,7 +957,10 @@ html, body {
   pointer-events: none;
   transition: opacity 0.22s ease, transform 0.22s ease;
   z-index: 2500;
-  white-space: nowrap;
+  max-width: calc(100vw - 24px);
+  white-space: normal;
+  text-align: center;
+  line-height: 1.4;
 }
 
 .toast.show {
@@ -1070,6 +1080,7 @@ html, body {
   .page-title-group {
     text-align: left;
     width: 100%;
+    min-width: 0;
   }
 
   .page-title::after {
@@ -1119,6 +1130,52 @@ html, body {
 
   .schedule-date-actions {
     justify-content: space-between;
+  }
+
+  .schedule-date-bar .field {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .schedule-date-preview {
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
+  .hm-picker select {
+    padding: 8px 6px;
+    font-size: 13.5px;
+  }
+}
+
+@media (max-width: 420px) {
+  .niti-item-top {
+    flex-wrap: wrap;
+  }
+
+  .hm-picker {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hm-picker select:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 360px) {
+  .timeline-row {
+    grid-template-columns: 28px minmax(0, 1fr) 26px;
+    gap: 6px;
+  }
+
+  .step-badge {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+
+  .niti-item-box {
+    padding: 10px 11px;
   }
 }
 
