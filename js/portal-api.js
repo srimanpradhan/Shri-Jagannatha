@@ -153,7 +153,11 @@
       }
     }
 
-    var timeoutMs = Number(opts.timeoutMs) > 0 ? Number(opts.timeoutMs) : (PORTAL && PORTAL.timeoutMs) || 30000;
+    var isAdminEndpoint = /Admin$/.test(endpointKey) || endpointKey === "mediaList" || endpointKey === "mediaUpload";
+    var defaultTimeoutMs = (!isMutation && !isAdminEndpoint)
+      ? 10000
+      : ((PORTAL && PORTAL.timeoutMs) || 30000);
+    var timeoutMs = Number(opts.timeoutMs) > 0 ? Number(opts.timeoutMs) : defaultTimeoutMs;
     var controller = typeof AbortController === "function" ? new AbortController() : null;
     var timer = controller ? window.setTimeout(function () { controller.abort(); }, timeoutMs) : null;
 

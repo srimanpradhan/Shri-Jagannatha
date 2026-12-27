@@ -2393,7 +2393,7 @@ body:not(.is-homepage) .modal-title {
 }
 
 body:not(.is-homepage) .modal-close {
-  font-size: 18px;
+  font-size: 19px;
   line-height: 1;
 }
 
@@ -2702,7 +2702,7 @@ body:not(.is-homepage) .toast {
   }
 
   body:not(.is-homepage) .modal-close {
-    font-size: 17px;
+    font-size: 19px;
   }
 
   /* Keep footer proportional to compact landscape header/body */
@@ -2894,7 +2894,7 @@ body:not(.is-homepage) .toast {
   }
 
   body:not(.is-homepage) .modal-close {
-    font-size: 17px;
+    font-size: 19px;
   }
 
   body:not(.is-homepage) :is(.field label, .file-label, .upload-btn) {
@@ -3028,7 +3028,7 @@ body:not(.is-homepage) .toast {
   }
 
   body:not(.is-homepage) .modal-close {
-    font-size: 16px;
+    font-size: 19px;
   }
 
   body:not(.is-homepage) :is(

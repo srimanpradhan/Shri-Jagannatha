@@ -6,14 +6,6 @@ function toOdiaNum(val) {
   return String(val ?? "").replace(/\d/g, (d) => ODIA_DIGITS[Number(d)]);
 }
 
-const DEFAULT_MAHA_ITEMS = [
-  { id: "m-1", no: 1, title: "ସକାଳ ଧୂପ ପୂଜା", status: "ଚାଲୁଅଛି", startH: "01", startM: "05", startP: "PM", endH: "01", endM: "15", endP: "PM", photo: "../../../images/logo/srimandir.jpg", info: "ସକାଳ ଧୂପ ପୂଜା ଓ ମହାପ୍ରସାଦ ସେବା।" },
-  { id: "m-2", no: 2, title: "ପ୍ରଥମ ଭୋଗ ମଣ୍ଡପ ପୂଜା", status: "ଅପେକ୍ଷାରତ", startH: "02", startM: "00", startP: "PM", endH: "02", endM: "30", endP: "PM", photo: "../../../images/logo/srimandir.jpg", info: "ପ୍ରଥମ ଭୋଗ ମଣ୍ଡପ ପୂଜା।" },
-  { id: "m-3", no: 3, title: "ମଧ୍ୟାହ୍ନ ଧୂପ ପୂଜା", status: "ଅପେକ୍ଷାରତ", startH: "03", startM: "00", startP: "PM", endH: "03", endM: "30", endP: "PM", photo: "../../../images/logo/srimandir.jpg", info: "ମଧ୍ୟାହ୍ନ ଧୂପ ପୂଜା।" },
-  { id: "m-4", no: 4, title: "ଦ୍ୱିତୀୟ ଭୋଗ ମଣ୍ଡପ ପୂଜା", status: "ଅପେକ୍ଷାରତ", startH: "04", startM: "30", startP: "PM", endH: "05", endM: "00", endP: "PM", photo: "../../../images/logo/srimandir.jpg", info: "ଦ୍ୱିତୀୟ ଭୋଗ ମଣ୍ଡପ ପୂଜା।" },
-  { id: "m-5", no: 5, title: "ସନ୍ଧ୍ୟା ଧୂପ ପୂଜା", status: "ଅପେକ୍ଷାରତ", startH: "07", startM: "30", startP: "PM", endH: "08", endM: "00", endP: "PM", photo: "../../../images/logo/srimandir.jpg", info: "ସନ୍ଧ୍ୟା ଧୂପ ପୂଜା।" }
-];
-
 function escapeHtml(value) {
   return String(value ?? "")
     .replace(/&/g, "&amp;")
@@ -46,19 +38,6 @@ function getStatusMeta(status) {
     return { rowClass: "is-done", pillClass: "pill-done", pillLabel: "ସମ୍ପୂର୍ଣ୍ଣ", iconClass: "fa-solid fa-check" };
   }
   return { rowClass: "", pillClass: "pill-pending", pillLabel: status || "ଅପେକ୍ଷାରତ", iconClass: "fa-solid fa-check" };
-}
-
-function loadLocalItems() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed.mahaprasada) && parsed.mahaprasada.length) {
-        return parsed.mahaprasada;
-      }
-    }
-  } catch (_) {}
-  return DEFAULT_MAHA_ITEMS;
 }
 
 function formatScheduleDate(rawDate) {
@@ -114,6 +93,7 @@ let userHasScrolled = false;
 let hasAutoScrolled = false;
 
 const EMPTY_MAHA_MESSAGE = "ବର୍ତ୍ତମାନ ସର୍ବସାଧାରଣଙ୍କ ନିମନ୍ତେ ମହାପ୍ରସାଦ ଉପଲବ୍ଧ ନାହିଁ।";
+const UNAVAILABLE_MAHA_MESSAGE = "ବର୍ତ୍ତମାନ ମହାପ୍ରସାଦ ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ। ଦୟାକରି କିଛି ସମୟ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।";
 
 function markUserScrolled() {
   userHasScrolled = true;
@@ -254,28 +234,41 @@ async function initMahaprasada() {
     backendLoaded = false;
     backendMahaDate = "";
     renderMahaDate();
-    renderMahaEmpty(EMPTY_MAHA_MESSAGE);
+    renderMahaEmpty(UNAVAILABLE_MAHA_MESSAGE);
     return;
   }
 
   const activeLang = (document.documentElement.getAttribute("lang") || "or").toLowerCase();
-  const itemsRes = await api.getPublishedMahaprasadaItems();
-
-  if (itemsRes && itemsRes.ok && Array.isArray(itemsRes.data) && itemsRes.data.length) {
-    backendLoaded = true;
-    const filteredItems = api.filterByLanguage(itemsRes.data, activeLang);
-    backendMahaDate = extractBackendDate(filteredItems);
-    renderMahaDate();
-    const mapped = filteredItems.map((x, i) => api.mapMahaprasadaItemFromApi(x, i)).filter(Boolean);
-    if (mapped.length) {
-      renderMahaTimeline(mapped);
+  try {
+    const itemsRes = await api.getPublishedMahaprasadaItems();
+    if (itemsRes && itemsRes.ok && Array.isArray(itemsRes.data)) {
+      if (itemsRes.data.length) {
+        backendLoaded = true;
+        const filteredItems = api.filterByLanguage(itemsRes.data, activeLang);
+        backendMahaDate = extractBackendDate(filteredItems);
+        renderMahaDate();
+        const mapped = filteredItems.map((x, i) => api.mapMahaprasadaItemFromApi(x, i)).filter(Boolean);
+        if (mapped.length) {
+          renderMahaTimeline(mapped);
+          return;
+        }
+      }
+      backendLoaded = true;
+      backendMahaDate = "";
+      renderMahaDate();
+      renderMahaEmpty(EMPTY_MAHA_MESSAGE);
       return;
     }
+    backendLoaded = false;
+    backendMahaDate = "";
+    renderMahaDate();
+    renderMahaEmpty(UNAVAILABLE_MAHA_MESSAGE);
+  } catch (_) {
+    backendLoaded = false;
+    backendMahaDate = "";
+    renderMahaDate();
+    renderMahaEmpty(UNAVAILABLE_MAHA_MESSAGE);
   }
-  backendLoaded = false;
-  backendMahaDate = "";
-  renderMahaDate();
-  renderMahaEmpty(EMPTY_MAHA_MESSAGE, false);
 }
 
 (function () {

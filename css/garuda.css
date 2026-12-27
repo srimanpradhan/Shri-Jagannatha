@@ -915,43 +915,46 @@ body.garuda-maximized {
   transform: translateX(2px);
 }
 
-/* Message-bubble loading skeleton */
+/* Typing indicator shown while waiting for Garuda response */
 .garuda-typing-bubble {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  min-width: 196px;
-  max-width: 260px;
-  padding: 13px 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 15px;
+  min-width: 58px;
 }
 
-.garuda-skeleton-line {
-  display: block;
-  height: 11px;
-  width: 100%;
-  border-radius: 6px;
-  background: linear-gradient(90deg, #EFE5D8 25%, #FAF4EC 50%, #EFE5D8 75%);
-  background-size: 200% 100%;
-  animation: garudaSkeletonShimmer 1.35s ease-in-out infinite;
+.garuda-typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 
-.garuda-skeleton-line.is-mid {
-  width: 82%;
+.garuda-typing-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--maroon, #7A1515);
+  opacity: 0.4;
+  animation: garudaTypingBounce 1.2s infinite ease-in-out;
 }
 
-.garuda-skeleton-line.is-short {
-  width: 56%;
+.garuda-typing-dots span:nth-child(2) {
+  animation-delay: 0.16s;
 }
 
-@keyframes garudaSkeletonShimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+.garuda-typing-dots span:nth-child(3) {
+  animation-delay: 0.32s;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .garuda-skeleton-line {
-    animation: none;
+@keyframes garudaTypingBounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.38;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 0.95;
   }
 }
 

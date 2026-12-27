@@ -1758,9 +1758,9 @@ body::-webkit-scrollbar,
   }
 
   .card-popup-close {
-    width: 28px;
-    height: 28px;
-    font-size: 18px;
+    width: 32px;
+    height: 32px;
+    font-size: 19px;
   }
 
   .modal-title {
@@ -1768,7 +1768,7 @@ body::-webkit-scrollbar,
   }
 
   .modal-close {
-    font-size: 18px;
+    font-size: 19px;
   }
 
   .card-popup-body {
@@ -3449,7 +3449,7 @@ body::-webkit-scrollbar,
   }
 
   .modal-close {
-    font-size: 18px;
+    font-size: 19px;
   }
 
   .card-popup-header {

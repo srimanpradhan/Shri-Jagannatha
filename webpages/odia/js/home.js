@@ -74,12 +74,24 @@ let publishedNotices = [];
 let backendSyncState = {
   nitiLoaded: false,
   nitiLoading: false,
+  nitiSettled: false,
   nitiEmpty: false,
+  nitiFailed: false,
+  nitiSyncInFlight: false,
   darshanLoaded: false,
+  darshanLoading: false,
+  darshanSettled: false,
+  darshanFailed: false,
+  darshanSyncInFlight: false,
   hundiLoaded: false,
   hundiLoading: false,
+  hundiSettled: false,
+  hundiFailed: false,
+  hundiSyncInFlight: false,
   noticesLoaded: false,
-  languagesLoaded: false
+  noticesSyncInFlight: false,
+  languagesLoaded: false,
+  languagesSyncInFlight: false
 };
 let noticePhotoUrl = "";
 let lastShownNoticePhotoUrl = "";
@@ -116,149 +128,10 @@ function formatOdiaWeight(w) {
 }
 
 function syncAllFromDashboard() {
-  let parsed = null;
-  try {
-    const raw = localStorage.getItem(PORTAL_STORAGE_KEY);
-    if (raw) {
-      parsed = JSON.parse(raw);
-    }
-  } catch (err) {
-    console.error(err);
-  }
-
-  if (!parsed || typeof parsed !== "object") return;
-
-  if (!backendSyncState.darshanLoaded && parsed.darshana && typeof parsed.darshana === "object") {
-    const rawType = String(parsed.darshana.rawType || parsed.darshana.type || "bahara").trim();
-    const mapped = (window.PortalAPI && window.PortalAPI.mapDarshanFromApi)
-      ? window.PortalAPI.mapDarshanFromApi({ status: parsed.darshana.status, darshanType: rawType })
-      : null;
-    darshanaState = {
-      status: parsed.darshana.status === "closed" ? "closed" : "open",
-      type: mapped ? mapped.rawType : rawType,
-      label: mapped ? mapped.label : (rawType === "bhitara" ? "ଭିତର କାଠ" : "ବାହାର କାଠ"),
-      updatedAt: "",
-      loadedFromApi: false
-    };
-  }
-
-  const hundiSource = !backendSyncState.hundiLoaded ? (parsed.hundi || parsed.hundiCollection || parsed.hundiData) : null;
-  if (hundiSource && typeof hundiSource === "object") {
-    const dateVal = typeof hundiSource.date === "string"
-      ? hundiSource.date.trim()
-      : (typeof hundiSource.dateLabel === "string" ? hundiSource.dateLabel.trim() : "");
-    const cashVal = Math.max(0, Number(hundiSource.cash ?? hundiSource.amount ?? hundiSource.collection ?? hundiSource.total) || 0);
-    const goldVal = normalizeWeight(hundiSource.gold);
-    const silverVal = normalizeWeight(hundiSource.silver);
-    const hasText = Boolean((hundiSource.title || "").trim() || (hundiSource.content || "").trim());
-    const hasData = hasText || Boolean(dateVal) || cashVal > 0 || goldVal.grams > 0 || goldVal.mg > 0 || silverVal.grams > 0 || silverVal.mg > 0;
-
-    hundiState = {
-      date: dateVal,
-      cash: cashVal,
-      gold: goldVal,
-      silver: silverVal,
-      title: typeof hundiSource.title === "string" ? hundiSource.title.trim() : "",
-      content: typeof hundiSource.content === "string" ? hundiSource.content.trim() : "",
-      updatedAt: typeof hundiSource.updatedAt === "string" ? hundiSource.updatedAt : "",
-      hasData,
-      loadedFromApi: false
-    };
-  }
-
-  if (!backendSyncState.nitiLoaded && Array.isArray(parsed.niti) && parsed.niti.length) {
-    applyNitiArrayToSlider(parsed.niti);
-  }
-
-  if (!backendSyncState.nitiLoaded && !Array.isArray(parsed.niti)) {
-    const curSource = parsed.currentNiti || parsed.nitiCurrent || (parsed.niti && parsed.niti.current);
-    if (curSource && typeof curSource === "object") {
-      if (typeof curSource.title === "string" && curSource.title.trim()) {
-        liveNitiConfig.current.title = curSource.title.trim();
-      }
-      if (typeof curSource.badge === "string" && curSource.badge.trim()) {
-        liveNitiConfig.current.badge = curSource.badge.trim();
-      }
-      if (curSource.badgeType === "live" || curSource.badgeType === "upcoming") {
-        liveNitiConfig.current.badgeType = curSource.badgeType;
-      }
-      const timeText = curSource.startTimeLabel || curSource.startTime || curSource.time;
-      if (typeof timeText === "string" && timeText.trim()) {
-        liveNitiConfig.current.startTimeLabel = timeText.trim().startsWith("ଆରମ୍ଭ ସମୟ")
-          ? timeText.trim()
-          : `ଆରମ୍ଭ ସମୟ: ${timeText.trim()}`;
-      }
-
-      const startMs = Number(curSource.startedAtMs ?? curSource.startTimestamp ?? curSource.startTimeMs);
-      if (Number.isFinite(startMs) && startMs > 0) {
-        liveNitiConfig.current.startedAtMs = startMs;
-      } else {
-        liveNitiConfig.current.startedAtMs = null;
-        let baseMs = null;
-        if (Number.isFinite(Number(curSource.elapsedMs)) && Number(curSource.elapsedMs) >= 0) {
-          baseMs = Number(curSource.elapsedMs);
-        } else if (Number.isFinite(Number(curSource.baseElapsedMs)) && Number(curSource.baseElapsedMs) >= 0) {
-          baseMs = Number(curSource.baseElapsedMs);
-        } else {
-          baseMs = parseDurationStringToMs(curSource.elapsed || curSource.timer || curSource.duration);
-        }
-        if (baseMs !== null) {
-          liveNitiConfig.current.baseElapsedMs = baseMs;
-          const savedAt = Number(curSource.updatedAtMs ?? parsed.updatedAtMs ?? parsed.savedAt ?? Date.now());
-          liveNitiConfig.current.updatedAtMs = Number.isFinite(savedAt) && savedAt > 0 ? savedAt : Date.now();
-        }
-      }
-    }
-
-    const nxtSource = parsed.nextNiti || parsed.nitiNext || (parsed.niti && parsed.niti.next);
-    if (nxtSource && typeof nxtSource === "object") {
-      if (typeof nxtSource.title === "string" && nxtSource.title.trim()) {
-        liveNitiConfig.next.title = nxtSource.title.trim();
-      }
-      if (typeof nxtSource.badge === "string" && nxtSource.badge.trim()) {
-        liveNitiConfig.next.badge = nxtSource.badge.trim();
-      }
-      if (nxtSource.badgeType === "live" || nxtSource.badgeType === "upcoming") {
-        liveNitiConfig.next.badgeType = nxtSource.badgeType;
-      }
-      const dateText = nxtSource.dateLabel || nxtSource.date || nxtSource.time;
-      if (typeof dateText === "string" && dateText.trim()) {
-        liveNitiConfig.next.dateLabel = dateText.trim();
-      }
-      if (typeof nxtSource.statusText === "string") {
-        liveNitiConfig.next.statusText = nxtSource.statusText.trim();
-      }
-    }
-    const hasCustomNextDate = Boolean(nxtSource && typeof (nxtSource.dateLabel || nxtSource.date || nxtSource.time) === "string" && (nxtSource.dateLabel || nxtSource.date || nxtSource.time).trim());
-    if (typeof parsed.nitiDate === "string" && parsed.nitiDate.trim()) {
-      liveNitiConfig.next.dateLabel = formatIsoDateForOdia(parsed.nitiDate.trim());
-    } else if (!hasCustomNextDate) {
-      liveNitiConfig.next.dateLabel = "--:--";
-    }
-
-    const spcSource = parsed.specialNiti || parsed.nitiSpecial || (parsed.niti && parsed.niti.special);
-    if (spcSource && typeof spcSource === "object") {
-      liveNitiConfig.special.enabled = Boolean(spcSource.enabled);
-      if (typeof spcSource.title === "string") liveNitiConfig.special.title = spcSource.title.trim();
-      if (typeof spcSource.badge === "string" && spcSource.badge.trim()) liveNitiConfig.special.badge = spcSource.badge.trim();
-      if (spcSource.badgeType === "live" || spcSource.badgeType === "upcoming") liveNitiConfig.special.badgeType = spcSource.badgeType;
-      const spcDate = spcSource.dateLabel || spcSource.date || spcSource.time;
-      if (typeof spcDate === "string") liveNitiConfig.special.dateLabel = spcDate.trim();
-      if (typeof spcSource.statusText === "string") liveNitiConfig.special.statusText = spcSource.statusText.trim();
-    }
-
-    const cmpSource = parsed.completeNiti || parsed.nitiComplete || (parsed.niti && parsed.niti.complete);
-    if (cmpSource && typeof cmpSource === "object" && typeof cmpSource.title === "string" && cmpSource.title.trim()) {
-      liveNitiConfig.complete.title = cmpSource.title.trim();
-    }
-  }
-
-  if (!backendSyncState.noticesLoaded) {
-    if (parsed.notice && typeof parsed.notice === "object" && typeof parsed.notice.photo === "string") {
-      noticePhotoUrl = parsed.notice.photo.trim();
-    } else if (typeof parsed.noticePhoto === "string") {
-      noticePhotoUrl = parsed.noticePhoto.trim();
-    }
+  // Backend API is the single source of truth for live Niti, Darshana, Hundi, and Notice data.
+  // Never hydrate stale localStorage drafts/test cards on the public home page.
+  if (!backendSyncState.nitiLoaded) {
+    clearSliderNitiCards();
   }
 }
 
@@ -368,106 +241,215 @@ function formatIsoDateForOdia(rawDate) {
   return formatHundiDateDDMMYYYY(dPart);
 }
 
-async function syncAllFromBackend() {
+async function refreshDarshanFromBackend() {
+  const api = window.PortalAPI;
+  if (!api || backendSyncState.darshanSyncInFlight) return;
+  backendSyncState.darshanSyncInFlight = true;
+  if (!backendSyncState.darshanLoaded) backendSyncState.darshanLoading = true;
+  try {
+    const res = await api.getDarshanStatus();
+    if (res && res.ok && res.data) {
+      const mapped = api.mapDarshanFromApi(res.data);
+      if (mapped) {
+        darshanaState = { ...mapped, loadedFromApi: true };
+        backendSyncState.darshanLoaded = true;
+        backendSyncState.darshanFailed = false;
+      }
+    } else if (!backendSyncState.darshanLoaded) {
+      backendSyncState.darshanFailed = true;
+    }
+  } catch (_) {
+    if (!backendSyncState.darshanLoaded) {
+      backendSyncState.darshanFailed = true;
+    }
+  } finally {
+    backendSyncState.darshanLoading = false;
+    backendSyncState.darshanSettled = true;
+    backendSyncState.darshanSyncInFlight = false;
+  }
+}
+
+async function refreshNitiFromBackend() {
   const api = window.PortalAPI;
   if (!api) {
     backendSyncState.nitiLoading = false;
-    backendSyncState.hundiLoading = false;
+    backendSyncState.nitiSettled = true;
+    backendSyncState.nitiFailed = true;
+    clearSliderNitiCards();
+    renderNitiSlides();
     return;
   }
-  if (!backendSyncState.nitiLoaded) {
+  if (backendSyncState.nitiSyncInFlight) return;
+  backendSyncState.nitiSyncInFlight = true;
+  if (!backendSyncState.nitiLoaded && !backendSyncState.nitiSettled) {
     backendSyncState.nitiLoading = true;
     renderNitiSlides();
   }
-  if (!backendSyncState.hundiLoaded) {
+  const activeLang = (document.documentElement.getAttribute("lang") || "or").toLowerCase();
+  try {
+    const res = await api.getPublishedNitiItems(activeLang);
+    if (res && res.ok && Array.isArray(res.data)) {
+      backendSyncState.nitiLoaded = true;
+      backendSyncState.nitiFailed = false;
+      backendSyncState.nitiEmpty = res.data.length === 0;
+      applyNitiArrayToSlider(res.data);
+    } else if (!backendSyncState.nitiLoaded) {
+      backendSyncState.nitiFailed = true;
+      backendSyncState.nitiEmpty = true;
+      clearSliderNitiCards();
+    }
+  } catch (_) {
+    if (!backendSyncState.nitiLoaded) {
+      backendSyncState.nitiFailed = true;
+      backendSyncState.nitiEmpty = true;
+      clearSliderNitiCards();
+    }
+  } finally {
+    backendSyncState.nitiLoading = false;
+    backendSyncState.nitiSettled = true;
+    backendSyncState.nitiSyncInFlight = false;
+    renderNitiSlides();
+  }
+}
+
+function rerenderOpenHundiPopup() {
+  if (activePopupKind !== "hundi") return;
+  const popupBackdrop = document.getElementById("cardPopupBackdrop");
+  const popupText = document.getElementById("cardPopupText");
+  if (!popupBackdrop || !popupText || !popupBackdrop.classList.contains("show")) return;
+  popupText.innerHTML = buildHundiPopupHtml();
+}
+
+async function refreshHundiFromBackend() {
+  const api = window.PortalAPI;
+  if (!api) {
+    backendSyncState.hundiLoading = false;
+    backendSyncState.hundiSettled = true;
+    backendSyncState.hundiFailed = true;
+    rerenderOpenHundiPopup();
+    return;
+  }
+  if (backendSyncState.hundiSyncInFlight) return;
+  backendSyncState.hundiSyncInFlight = true;
+  if (!backendSyncState.hundiLoaded && !backendSyncState.hundiSettled) {
     backendSyncState.hundiLoading = true;
+    rerenderOpenHundiPopup();
   }
   const activeLang = (document.documentElement.getAttribute("lang") || "or").toLowerCase();
-
-  const results = await Promise.allSettled([
-    api.getDarshanStatus(),
-    api.getPublishedNitiItems(activeLang),
-    api.getPublishedHundi(),
-    api.getPublishedNotices(),
-    api.getLanguages()
-  ]);
-  backendSyncState.nitiLoading = false;
-  backendSyncState.hundiLoading = false;
-
-  // 1. Darshan status
-  if (results[0].status === "fulfilled" && results[0].value && results[0].value.ok && results[0].value.data) {
-    const mappedDarshan = api.mapDarshanFromApi(results[0].value.data);
-    if (mappedDarshan) {
-      darshanaState = { ...mappedDarshan, loadedFromApi: true };
-      backendSyncState.darshanLoaded = true;
+  try {
+    const res = await api.getPublishedHundi();
+    if (res && res.ok && Array.isArray(res.data)) {
+      backendSyncState.hundiLoaded = true;
+      backendSyncState.hundiFailed = false;
+      const filtered = api.filterByLanguage(res.data, activeLang);
+      const latest = filtered[0];
+      if (latest) {
+        const hasNumeric = Number(latest.cash) > 0 || Number(latest.gold?.grams) > 0 || Number(latest.silver?.grams) > 0;
+        hundiState = {
+          date: latest.date || (latest.updatedAt ? String(latest.updatedAt).split("T")[0] : ""),
+          cash: Math.max(0, Number(latest.cash) || 0),
+          gold: normalizeWeight(latest.gold),
+          silver: normalizeWeight(latest.silver),
+          title: typeof latest.title === "string" ? latest.title.trim() : "",
+          content: typeof latest.content === "string" ? latest.content.trim() : "",
+          updatedAt: typeof latest.updatedAt === "string" ? latest.updatedAt : "",
+          hasData: hasNumeric || Boolean(latest.title || latest.content),
+          loadedFromApi: true
+        };
+      } else {
+        hundiState = { date: "", cash: 0, gold: { grams: 0, mg: 0 }, silver: { grams: 0, mg: 0 }, title: "", content: "", updatedAt: "", hasData: false, loadedFromApi: true };
+      }
+    } else if (!backendSyncState.hundiLoaded) {
+      backendSyncState.hundiFailed = true;
     }
-  }
-
-  // 2. Daily Niti items (published)
-  if (results[1].status === "fulfilled" && results[1].value && results[1].value.ok && Array.isArray(results[1].value.data)) {
-    backendSyncState.nitiLoaded = true;
-    backendSyncState.nitiEmpty = results[1].value.data.length === 0;
-    applyNitiArrayToSlider(results[1].value.data);
-  }
-
-  // 3. Hundi published
-  if (results[2].status === "fulfilled" && results[2].value && results[2].value.ok && Array.isArray(results[2].value.data)) {
-    backendSyncState.hundiLoaded = true;
-    const filtered = api.filterByLanguage(results[2].value.data, activeLang);
-    const latest = filtered[0];
-    if (latest) {
-      const hasNumeric = Number(latest.cash) > 0 || Number(latest.gold?.grams) > 0 || Number(latest.silver?.grams) > 0;
-      hundiState = {
-        date: latest.date || (latest.updatedAt ? String(latest.updatedAt).split("T")[0] : ""),
-        cash: Math.max(0, Number(latest.cash) || 0),
-        gold: normalizeWeight(latest.gold),
-        silver: normalizeWeight(latest.silver),
-        title: typeof latest.title === "string" ? latest.title.trim() : "",
-        content: typeof latest.content === "string" ? latest.content.trim() : "",
-        updatedAt: typeof latest.updatedAt === "string" ? latest.updatedAt : "",
-        hasData: hasNumeric || Boolean(latest.title || latest.content),
-        loadedFromApi: true
-      };
-    } else {
-      hundiState = { date: "", cash: 0, gold: { grams: 0, mg: 0 }, silver: { grams: 0, mg: 0 }, title: "", content: "", updatedAt: "", hasData: false, loadedFromApi: true };
+  } catch (_) {
+    if (!backendSyncState.hundiLoaded) {
+      backendSyncState.hundiFailed = true;
     }
+  } finally {
+    backendSyncState.hundiLoading = false;
+    backendSyncState.hundiSettled = true;
+    backendSyncState.hundiSyncInFlight = false;
+    rerenderOpenHundiPopup();
   }
+}
 
-  // 4. Published notices
-  if (results[3].status === "fulfilled" && results[3].value && results[3].value.ok && Array.isArray(results[3].value.data)) {
-    backendSyncState.noticesLoaded = true;
-    publishedNotices = api.filterByLanguage(results[3].value.data, activeLang);
-    const firstWithPhoto = publishedNotices.find((n) => n && (n.imageUrl || n.photoUrl || n.mediaUrl || n.photo));
-    if (firstWithPhoto) {
-      noticePhotoUrl = api.resolveMediaUrl(firstWithPhoto.imageUrl || firstWithPhoto.photoUrl || firstWithPhoto.mediaUrl || firstWithPhoto.photo);
-    } else {
-      noticePhotoUrl = "";
+async function refreshNoticesFromBackend() {
+  const api = window.PortalAPI;
+  if (!api || backendSyncState.noticesSyncInFlight) return;
+  backendSyncState.noticesSyncInFlight = true;
+  const activeLang = (document.documentElement.getAttribute("lang") || "or").toLowerCase();
+  try {
+    const res = await api.getPublishedNotices();
+    if (res && res.ok && Array.isArray(res.data)) {
+      backendSyncState.noticesLoaded = true;
+      publishedNotices = api.filterByLanguage(res.data, activeLang);
+      const firstWithPhoto = publishedNotices.find((n) => n && (n.imageUrl || n.photoUrl || n.mediaUrl || n.photo));
+      if (firstWithPhoto) {
+        noticePhotoUrl = api.resolveMediaUrl(firstWithPhoto.imageUrl || firstWithPhoto.photoUrl || firstWithPhoto.mediaUrl || firstWithPhoto.photo);
+      } else {
+        noticePhotoUrl = "";
+      }
+      updateNoticePopupContent();
+      checkAndLaunchNoticePhoto();
     }
-    updateNoticePopupContent();
+  } catch (_) {
+    // Keep default fallback text in notice popup
+  } finally {
+    backendSyncState.noticesSyncInFlight = false;
   }
+}
 
-  // 5. Languages from backend
-  if (results[4].status === "fulfilled" && results[4].value && results[4].value.ok && Array.isArray(results[4].value.data) && results[4].value.data.length) {
-    backendSyncState.languagesLoaded = true;
-    const langRegistry = (window.PORTAL_CONFIG && window.PORTAL_CONFIG.languages) || {};
-    LANGUAGE_OPTIONS.length = 0;
-    results[4].value.data
-      .filter((item) => item && item.isActive !== false && item.languageCode)
-      .forEach((item) => {
-        const code = String(item.languageCode).trim().toLowerCase();
-        const localInfo = langRegistry[code];
-        const available = Boolean(localInfo && localInfo.available && code === "or");
-        LANGUAGE_OPTIONS.push({
-          label: item.nativeName || item.languageName || code.toUpperCase(),
-          lang: code,
-          url: available ? "home.html" : "",
-          available
+async function refreshLanguagesFromBackend() {
+  const api = window.PortalAPI;
+  if (!api || backendSyncState.languagesSyncInFlight) return;
+  backendSyncState.languagesSyncInFlight = true;
+  try {
+    const res = await api.getLanguages();
+    if (res && res.ok && Array.isArray(res.data) && res.data.length) {
+      backendSyncState.languagesLoaded = true;
+      const langRegistry = (window.PORTAL_CONFIG && window.PORTAL_CONFIG.languages) || {};
+      LANGUAGE_OPTIONS.length = 0;
+      res.data
+        .filter((item) => item && item.isActive !== false && item.languageCode)
+        .forEach((item) => {
+          const code = String(item.languageCode).trim().toLowerCase();
+          const localInfo = langRegistry[code];
+          const available = Boolean(localInfo && localInfo.available && code === "or");
+          LANGUAGE_OPTIONS.push({
+            label: item.nativeName || item.languageName || code.toUpperCase(),
+            lang: code,
+            url: available ? "home.html" : "",
+            available
+          });
         });
-      });
+    }
+  } catch (_) {
+    // Keep built-in language options
+  } finally {
+    backendSyncState.languagesSyncInFlight = false;
   }
+}
 
-  renderNitiSlides();
-  checkAndLaunchNoticePhoto();
+function syncAllFromBackend() {
+  const api = window.PortalAPI;
+  if (!api) {
+    backendSyncState.nitiLoading = false;
+    backendSyncState.nitiSettled = true;
+    backendSyncState.nitiFailed = true;
+    backendSyncState.hundiLoading = false;
+    backendSyncState.hundiSettled = true;
+    backendSyncState.hundiFailed = true;
+    clearSliderNitiCards();
+    renderNitiSlides();
+    return;
+  }
+  // Fire every endpoint independently so one slow/blocked endpoint never freezes the others
+  refreshDarshanFromBackend();
+  refreshNitiFromBackend();
+  refreshHundiFromBackend();
+  refreshNoticesFromBackend();
+  refreshLanguagesFromBackend();
 }
 
 function updateNoticePopupContent() {
@@ -506,10 +488,13 @@ function buildHundiPopupHtml() {
   }
   const hasNumeric = hundiState.cash > 0 || hundiState.gold.grams > 0 || hundiState.gold.mg > 0 || hundiState.silver.grams > 0 || hundiState.silver.mg > 0;
   if (!hasNumeric) {
+    const emptyMsg = backendSyncState.hundiFailed && !backendSyncState.hundiLoaded
+      ? "ବର୍ତ୍ତମାନ ହୁଣ୍ଡି ସଂଗ୍ରହ ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ। ଦୟାକରି କିଛି ସମୟ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+      : "ବର୍ତ୍ତମାନ କୌଣସି ହୁଣ୍ଡି ସଂଗ୍ରହ ତଥ୍ୟ ଅପଡେଟ୍ ହୋଇନାହିଁ।";
     return `
       <div class="hundi-hybrid-list">
         <div class="hundi-hybrid-box hundi-hybrid-box--date">ତାରିଖ: —</div>
-        <div class="hundi-hybrid-box hundi-hybrid-box--empty">ଆଜି ପାଇଁ କୌଣସି ହୁଣ୍ଡି ସଂଗ୍ରହ ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।</div>
+        <div class="hundi-hybrid-box hundi-hybrid-box--empty">${escapeHtml(emptyMsg)}</div>
       </div>
     `;
   }
@@ -1123,19 +1108,25 @@ const cardClose = document.getElementById("cardPopupClose");
 const cardOk = document.getElementById("cardPopupOk");
 
 function openCardPopup(key) {
-  syncAllFromDashboard();
+  if (key === "hundi" && !backendSyncState.hundiLoaded && !backendSyncState.hundiSyncInFlight) {
+    backendSyncState.hundiLoading = true;
+    backendSyncState.hundiFailed = false;
+  }
   if (popupData.hundi) {
     popupData.hundi.text = buildHundiPopupHtml();
   }
   const data = popupData[key];
   if (!data) return;
-  activePopupKind = "card";
+  activePopupKind = key === "hundi" ? "hundi" : "card";
   cardIcon.className = data.icon;
   cardTitle.textContent = data.title;
   cardText.classList.remove("photo-only");
   cardText.innerHTML = data.text;
   cardBackdrop.classList.add("show");
   document.body.style.overflow = "hidden";
+  if (key === "hundi" && !backendSyncState.hundiLoaded) {
+    refreshHundiFromBackend();
+  }
 }
 
 function openNoticePhotoPopup(photoSrc) {

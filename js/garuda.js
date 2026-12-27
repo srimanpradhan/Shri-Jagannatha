@@ -1421,11 +1421,11 @@
       const bubble = document.createElement("div");
       bubble.className = "garuda-bubble garuda-typing-bubble";
       bubble.setAttribute("role", "status");
-      bubble.setAttribute("aria-busy", "true");
+      bubble.setAttribute("aria-label", loadingText);
       bubble.innerHTML =
-        '<span class="garuda-skeleton-line" aria-hidden="true"></span>' +
-        '<span class="garuda-skeleton-line is-mid" aria-hidden="true"></span>' +
-        '<span class="garuda-skeleton-line is-short" aria-hidden="true"></span>';
+        '<span class="garuda-typing-dots" aria-hidden="true">' +
+        '<span></span><span></span><span></span>' +
+        '</span>';
 
       stack.appendChild(bubble);
       row.appendChild(avatar);
