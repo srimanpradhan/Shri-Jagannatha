@@ -3582,7 +3582,7 @@ body::-webkit-scrollbar,
   .rect-card-full:hover,
   .rect-card-half:hover,
   .nearby-slide-card:hover {
-    background-color: #F2F1F5;
+    background-color: #EFECEF;
   }
 
   .bubble-item:hover .bubble-circle {
@@ -3595,7 +3595,7 @@ body::-webkit-scrollbar,
   .rect-card-half:hover > *,
   .nearby-slide-card:hover > *,
   .bubble-item:hover > * {
-    opacity: 0.72;
+    opacity: 0.78;
   }
 }
 
@@ -3604,7 +3604,7 @@ body::-webkit-scrollbar,
 .rect-card-full:active,
 .rect-card-half:active,
 .nearby-slide-card:active {
-  background-color: #E8E6EC;
+  background-color: #E4E0E6;
 }
 
 .bubble-item:active .bubble-circle {
@@ -3617,7 +3617,7 @@ body::-webkit-scrollbar,
 .rect-card-half:active > *,
 .nearby-slide-card:active > *,
 .bubble-item:active > * {
-  opacity: 0.56;
+  opacity: 0.62;
 }
 
 /* Rectangular .bubble-item box is shown on desktop (>=1057px) and tablet portrait (561–1056px, tall) */
@@ -3637,13 +3637,13 @@ body::-webkit-scrollbar,
   }
 
   .bubble-item:active {
-    background-color: #E8E6EC;
+    background-color: #E4E0E6;
   }
 }
 
 @media (hover: hover) and (min-width: 1057px), (hover: hover) and (min-width: 561px) and (max-width: 1056px) and (min-height: 521px) {
   .bubble-item:hover {
-    background-color: #F2F1F5;
+    background-color: #EFECEF;
   }
 }
 
