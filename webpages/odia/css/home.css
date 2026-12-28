@@ -98,6 +98,9 @@ body::-webkit-scrollbar,
   align-items: center;
   gap: 12px;
   min-width: 0;
+  text-decoration: none;
+  border: none;
+  outline: none;
 }
 
 .left-section .logo {
@@ -106,8 +109,9 @@ body::-webkit-scrollbar,
   flex-shrink: 0;
   border: 2px solid var(--gold-bright);
   border-radius: 50%;
-  box-shadow: 0 0 12px rgba(255, 212, 59, 0.4);
+  box-shadow: 0 0 10px rgba(255, 212, 59, 0.35);
   object-fit: cover;
+  display: block;
 }
 
 .left-section .logo-text {
@@ -115,7 +119,9 @@ body::-webkit-scrollbar,
   font-size: clamp(20px, 2.3vw, 25px);
   font-weight: bold;
   letter-spacing: 0.2px;
-  line-height: 1.2;
+  line-height: 1.35;
+  padding-top: 2px;
+  padding-bottom: 2px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1471,16 +1477,16 @@ body::-webkit-scrollbar,
     flex-direction: column;
     align-items: flex-start;
     background: var(--nav-bg-start);
-    border-top: 2px solid var(--gold-bright);
-    border-left: 1.5px solid var(--gold-bright);
-    border-bottom: 1.5px solid var(--gold-bright);
+    border-top: none;
+    border-left: 2px solid var(--gold-bright);
+    border-bottom: 2px solid var(--gold-bright);
     position: fixed;
-    top: 72px;
+    top: 74px;
     right: -100%;
     width: max-content;
     min-width: 195px;
     max-width: 82vw;
-    max-height: calc(100dvh - 72px);
+    max-height: calc(100dvh - 74px);
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     padding: 18px 20px calc(24px + env(safe-area-inset-bottom));
@@ -1550,8 +1556,9 @@ body::-webkit-scrollbar,
   }
 
   .right-section {
-    top: 56px;
-    max-height: calc(100dvh - 56px);
+    top: 58px;
+    border-top: none;
+    max-height: calc(100dvh - 58px);
   }
 
   .temple-banner {
@@ -1738,8 +1745,9 @@ body::-webkit-scrollbar,
   }
 
   .right-section {
-    top: 64px;
-    max-height: calc(100dvh - 64px);
+    top: 66px;
+    border-top: none;
+    max-height: calc(100dvh - 66px);
   }
 
   .card-popup-backdrop {
@@ -2051,6 +2059,11 @@ body::-webkit-scrollbar,
 
 .golden-navbar a:focus-visible,
 .golden-navbar button:focus-visible {
+  outline: none;
+}
+
+.golden-navbar .right-section a:focus-visible,
+.golden-navbar .right-section button:focus-visible {
   outline: 1.5px solid rgba(255, 255, 255, 0.8);
   outline-offset: 2px;
 }
@@ -2250,7 +2263,7 @@ body::-webkit-scrollbar,
     max-width: min(360px, calc(100vw - 24px));
     background: var(--nav-bg-start);
     border: 1px solid var(--gold-bright);
-    border-top: 2px solid var(--gold-bright);
+    border-top: none;
     border-radius: 0 0 10px 10px;
     padding: 0;
     gap: 0;
@@ -2374,8 +2387,8 @@ body::-webkit-scrollbar,
   }
 
   .golden-navbar .right-section .nav-dropdown-sub:first-child > .nav-submenu {
-    top: -2px;
-    border-top: 2px solid var(--gold-bright);
+    top: 0;
+    border-top: 1px solid var(--gold-bright);
   }
 
   .golden-navbar .right-section .nav-dropdown-sub > .nav-submenu::before {
@@ -2625,15 +2638,17 @@ body::-webkit-scrollbar,
 
 @media (max-width: 560px) and (orientation: portrait) {
   .golden-navbar .right-section {
-    top: 64px;
-    max-height: calc(100dvh - 64px);
+    top: 66px;
+    border-top: none;
+    max-height: calc(100dvh - 66px);
   }
 }
 
 @media (orientation: landscape) and (max-width: 960px) {
   .golden-navbar .right-section {
-    top: 56px;
-    max-height: calc(100dvh - 56px);
+    top: 58px;
+    border-top: none;
+    max-height: calc(100dvh - 58px);
   }
 }
 
@@ -3504,10 +3519,10 @@ body::-webkit-scrollbar,
 }
 
 /* ============================================================================
- * App-style text/content opacity hover override (reversible)
- * Keeps card boxes completely calm (no gold border, lift, or shadow jump)
- * and applies subtle native-app opacity feedback to inner content only.
- * Remove this block to restore the previous whole-box hover design.
+ * App-style whole-box hover & active press override (reversible)
+ * Keeps card boxes calm (no gold border, lift, or shadow jump) while applying
+ * a smooth tint to the entire card box plus soft inner content feedback.
+ * Mobile bare .bubble-item stays box-free (only circle + text respond).
  * ============================================================================ */
 .niti-slide-card,
 .square-action-btn,
@@ -3515,7 +3530,7 @@ body::-webkit-scrollbar,
 .rect-card-half,
 .nearby-slide-card,
 .bubble-item {
-  transition: none;
+  transition: background-color 0.16s ease;
 }
 
 .niti-slide-card > *,
@@ -3550,6 +3565,7 @@ body::-webkit-scrollbar,
 .bubble-item:active,
 .bubble-item:focus-visible {
   transform: none;
+  background-color: transparent;
 }
 
 .bubble-item:hover .bubble-circle,
@@ -3560,31 +3576,75 @@ body::-webkit-scrollbar,
   color: var(--maroon);
 }
 
-@media (min-width: 1057px) {
-  .bubble-item:hover,
-  .bubble-item:active,
-  .bubble-item:focus-visible {
-    border-color: var(--border-hairline);
-    box-shadow: none;
-  }
-}
-
 @media (hover: hover) {
+  .niti-slide-card:hover,
+  .square-action-btn:hover,
+  .rect-card-full:hover,
+  .rect-card-half:hover,
+  .nearby-slide-card:hover {
+    background-color: #F2F1F5;
+  }
+
+  .bubble-item:hover .bubble-circle {
+    background: #F5E8C3;
+  }
+
   .niti-slide-card:hover > *,
   .square-action-btn:hover > *,
   .rect-card-full:hover > *,
   .rect-card-half:hover > *,
+  .nearby-slide-card:hover > *,
   .bubble-item:hover > * {
-    opacity: 0.52;
+    opacity: 0.72;
   }
+}
+
+.niti-slide-card:active,
+.square-action-btn:active,
+.rect-card-full:active,
+.rect-card-half:active,
+.nearby-slide-card:active {
+  background-color: #E8E6EC;
+}
+
+.bubble-item:active .bubble-circle {
+  background: #EBD9AA;
 }
 
 .niti-slide-card:active > *,
 .square-action-btn:active > *,
 .rect-card-full:active > *,
 .rect-card-half:active > *,
+.nearby-slide-card:active > *,
 .bubble-item:active > * {
-  opacity: 0.36;
+  opacity: 0.56;
+}
+
+/* Rectangular .bubble-item box is shown on desktop (>=1057px) and tablet portrait (561–1056px, tall) */
+@media (min-width: 1057px), (min-width: 561px) and (max-width: 1056px) and (min-height: 521px) {
+  .bubble-item:hover,
+  .bubble-item:active,
+  .bubble-item:focus-visible {
+    background-color: var(--bg-clean);
+    border-color: var(--border-hairline);
+    box-shadow: none;
+  }
+
+  .bubble-item:hover .bubble-circle,
+  .bubble-item:active .bubble-circle,
+  .bubble-item:focus-visible .bubble-circle {
+    background: var(--surface-gold-light);
+  }
+
+  .bubble-item:active {
+    background-color: #E8E6EC;
+  }
+}
+
+@media (hover: hover) and (min-width: 1057px), (hover: hover) and (min-width: 561px) and (max-width: 1056px) and (min-height: 521px) {
+  .bubble-item:hover {
+    background-color: #F2F1F5;
+  }
 }
 
 .niti-slide-card:focus-visible,

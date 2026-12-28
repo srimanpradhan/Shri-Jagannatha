@@ -134,6 +134,11 @@ textarea:focus-visible {
 
 .golden-navbar a:focus-visible,
 .golden-navbar button:focus-visible {
+  outline: none;
+}
+
+.golden-navbar .right-section a:focus-visible,
+.golden-navbar .right-section button:focus-visible {
   outline: 1.5px solid rgba(255, 255, 255, 0.8);
   outline-offset: 2px;
 }
@@ -141,6 +146,8 @@ textarea:focus-visible {
 .golden-navbar .left-section {
   text-decoration: none;
   color: inherit;
+  border: none;
+  outline: none;
 }
 
 /* Base navbar link & click interaction across desktop and mobile */
@@ -508,7 +515,7 @@ body:not(.is-homepage) .card-popup-close:focus-visible {
     max-width: min(360px, calc(100vw - 24px));
     background: var(--nav-bg-start, #2E0505);
     border: 1px solid var(--gold-bright, #FFD43B);
-    border-top: 2px solid var(--gold-bright, #FFD43B);
+    border-top: none;
     border-radius: 0 0 10px 10px;
     padding: 0;
     gap: 0;
@@ -643,8 +650,8 @@ body:not(.is-homepage) .card-popup-close:focus-visible {
   }
 
   .golden-navbar .right-section .nav-dropdown-sub:first-child > .nav-submenu {
-    top: -2px;
-    border-top: 2px solid var(--gold-bright, #FFD43B);
+    top: 0;
+    border-top: 1px solid var(--gold-bright, #FFD43B);
   }
 
   body.is-homepage .golden-navbar .right-section .nav-dropdown-menu li > a,
@@ -1763,11 +1770,13 @@ svg {
   }
 
   .golden-navbar .right-section {
-    top: 64px;
-    border-top: 2px solid var(--gold-bright, #FFD43B);
+    top: 66px;
+    border-top: none;
+    border-left: 2px solid var(--gold-bright, #FFD43B);
+    border-bottom: 2px solid var(--gold-bright, #FFD43B);
     width: clamp(260px, 76vw, 320px);
     max-width: calc(100vw - 16px);
-    max-height: calc(100dvh - 64px);
+    max-height: calc(100dvh - 66px);
   }
 
   .temple-banner {
@@ -2154,29 +2163,40 @@ body:not(.is-homepage) .top-header-bar {
 }
 
 body:not(.is-homepage) .header-back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
   font-size: 16px;
-  min-width: 38px;
+  min-width: 0;
+  max-width: 100%;
   min-height: 38px;
+  padding: 4px 10px 4px 2px;
+  border-radius: 8px;
+  color: var(--gold-bright);
+  text-decoration: none;
   background: transparent;
   -webkit-tap-highlight-color: transparent;
-  transition: color 0.18s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+body:not(.is-homepage) .header-back-btn i {
+  flex-shrink: 0;
+  color: inherit;
 }
 
 body:not(.is-homepage) .header-back-btn:hover,
-body:not(.is-homepage) .header-back-btn:active {
-  color: #FFFFFF;
-  background: transparent;
-  transform: translateX(-1px);
-}
-
+body:not(.is-homepage) .header-back-btn:active,
 body:not(.is-homepage) .header-back-btn:focus-visible {
   color: #FFFFFF;
   background: transparent;
+  transform: translateX(-2px);
+  opacity: 1;
   outline: none;
 }
 
 body:not(.is-homepage) .header-page-title {
-  color: var(--gold-bright);
+  color: inherit;
   font-size: clamp(18.5px, 1.5vw, 20.5px);
   font-weight: bold;
   line-height: 1.28;
@@ -2435,8 +2455,9 @@ body:not(.is-homepage) .toast {
   }
 
   body:not(.is-homepage) .header-back-btn {
-    min-width: 40px;
+    min-width: 0;
     min-height: 40px;
+    gap: 8px;
   }
 
   body:not(.is-homepage) .page-wrapper {
@@ -2578,9 +2599,11 @@ body:not(.is-homepage) .toast {
   }
 
   body:not(.is-homepage) .golden-navbar .right-section {
-    top: 56px;
-    border-top: 2px solid var(--gold-bright, #FFD43B);
-    max-height: calc(100dvh - 56px);
+    top: 58px;
+    border-top: none;
+    border-left: 2px solid var(--gold-bright, #FFD43B);
+    border-bottom: 2px solid var(--gold-bright, #FFD43B);
+    max-height: calc(100dvh - 58px);
   }
 
   body:not(.is-homepage) .header-page-title {
@@ -2735,8 +2758,9 @@ body:not(.is-homepage) .toast {
 
   body:not(.is-homepage) .header-back-btn {
     font-size: 15px;
-    min-width: 34px;
+    min-width: 0;
     min-height: 34px;
+    gap: 7px;
   }
 
   body:not(.is-homepage) .header-page-title {
