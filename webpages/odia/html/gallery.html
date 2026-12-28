@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ମନ୍ଦିର ଗ୍ୟାଲେରୀ - ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/gallery.css?v=4">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
+  <script>document.documentElement.setAttribute("data-sj-dom-state","loading");</script>
+  <link rel="stylesheet" href="../../../css/common.css?v=38">
+</head>
+<body>
+  <header class="top-header-bar">
+    <a href="home.html" id="backHomeLink" class="header-back-btn" aria-label="ମୁଖ୍ୟ ପୃଷ୍ଠାକୁ ଫେରନ୍ତୁ">
+      <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+      <h1 class="header-page-title">ମନ୍ଦିର ଗ୍ୟାଲେରୀ</h1>
+    </a>
+  </header>
+
+  <main class="page-wrapper">
+    <section class="page-header-card">
+      <div class="page-header-text">
+        <h2 class="page-heading">ମନ୍ଦିର ଗ୍ୟାଲେରୀ</h2>
+        <p class="page-subheading">ଶ୍ରୀମନ୍ଦିରର ପବିତ୍ର ଫଟୋ ଏବଂ ଦୈନିକ ଭିଡିଓ ସଂଗ୍ରହ।</p>
+      </div>
+      <div class="gallery-count-badge" id="galleryCountBadge" aria-live="polite">
+        <i class="fa-regular fa-images" id="galleryCountIcon" aria-hidden="true"></i>
+        <span id="galleryCountText">୧ ଫଟୋ</span>
+      </div>
+    </section>
+
+    <div class="tab-switch-card" role="tablist" aria-label="ଗ୍ୟାଲେରୀ ବିଭାଗ ଚୟନ">
+      <button type="button" id="tabPhotos" class="tab-btn active" role="tab" aria-selected="true" aria-controls="photosPanel" data-tab="photos">
+        <i class="fa-regular fa-image" aria-hidden="true"></i><span>ଫଟୋ</span>
+      </button>
+      <button type="button" id="tabVideos" class="tab-btn" role="tab" aria-selected="false" aria-controls="videosPanel" data-tab="videos">
+        <i class="fa-solid fa-clapperboard" aria-hidden="true"></i><span>ଭିଡିଓ</span>
+      </button>
+    </div>
+
+    <section id="photosPanel" class="gallery-panel" role="tabpanel" aria-labelledby="tabPhotos">
+      <div class="gallery-grid" id="photosGrid" aria-label="ଫଟୋ ତାଲିକା"></div>
+      <div class="gallery-empty-state" id="photosEmptyState" hidden>
+        <i class="fa-regular fa-image" aria-hidden="true"></i>
+        <p class="gallery-empty-title">ଶୀଘ୍ର ନୂଆ ଫଟୋ ଯୋଡ଼ାଯିବ।</p>
+        <p class="gallery-empty-sub">କୃପୟା ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</p>
+      </div>
+    </section>
+
+    <section id="videosPanel" class="gallery-panel" role="tabpanel" aria-labelledby="tabVideos" hidden>
+      <div class="gallery-grid" id="videosGrid" aria-label="ଭିଡିଓ ତାଲିକା"></div>
+      <div class="gallery-empty-state" id="videosEmptyState" hidden>
+        <i class="fa-solid fa-video" aria-hidden="true"></i>
+        <p class="gallery-empty-title">ଆଜିର ଭିଡିଓ ଶୀଘ୍ର ଅପଲୋଡ୍ ହେବ।</p>
+        <p class="gallery-empty-sub">ପ୍ରତିଦିନ ଦ୍ୱାରଫିଟା, ମଙ୍ଗଳ ଆଳତି, ଧ୍ୱଜାବନ୍ଧା ଓ ଶ୍ରୀମନ୍ଦିରର ଭିଡିଓ ଏଠାରେ ମିଳିବ।</p>
+        <div class="daily-slot-grid" aria-label="ଦୈନିକ ଭିଡିଓ ତାଲିକା">
+          <div class="daily-slot-item"><i class="fa-solid fa-door-open" aria-hidden="true"></i><span>ଦ୍ୱାରଫିଟା</span></div>
+          <div class="daily-slot-item"><i class="fa-solid fa-fire-flame-curved" aria-hidden="true"></i><span>ମଙ୍ଗଳ ଆଳତି</span></div>
+          <div class="daily-slot-item"><i class="fa-solid fa-flag" aria-hidden="true"></i><span>ଧ୍ୱଜାବନ୍ଧା</span></div>
+          <div class="daily-slot-item"><i class="fa-solid fa-gopuram" aria-hidden="true"></i><span>ଶ୍ରୀମନ୍ଦିର ଦୃଶ୍ୟ</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="ଗ୍ୟାଲେରୀ ଦର୍ଶନ" hidden>
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="ବନ୍ଦ କରନ୍ତୁ">&times;</button>
+
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="ପୂର୍ବ">
+      <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+    </button>
+
+    <figure class="lightbox-stage">
+      <div class="lightbox-media-wrap">
+        <img id="lightboxImg" src="" alt="" decoding="async" hidden>
+        <video id="lightboxVideo" controls playsinline preload="metadata" hidden></video>
+        <p class="lightbox-video-error" id="lightboxVideoError" hidden>ଏହି ଭିଡିଓଟି ଏବେ ଚାଲିପାରୁ ନାହିଁ।</p>
+      </div>
+      <figcaption class="lightbox-caption">
+        <div class="lightbox-caption-text">
+          <strong id="lightboxTitle"></strong>
+          <span id="lightboxMeta"></span>
+        </div>
+        <span class="lightbox-counter" id="lightboxCounter"></span>
+      </figcaption>
+    </figure>
+
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="ପରବର୍ତ୍ତୀ">
+      <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <footer id="footer" class="temple-footer portal-footer">
+    <div class="footer-inner">
+      <div class="footer-grid footer-grid-single">
+        <div class="footer-col footer-col-contact">
+          <h3 class="footer-col-heading">ଅଫିସିଆଲ୍ ଯୋଗାଯୋଗ (ସନ୍ଦର୍ଭ)</h3>
+          <p class="footer-contact-note">ଶ୍ରୀଜଗନ୍ନାଥ ମନ୍ଦିର ପ୍ରଶାସନ, ପୁରୀ (ଅଫିସିଆଲ୍ କାର୍ଯ୍ୟାଳୟ):</p>
+          <ul class="footer-contact-list">
+            <li><i class="fa-solid fa-globe" aria-hidden="true"></i><a href="https://www.shreejagannatha.in" target="_blank" rel="noopener noreferrer">www.shreejagannatha.in</a></li>
+            <li><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:jagannatha.or@nic.in">jagannatha.or@nic.in</a></li>
+            <li><i class="fa-solid fa-phone" aria-hidden="true"></i><span>(୦୬୭୫୨) ୨୨୨୦୧</span></li>
+            <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>ଜରୁରୀକାଳୀନ ସହାୟତା: ୧୧୨</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <div class="footer-brand-title">ଜୟ ଜଗନ୍ନାଥ 🙏</div>
+        <p class="footer-copyright">ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ — ଭକ୍ତି ଓ ତଥ୍ୟ ପୋର୍ଟାଲ୍</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/gallery.js?v=2"></script>
+  <script src="../../../js/portal-skeleton.js?v=3" defer></script>
+</body>
+</html>

@@ -3116,15 +3116,15 @@ body:not(.is-homepage) .toast {
  * jump) and applies subtle native-app opacity feedback to clickable card
  * content only. Remove this block to restore the previous box-hover design.
  * ============================================================================ */
-body:not(.is-homepage) :is(.station-card, .atm-card, .water-card, .pump-card, .toilet-card, .niti-item-box, .beach-card, .center-card, .booth-card) {
+body:not(.is-homepage) :is(.station-card, .atm-card, .water-card, .pump-card, .toilet-card, .niti-item-box, .gallery-card, .beach-card, .center-card, .booth-card, .nibasa-card) {
   transition: none;
 }
 
-body:not(.is-homepage) :is(.station-card, .atm-card, .water-card, .pump-card, .toilet-card, .niti-item-box) > * {
+body:not(.is-homepage) :is(.station-card, .atm-card, .water-card, .pump-card, .toilet-card, .niti-item-box, .gallery-card) > * {
   transition: opacity 0.16s ease;
 }
 
-body:not(.is-homepage) :is(.station-card, .atm-card, .water-card, .pump-card, .toilet-card, .niti-item-box, .beach-card, .center-card, .booth-card):is(:hover, :active, :focus-visible) {
+body:not(.is-homepage) :is(.station-card, .atm-card, .water-card, .pump-card, .toilet-card, .niti-item-box, .gallery-card, .beach-card, .center-card, .booth-card, .nibasa-card):is(:hover, :active, :focus-visible) {
   transform: none;
   box-shadow: var(--shadow-soft);
   border-color: var(--border-hairline);
@@ -3139,16 +3139,16 @@ body:not(.is-homepage) .timeline-row.is-live .niti-item-box:is(:hover, :active, 
 }
 
 @media (hover: hover) {
-  body:not(.is-homepage) :is(.station-card, .atm-card, .water-card, .pump-card, .toilet-card, .niti-item-box):hover > * {
+  body:not(.is-homepage) :is(.station-card, .atm-card, .water-card, .pump-card, .toilet-card, .niti-item-box, .gallery-card):hover > * {
     opacity: 0.52;
   }
 }
 
-body:not(.is-homepage) :is(.station-card, .atm-card, .water-card, .pump-card, .toilet-card, .niti-item-box):active > * {
+body:not(.is-homepage) :is(.station-card, .atm-card, .water-card, .pump-card, .toilet-card, .niti-item-box, .gallery-card):active > * {
   opacity: 0.36;
 }
 
-body:not(.is-homepage) :is(.station-card, .atm-card, .water-card, .pump-card, .toilet-card, .niti-item-box):focus-visible {
+body:not(.is-homepage) :is(.station-card, .atm-card, .water-card, .pump-card, .toilet-card, .niti-item-box, .gallery-card):focus-visible {
   outline: 2px solid rgba(122, 21, 21, 0.35);
   outline-offset: 2px;
 }
@@ -3448,7 +3448,4 @@ img[data-sj-img-state="loaded"] {
 [aria-busy="true"] {
   pointer-events: none;
 }
-
-
-
 

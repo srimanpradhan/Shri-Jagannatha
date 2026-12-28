@@ -160,17 +160,19 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.14s ease;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .tab-btn:hover,
 .tab-btn:focus-visible {
-  background: var(--surface-gold-light);
-  color: var(--maroon);
+  background: transparent;
+  color: var(--ink-primary);
   outline: none;
 }
 
-.tab-btn.active {
+.tab-btn.active,
+.tab-btn.active:hover,
+.tab-btn.active:focus-visible {
   background: var(--maroon);
   color: #FFFFFF;
   border-color: var(--gold);
@@ -178,7 +180,7 @@ body {
 }
 
 .tab-btn:active {
-  transform: scale(0.98);
+  transform: none;
 }
 
 .station-list {
