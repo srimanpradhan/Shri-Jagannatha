@@ -126,12 +126,13 @@ body.gallery-page .page-wrapper {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: nowrap;
   gap: 16px;
 }
 
 .page-header-text {
   min-width: 0;
-  flex: 1 1 auto;
+  flex: 1 1 0%;
 }
 
 .page-heading {
@@ -689,12 +690,14 @@ body.gallery-page .page-wrapper {
   .page-header-card {
     padding: 15px 16px;
     border-radius: 16px;
-    gap: 10px;
-    flex-wrap: wrap;
+    gap: 12px;
+    flex-wrap: nowrap;
+    align-items: center;
   }
 
   .page-subheading {
     font-size: 14.5px;
+    overflow-wrap: break-word;
   }
 
   .gallery-count-badge {
@@ -754,6 +757,20 @@ body.gallery-page .page-wrapper {
   .lightbox-media-wrap img,
   .lightbox-media-wrap video {
     max-height: calc(100dvh - 210px);
+  }
+}
+
+/* Very narrow devices (<= 340px): stack both Photos and Videos badge cleanly underneath */
+@media (max-width: 340px) {
+  .page-header-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .page-header-text {
+    width: 100%;
+    flex: 0 0 auto;
   }
 }
 
