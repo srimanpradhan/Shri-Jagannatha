@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>ମନ୍ଦିର ଗ୍ୟାଲେରୀ - ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="../css/gallery.css?v=4">
+  <link rel="stylesheet" href="../css/gallery.css?v=7">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
+  <link rel="preconnect" href="https://shri-jagannatha-backend.onrender.com" crossorigin>
   <script>document.documentElement.setAttribute("data-sj-dom-state","loading");</script>
   <link rel="stylesheet" href="../../../css/common.css?v=38">
 </head>
-<body>
+<body class="gallery-page">
   <header class="top-header-bar">
     <a href="home.html" id="backHomeLink" class="header-back-btn" aria-label="ମୁଖ୍ୟ ପୃଷ୍ଠାକୁ ଫେରନ୍ତୁ">
       <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
@@ -27,7 +28,7 @@
       </div>
       <div class="gallery-count-badge" id="galleryCountBadge" aria-live="polite">
         <i class="fa-regular fa-images" id="galleryCountIcon" aria-hidden="true"></i>
-        <span id="galleryCountText">୧ ଫଟୋ</span>
+        <span id="galleryCountText">୦ ଫଟୋ</span>
       </div>
     </section>
 
@@ -42,32 +43,31 @@
 
     <section id="photosPanel" class="gallery-panel" role="tabpanel" aria-labelledby="tabPhotos">
       <div class="gallery-grid" id="photosGrid" aria-label="ଫଟୋ ତାଲିକା"></div>
-      <div class="gallery-empty-state" id="photosEmptyState" hidden>
+      <div class="gallery-empty-state" id="photosEmptyState" role="status" hidden>
         <i class="fa-regular fa-image" aria-hidden="true"></i>
-        <p class="gallery-empty-title">ଶୀଘ୍ର ନୂଆ ଫଟୋ ଯୋଡ଼ାଯିବ।</p>
-        <p class="gallery-empty-sub">କୃପୟା ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</p>
+        <p class="gallery-empty-title">ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ଫଟୋ ଉପଲବ୍ଧ ନାହିଁ।</p>
       </div>
     </section>
 
     <section id="videosPanel" class="gallery-panel" role="tabpanel" aria-labelledby="tabVideos" hidden>
-      <div class="gallery-grid" id="videosGrid" aria-label="ଭିଡିଓ ତାଲିକା"></div>
-      <div class="gallery-empty-state" id="videosEmptyState" hidden>
-        <i class="fa-solid fa-video" aria-hidden="true"></i>
-        <p class="gallery-empty-title">ଆଜିର ଭିଡିଓ ଶୀଘ୍ର ଅପଲୋଡ୍ ହେବ।</p>
-        <p class="gallery-empty-sub">ପ୍ରତିଦିନ ଦ୍ୱାରଫିଟା, ମଙ୍ଗଳ ଆଳତି, ଧ୍ୱଜାବନ୍ଧା ଓ ଶ୍ରୀମନ୍ଦିରର ଭିଡିଓ ଏଠାରେ ମିଳିବ।</p>
-        <div class="daily-slot-grid" aria-label="ଦୈନିକ ଭିଡିଓ ତାଲିକା">
-          <div class="daily-slot-item"><i class="fa-solid fa-door-open" aria-hidden="true"></i><span>ଦ୍ୱାରଫିଟା</span></div>
-          <div class="daily-slot-item"><i class="fa-solid fa-fire-flame-curved" aria-hidden="true"></i><span>ମଙ୍ଗଳ ଆଳତି</span></div>
-          <div class="daily-slot-item"><i class="fa-solid fa-flag" aria-hidden="true"></i><span>ଧ୍ୱଜାବନ୍ଧା</span></div>
-          <div class="daily-slot-item"><i class="fa-solid fa-gopuram" aria-hidden="true"></i><span>ଶ୍ରୀମନ୍ଦିର ଦୃଶ୍ୟ</span></div>
+      <div class="gallery-video-section" id="dailyVideosSection">
+        <div class="gallery-grid" id="dailyVideosGrid" aria-label="ଦୈନିକ ଭିଡିଓ ତାଲିକା"></div>
+        <div class="gallery-empty-state" id="dailyVideosEmptyState" role="status" hidden>
+          <i class="fa-solid fa-video" aria-hidden="true"></i>
+          <p class="gallery-empty-title">ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ଭିଡିଓ ଉପଲବ୍ଧ ନାହିଁ।</p>
         </div>
       </div>
+
+      <section class="gallery-video-section gallery-special-section" id="specialVideosSection" aria-labelledby="specialVideosHeading" hidden>
+        <h3 class="gallery-section-heading" id="specialVideosHeading">ବିଶେଷ ଭିଡିଓ</h3>
+        <div class="gallery-grid" id="specialVideosGrid" aria-label="ବିଶେଷ ଭିଡିଓ ତାଲିକା"></div>
+      </section>
     </section>
   </main>
 
   <div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="ଗ୍ୟାଲେରୀ ଦର୍ଶନ" hidden>
     <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
-    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="ବନ୍ଦ କରନ୍ତୁ">&times;</button>
+    <button type="button" class="modal-close lightbox-close" id="lightboxClose" aria-label="ବନ୍ଦ କରନ୍ତୁ">&times;</button>
 
     <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="ପୂର୍ବ">
       <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
@@ -79,8 +79,8 @@
         <video id="lightboxVideo" controls playsinline preload="metadata" hidden></video>
         <p class="lightbox-video-error" id="lightboxVideoError" hidden>ଏହି ଭିଡିଓଟି ଏବେ ଚାଲିପାରୁ ନାହିଁ।</p>
       </div>
-      <figcaption class="lightbox-caption">
-        <div class="lightbox-caption-text">
+      <figcaption class="lightbox-caption" id="lightboxCaption">
+        <div class="lightbox-caption-text" id="lightboxCaptionText">
           <strong id="lightboxTitle"></strong>
           <span id="lightboxMeta"></span>
         </div>
@@ -117,7 +117,9 @@
     </div>
   </footer>
 
-  <script src="../js/gallery.js?v=2"></script>
+  <script src="../js/gallery.js?v=3" defer></script>
+  <script src="../../../js/portal-config.js?v=2" defer></script>
+  <script src="../../../js/portal-api.js?v=3" defer></script>
   <script src="../../../js/portal-skeleton.js?v=3" defer></script>
 </body>
 </html>

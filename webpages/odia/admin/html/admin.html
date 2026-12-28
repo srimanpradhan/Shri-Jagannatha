@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>ପ୍ରଶାସନିକ ପରିଚାଳନା ଫଳକ</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="../css/admin.css?v=7">
+  <link rel="stylesheet" href="../css/admin.css?v=8">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="preconnect" href="https://shri-jagannatha-backend.onrender.com" crossorigin>
   <script>document.documentElement.setAttribute("data-sj-dom-state","loading");</script>
@@ -36,6 +36,7 @@
         <li><button type="button" class="nav-tab-btn" data-tab="darshana" onclick="switchTab('darshana')"><i class="fa fa-gopuram"></i><span>ଦର୍ଶନ</span></button></li>
         <li><button type="button" class="nav-tab-btn" data-tab="notice" onclick="switchTab('notice')"><i class="fa fa-bullhorn"></i><span>ସୂଚନା</span></button></li>
         <li><button type="button" class="nav-tab-btn" data-tab="hundi" onclick="switchTab('hundi')"><i class="fa fa-coins"></i><span>ହୁଣ୍ଡି ସଂଗ୍ରହ</span></button></li>
+        <li><button type="button" class="nav-tab-btn" data-tab="gallery" onclick="switchTab('gallery')"><i class="fa-solid fa-photo-film"></i><span>ଗ୍ୟାଲେରୀ</span></button></li>
         <li><button type="button" class="nav-tab-btn" onclick="openLangModal()"><i class="fa fa-globe"></i><span id="navLangLabel">ଭାଷା</span></button></li>
       </ul>
     </div>
@@ -251,6 +252,104 @@
       </div>
     </section>
 
+    <section id="panel-gallery" class="panel" aria-label="ଗ୍ୟାଲେରୀ ପରିଚାଳନା">
+      <div class="timeline-card">
+        <div id="galleryBackendNotice" class="admin-info-banner" role="status" hidden></div>
+
+        <div class="admin-gallery-tabs" role="tablist" aria-label="ଗ୍ୟାଲେରୀ ଉପ-ବିଭାଗ">
+          <button type="button" class="admin-subtab-btn active" data-gsubtab="photos" role="tab" aria-selected="true" onclick="switchGallerySubTab('photos')">
+            <i class="fa-regular fa-image" aria-hidden="true"></i><span>ଫଟୋ</span>
+          </button>
+          <button type="button" class="admin-subtab-btn" data-gsubtab="daily" role="tab" aria-selected="false" onclick="switchGallerySubTab('daily')">
+            <i class="fa-solid fa-clapperboard" aria-hidden="true"></i><span>ଦୈନିକ ଭିଡିଓ</span>
+          </button>
+          <button type="button" class="admin-subtab-btn" data-gsubtab="special" role="tab" aria-selected="false" onclick="switchGallerySubTab('special')">
+            <i class="fa-solid fa-star" aria-hidden="true"></i><span>ବିଶେଷ ଭିଡିଓ</span>
+          </button>
+        </div>
+
+        <div id="gallerySubPhotos" class="admin-gsubpanel">
+          <div class="photo-row admin-gallery-toolbar">
+            <label class="upload-btn">
+              <i class="fa fa-upload" aria-hidden="true"></i> ଫଟୋ ଅପଲୋଡ୍ କରନ୍ତୁ
+              <input type="file" accept="image/*" multiple id="galleryPhotoUploadInput" onchange="onGalleryPhotoUpload(this)">
+            </label>
+            <span class="file-label" id="galleryPhotoStatus" style="max-width:none;"></span>
+          </div>
+          <div id="adminGalleryPhotosGrid" class="admin-media-grid"></div>
+        </div>
+
+        <div id="gallerySubDaily" class="admin-gsubpanel" hidden>
+          <p class="admin-hint-text">ପ୍ରତିଟି ଦୈନିକ ଭିଡିଓ ପାଇଁ ରେକର୍ଡିଂ/ଘଟଣା ତାରିଖ ଦିଅନ୍ତୁ। ଅପଲୋଡ୍ ତାରିଖ ସ୍ୱୟଂଚାଳିତ ଭାବେ ନିଆଯିବ ନାହିଁ।</p>
+          <div id="adminDailyVideosList" class="admin-video-slot-list"></div>
+        </div>
+
+        <div id="gallerySubSpecial" class="admin-gsubpanel" hidden>
+          <div class="hundi-item-card admin-special-form">
+            <div class="hundi-item-title"><i class="fa-solid fa-circle-plus" aria-hidden="true"></i><span id="specialFormHeading">ନୂଆ ବିଶେଷ ଭିଡିଓ ଯୋଡ଼ନ୍ତୁ</span></div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="specialVideoTitle">ଭିଡିଓ ନାମ</label>
+                <input type="text" id="specialVideoTitle" placeholder="ଭିଡିଓର ଶୀର୍ଷକ ଲେଖନ୍ତୁ">
+              </div>
+              <div class="field">
+                <label for="specialVideoDate">ରେକର୍ଡିଂ / ଘଟଣା ତାରିଖ</label>
+                <input type="date" id="specialVideoDate">
+              </div>
+            </div>
+            <div class="grid-2" style="margin-top:10px;">
+              <div class="field">
+                <label>ଭିଡିଓ ଫାଇଲ୍</label>
+                <div class="photo-row">
+                  <label class="upload-btn">
+                    <i class="fa fa-upload" aria-hidden="true"></i> ଭିଡିଓ ବାଛନ୍ତୁ
+                    <input type="file" accept="video/*" id="specialVideoFileInput" onchange="onSpecialVideoFileUpload(this)">
+                  </label>
+                  <span class="file-label" id="specialVideoFileName">ଭିଡିଓ ନାହିଁ</span>
+                </div>
+              </div>
+              <div class="field">
+                <label>ଥମ୍ବନେଲ୍ (ଇଚ୍ଛାଧୀନ)</label>
+                <div class="photo-row">
+                  <label class="upload-btn">
+                    <i class="fa-regular fa-image" aria-hidden="true"></i> ଥମ୍ବନେଲ୍ ବଦଳାନ୍ତୁ
+                    <input type="file" accept="image/*" id="specialVideoThumbInput" onchange="onSpecialVideoThumbUpload(this)">
+                  </label>
+                  <button type="button" class="action-btn soft" onclick="clearSpecialDraftThumb()">ହଟାନ୍ତୁ</button>
+                  <span class="file-label" id="specialVideoThumbName">ସ୍ୱୟଂଚାଳିତ</span>
+                </div>
+              </div>
+            </div>
+            <div class="grid-2" style="margin-top:10px;">
+              <div class="field">
+                <label for="specialVideoPublished">ପ୍ରକାଶନ ସ୍ଥିତି</label>
+                <select id="specialVideoPublished">
+                  <option value="true">ପ୍ରକାଶିତ</option>
+                  <option value="false">ଅପ୍ରକାଶିତ</option>
+                </select>
+              </div>
+              <div class="field admin-special-actions-field">
+                <div class="editor-actions">
+                  <button type="button" class="action-btn soft" id="specialCancelEditBtn" onclick="resetSpecialVideoForm()" style="display:none;">ବାତିଲ୍</button>
+                  <button type="button" class="action-btn" onclick="saveSpecialVideoDraft()">ସେଭ୍ କରନ୍ତୁ</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="adminSpecialVideosList" class="admin-video-slot-list" style="margin-top:14px;"></div>
+        </div>
+
+        <div class="admin-media-library-box">
+          <div class="admin-media-library-head">
+            <h3 class="hundi-item-title" style="margin:0;"><i class="fa-solid fa-cloud" aria-hidden="true"></i><span>ବ୍ୟାକଏଣ୍ଡ ମିଡିଆ ଲାଇବ୍ରେରୀ</span></h3>
+            <span class="file-label" id="adminMediaLibraryCount" style="max-width:none;"></span>
+          </div>
+          <div id="adminMediaLibraryList" class="admin-media-library-list"></div>
+        </div>
+      </div>
+    </section>
+
     <div class="save-only-wrap">
       <button type="button" class="main-save-btn" onclick="saveAll()">
         <i class="fa-solid fa-floppy-disk"></i>
@@ -331,7 +430,7 @@
     </div>
   </footer>
 
-  <script src="../js/admin.js?v=5"></script>
+  <script src="../js/admin.js?v=6"></script>
   <script src="../../../../js/portal-config.js?v=2" defer></script>
   <script src="../../../../js/portal-api.js?v=3" defer></script>
   <script src="../../../../js/portal-nav.js?v=2" defer></script>

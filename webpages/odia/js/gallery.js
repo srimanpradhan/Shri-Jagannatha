@@ -2,60 +2,57 @@
   "use strict";
 
   /* ==========================================================================
-   * ଗ୍ୟାଲେରୀ କନଫିଗରେସନ୍ (GitHub + Cloudinary + ଭବିଷ୍ୟତର admin.html API)
+   * ମନ୍ଦିର ଗ୍ୟାଲେରୀ — ପବ୍ଲିକ୍ ଫଟୋ ଓ ଭିଡିଓ ପ୍ରଦର୍ଶନ
    *
-   * ୧) ଆପଣ GitHub ରେ ଫଟୋ/ଭିଡିଓ ରଖିଥିଲେ STATIC_PHOTOS / STATIC_VIDEOS ରେ
-   *    ସିଧା ପାଥ୍ (ଯଥା: "../../../images/gallery/photo1.jpg") ଲେଖନ୍ତୁ।
-   * ୨) Cloudinary ବ୍ୟବହାର କଲେ ସମ୍ପୂର୍ଣ୍ଣ URL କିମ୍ବା CLOUDINARY_CLOUD_NAME +
-   *    cloudinaryId ଦିଅନ୍ତୁ।
-   * ୩) admin.html backend ତିଆରି ହେଲା ପରେ GALLERY_API_URL ରେ ପବ୍ଲିକ୍ GET
-   *    ଏଣ୍ଡପଏଣ୍ଟ URL ଦେଲେ ଅପଲୋଡ୍ ହୋଇଥିବା ଫଟୋ ଓ ଭିଡିଓ ସ୍ୱୟଂଚାଳିତ ଭାବେ ମିଶିଯିବ।
+   * - କୌଣସି Cloudinary API secret କିମ୍ବା credential ଏଠାରେ ରଖାଯାଇନାହିଁ।
+   * - କେବଳ ପ୍ରକାଶିତ (published) ଏବଂ ବୈଧ URL ଥିବା ଫଟୋ ଓ ଭିଡିଓ ଦେଖାଯାଏ।
+   * - Spring Boot ବ୍ୟାକଏଣ୍ଡରେ ପବ୍ଲିକ୍ ଗ୍ୟାଲେରୀ endpoint ଯୋଡ଼ାଗଲା ପରେ
+   *   PORTAL_CONFIG.endpoints.galleryPublished (କିମ୍ବା window.PORTAL_GALLERY_CONFIG.apiUrl)
+   *   ସେଟ୍ କଲେ ଏହି ପୃଷ୍ଠା ସ୍ୱୟଂଚାଳିତ ଭାବେ ବ୍ୟାକଏଣ୍ଡରୁ ତଥ୍ୟ ଆଣିବ।
    * ========================================================================== */
-  const CLOUDINARY_CLOUD_NAME = "";
-  const GALLERY_API_URL = "";
   const FALLBACK_IMAGE = "../../../images/srimandir.jpg";
 
-  /* ଏଠାରେ ଯେତେ ଇଚ୍ଛା ଫଟୋ ଯୋଡ଼ନ୍ତୁ */
-  const STATIC_PHOTOS = [
-    {
-      id: "starter-srimandir",
-      title: "ଶ୍ରୀଜଗନ୍ନାଥ ମନ୍ଦିର",
-      url: "../../../images/srimandir.jpg",
-      date: ""
-    }
-    /*
-    ,
-    {
-      title: "ସିଂହଦ୍ୱାର ଦୃଶ୍ୟ",
-      url: "https://res.cloudinary.com/YOUR_CLOUD_NAME/image/upload/v123/gallery/singhadwara.jpg",
-      date: ""
-    }
-    */
-  ];
+  const EMPTY_PHOTOS_TEXT = "ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ଫଟୋ ଉପଲବ୍ଧ ନାହିଁ।";
+  const EMPTY_VIDEOS_TEXT = "ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ଭିଡିଓ ଉପଲବ୍ଧ ନାହିଁ।";
 
-  /* ଏଠାରେ ଦୈନିକ ଭିଡିଓ (ଦ୍ୱାରଫିଟା, ମଙ୍ଗଳ ଆଳତି, ଧ୍ୱଜାବନ୍ଧା, ଶ୍ରୀମନ୍ଦିର) ଯୋଡ଼ନ୍ତୁ */
-  const STATIC_VIDEOS = [
-    /*
-    {
-      title: "ଦ୍ୱାରଫିଟା",
-      url: "https://res.cloudinary.com/YOUR_CLOUD_NAME/video/upload/v123/gallery/dwara-phita.mp4",
-      poster: "",
-      date: "୨୮ ଡିସେମ୍ବର",
-      duration: "୦:୪୫"
-    },
-    {
-      title: "ମଙ୍ଗଳ ଆଳତି",
-      url: "../../../videos/mangala-alati.mp4",
-      poster: "../../../images/srimandir.jpg",
-      date: "୨୮ ଡିସେମ୍ବର",
-      duration: "୧:୧୦"
-    }
-    */
-  ];
+  /* ଦୈନିକ ଭିଡିଓ ବିଭାଗ — ନିର୍ଦ୍ଦିଷ୍ଟ କ୍ରମ */
+  const DAILY_VIDEO_CATEGORIES = Object.freeze([
+    Object.freeze({ key: "DWARA_PHITA", label: "ଦ୍ୱାର ଫିଟା", aliases: ["ଦ୍ୱାର ଫିଟା", "ଦ୍ୱାରଫିଟା", "dwara_phita", "dwara phita", "dwaraphita"] }),
+    Object.freeze({ key: "MANGALA_ALATI", label: "ମଙ୍ଗଳ ଆଳତି", aliases: ["ମଙ୍ଗଳ ଆଳତି", "ମଙ୍ଗଳଆଳତି", "mangala_alati", "mangala alati", "mangalaalati"] }),
+    Object.freeze({ key: "SRIKSHETRA_DARSHANA", label: "ଶ୍ରୀକ୍ଷେତ୍ର ଦର୍ଶନ", aliases: ["ଶ୍ରୀକ୍ଷେତ୍ର ଦର୍ଶନ", "srikshetra_darshana", "srikshetra darshana", "sriksetra darshan", "sriksetra_darshan"] }),
+    Object.freeze({ key: "DHWAJA_BANDHA", label: "ଧ୍ୱଜା ବନ୍ଧା", aliases: ["ଧ୍ୱଜା ବନ୍ଧା", "ଧ୍ୱଜାବନ୍ଧା", "dhwaja_bandha", "dhwaja bandha", "dhwajabandha"] })
+  ]);
+
+  const DAILY_ORDER_MAP = new Map(DAILY_VIDEO_CATEGORIES.map((c, idx) => [c.key, idx]));
 
   const ODIA_DIGITS = ["୦", "୧", "୨", "୩", "୪", "୫", "୬", "୭", "୮", "୯"];
   function toOdiaDigits(value) {
-    return String(value).replace(/\d/g, (d) => ODIA_DIGITS[Number(d)]);
+    return String(value ?? "").replace(/\d/g, (d) => ODIA_DIGITS[Number(d)]);
+  }
+
+  function formatEventDate(rawDate) {
+    const clean = String(rawDate || "").trim();
+    if (!clean) return "";
+    const iso = clean.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+    if (iso) {
+      return toOdiaDigits(`${iso[3].padStart(2, "0")}/${iso[2].padStart(2, "0")}/${iso[1]}`);
+    }
+    return toOdiaDigits(clean);
+  }
+
+  function sanitizeMediaUrl(rawUrl) {
+    const clean = String(rawUrl || "").trim();
+    if (!clean) return "";
+    if (/^(javascript|vbscript|data):/i.test(clean)) return "";
+    if (/^https?:\/\//i.test(clean)) return clean;
+    if (/^(\/|\.\.?\/)/.test(clean)) {
+      if (window.PortalAPI && typeof window.PortalAPI.resolveMediaUrl === "function" && clean.charAt(0) === "/") {
+        const resolved = window.PortalAPI.resolveMediaUrl(clean);
+        return /^https?:\/\//i.test(resolved) || /^(\/|\.\.?\/)/.test(resolved) ? resolved : "";
+      }
+      return clean;
+    }
+    return "";
   }
 
   function isCloudinaryImageUrl(url) {
@@ -67,75 +64,103 @@
   }
 
   function injectTransform(url, segment, transform) {
-    if (url.indexOf(`/${segment}/upload/`) === -1) return url;
+    const marker = `/${segment}/upload/`;
+    if (url.indexOf(marker) === -1) return url;
     if (new RegExp(`/${segment}/upload/(f_|q_|w_|h_|c_|ar_|g_|so_)`).test(url)) return url;
-    return url.replace(`/${segment}/upload/`, `/${segment}/upload/${transform}/`);
+    return url.replace(marker, `${marker}${transform}/`);
   }
 
   function resolvePhotoUrl(item, mode) {
     const transform = mode === "full"
       ? "f_auto,q_auto,c_limit,w_1600"
       : "f_auto,q_auto,c_fill,g_auto,ar_1:1,w_480";
-
-    const rawUrl = String(item.url || item.secureUrl || item.imageUrl || "").trim();
-    if (rawUrl) {
-      return isCloudinaryImageUrl(rawUrl)
-        ? injectTransform(rawUrl, "image", transform)
-        : rawUrl;
-    }
-
-    if (item.cloudinaryId && CLOUDINARY_CLOUD_NAME) {
-      const cleanId = String(item.cloudinaryId).replace(/^\/+/, "");
-      return `https://res.cloudinary.com/${encodeURIComponent(CLOUDINARY_CLOUD_NAME)}/image/upload/${transform}/${cleanId}`;
-    }
-
-    return FALLBACK_IMAGE;
+    const safeUrl = sanitizeMediaUrl(item.url);
+    if (!safeUrl) return FALLBACK_IMAGE;
+    return isCloudinaryImageUrl(safeUrl)
+      ? injectTransform(safeUrl, "image", transform)
+      : safeUrl;
   }
 
-  function resolveVideoUrl(item) {
-    const rawUrl = String(item.url || item.secureUrl || item.videoUrl || "").trim();
-    if (rawUrl) return rawUrl;
-
-    if (item.cloudinaryId && CLOUDINARY_CLOUD_NAME) {
-      const cleanId = String(item.cloudinaryId).replace(/^\/+/, "");
-      return `https://res.cloudinary.com/${encodeURIComponent(CLOUDINARY_CLOUD_NAME)}/video/upload/f_auto,q_auto/${cleanId}`;
+  function resolveVideoPoster(item) {
+    const manualPoster = sanitizeMediaUrl(item.poster);
+    if (manualPoster) {
+      return isCloudinaryImageUrl(manualPoster)
+        ? injectTransform(manualPoster, "image", "f_auto,q_auto,c_fill,g_auto,ar_1:1,w_480")
+        : manualPoster;
     }
-
-    return "";
-  }
-
-  function resolveVideoPoster(item, videoUrl) {
-    const explicitPoster = String(item.poster || item.thumbnailUrl || "").trim();
-    if (explicitPoster) {
-      return isCloudinaryImageUrl(explicitPoster)
-        ? injectTransform(explicitPoster, "image", "f_auto,q_auto,c_fill,g_auto,ar_1:1,w_480")
-        : explicitPoster;
-    }
-
+    const videoUrl = sanitizeMediaUrl(item.url);
     if (isCloudinaryVideoUrl(videoUrl)) {
       const jpgUrl = videoUrl.replace(/\.(mp4|webm|mov|m4v)(\?.*)?$/i, ".jpg$2");
       return injectTransform(jpgUrl, "video", "so_0,f_auto,q_auto,c_fill,g_auto,ar_1:1,w_480");
     }
-
     return "";
   }
 
+  function matchDailyCategory(raw) {
+    const candidates = [
+      raw.category,
+      raw.videoCategory,
+      raw.dailyCategory,
+      raw.subCategory,
+      raw.slot,
+      raw.section,
+      raw.title
+    ].map((v) => String(v || "").trim().toLowerCase()).filter(Boolean);
+
+    for (const candidate of candidates) {
+      for (const cat of DAILY_VIDEO_CATEGORIES) {
+        if (candidate === cat.key.toLowerCase()) return cat;
+        if (cat.aliases.some((alias) => candidate === alias.toLowerCase())) return cat;
+      }
+    }
+    return null;
+  }
+
+  function isPublishedEntry(raw) {
+    if (!raw || typeof raw !== "object") return false;
+    if (raw.isPublished === false || raw.published === false) return false;
+    const status = String(raw.status || raw.publishStatus || "").trim().toUpperCase();
+    if (status === "UNPUBLISHED" || status === "DRAFT" || status === "HIDDEN" || status === "ARCHIVED") {
+      return false;
+    }
+    return true;
+  }
+
   function normalizeItem(raw, fallbackType) {
-    if (!raw || typeof raw !== "object") return null;
-    const rawType = String(raw.type || raw.mediaType || raw.resourceType || fallbackType || "").toLowerCase();
-    const isVideo = rawType === "video" || /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(String(raw.url || raw.secureUrl || ""));
-    const url = String(raw.url || raw.secureUrl || raw.imageUrl || raw.videoUrl || "").trim();
-    if (!url && !raw.cloudinaryId) return null;
+    if (!isPublishedEntry(raw)) return null;
+    const url = sanitizeMediaUrl(raw.url || raw.secureUrl || raw.mediaUrl || raw.imageUrl || raw.videoUrl || "");
+    if (!url) return null;
+
+    const rawType = String(raw.type || raw.mediaType || raw.resourceType || fallbackType || "").trim().toLowerCase();
+    const isVideo = rawType === "video" || /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(url) || isCloudinaryVideoUrl(url);
+
+    // Explicitly use event/recording date only — never auto-fallback to createdAt/updatedAt upload timestamps
+    const eventDateRaw = String(raw.eventDate || raw.recordedDate || raw.videoDate || raw.date || raw.displayDate || "").trim();
+
+    if (!isVideo) {
+      return {
+        id: String(raw.id || `p-${url}`),
+        url: url,
+        _type: "photo"
+      };
+    }
+
+    const rawGroup = String(raw.videoGroup || raw.group || raw.kind || raw.section || raw.category || "").trim().toUpperCase();
+    const explicitSpecial = rawGroup === "SPECIAL" || rawGroup === "SPECIAL_VIDEO" || raw.isSpecial === true;
+    const dailyCat = explicitSpecial ? null : matchDailyCategory(raw);
+    const title = String(raw.title || raw.name || (dailyCat ? dailyCat.label : "ବିଶେଷ ଭିଡିଓ")).trim();
 
     return {
-      id: raw.id || `${isVideo ? "v" : "p"}-${url || raw.cloudinaryId}`,
-      title: String(raw.title || raw.caption || (isVideo ? "ମନ୍ଦିର ଭିଡିଓ" : "ମନ୍ଦିର ଫଟୋ")).trim(),
+      id: String(raw.id || `v-${url}`),
+      title: title,
       url: url,
-      cloudinaryId: raw.cloudinaryId || "",
-      poster: raw.poster || raw.thumbnailUrl || "",
-      date: String(raw.date || raw.displayDate || "").trim(),
+      poster: sanitizeMediaUrl(raw.poster || raw.thumbnailUrl || raw.thumbnail || ""),
+      eventDate: formatEventDate(eventDateRaw),
+      rawEventDate: eventDateRaw,
       duration: String(raw.duration || "").trim(),
-      _type: isVideo ? "video" : "photo"
+      videoGroup: dailyCat ? "DAILY" : "SPECIAL",
+      categoryKey: dailyCat ? dailyCat.key : "SPECIAL",
+      _type: "video"
     };
   }
 
@@ -143,15 +168,43 @@
     const seen = new Set();
     return list.filter((item) => {
       if (!item) return false;
-      const key = item.url || item.cloudinaryId || item.id;
+      const key = `${item._type}:${item.id}:${item.url}`;
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
     });
   }
 
-  let photos = dedupeItems(STATIC_PHOTOS.map((item) => normalizeItem(item, "photo")));
-  let videos = dedupeItems(STATIC_VIDEOS.map((item) => normalizeItem(item, "video")));
+  function sortDailyVideos(list) {
+    // Keep at most one card per daily category if multiple entries share the same key, preferring latest eventDate
+    const byKey = new Map();
+    list.forEach((item) => {
+      const existing = byKey.get(item.categoryKey);
+      if (!existing) {
+        byKey.set(item.categoryKey, item);
+      } else if (item.rawEventDate && item.rawEventDate > existing.rawEventDate) {
+        byKey.set(item.categoryKey, item);
+      }
+    });
+    return Array.from(byKey.values()).sort((a, b) => {
+      const oa = DAILY_ORDER_MAP.has(a.categoryKey) ? DAILY_ORDER_MAP.get(a.categoryKey) : 99;
+      const ob = DAILY_ORDER_MAP.has(b.categoryKey) ? DAILY_ORDER_MAP.get(b.categoryKey) : 99;
+      return oa - ob;
+    });
+  }
+
+  function sortSpecialVideos(list) {
+    return list.slice().sort((a, b) => {
+      if (a.rawEventDate && b.rawEventDate && a.rawEventDate !== b.rawEventDate) {
+        return b.rawEventDate.localeCompare(a.rawEventDate);
+      }
+      return 0;
+    });
+  }
+
+  let photos = [];
+  let dailyVideos = [];
+  let specialVideos = [];
   let activeTab = "photos";
   let activeLightboxIndex = -1;
   let lastFocusedCard = null;
@@ -170,9 +223,11 @@
   const photosPanel = document.getElementById("photosPanel");
   const videosPanel = document.getElementById("videosPanel");
   const photosGrid = document.getElementById("photosGrid");
-  const videosGrid = document.getElementById("videosGrid");
   const photosEmpty = document.getElementById("photosEmptyState");
-  const videosEmpty = document.getElementById("videosEmptyState");
+  const dailyVideosGrid = document.getElementById("dailyVideosGrid");
+  const dailyVideosEmpty = document.getElementById("dailyVideosEmptyState");
+  const specialVideosSection = document.getElementById("specialVideosSection");
+  const specialVideosGrid = document.getElementById("specialVideosGrid");
   const countIcon = document.getElementById("galleryCountIcon");
   const countText = document.getElementById("galleryCountText");
 
@@ -184,12 +239,17 @@
   const lightboxImg = document.getElementById("lightboxImg");
   const lightboxVideo = document.getElementById("lightboxVideo");
   const lightboxVideoError = document.getElementById("lightboxVideoError");
+  const lightboxCaptionText = document.getElementById("lightboxCaptionText");
   const lightboxTitle = document.getElementById("lightboxTitle");
   const lightboxMeta = document.getElementById("lightboxMeta");
   const lightboxCounter = document.getElementById("lightboxCounter");
 
+  function getAllVisibleVideos() {
+    return dailyVideos.concat(specialVideos);
+  }
+
   function getActiveList() {
-    return activeTab === "videos" ? videos : photos;
+    return activeTab === "videos" ? getAllVisibleVideos() : photos;
   }
 
   function updateHeaderCount() {
@@ -209,16 +269,23 @@
     photosGrid.innerHTML = "";
 
     if (!photos.length) {
-      if (photosEmpty) photosEmpty.hidden = false;
+      photosGrid.hidden = true;
+      if (photosEmpty) {
+        const msg = photosEmpty.querySelector(".gallery-empty-title");
+        if (msg) msg.textContent = EMPTY_PHOTOS_TEXT;
+        photosEmpty.hidden = false;
+      }
       return;
     }
+
+    photosGrid.hidden = false;
     if (photosEmpty) photosEmpty.hidden = true;
 
     photos.forEach((item, index) => {
       const card = document.createElement("button");
       card.type = "button";
       card.className = "gallery-card";
-      card.setAttribute("aria-label", `${item.title} — ବଡ଼ କରି ଦେଖନ୍ତୁ`);
+      card.setAttribute("aria-label", `ଫଟୋ ${toOdiaDigits(index + 1)} — ବଡ଼ କରି ଦେଖନ୍ତୁ`);
 
       const media = document.createElement("div");
       media.className = "gallery-card-media";
@@ -226,7 +293,7 @@
       const img = document.createElement("img");
       img.loading = "lazy";
       img.decoding = "async";
-      img.alt = item.title;
+      img.alt = `ମନ୍ଦିର ଫଟୋ ${toOdiaDigits(index + 1)}`;
       img.src = resolvePhotoUrl(item, "thumb");
       img.addEventListener("load", () => media.classList.add("is-loaded"), { once: true });
       img.addEventListener("error", () => {
@@ -237,24 +304,7 @@
       }, { once: true });
 
       media.appendChild(img);
-
-      const body = document.createElement("div");
-      body.className = "gallery-card-body";
-
-      const title = document.createElement("p");
-      title.className = "gallery-card-title";
-      title.textContent = item.title;
-      body.appendChild(title);
-
-      if (item.date) {
-        const meta = document.createElement("p");
-        meta.className = "gallery-card-meta";
-        meta.textContent = item.date;
-        body.appendChild(meta);
-      }
-
       card.appendChild(media);
-      card.appendChild(body);
       card.addEventListener("click", () => {
         lastFocusedCard = card;
         openLightbox(index);
@@ -264,94 +314,120 @@
     });
   }
 
-  function renderVideos() {
-    if (!videosGrid) return;
-    videosGrid.innerHTML = "";
+  function createVideoCard(item, lightboxIndex) {
+    const videoUrl = sanitizeMediaUrl(item.url);
+    const posterUrl = resolveVideoPoster(item);
 
-    if (!videos.length) {
-      if (videosEmpty) videosEmpty.hidden = false;
-      return;
-    }
-    if (videosEmpty) videosEmpty.hidden = true;
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "gallery-card";
+    card.setAttribute("aria-label", `${item.title} — ଭିଡିଓ ଦେଖନ୍ତୁ`);
 
-    videos.forEach((item, index) => {
-      const videoUrl = resolveVideoUrl(item);
-      const posterUrl = resolveVideoPoster(item, videoUrl);
+    const media = document.createElement("div");
+    media.className = "gallery-card-media";
 
-      const card = document.createElement("button");
-      card.type = "button";
-      card.className = "gallery-card";
-      card.setAttribute("aria-label", `${item.title} — ଭିଡିଓ ଦେଖନ୍ତୁ`);
-
-      const media = document.createElement("div");
-      media.className = "gallery-card-media";
-
-      if (posterUrl) {
-        const img = document.createElement("img");
-        img.loading = "lazy";
-        img.decoding = "async";
-        img.alt = item.title;
-        img.src = posterUrl;
-        img.addEventListener("load", () => media.classList.add("is-loaded"), { once: true });
-        img.addEventListener("error", () => {
+    if (posterUrl) {
+      const img = document.createElement("img");
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.alt = item.title;
+      img.src = posterUrl;
+      img.addEventListener("load", () => media.classList.add("is-loaded"), { once: true });
+      img.addEventListener("error", () => {
+        if (img.src.indexOf("srimandir.jpg") === -1) {
           img.src = FALLBACK_IMAGE;
-          media.classList.add("is-loaded");
-        }, { once: true });
-        media.appendChild(img);
-      } else {
-        const preview = document.createElement("video");
-        preview.muted = true;
-        preview.playsInline = true;
-        preview.preload = "metadata";
-        preview.src = videoUrl;
-        preview.addEventListener("loadeddata", () => media.classList.add("is-loaded"), { once: true });
-        preview.addEventListener("error", () => {
-          const fallbackImg = document.createElement("img");
-          fallbackImg.src = FALLBACK_IMAGE;
-          fallbackImg.alt = item.title;
-          preview.replaceWith(fallbackImg);
-          media.classList.add("is-loaded");
-        }, { once: true });
-        media.appendChild(preview);
-      }
+        }
+        media.classList.add("is-loaded");
+      }, { once: true });
+      media.appendChild(img);
+    } else {
+      const preview = document.createElement("video");
+      preview.muted = true;
+      preview.playsInline = true;
+      preview.preload = "metadata";
+      preview.src = videoUrl;
+      preview.addEventListener("loadeddata", () => media.classList.add("is-loaded"), { once: true });
+      preview.addEventListener("error", () => {
+        const fallbackImg = document.createElement("img");
+        fallbackImg.src = FALLBACK_IMAGE;
+        fallbackImg.alt = item.title;
+        preview.replaceWith(fallbackImg);
+        media.classList.add("is-loaded");
+      }, { once: true });
+      media.appendChild(preview);
+    }
 
-      const playBadge = document.createElement("span");
-      playBadge.className = "video-play-badge";
-      playBadge.setAttribute("aria-hidden", "true");
-      playBadge.innerHTML = '<i class="fa-solid fa-play"></i>';
-      media.appendChild(playBadge);
+    const playBadge = document.createElement("span");
+    playBadge.className = "video-play-badge";
+    playBadge.setAttribute("aria-hidden", "true");
+    const playIcon = document.createElement("i");
+    playIcon.className = "fa-solid fa-play";
+    playBadge.appendChild(playIcon);
+    media.appendChild(playBadge);
 
-      if (item.duration) {
-        const dur = document.createElement("span");
-        dur.className = "video-duration-tag";
-        dur.textContent = item.duration;
-        media.appendChild(dur);
-      }
+    if (item.duration) {
+      const dur = document.createElement("span");
+      dur.className = "video-duration-tag";
+      dur.textContent = toOdiaDigits(item.duration);
+      media.appendChild(dur);
+    }
 
-      const body = document.createElement("div");
-      body.className = "gallery-card-body";
+    const body = document.createElement("div");
+    body.className = "gallery-card-body";
 
-      const title = document.createElement("p");
-      title.className = "gallery-card-title";
-      title.textContent = item.title;
-      body.appendChild(title);
+    const title = document.createElement("p");
+    title.className = "gallery-card-title";
+    title.textContent = item.title;
+    body.appendChild(title);
 
-      if (item.date) {
-        const meta = document.createElement("p");
-        meta.className = "gallery-card-meta";
-        meta.textContent = item.date;
-        body.appendChild(meta);
-      }
+    if (item.eventDate) {
+      const meta = document.createElement("p");
+      meta.className = "gallery-card-meta";
+      meta.textContent = item.eventDate;
+      body.appendChild(meta);
+    }
 
-      card.appendChild(media);
-      card.appendChild(body);
-      card.addEventListener("click", () => {
-        lastFocusedCard = card;
-        openLightbox(index);
-      });
-
-      videosGrid.appendChild(card);
+    card.appendChild(media);
+    card.appendChild(body);
+    card.addEventListener("click", () => {
+      lastFocusedCard = card;
+      openLightbox(lightboxIndex);
     });
+
+    return card;
+  }
+
+  function renderVideos() {
+    if (dailyVideosGrid) {
+      dailyVideosGrid.innerHTML = "";
+      if (!dailyVideos.length) {
+        dailyVideosGrid.hidden = true;
+        if (dailyVideosEmpty) {
+          const msg = dailyVideosEmpty.querySelector(".gallery-empty-title");
+          if (msg) msg.textContent = EMPTY_VIDEOS_TEXT;
+          dailyVideosEmpty.hidden = false;
+        }
+      } else {
+        dailyVideosGrid.hidden = false;
+        if (dailyVideosEmpty) dailyVideosEmpty.hidden = true;
+        dailyVideos.forEach((item, index) => {
+          dailyVideosGrid.appendChild(createVideoCard(item, index));
+        });
+      }
+    }
+
+    if (specialVideosSection && specialVideosGrid) {
+      specialVideosGrid.innerHTML = "";
+      if (!specialVideos.length) {
+        specialVideosSection.hidden = true;
+      } else {
+        specialVideosSection.hidden = false;
+        const offset = dailyVideos.length;
+        specialVideos.forEach((item, index) => {
+          specialVideosGrid.appendChild(createVideoCard(item, offset + index));
+        });
+      }
+    }
   }
 
   function stopLightboxVideo() {
@@ -380,8 +456,8 @@
     if (lightboxVideoError) lightboxVideoError.hidden = true;
 
     if (activeTab === "videos") {
-      const videoUrl = resolveVideoUrl(item);
-      const posterUrl = resolveVideoPoster(item, videoUrl);
+      const videoUrl = sanitizeMediaUrl(item.url);
+      const posterUrl = resolveVideoPoster(item);
       if (lightboxVideo && videoUrl) {
         lightboxVideo.hidden = false;
         if (posterUrl) lightboxVideo.poster = posterUrl;
@@ -396,21 +472,25 @@
       } else if (lightboxVideoError) {
         lightboxVideoError.hidden = false;
       }
-    } else if (lightboxImg) {
-      lightboxImg.hidden = false;
-      lightboxImg.alt = item.title;
-      lightboxImg.src = resolvePhotoUrl(item, "full");
-      lightboxImg.onerror = () => {
-        if (lightboxImg.src.indexOf("srimandir.jpg") === -1) {
-          lightboxImg.src = FALLBACK_IMAGE;
-        }
-      };
+      if (lightboxCaptionText) lightboxCaptionText.hidden = false;
+      if (lightboxTitle) lightboxTitle.textContent = item.title || "";
+      if (lightboxMeta) lightboxMeta.textContent = item.eventDate || "";
+    } else {
+      if (lightboxImg) {
+        lightboxImg.hidden = false;
+        lightboxImg.alt = `ମନ୍ଦିର ଫଟୋ ${toOdiaDigits(activeLightboxIndex + 1)}`;
+        lightboxImg.src = resolvePhotoUrl(item, "full");
+        lightboxImg.onerror = () => {
+          if (lightboxImg.src.indexOf("srimandir.jpg") === -1) {
+            lightboxImg.src = FALLBACK_IMAGE;
+          }
+        };
+      }
+      if (lightboxCaptionText) lightboxCaptionText.hidden = true;
+      if (lightboxTitle) lightboxTitle.textContent = "";
+      if (lightboxMeta) lightboxMeta.textContent = "";
     }
 
-    if (lightboxTitle) lightboxTitle.textContent = item.title;
-    if (lightboxMeta) {
-      lightboxMeta.textContent = item.date || (activeTab === "videos" ? "ମନ୍ଦିର ଭିଡିଓ" : "ମନ୍ଦିର ଫଟୋ");
-    }
     if (lightboxCounter) {
       lightboxCounter.textContent = `${toOdiaDigits(activeLightboxIndex + 1)} / ${toOdiaDigits(list.length)}`;
     }
@@ -471,42 +551,99 @@
     updateHeaderCount();
   }
 
-  async function loadRemoteGalleryIfConfigured() {
-    if (!GALLERY_API_URL) return;
-    try {
-      const response = await fetch(GALLERY_API_URL, { credentials: "omit" });
-      if (!response.ok) return;
-      const payload = await response.json();
-      if (!payload) return;
+  function applyGalleryPayload(payload) {
+    if (!payload) return;
+    const rawPhotos = [];
+    const rawDaily = [];
+    const rawSpecial = [];
 
-      let remotePhotos = [];
-      let remoteVideos = [];
+    function routeVideo(item) {
+      if (!item) return;
+      if (item.videoGroup === "DAILY") rawDaily.push(item);
+      else rawSpecial.push(item);
+    }
 
-      if (Array.isArray(payload)) {
-        payload.forEach((entry) => {
-          const item = normalizeItem(entry, "");
-          if (!item) return;
-          if (item._type === "video") remoteVideos.push(item);
-          else remotePhotos.push(item);
+    if (Array.isArray(payload)) {
+      payload.forEach((entry) => {
+        const item = normalizeItem(entry, "");
+        if (!item) return;
+        if (item._type === "video") routeVideo(item);
+        else rawPhotos.push(item);
+      });
+    } else if (typeof payload === "object") {
+      if (Array.isArray(payload.photos)) {
+        payload.photos.forEach((entry) => {
+          const item = normalizeItem(entry, "photo");
+          if (item && item._type === "photo") rawPhotos.push(item);
         });
-      } else if (typeof payload === "object") {
-        if (Array.isArray(payload.photos)) {
-          remotePhotos = payload.photos.map((entry) => normalizeItem(entry, "photo")).filter(Boolean);
-        }
-        if (Array.isArray(payload.videos)) {
-          remoteVideos = payload.videos.map((entry) => normalizeItem(entry, "video")).filter(Boolean);
-        }
       }
+      if (Array.isArray(payload.dailyVideos)) {
+        payload.dailyVideos.forEach((entry) => {
+          const item = normalizeItem(entry, "video");
+          if (item && item._type === "video") {
+            if (item.videoGroup === "DAILY") rawDaily.push(item);
+            else rawSpecial.push(item);
+          }
+        });
+      }
+      if (Array.isArray(payload.specialVideos)) {
+        payload.specialVideos.forEach((entry) => {
+          const item = normalizeItem(Object.assign({ videoGroup: "SPECIAL" }, entry), "video");
+          if (item && item._type === "video") rawSpecial.push(item);
+        });
+      }
+      if (Array.isArray(payload.videos)) {
+        payload.videos.forEach((entry) => {
+          const item = normalizeItem(entry, "video");
+          if (item && item._type === "video") routeVideo(item);
+        });
+      }
+    }
 
-      if (remotePhotos.length || remoteVideos.length) {
-        photos = dedupeItems(remotePhotos.concat(photos));
-        videos = dedupeItems(remoteVideos.concat(videos));
-        renderPhotos();
-        renderVideos();
-        updateHeaderCount();
-      }
+    photos = dedupeItems(rawPhotos);
+    dailyVideos = sortDailyVideos(dedupeItems(rawDaily));
+    specialVideos = sortSpecialVideos(dedupeItems(rawSpecial));
+
+    renderPhotos();
+    renderVideos();
+    updateHeaderCount();
+  }
+
+  function resolveConfiguredGalleryEndpoint() {
+    const custom = window.PORTAL_GALLERY_CONFIG && typeof window.PORTAL_GALLERY_CONFIG.apiUrl === "string"
+      ? window.PORTAL_GALLERY_CONFIG.apiUrl.trim()
+      : "";
+    if (custom) return custom;
+
+    const cfg = window.PORTAL_CONFIG;
+    if (cfg && cfg.endpoints && cfg.endpoints.galleryPublished && typeof cfg.buildApiUrl === "function") {
+      return cfg.buildApiUrl("galleryPublished");
+    }
+    return "";
+  }
+
+  async function loadPublishedGalleryFromBackend() {
+    const url = resolveConfiguredGalleryEndpoint();
+    if (!url) return;
+
+    try {
+      const controller = typeof AbortController === "function" ? new AbortController() : null;
+      const timer = controller ? window.setTimeout(() => controller.abort(), 12000) : null;
+      const res = await fetch(url, {
+        method: "GET",
+        headers: { Accept: "application/json" },
+        credentials: "omit",
+        cache: "no-store",
+        signal: controller ? controller.signal : undefined
+      });
+      if (timer !== null) window.clearTimeout(timer);
+      if (!res.ok) return;
+      const contentType = String(res.headers.get("content-type") || "").toLowerCase();
+      if (contentType.indexOf("json") === -1) return;
+      const payload = await res.json();
+      applyGalleryPayload(payload);
     } catch (_err) {
-      // Silently keep static GitHub / Cloudinary items if backend is unavailable
+      // Keep clean Odia empty states if backend is unreachable
     }
   }
 
@@ -542,8 +679,23 @@
     else if (e.key === "ArrowRight") stepLightbox(1);
   });
 
-  renderPhotos();
-  renderVideos();
-  setTab("photos");
-  loadRemoteGalleryIfConfigured();
+  // Expose pure render hook for future integrations & testing without side effects
+  window.PortalGallery = {
+    DAILY_VIDEO_CATEGORIES: DAILY_VIDEO_CATEGORIES,
+    applyData: applyGalleryPayload,
+    setTab: setTab
+  };
+
+  function init() {
+    renderPhotos();
+    renderVideos();
+    setTab("photos");
+    loadPublishedGalleryFromBackend();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
 })();
