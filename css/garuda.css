@@ -76,8 +76,58 @@ body.garuda-open .garuda-page-scrim {
   z-index: 950;
   font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
   touch-action: manipulation;
-  overflow: hidden;
+  overflow: visible;
+  isolation: isolate;
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, opacity 0.16s ease, visibility 0s linear 0s;
+}
+
+.garuda-emblem-clip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  display: block;
+  z-index: 1;
+}
+
+/* Continuous radiating network/signal wave rings */
+@keyframes garudaNetworkWave {
+  0% {
+    transform: scale(1);
+    opacity: 0.82;
+  }
+  70% {
+    opacity: 0.28;
+  }
+  100% {
+    transform: scale(1.78);
+    opacity: 0;
+  }
+}
+
+.garuda-launcher::before,
+.garuda-launcher::after,
+.garuda-wave-ring {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid rgba(196, 134, 10, 0.72);
+  box-shadow: 0 0 8px rgba(255, 212, 59, 0.42);
+  pointer-events: none;
+  z-index: -1;
+  transform-origin: center;
+  will-change: transform, opacity;
+  animation: garudaNetworkWave 2.7s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+
+.garuda-launcher::after {
+  animation-delay: -0.9s;
+}
+
+.garuda-wave-ring {
+  animation-delay: -1.8s;
 }
 
 .garuda-launcher:hover {
@@ -100,6 +150,13 @@ body.garuda-open .garuda-launcher {
   pointer-events: none;
   visibility: hidden;
   transition: opacity 0.15s ease, transform 0.15s ease, visibility 0s linear 0.15s;
+}
+
+body.garuda-open .garuda-launcher::before,
+body.garuda-open .garuda-launcher::after,
+body.garuda-open .garuda-wave-ring {
+  animation-play-state: paused;
+  opacity: 0;
 }
 
 .garuda-emblem-img {
@@ -1347,8 +1404,17 @@ body.garuda-maximized {
   }
 
   .garuda-launcher,
+  .garuda-launcher::before,
+  .garuda-launcher::after,
+  .garuda-wave-ring,
   .garuda-suggestions-grid.is-highlighted .garuda-suggestion-btn,
   .garuda-typing-dots span {
     animation: none !important;
+  }
+
+  .garuda-launcher::before,
+  .garuda-launcher::after,
+  .garuda-wave-ring {
+    opacity: 0 !important;
   }
 }

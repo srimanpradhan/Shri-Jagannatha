@@ -596,7 +596,8 @@
       <div class="garuda-page-scrim" id="garudaPageScrim" aria-hidden="true"></div>
 
       <button type="button" class="garuda-launcher" id="garudaLauncher" aria-label="${escapeHtml(text.openLabel)}" title="${escapeHtml(text.openLabel)}" aria-expanded="false" aria-controls="garudaWindow">
-        ${createGarudaEmblemMarkup("is-launcher")}
+        <span class="garuda-wave-ring" aria-hidden="true"></span>
+        <span class="garuda-emblem-clip" aria-hidden="true">${createGarudaEmblemMarkup("is-launcher")}</span>
       </button>
 
       <section class="garuda-window" id="garudaWindow" role="dialog" aria-modal="false" aria-label="${escapeHtml(text.dialogLabel)}" aria-hidden="true">
