@@ -522,7 +522,7 @@ function buildDarshanaPopupHtml(viewState) {
     `;
   }
   if (viewState === "error") {
-    return `<p class="darshana-popup-status">ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।</p>`;
+    return `<p class="empty-state-message" role="status">ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।</p>`;
   }
   const rawType = String(darshanaState.type || darshanaState.rawType || "").trim().toUpperCase();
   const kathaText = darshanaState.label || (
@@ -1046,7 +1046,7 @@ const popupData = {
     icon: "fa fa-bullhorn",
     title: "ସୂଚନା ଫଳକ",
     text: `
-      <p>ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।</p>
+      <p class="empty-state-message" role="status">ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।</p>
       <p>କୌଣସି ଜରୁରୀ, ପର୍ବପର୍ବାଣୀ ବା ସାମୟିକ ବନ୍ଦ ସମ୍ବନ୍ଧୀୟ ସୂଚନା ପାଇଁ ସର୍ବଦା ଶ୍ରୀମନ୍ଦିର ପ୍ରଶାସନର ଅଫିସିଆଲ୍ ସୂଚନା ଓ ୱେବସାଇଟ୍ (shreejagannatha.in) ଯାଞ୍ଚ କରନ୍ତୁ।</p>
     `
   },

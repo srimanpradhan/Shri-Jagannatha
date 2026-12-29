@@ -1162,6 +1162,16 @@ body::-webkit-scrollbar,
   line-height: 1.5;
 }
 
+.empty-state-message {
+  margin: 0;
+  padding: 28px 18px;
+  text-align: center;
+  color: var(--ink-secondary);
+  font-size: 16px;
+  font-weight: bold;
+  line-height: 1.65;
+}
+
 .darshana-popup-sub {
   display: block;
   margin-top: 4px;
@@ -1195,7 +1205,9 @@ body::-webkit-scrollbar,
 .hundi-hybrid-box--empty {
   text-align: center;
   color: var(--ink-secondary);
+  font-size: 16px;
   font-weight: bold;
+  line-height: 1.65;
 }
 
 .accessible-popup-box {
