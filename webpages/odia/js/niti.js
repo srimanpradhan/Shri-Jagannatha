@@ -100,8 +100,8 @@ let currentItems = [];
 let userHasScrolled = false;
 let hasAutoScrolled = false;
 
-const EMPTY_NITI_MESSAGE = "ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ନୀତି ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।";
-const UNAVAILABLE_NITI_MESSAGE = "ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ନୀତି ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।";
+const EMPTY_NITI_MESSAGE = "ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।";
+const UNAVAILABLE_NITI_MESSAGE = "ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।";
 
 function markUserScrolled() {
   userHasScrolled = true;
