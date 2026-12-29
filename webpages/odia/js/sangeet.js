@@ -78,6 +78,7 @@
       tabAlbums: "ଆଲବମ୍",
       searchPlaceholder: "ଗୀତ, ଗାୟକ/କଳାକାର କିମ୍ବା ଆଲବମ୍ ଖୋଜନ୍ତୁ...",
       searchLabel: "ସଙ୍ଗୀତ ଖୋଜନ୍ତୁ",
+      searchButton: "ଖୋଜନ୍ତୁ",
       searchClear: "ଖୋଜ ସଫା କରନ୍ତୁ",
       searchSongsGroup: "ଗୀତ",
       searchAlbumsGroup: "ଆଲବମ୍",
@@ -119,6 +120,7 @@
       tabAlbums: "एल्बम",
       searchPlaceholder: "गीत, गायक/कलाकार या एल्बम खोजें...",
       searchLabel: "संगीत खोजें",
+      searchButton: "खोजें",
       searchClear: "खोज साफ़ करें",
       searchSongsGroup: "गीत",
       searchAlbumsGroup: "एल्बम",
@@ -160,6 +162,7 @@
       tabAlbums: "Albums",
       searchPlaceholder: "Search songs, artist/singer, or albums...",
       searchLabel: "Search music",
+      searchButton: "Search",
       searchClear: "Clear search",
       searchSongsGroup: "Songs",
       searchAlbumsGroup: "Albums",
@@ -526,13 +529,21 @@
 
       const songIds = Array.from(new Set(toStringArray(raw.songIds).filter((sid) => songsById.has(sid))));
 
+      const rawAlbPlayCount = raw.playCount ?? raw.plays ?? raw.listenCount;
+      const albPlayCount = (rawAlbPlayCount !== undefined && rawAlbPlayCount !== null && rawAlbPlayCount !== "" && Number.isFinite(Number(rawAlbPlayCount)) && Number(rawAlbPlayCount) >= 0)
+        ? Number(rawAlbPlayCount)
+        : null;
+      const albAddedTs = parseTimestamp(raw.addedAt || raw.releaseDate || raw.createdAt || raw.publishedAt || raw.date);
+
       albumsById.set(id, {
         id: id,
         name: localizedName,
         names: namesMap,
         aliases: aliases,
         coverUrl: sanitizeMediaUrl(raw.coverUrl || raw.thumbnailUrl || raw.poster || raw.imageUrl || ""),
-        songIds: songIds
+        songIds: songIds,
+        addedTimestamp: albAddedTs,
+        playCount: albPlayCount
       });
     });
 
@@ -547,18 +558,33 @@
     });
 
     albumsById.forEach((album) => {
+      let maxTs = album.addedTimestamp;
+      let totalPlays = album.playCount;
+      let hasSongPlays = false;
+      let songPlaySum = 0;
       album.songIds.forEach((sid) => {
         const song = songsById.get(sid);
         if (song) {
           if (!song.albumIds.includes(album.id)) song.albumIds.push(album.id);
           if (!song.albumNames.includes(album.name)) song.albumNames.push(album.name);
+          if (song.addedTimestamp !== null && (maxTs === null || song.addedTimestamp > maxTs)) {
+            maxTs = song.addedTimestamp;
+          }
+          if (song.playCount !== null) {
+            hasSongPlays = true;
+            songPlaySum += song.playCount;
+          }
         }
       });
+      album.addedTimestamp = maxTs;
+      if (totalPlays === null && hasSongPlays) {
+        album.playCount = songPlaySum;
+      }
     });
 
     const songs = Array.from(songsById.values());
     const albums = Array.from(albumsById.values());
-    const hasPlayCounts = songs.some((s) => s.playCount !== null);
+    const hasPlayCounts = songs.some((s) => s.playCount !== null) || albums.some((a) => a.playCount !== null);
 
     return {
       songs: songs,
@@ -596,9 +622,39 @@
     return list.sort((a, b) => collator.compare(a.title, b.title));
   }
 
-  function sortAlbumsList(albums, lang) {
+  function sortAlbumsList(albums, modeOrLang, maybeLang) {
+    let mode = "alpha_asc";
+    let lang = maybeLang;
+    if (maybeLang !== undefined) {
+      mode = modeOrLang || "alpha_asc";
+    } else if (LANG_ALIASES[String(modeOrLang || "").trim().toLowerCase()]) {
+      lang = modeOrLang;
+    } else {
+      mode = modeOrLang || "alpha_asc";
+    }
     const collator = createCollator(lang);
-    return albums.slice().sort((a, b) => collator.compare(a.name, b.name));
+    const list = albums.slice();
+
+    if (mode === "alpha_desc") {
+      return list.sort((a, b) => collator.compare(b.name, a.name));
+    }
+    if (mode === "recent") {
+      return list.sort((a, b) => {
+        const ta = a.addedTimestamp ?? -Infinity;
+        const tb = b.addedTimestamp ?? -Infinity;
+        if (ta !== tb) return tb - ta;
+        return collator.compare(a.name, b.name);
+      });
+    }
+    if (mode === "most_played") {
+      return list.sort((a, b) => {
+        const pa = a.playCount ?? -1;
+        const pb = b.playCount ?? -1;
+        if (pa !== pb) return pb - pa;
+        return collator.compare(a.name, b.name);
+      });
+    }
+    return list.sort((a, b) => collator.compare(a.name, b.name));
   }
 
   function searchCatalog(catalog, rawQuery, lang) {
@@ -716,6 +772,8 @@
     let searchQuery = "";
     let lastSearchResults = { songs: [], albums: [], query: "" };
     let highlightedSuggestionIdx = -1;
+    let isSortOpen = false;
+    let sortHighlightIdx = -1;
     let isLoading = false;
     let hasError = false;
 
@@ -737,8 +795,11 @@
     const countText = document.getElementById("sangeetCountText");
 
     const searchWrap = document.getElementById("sangeetSearchWrap");
+    const searchForm = document.getElementById("sangeetSearchForm");
     const searchInput = document.getElementById("sangeetSearchInput");
     const searchClear = document.getElementById("sangeetSearchClear");
+    const searchBtn = document.getElementById("sangeetSearchBtn");
+    const searchBtnText = document.getElementById("sangeetSearchBtnText");
     const searchDropdown = document.getElementById("sangeetSearchDropdown");
 
     const tabAllSongs = document.getElementById("tabAllSongs");
@@ -747,8 +808,14 @@
     const albumsPanel = document.getElementById("albumsPanel");
 
     const sortLabelText = document.getElementById("sangeetSortLabelText");
-    const sortSelect = document.getElementById("sangeetSortSelect");
+    const sortDropdown = document.getElementById("sangeetSortDropdown");
+    const sortTrigger = document.getElementById("sangeetSortTrigger");
+    const sortValueEl = document.getElementById("sangeetSortValue");
+    const sortMenu = document.getElementById("sangeetSortMenu");
     const sortMostPlayedOption = document.getElementById("sortMostPlayedOption");
+    const sortOptionButtons = sortMenu
+      ? Array.from(sortMenu.querySelectorAll(".sangeet-sort-option"))
+      : [];
 
     const allSongsGrid = document.getElementById("allSongsGrid");
     const allSongsEmptyState = document.getElementById("allSongsEmptyState");
@@ -826,16 +893,20 @@
         searchInput.setAttribute("aria-label", T.searchLabel);
       }
       if (searchClear) searchClear.setAttribute("aria-label", T.searchClear);
+      if (searchBtn) searchBtn.setAttribute("aria-label", T.searchButton);
+      if (searchBtnText) searchBtnText.textContent = T.searchButton;
       if (sortLabelText) sortLabelText.textContent = T.sortLabel;
-      if (sortSelect) {
-        sortSelect.setAttribute("aria-label", T.sortLabel);
-        const optAsc = sortSelect.querySelector('option[value="alpha_asc"]');
-        const optDesc = sortSelect.querySelector('option[value="alpha_desc"]');
-        const optRecent = sortSelect.querySelector('option[value="recent"]');
-        if (optAsc) optAsc.textContent = T.sortAlphaAsc;
-        if (optDesc) optDesc.textContent = T.sortAlphaDesc;
-        if (optRecent) optRecent.textContent = T.sortRecent;
-        if (sortMostPlayedOption) sortMostPlayedOption.textContent = T.sortMostPlayed;
+      if (sortMenu) {
+        sortOptionButtons.forEach((btn) => {
+          const val = btn.dataset.sortValue;
+          const textEl = btn.querySelector(".sangeet-sort-option-text");
+          if (!textEl) return;
+          if (val === "alpha_asc") textEl.textContent = T.sortAlphaAsc;
+          else if (val === "alpha_desc") textEl.textContent = T.sortAlphaDesc;
+          else if (val === "recent") textEl.textContent = T.sortRecent;
+          else if (val === "most_played") textEl.textContent = T.sortMostPlayed;
+        });
+        syncSortUi();
       }
 
       if (albumBackBtnText) albumBackBtnText.textContent = T.albumBack;
@@ -915,14 +986,95 @@
       }
     }
 
+    function getSortLabel(mode) {
+      if (mode === "alpha_desc") return T.sortAlphaDesc;
+      if (mode === "recent") return T.sortRecent;
+      if (mode === "most_played") return T.sortMostPlayed;
+      return T.sortAlphaAsc;
+    }
+
+    function getVisibleSortOptions() {
+      return sortOptionButtons.filter((btn) => !btn.hidden && !btn.disabled);
+    }
+
+    function syncSortUi() {
+      if (sortValueEl) {
+        sortValueEl.textContent = getSortLabel(sortMode);
+      }
+      sortOptionButtons.forEach((btn) => {
+        const selected = btn.dataset.sortValue === sortMode;
+        btn.classList.toggle("is-selected", selected);
+        btn.setAttribute("aria-selected", selected ? "true" : "false");
+      });
+    }
+
+    function updateSortHighlight(index) {
+      const visible = getVisibleSortOptions();
+      sortHighlightIdx = visible.length ? ((index % visible.length) + visible.length) % visible.length : -1;
+      sortOptionButtons.forEach((btn) => btn.classList.remove("is-highlighted"));
+      if (sortHighlightIdx >= 0 && visible[sortHighlightIdx]) {
+        visible[sortHighlightIdx].classList.add("is-highlighted");
+        visible[sortHighlightIdx].focus({ preventScroll: true });
+        visible[sortHighlightIdx].scrollIntoView({ block: "nearest" });
+      }
+    }
+
+    function openSortMenu(initialFocus) {
+      if (!sortDropdown || !sortTrigger || !sortMenu) return;
+      closeSearchDropdown();
+      isSortOpen = true;
+      sortDropdown.classList.add("is-open");
+      sortMenu.hidden = false;
+      sortTrigger.setAttribute("aria-expanded", "true");
+      const visible = getVisibleSortOptions();
+      const selectedIdx = visible.findIndex((btn) => btn.dataset.sortValue === sortMode);
+      sortOptionButtons.forEach((btn) => btn.classList.remove("is-highlighted"));
+      if (initialFocus === "last") {
+        updateSortHighlight(visible.length - 1);
+      } else if (initialFocus === "first") {
+        updateSortHighlight(0);
+      } else if (initialFocus === "selected") {
+        sortHighlightIdx = selectedIdx >= 0 ? selectedIdx : 0;
+        if (visible[sortHighlightIdx]) {
+          visible[sortHighlightIdx].classList.add("is-highlighted");
+          visible[sortHighlightIdx].focus({ preventScroll: true });
+        }
+      } else {
+        sortHighlightIdx = -1;
+      }
+    }
+
+    function closeSortMenu(restoreFocus) {
+      if (!sortDropdown || !sortTrigger || !sortMenu || !isSortOpen) return;
+      isSortOpen = false;
+      sortHighlightIdx = -1;
+      sortDropdown.classList.remove("is-open");
+      sortMenu.hidden = true;
+      sortTrigger.setAttribute("aria-expanded", "false");
+      sortOptionButtons.forEach((btn) => btn.classList.remove("is-highlighted"));
+      if (restoreFocus) {
+        sortTrigger.focus({ preventScroll: true });
+      }
+    }
+
+    function selectSortMode(mode) {
+      const next = mode || "alpha_asc";
+      if (next === "most_played" && !catalog.hasPlayCounts) return;
+      sortMode = next;
+      syncSortUi();
+      closeSortMenu(true);
+      renderAllSongs();
+      renderAlbums();
+    }
+
     function syncMostPlayedOption() {
-      if (!sortMostPlayedOption || !sortSelect) return;
+      if (!sortMostPlayedOption) return;
       sortMostPlayedOption.hidden = !catalog.hasPlayCounts;
       sortMostPlayedOption.disabled = !catalog.hasPlayCounts;
       if (!catalog.hasPlayCounts && sortMode === "most_played") {
         sortMode = "alpha_asc";
-        sortSelect.value = "alpha_asc";
       }
+      syncSortUi();
     }
 
     function createSongCard(song, queueList, source) {
@@ -1003,9 +1155,11 @@
         renderArtwork(albumDetailCover, album.coverUrl, album.name, "fa-solid fa-compact-disc");
         if (albumDetailTitle) albumDetailTitle.textContent = album.name;
 
-        const albumSongs = album.songIds
-          .map((sid) => catalog.songsById.get(sid))
-          .filter(Boolean);
+        const albumSongs = sortSongsList(
+          album.songIds.map((sid) => catalog.songsById.get(sid)).filter(Boolean),
+          sortMode,
+          CURRENT_LANG
+        );
 
         if (albumDetailCount) {
           albumDetailCount.textContent = T.songsCount(formatLocalizedNumber(albumSongs.length, CURRENT_LANG));
@@ -1033,7 +1187,7 @@
       albumsCollectionView.hidden = false;
       albumsGrid.textContent = "";
 
-      const albums = sortAlbumsList(catalog.albums, CURRENT_LANG);
+      const albums = sortAlbumsList(catalog.albums, sortMode, CURRENT_LANG);
       if (!albums.length) {
         albumsGrid.hidden = true;
         albumsEmptyState.hidden = false;
@@ -1084,6 +1238,7 @@
     }
 
     function setSection(section, preserveAlbum) {
+      closeSortMenu(false);
       activeSection = section === "albums" ? "albums" : "songs";
       const isSongs = activeSection === "songs";
       if (!isSongs && !preserveAlbum) {
@@ -1129,6 +1284,7 @@
 
     function renderSearchDropdown() {
       if (!searchDropdown || !searchInput) return;
+      closeSortMenu(false);
       const q = searchQuery.trim();
       if (!q) {
         closeSearchDropdown();
@@ -1482,10 +1638,65 @@
       });
     }
 
-    if (sortSelect) {
-      sortSelect.addEventListener("change", () => {
-        sortMode = sortSelect.value || "alpha_asc";
-        renderAllSongs();
+    if (sortTrigger && sortMenu) {
+      sortTrigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (isSortOpen) closeSortMenu(false);
+        else openSortMenu(e.detail === 0 ? "selected" : "mouse");
+      });
+
+      sortTrigger.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          openSortMenu("selected");
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          openSortMenu("last");
+        } else if (e.key === "Escape" && isSortOpen) {
+          e.preventDefault();
+          closeSortMenu(true);
+        }
+      });
+
+      sortOptionButtons.forEach((btn) => {
+        btn.addEventListener("pointerenter", () => {
+          sortHighlightIdx = -1;
+          sortOptionButtons.forEach((other) => {
+            other.classList.remove("is-highlighted");
+            if (other !== btn && document.activeElement === other) {
+              other.blur();
+            }
+          });
+        });
+
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          selectSortMode(btn.dataset.sortValue);
+        });
+      });
+
+      sortMenu.addEventListener("keydown", (e) => {
+        const visible = getVisibleSortOptions();
+        if (!visible.length) return;
+        const currentIdx = Math.max(0, visible.indexOf(document.activeElement));
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          updateSortHighlight(currentIdx + 1);
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          updateSortHighlight(currentIdx - 1);
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          updateSortHighlight(0);
+        } else if (e.key === "End") {
+          e.preventDefault();
+          updateSortHighlight(visible.length - 1);
+        } else if (e.key === "Escape") {
+          e.preventDefault();
+          closeSortMenu(true);
+        } else if (e.key === "Tab") {
+          closeSortMenu(false);
+        }
       });
     }
 
@@ -1525,6 +1736,43 @@
       });
     }
 
+    if (searchForm && searchInput) {
+      searchForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        searchQuery = searchInput.value || "";
+        const trimmed = searchQuery.trim();
+        if (searchClear) searchClear.hidden = !searchQuery;
+        if (!trimmed) {
+          closeSearchDropdown();
+          searchInput.focus();
+          return;
+        }
+        renderSearchDropdown();
+        const rows = searchDropdown
+          ? Array.from(searchDropdown.querySelectorAll(".search-result-row"))
+          : [];
+        if (highlightedSuggestionIdx >= 0 && rows[highlightedSuggestionIdx]) {
+          rows[highlightedSuggestionIdx].click();
+          return;
+        }
+        // Dismiss mobile soft keyboard so the user can immediately tap results
+        if (typeof window !== "undefined" && window.matchMedia && window.matchMedia("(max-width: 768px)").matches) {
+          searchInput.blur();
+        }
+      });
+    }
+
+    if (searchDropdown) {
+      searchDropdown.addEventListener("pointermove", () => {
+        if (highlightedSuggestionIdx >= 0) {
+          highlightedSuggestionIdx = -1;
+          searchDropdown.querySelectorAll(".search-result-row.is-highlighted").forEach((r) => {
+            r.classList.remove("is-highlighted");
+          });
+        }
+      });
+    }
+
     if (searchClear && searchInput) {
       searchClear.addEventListener("click", () => {
         searchInput.value = "";
@@ -1538,6 +1786,9 @@
     document.addEventListener("click", (e) => {
       if (searchWrap && !searchWrap.contains(e.target)) {
         closeSearchDropdown();
+      }
+      if (sortDropdown && !sortDropdown.contains(e.target)) {
+        closeSortMenu(false);
       }
     });
 

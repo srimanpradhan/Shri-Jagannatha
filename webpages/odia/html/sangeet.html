@@ -6,7 +6,7 @@
   <title>ସଙ୍ଗୀତ - ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ</title>
   <meta name="description" content="ଶ୍ରୀଜଗନ୍ନାଥଙ୍କ ପବିତ୍ର ଭଜନ ଓ ଜଣାଣ ଶ୍ରବଣ କରନ୍ତୁ।">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="../css/sangeet.css?v=6">
+  <link rel="stylesheet" href="../css/sangeet.css?v=11">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
   <link rel="preconnect" href="https://shri-jagannatha-backend.onrender.com" crossorigin>
@@ -35,8 +35,7 @@
 
     <!-- One Advanced Unified Search Bar (searches Songs, Artists/Singers, Albums, Alt-language titles & Aliases) -->
     <div class="sangeet-search-wrap" id="sangeetSearchWrap">
-      <div class="sangeet-search-card" role="search">
-        <i class="fa-solid fa-magnifying-glass sangeet-search-icon" aria-hidden="true"></i>
+      <form class="sangeet-search-card" id="sangeetSearchForm" role="search" novalidate>
         <input
           type="search"
           id="sangeetSearchInput"
@@ -48,11 +47,16 @@
           aria-expanded="false"
           role="combobox"
           autocomplete="off"
+          enterkeyhint="search"
         >
         <button type="button" id="sangeetSearchClear" class="sangeet-search-clear" aria-label="ଖୋଜ ସଫା କରନ୍ତୁ" hidden>
           <i class="fa-solid fa-xmark" aria-hidden="true"></i>
         </button>
-      </div>
+        <button type="submit" id="sangeetSearchBtn" class="sangeet-search-btn" aria-label="ଖୋଜନ୍ତୁ">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <span id="sangeetSearchBtnText">ଖୋଜନ୍ତୁ</span>
+        </button>
+      </form>
       <div class="sangeet-search-dropdown" id="sangeetSearchDropdown" role="listbox" aria-label="ଖୋଜ ପରାମର୍ଶ" hidden></div>
     </div>
 
@@ -66,21 +70,48 @@
       </button>
     </div>
 
+    <!-- Shared Language-Aware Sort Dropdown (applies to both ସମସ୍ତ ଗୀତ & ଆଲବମ୍) -->
+    <div class="sangeet-toolbar" id="sangeetSortToolbar">
+      <span class="sangeet-sort-label" id="sangeetSortLabel">
+        <i class="fa-solid fa-arrow-down-a-z" aria-hidden="true"></i>
+        <span id="sangeetSortLabelText">ସଜାଇବା କ୍ରମ:</span>
+      </span>
+      <div class="sangeet-sort-dropdown" id="sangeetSortDropdown">
+        <button
+          type="button"
+          id="sangeetSortTrigger"
+          class="sangeet-sort-trigger"
+          aria-haspopup="listbox"
+          aria-expanded="false"
+          aria-controls="sangeetSortMenu"
+          aria-labelledby="sangeetSortLabelText sangeetSortValue"
+        >
+          <span id="sangeetSortValue" class="sangeet-sort-trigger-text">ବର୍ଣ୍ଣାନୁକ୍ରମ (କ-ହ)</span>
+          <i class="fa-solid fa-chevron-down sangeet-sort-caret" aria-hidden="true"></i>
+        </button>
+        <div id="sangeetSortMenu" class="sangeet-sort-menu" role="listbox" aria-labelledby="sangeetSortLabelText" hidden>
+          <button type="button" class="sangeet-sort-option is-selected" role="option" data-sort-value="alpha_asc" aria-selected="true">
+            <span class="sangeet-sort-option-text">ବର୍ଣ୍ଣାନୁକ୍ରମ (କ-ହ)</span>
+            <i class="fa-solid fa-check sangeet-sort-check" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="sangeet-sort-option" role="option" data-sort-value="alpha_desc" aria-selected="false">
+            <span class="sangeet-sort-option-text">ବିପରୀତ ବର୍ଣ୍ଣାନୁକ୍ରମ (ହ-କ)</span>
+            <i class="fa-solid fa-check sangeet-sort-check" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="sangeet-sort-option" role="option" data-sort-value="recent" aria-selected="false">
+            <span class="sangeet-sort-option-text">ନିକଟରେ ଯୋଡ଼ାଯାଇଥିବା</span>
+            <i class="fa-solid fa-check sangeet-sort-check" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="sangeet-sort-option" id="sortMostPlayedOption" role="option" data-sort-value="most_played" aria-selected="false" hidden disabled>
+            <span class="sangeet-sort-option-text">ସର୍ବାଧିକ ଶୁଣାଯାଇଥିବା</span>
+            <i class="fa-solid fa-check sangeet-sort-check" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- Section A: All Songs -->
     <section id="allSongsPanel" class="sangeet-panel" role="tabpanel" aria-labelledby="tabAllSongs">
-      <div class="sangeet-toolbar" id="allSongsToolbar">
-        <label class="sangeet-sort-label" for="sangeetSortSelect">
-          <i class="fa-solid fa-arrow-down-a-z" aria-hidden="true"></i>
-          <span id="sangeetSortLabelText">ସଜାଇବା କ୍ରମ:</span>
-        </label>
-        <select id="sangeetSortSelect" class="sangeet-sort-select" aria-label="ସଜାଇବା କ୍ରମ">
-          <option value="alpha_asc">ବର୍ଣ୍ଣାନୁକ୍ରମ (କ-ହ)</option>
-          <option value="alpha_desc">ବିପରୀତ ବର୍ଣ୍ଣାନୁକ୍ରମ (ହ-କ)</option>
-          <option value="recent">ନିକଟରେ ଯୋଡ଼ାଯାଇଥିବା</option>
-          <option value="most_played" id="sortMostPlayedOption" hidden>ସର୍ବାଧିକ ଶୁଣାଯାଇଥିବା</option>
-        </select>
-      </div>
-
       <div class="sangeet-songs-grid" id="allSongsGrid" aria-label="ସମସ୍ତ ଗୀତ ତାଲିକା" hidden></div>
 
       <div class="sangeet-empty-state" id="allSongsEmptyState" role="status">
@@ -253,7 +284,7 @@
     </div>
   </footer>
 
-  <script src="../js/sangeet.js?v=3" defer></script>
+  <script src="../js/sangeet.js?v=7" defer></script>
   <script src="../../../js/portal-config.js?v=2" defer></script>
   <script src="../../../js/portal-api.js?v=3" defer></script>
   <script src="../../../js/portal-skeleton.js?v=3" defer></script>

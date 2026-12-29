@@ -165,7 +165,7 @@ body.sangeet-page .page-wrapper {
   padding: 8px 14px;
   border-radius: 12px;
   background: var(--surface-gold-light);
-  border: 1px solid var(--border-gold-soft);
+  border: 1px solid var(--gold-bright);
   color: var(--maroon-deep);
   font-size: 14px;
   font-weight: bold;
@@ -190,27 +190,28 @@ body.sangeet-page .page-wrapper {
   background: var(--surface-white);
   border: 1px solid var(--border-hairline);
   border-radius: 15px;
-  padding: 4px 14px;
+  padding: 5px 5px 5px 14px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   box-shadow: var(--shadow-soft);
-  min-height: 50px;
+  min-height: 52px;
+  margin: 0;
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .sangeet-search-card:hover {
+    border-color: var(--gold-bright);
+  }
+}
+
 .sangeet-search-card:focus-within {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(229, 169, 16, 0.14);
+  border-color: var(--gold-bright);
+  box-shadow: 0 4px 14px rgba(31, 26, 28, 0.08);
 }
 
-.sangeet-search-icon {
-  color: var(--maroon);
-  font-size: 16px;
-  flex-shrink: 0;
-}
-
-.sangeet-search-input {
+body.sangeet-page .sangeet-search-input {
   flex: 1 1 auto;
   min-width: 0;
   border: none;
@@ -218,7 +219,18 @@ body.sangeet-page .page-wrapper {
   color: var(--ink-primary);
   font-family: inherit;
   font-size: 15.5px;
-  padding: 10px 2px;
+  padding: 9px 2px;
+  outline: none;
+}
+
+body.sangeet-page .sangeet-search-input::-webkit-search-cancel-button,
+body.sangeet-page .sangeet-search-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+body.sangeet-page .sangeet-search-input:focus,
+body.sangeet-page .sangeet-search-input:focus-visible {
   outline: none;
 }
 
@@ -227,7 +239,7 @@ body.sangeet-page .page-wrapper {
   opacity: 0.85;
 }
 
-.sangeet-search-clear {
+body.sangeet-page .sangeet-search-clear {
   border: none;
   background: transparent;
   color: var(--ink-secondary);
@@ -240,12 +252,51 @@ body.sangeet-page .page-wrapper {
   justify-content: center;
   font-size: 15px;
   flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
-.sangeet-search-clear:hover,
-.sangeet-search-clear:focus-visible {
+body.sangeet-page .sangeet-search-clear:hover,
+body.sangeet-page .sangeet-search-clear:focus-visible {
   color: var(--maroon);
-  background: var(--surface-gold-light);
+  background: rgba(255, 212, 59, 0.14);
+  outline: none;
+}
+
+body.sangeet-page .sangeet-search-btn {
+  border: 1px solid var(--gold-bright);
+  border-radius: 10px;
+  background: var(--maroon);
+  color: #FFFFFF;
+  min-height: 40px;
+  padding: 8px 18px;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: bold;
+  line-height: 1.25;
+  cursor: pointer;
+  touch-action: manipulation;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(122, 21, 21, 0.2);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.18s ease;
+}
+
+body.sangeet-page .sangeet-search-btn i {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+body.sangeet-page .sangeet-search-btn:hover,
+body.sangeet-page .sangeet-search-btn:active,
+body.sangeet-page .sangeet-search-btn:focus-visible {
+  background: var(--maroon-deep);
+  color: var(--gold-bright);
+  border-color: var(--gold-bright);
+  transform: scale(0.97);
   outline: none;
 }
 
@@ -255,10 +306,10 @@ body.sangeet-page .page-wrapper {
   left: 0;
   right: 0;
   background: var(--surface-white);
-  border: 1px solid var(--border-gold-soft);
+  border: 1px solid var(--gold-bright);
   border-radius: 15px;
-  box-shadow: 0 12px 30px rgba(31, 26, 28, 0.14);
-  max-height: 360px;
+  box-shadow: 0 12px 30px rgba(31, 26, 28, 0.12);
+  max-height: min(360px, 60dvh);
   overflow-y: auto;
   padding: 8px;
   z-index: 40;
@@ -282,7 +333,7 @@ body.sangeet-page .page-wrapper {
   border-top: 1px solid var(--border-hairline);
 }
 
-.search-result-row {
+body.sangeet-page .search-result-row {
   width: 100%;
   border: 1px solid transparent;
   background: transparent;
@@ -298,11 +349,11 @@ body.sangeet-page .page-wrapper {
   transition: background 0.15s ease, border-color 0.15s ease;
 }
 
-.search-result-row:hover,
-.search-result-row.is-highlighted,
-.search-result-row:focus-visible {
-  background: var(--surface-gold-light);
-  border-color: var(--border-gold-soft);
+body.sangeet-page .search-result-row:hover,
+body.sangeet-page .search-result-row.is-highlighted,
+body.sangeet-page .search-result-row:focus-visible {
+  background: rgba(255, 212, 59, 0.12);
+  border-color: var(--gold-bright);
   outline: none;
 }
 
@@ -369,7 +420,7 @@ body.sangeet-page .page-wrapper {
   font-weight: bold;
 }
 
-/* Two-tab switcher — exact match with gallery.html & bus-railway.html */
+/* Two-tab switcher — exact match with bus-railway.html */
 .tab-switch-card {
   background: var(--surface-white);
   border: 1px solid var(--border-hairline);
@@ -385,7 +436,6 @@ body.sangeet-page .page-wrapper {
   border: 1.5px solid transparent;
   border-radius: 12px;
   padding: 10px 14px;
-  min-height: 46px;
   font-family: inherit;
   font-size: 16px;
   font-weight: bold;
@@ -402,10 +452,6 @@ body.sangeet-page .page-wrapper {
   transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.tab-btn span {
-  overflow-wrap: anywhere;
-}
-
 .tab-btn:hover,
 .tab-btn:focus-visible {
   background: transparent;
@@ -418,7 +464,7 @@ body.sangeet-page .page-wrapper {
 .tab-btn.active:focus-visible {
   background: var(--maroon);
   color: #FFFFFF;
-  border-color: var(--gold);
+  border-color: var(--gold-bright);
   box-shadow: 0 3px 10px rgba(122, 21, 21, 0.22);
 }
 
@@ -441,6 +487,8 @@ body.sangeet-page .page-wrapper {
 }
 
 .sangeet-toolbar {
+  position: relative;
+  z-index: 15;
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -455,16 +503,22 @@ body.sangeet-page .page-wrapper {
   color: var(--ink-secondary);
   font-size: 14.5px;
   font-weight: bold;
+  white-space: nowrap;
 }
 
 .sangeet-sort-label i {
   color: var(--maroon);
 }
 
-.sangeet-sort-select {
-  appearance: auto;
-  min-height: 40px;
-  padding: 7px 12px;
+.sangeet-sort-dropdown {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
+body.sangeet-page .sangeet-sort-trigger {
+  min-height: 42px;
+  padding: 8px 13px 8px 14px;
   border-radius: 11px;
   border: 1px solid var(--border-hairline);
   background: var(--surface-white);
@@ -474,13 +528,116 @@ body.sangeet-page .page-wrapper {
   font-weight: bold;
   cursor: pointer;
   box-shadow: var(--shadow-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   max-width: 100%;
+  min-width: 0;
+  text-align: left;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
 }
 
-.sangeet-sort-select:focus-visible {
-  border-color: var(--gold);
+@media (hover: hover) and (pointer: fine) {
+  body.sangeet-page .sangeet-sort-trigger:hover {
+    border-color: var(--gold-bright);
+    background: var(--surface-white);
+  }
+}
+
+body.sangeet-page .sangeet-sort-dropdown.is-open .sangeet-sort-trigger,
+body.sangeet-page .sangeet-sort-trigger:focus-visible {
+  border-color: var(--gold-bright);
   outline: none;
-  box-shadow: 0 0 0 3px rgba(229, 169, 16, 0.14);
+  box-shadow: 0 4px 14px rgba(31, 26, 28, 0.08);
+}
+
+.sangeet-sort-trigger-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sangeet-sort-caret {
+  color: var(--maroon);
+  font-size: 12px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.sangeet-sort-dropdown.is-open .sangeet-sort-caret {
+  transform: rotate(180deg);
+}
+
+.sangeet-sort-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 100%;
+  width: max-content;
+  max-width: min(300px, calc(100vw - 28px));
+  max-height: min(320px, 55dvh);
+  overflow-y: auto;
+  background: var(--surface-white);
+  border: 1px solid var(--gold-bright);
+  border-radius: 15px;
+  box-shadow: 0 12px 30px rgba(31, 26, 28, 0.12);
+  padding: 6px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+body.sangeet-page .sangeet-sort-option {
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 10px;
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  color: var(--ink-primary);
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.sangeet-sort-option-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sangeet-sort-check {
+  color: var(--maroon);
+  font-size: 13px;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+body.sangeet-page .sangeet-sort-option.is-selected {
+  color: var(--maroon-deep);
+  font-weight: bold;
+}
+
+body.sangeet-page .sangeet-sort-option:hover,
+body.sangeet-page .sangeet-sort-option.is-highlighted,
+body.sangeet-page .sangeet-sort-option:focus-visible {
+  background: rgba(255, 212, 59, 0.14);
+  border-color: var(--gold-bright);
+  outline: none;
+}
+
+.sangeet-sort-option.is-selected .sangeet-sort-check {
+  opacity: 1;
 }
 
 /* Song Cards Grid */
@@ -510,14 +667,14 @@ body.sangeet-page .page-wrapper {
 
 @media (hover: hover) and (pointer: fine) {
   .song-card:hover {
-    border-color: var(--gold);
-    box-shadow: var(--shadow-soft);
+    border-color: var(--gold-bright);
+    box-shadow: 0 4px 14px rgba(31, 26, 28, 0.08);
   }
 }
 
 .song-card.is-active {
-  border-color: var(--maroon);
-  background: var(--surface-gold-light);
+  border-color: var(--gold-bright);
+  background: rgba(255, 212, 59, 0.10);
 }
 
 .song-card-cover {
@@ -576,7 +733,7 @@ body.sangeet-page .page-wrapper {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  border: 1.5px solid var(--gold);
+  border: 1.5px solid var(--gold-bright);
   background: var(--maroon);
   color: #FFFFFF;
   cursor: pointer;
@@ -586,17 +743,17 @@ body.sangeet-page .page-wrapper {
   align-items: center;
   justify-content: center;
   font-size: 15px;
-  transition: background 0.18s ease, transform 0.15s ease;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.18s ease;
 }
 
-.song-card-play-btn:hover,
-.song-card-play-btn:focus-visible {
+body.sangeet-page .song-card-play-btn:hover,
+body.sangeet-page .song-card-play-btn:active,
+body.sangeet-page .song-card-play-btn:focus-visible {
   background: var(--maroon-deep);
+  color: var(--gold-bright);
+  border-color: var(--gold-bright);
+  transform: scale(0.97);
   outline: none;
-}
-
-.song-card-play-btn:active {
-  transform: scale(0.95);
 }
 
 /* Albums Grid */
@@ -632,13 +789,13 @@ body.sangeet-page .page-wrapper {
 
 @media (hover: hover) and (pointer: fine) {
   .album-card:hover {
-    border-color: var(--gold);
-    box-shadow: var(--shadow-soft);
+    border-color: var(--gold-bright);
+    box-shadow: 0 4px 14px rgba(31, 26, 28, 0.08);
   }
 }
 
-.album-card:focus-visible {
-  border-color: var(--gold);
+body.sangeet-page .album-card:focus-visible {
+  border-color: var(--gold-bright);
   outline: none;
 }
 
@@ -693,7 +850,7 @@ body.sangeet-page .page-wrapper {
   gap: 14px;
 }
 
-.album-back-btn {
+body.sangeet-page .album-back-btn {
   align-self: flex-start;
   display: inline-flex;
   align-items: center;
@@ -701,22 +858,25 @@ body.sangeet-page .page-wrapper {
   padding: 9px 14px;
   min-height: 42px;
   border-radius: 11px;
-  border: 1px solid var(--border-gold-soft);
+  border: 1px solid var(--gold-bright);
   background: var(--surface-white);
-  color: var(--maroon-deep);
+  color: var(--maroon);
   font-family: inherit;
   font-size: 14.5px;
   font-weight: bold;
   cursor: pointer;
   touch-action: manipulation;
   box-shadow: var(--shadow-soft);
-  transition: background 0.18s ease, border-color 0.18s ease;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
 }
 
-.album-back-btn:hover,
-.album-back-btn:focus-visible {
-  background: var(--surface-gold-light);
-  border-color: var(--gold);
+body.sangeet-page .album-back-btn:hover,
+body.sangeet-page .album-back-btn:active,
+body.sangeet-page .album-back-btn:focus-visible {
+  background: rgba(255, 212, 59, 0.12);
+  border-color: var(--gold-bright);
+  color: var(--maroon-deep);
+  transform: scale(0.97);
   outline: none;
 }
 
@@ -811,7 +971,7 @@ body.sangeet-page .page-wrapper {
   max-width: 440px;
   max-height: calc(100dvh - 24px);
   background: var(--surface-white);
-  border: 1.5px solid var(--gold);
+  border: 1.5px solid var(--gold-bright);
   border-radius: 18px;
   overflow: hidden;
   display: flex;
@@ -827,7 +987,7 @@ body.sangeet-page .page-wrapper {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  border-bottom: 1.5px solid var(--gold);
+  border-bottom: 1.5px solid var(--gold-bright);
   flex-shrink: 0;
 }
 
@@ -860,7 +1020,7 @@ body.sangeet-page .page-wrapper {
   aspect-ratio: 1 / 1;
   border-radius: 16px;
   overflow: hidden;
-  border: 1.5px solid var(--border-gold-soft);
+  border: 1.5px solid var(--gold-bright);
   background: linear-gradient(135deg, var(--nav-bg-mid), var(--maroon-deep));
   color: var(--gold-bright);
   display: flex;
@@ -954,9 +1114,9 @@ body.sangeet-page .page-wrapper {
   transition: background 0.18s ease, color 0.18s ease;
 }
 
-.player-icon-btn:hover,
-.player-icon-btn:focus-visible {
-  background: var(--surface-gold-light);
+body.sangeet-page .player-icon-btn:hover,
+body.sangeet-page .player-icon-btn:focus-visible {
+  background: rgba(255, 212, 59, 0.14);
   color: var(--maroon);
   outline: none;
 }
@@ -970,7 +1130,7 @@ body.sangeet-page .page-wrapper {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1.5px solid var(--gold);
+  border: 1.5px solid var(--gold-bright);
   background: var(--maroon);
   color: #FFFFFF;
   cursor: pointer;
@@ -980,7 +1140,7 @@ body.sangeet-page .page-wrapper {
   justify-content: center;
   font-size: 16px;
   box-shadow: 0 3px 10px rgba(122, 21, 21, 0.24);
-  transition: background 0.18s ease, transform 0.15s ease;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.18s ease;
 }
 
 .player-play-btn--lg {
@@ -989,14 +1149,14 @@ body.sangeet-page .page-wrapper {
   font-size: 20px;
 }
 
-.player-play-btn:hover,
-.player-play-btn:focus-visible {
+body.sangeet-page .player-play-btn:hover,
+body.sangeet-page .player-play-btn:active,
+body.sangeet-page .player-play-btn:focus-visible {
   background: var(--maroon-deep);
+  color: var(--gold-bright);
+  border-color: var(--gold-bright);
+  transform: scale(0.97);
   outline: none;
-}
-
-.player-play-btn:active {
-  transform: scale(0.95);
 }
 
 .popup-volume-row {
@@ -1015,7 +1175,7 @@ body.sangeet-page .page-wrapper {
   bottom: 0;
   z-index: 1200;
   background: var(--surface-white);
-  border-top: 2px solid var(--gold);
+  border-top: 2px solid var(--gold-bright);
   box-shadow: 0 -8px 24px rgba(31, 26, 28, 0.14);
   padding-bottom: env(safe-area-inset-bottom);
 }
@@ -1061,9 +1221,9 @@ body.sangeet-page .page-wrapper {
   border-radius: 10px;
 }
 
-.mini-player-info-btn:hover,
-.mini-player-info-btn:focus-visible {
-  background: var(--surface-gold-light);
+body.sangeet-page .mini-player-info-btn:hover,
+body.sangeet-page .mini-player-info-btn:focus-visible {
+  background: rgba(255, 212, 59, 0.14);
   outline: none;
 }
 
@@ -1219,12 +1379,32 @@ body.sangeet-page .page-wrapper {
   .tab-switch-card {
     padding: 6px;
     gap: 6px;
+    border-radius: 14px;
   }
 
   .tab-btn {
     padding: 9px 10px;
-    font-size: 15px;
-    min-height: 44px;
+    border-radius: 10px;
+    gap: 6px;
+  }
+
+  .sangeet-search-card {
+    padding: 5px 5px 5px 12px;
+    min-height: 48px;
+    border-radius: 14px;
+    gap: 6px;
+  }
+
+  body.sangeet-page .sangeet-search-input {
+    font-size: 14.5px;
+    padding: 8px 2px;
+  }
+
+  body.sangeet-page .sangeet-search-btn {
+    min-height: 38px;
+    padding: 7px 13px;
+    font-size: 14px;
+    border-radius: 10px;
   }
 
   .sangeet-toolbar {
@@ -1232,9 +1412,23 @@ body.sangeet-page .page-wrapper {
     gap: 8px;
   }
 
-  .sangeet-sort-select {
+  .sangeet-sort-dropdown {
     flex: 1 1 auto;
     min-width: 0;
+  }
+
+  body.sangeet-page .sangeet-sort-trigger {
+    width: 100%;
+    padding: 8px 11px 8px 12px;
+    font-size: 14px;
+  }
+
+  .sangeet-sort-menu {
+    left: 0;
+    right: 0;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .sangeet-modal-body {
@@ -1248,6 +1442,10 @@ body.sangeet-page .page-wrapper {
 
   .popup-track-title {
     font-size: 18px;
+  }
+
+  .popup-volume-row {
+    max-width: min(240px, 100%);
   }
 
   .sangeet-empty-state {
@@ -1268,10 +1466,63 @@ body.sangeet-page .page-wrapper {
 
   .mini-player-inner {
     padding: 8px 12px;
+    gap: 10px;
   }
 }
 
-/* Stack header badge left-aligned only on very narrow devices */
+@media (max-width: 380px) {
+  .tab-btn {
+    font-size: 14px;
+    padding: 8px 6px;
+    line-height: 1.25;
+    gap: 5px;
+  }
+
+  .song-card {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .song-card-cover {
+    width: 54px;
+    height: 54px;
+    font-size: 19px;
+  }
+
+  .song-card-title {
+    font-size: 15px;
+  }
+
+  .song-card-artist {
+    font-size: 13px;
+  }
+
+  .song-card-play-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 13.5px;
+  }
+
+  .search-result-action span {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  body.sangeet-page .sangeet-search-btn {
+    width: 40px;
+    min-width: 40px;
+    height: 38px;
+    min-height: 38px;
+    padding: 0;
+  }
+
+  body.sangeet-page .sangeet-search-btn span {
+    display: none;
+  }
+}
+
+/* Stack header badge and sort toolbar neatly on very narrow devices */
 @media (max-width: 340px) {
   .page-header-card {
     flex-direction: column;
@@ -1280,6 +1531,15 @@ body.sangeet-page .page-wrapper {
 
   .sangeet-count-badge {
     align-self: flex-start;
+  }
+
+  .sangeet-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sangeet-sort-dropdown {
+    width: 100%;
   }
 
   .sangeet-albums-grid {
@@ -1307,6 +1567,10 @@ body.sangeet-page .page-wrapper {
   .sangeet-songs-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
+  }
+
+  .sangeet-sort-menu {
+    max-height: 45dvh;
   }
 
   .sangeet-modal-body {
