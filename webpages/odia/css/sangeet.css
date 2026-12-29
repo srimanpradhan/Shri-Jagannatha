@@ -602,8 +602,8 @@ body.sangeet-page .sangeet-sort-option {
   gap: 12px;
   cursor: pointer;
   font-family: inherit;
-  font-size: 14.5px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: bold;
   line-height: 1.35;
   text-align: left;
   color: var(--ink-primary);
@@ -617,15 +617,24 @@ body.sangeet-page .sangeet-sort-option {
 
 .sangeet-sort-check {
   color: var(--maroon);
-  font-size: 13px;
+  font-size: 13.5px;
+  font-weight: bold;
   flex-shrink: 0;
   opacity: 0;
-  transition: opacity 0.15s ease;
+  transition: opacity 0.15s ease, color 0.15s ease;
 }
 
 body.sangeet-page .sangeet-sort-option.is-selected {
-  color: var(--maroon-deep);
+  color: var(--maroon);
   font-weight: bold;
+}
+
+body.sangeet-page .sangeet-sort-menu:has(
+  .sangeet-sort-option:hover,
+  .sangeet-sort-option.is-highlighted,
+  .sangeet-sort-option:focus-visible
+) .sangeet-sort-option.is-selected:not(:hover):not(.is-highlighted):not(:focus-visible) {
+  color: var(--ink-primary);
 }
 
 body.sangeet-page .sangeet-sort-option:hover,
@@ -633,10 +642,12 @@ body.sangeet-page .sangeet-sort-option.is-highlighted,
 body.sangeet-page .sangeet-sort-option:focus-visible {
   background: rgba(255, 212, 59, 0.14);
   border-color: var(--gold-bright);
+  color: var(--maroon);
   outline: none;
 }
 
-.sangeet-sort-option.is-selected .sangeet-sort-check {
+body.sangeet-page .sangeet-sort-option.is-selected .sangeet-sort-check {
+  color: currentColor;
   opacity: 1;
 }
 

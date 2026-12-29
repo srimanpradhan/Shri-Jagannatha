@@ -773,17 +773,23 @@ function renderLangOptions() {
     const isAvailable = opt.available !== false && Boolean(opt.url);
     const isSelected = isAvailable && (opt.lang === selectedLangCode || (opt.lang === activeLang && !selectedLangCode));
     const unavailableAttr = isAvailable ? "" : ` disabled aria-disabled="true" title="ଏହି ଭାଷାର ପୃଷ୍ଠା ବର୍ତ୍ତମାନ ଉପଲବ୍ଧ ନାହିଁ"`;
+    const rightHtml = isAvailable
+      ? `<span class="lang-check" aria-hidden="true">✓</span>`
+      : `<span class="lang-unavailable-tag">ଉପଲବ୍ଧ ନାହିଁ</span>`;
     return `
       <button type="button" class="lang-option-btn${isSelected ? " selected" : ""}" lang="${escapeHtml(opt.lang)}" data-lang="${escapeHtml(opt.lang)}" data-url="${escapeHtml(opt.url || "")}"${unavailableAttr} onclick="pickLangOption(this)">
         <span>${escapeHtml(opt.label)}</span>
-        <span class="lang-check" aria-hidden="true">✓</span>
+        ${rightHtml}
       </button>
     `;
   }).join("");
 }
 
 function openLangModal() {
-  if (document.activeElement) document.activeElement.blur();
+  if (!langModal) return;
+  if (document.activeElement && typeof document.activeElement.blur === "function") {
+    document.activeElement.blur();
+  }
   if (menuToggle && menuToggle.checked) {
     menuToggle.checked = false;
     menuToggle.dispatchEvent(new Event("change"));
@@ -804,6 +810,7 @@ function pickLangOption(btn) {
 }
 
 function closeLangModal(ev) {
+  if (!langModal) return;
   if (!ev || ev.target.id === "langModal") {
     langModal.classList.remove("show");
   }
@@ -811,11 +818,16 @@ function closeLangModal(ev) {
 
 function applyLangModal() {
   const targetUrl = selectedLangUrl;
-  langModal.classList.remove("show");
+  if (langModal) langModal.classList.remove("show");
   if (targetUrl) {
     window.location.href = targetUrl;
   }
 }
+
+window.openLangModal = openLangModal;
+window.pickLangOption = pickLangOption;
+window.closeLangModal = closeLangModal;
+window.applyLangModal = applyLangModal;
 
 document.querySelectorAll(".right-section li a").forEach((link) => {
   link.addEventListener("click", function () {
