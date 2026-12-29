@@ -837,17 +837,48 @@
       wasKeyboardOpen = false;
     }
 
+    function getEffectiveViewport() {
+      const vv = window.visualViewport;
+      const innerH = Math.round(window.innerHeight || 0);
+      const innerW = Math.round(window.innerWidth || 0);
+      const isPinchZoomed = Boolean(vv && typeof vv.scale === "number" && vv.scale > 1.02);
+      if (vv && !isPinchZoomed) {
+        return {
+          vv,
+          isPinchZoomed: false,
+          innerH,
+          innerW,
+          vpHeight: Math.round(vv.height),
+          vpWidth: Math.round(vv.width),
+          vpTop: Math.round(vv.offsetTop),
+          vpLeft: Math.round(vv.offsetLeft)
+        };
+      }
+      return {
+        vv,
+        isPinchZoomed,
+        innerH,
+        innerW,
+        vpHeight: innerH,
+        vpWidth: innerW,
+        vpTop: 0,
+        vpLeft: 0
+      };
+    }
+
     function applyViewportLayout() {
       if (!state.isOpen) {
         clearViewportInlineStyles();
         return;
       }
 
-      const vv = window.visualViewport;
-      const vpHeight = Math.round(vv ? vv.height : window.innerHeight);
-      const vpTop = Math.round(vv ? vv.offsetTop : 0);
-      const vpLeft = Math.round(vv ? vv.offsetLeft : 0);
-      const vpWidth = Math.round(vv ? vv.width : window.innerWidth);
+      const vp = getEffectiveViewport();
+      const vv = vp.vv;
+      const isPinchZoomed = vp.isPinchZoomed;
+      const vpHeight = vp.vpHeight;
+      const vpTop = vp.vpTop;
+      const vpLeft = vp.vpLeft;
+      const vpWidth = vp.vpWidth;
       const inputFocused = document.activeElement === input;
 
       if (Math.abs(vpWidth - lastViewportWidth) > 80) {
@@ -860,12 +891,12 @@
       }
 
       const KEYBOARD_THRESHOLD = 100;
-      const innerH = Math.round(window.innerHeight || 0);
+      const innerH = vp.innerH;
       const layoutHeight = Math.max(innerH, (document.documentElement && document.documentElement.clientHeight) || 0);
       const heightDelta = Math.max(0, layoutHeight - vpHeight);
       const shrinkFromBaseline = Math.max(0, baselineInnerHeight - vpHeight);
       const layoutShrank = Math.max(0, baselineInnerHeight - innerH) > KEYBOARD_THRESHOLD;
-      const vvBottomInset = vv ? Math.max(0, Math.round(innerH - (vpTop + vpHeight))) : 0;
+      const vvBottomInset = (vv && !isPinchZoomed) ? Math.max(0, Math.round(innerH - (vpTop + vpHeight))) : 0;
       /* When resizes-content shrinks window.innerHeight, ignore small toolbar/nav-bar mismatches in visualViewport */
       const effectiveBottomInset = layoutShrank
         ? (vvBottomInset > 150 ? vvBottomInset : 0)
@@ -1036,8 +1067,7 @@
       const prevScrollTop = input.scrollTop;
       const wasAtBottom = input.scrollHeight - input.scrollTop - input.clientHeight <= 4;
       input.style.height = "auto";
-      const vv = window.visualViewport;
-      const vpHeight = Math.round(vv ? vv.height : window.innerHeight);
+      const vpHeight = getEffectiveViewport().vpHeight;
       const compactLandscape = isCompactLandscape();
       const mobile = isMobileViewport();
       const baseMax = compactLandscape ? 76 : (mobile ? 92 : 108);
@@ -1514,7 +1544,7 @@
 
       baselineInnerHeight = window.innerHeight;
       lastViewportWidth = window.innerWidth;
-      lastKeyboardVpHeight = Math.round((window.visualViewport && window.visualViewport.height) || window.innerHeight);
+      lastKeyboardVpHeight = getEffectiveViewport().vpHeight;
       lastInnerHeight = window.innerHeight;
       wasKeyboardOpen = false;
       state.isOpen = true;
