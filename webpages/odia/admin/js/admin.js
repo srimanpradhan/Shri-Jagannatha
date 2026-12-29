@@ -342,9 +342,34 @@ function buildTimelinePayload(listKey, row) {
   };
 }
 
+function parseAdminTimeParts(value, fallbackHour, fallbackMinute, fallbackPeriod) {
+  const raw = String(value || "").trim();
+  if (!raw) return { hour: fallbackHour, minute: fallbackMinute, period: fallbackPeriod };
+  const ascii = raw.replace(/[୦-୯]/g, (digit) => String("୦୧୨୩୪୫୬୭୮୯".indexOf(digit)));
+  const match = ascii.match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/i);
+  if (!match) return { hour: fallbackHour, minute: fallbackMinute, period: fallbackPeriod };
+  let hour = Number(match[1]);
+  const minute = match[2];
+  let period = (match[3] || "").toUpperCase();
+  if (!period) {
+    period = hour >= 12 ? "PM" : "AM";
+    hour = hour % 12 || 12;
+  }
+  if (hour < 1 || hour > 12 || Number(minute) > 59) {
+    return { hour: fallbackHour, minute: fallbackMinute, period: fallbackPeriod };
+  }
+  return {
+    hour: String(hour).padStart(2, "0"),
+    minute,
+    period
+  };
+}
+
 function adaptAdminTimelineItem(item, idx, prefix) {
   const api = window.PortalAPI;
   const mapped = api && (prefix === "n" ? api.mapNitiItemFromApi(item, idx) : api.mapMahaprasadaItemFromApi(item, idx));
+  const startParts = parseAdminTimeParts((mapped && mapped.startTime) || item.startTime, "05", "00", "AM");
+  const endParts = parseAdminTimeParts((mapped && mapped.endTime) || item.endTime, "06", "00", "AM");
   return {
     id: item.id !== undefined && item.id !== null ? item.id : `${prefix}-${idx + 1}`,
     backendId: item.id !== undefined && item.id !== null ? item.id : null,
@@ -354,12 +379,12 @@ function adaptAdminTimelineItem(item, idx, prefix) {
     customTitle: "",
     isCustom: false,
     status: (mapped && mapped.status) || "ଅପେକ୍ଷାରତ",
-    startH: "05",
-    startM: "00",
-    startP: "AM",
-    endH: "06",
-    endM: "00",
-    endP: "AM",
+    startH: startParts.hour,
+    startM: startParts.minute,
+    startP: startParts.period,
+    endH: endParts.hour,
+    endM: endParts.minute,
+    endP: endParts.period,
     startTime: (mapped && mapped.startTime) || item.startTime || "",
     endTime: (mapped && mapped.endTime) || item.endTime || "",
     nitiType: item.nitiType || "DAILY",
@@ -513,7 +538,17 @@ async function saveAll() {
       title: state.hundi.title || "ହୁଣ୍ଡି ସଂଗ୍ରହ",
       content: state.hundi.content || "",
       languageCode: state.language || "or",
-      isPublished: state.hundi.isPublished !== false
+      isPublished: state.hundi.isPublished !== false,
+      date: state.hundi.date || "",
+      cash: Math.max(0, Number(state.hundi.cash) || 0),
+      gold: {
+        grams: Math.max(0, Math.floor(Number(state.hundi.gold?.grams) || 0)),
+        mg: Math.min(999, Math.max(0, Math.floor(Number(state.hundi.gold?.mg) || 0)))
+      },
+      silver: {
+        grams: Math.max(0, Math.floor(Number(state.hundi.silver?.grams) || 0)),
+        mg: Math.min(999, Math.max(0, Math.floor(Number(state.hundi.silver?.mg) || 0)))
+      }
     };
     const res = state.hundi.id !== null && state.hundi.id !== undefined
       ? await api.updateHundi(state.hundi.id, payload)
@@ -831,6 +866,8 @@ function onNameSelect(listKey, idx, val) {
       row.endH = found.endH;
       row.endM = found.endM;
       row.endP = found.endP;
+      row.startTime = "";
+      row.endTime = "";
     }
   }
   persist();
@@ -844,7 +881,11 @@ function onCustomInput(listKey, idx, val) {
 }
 
 function onFieldChange(listKey, idx, key, val) {
-  state[listKey][idx][key] = val;
+  const row = state[listKey][idx];
+  if (!row) return;
+  row[key] = val;
+  if (["startH", "startM", "startP"].includes(key)) row.startTime = "";
+  if (["endH", "endM", "endP"].includes(key)) row.endTime = "";
   persist();
 }
 
@@ -863,7 +904,7 @@ async function readUpload(file) {
   const data = res.data || {};
   const rawUrl = (typeof data === "string")
     ? data
-    : (data.url || data.fileUrl || data.mediaUrl || data.path || data.location || "");
+    : (data.url || data.fileUrl || data.mediaUrl || data.filePath || data.path || data.location || "");
   if (!rawUrl) {
     notify("ଫଟୋ ଅପଲୋଡ୍ ସଫଳ ହେଲା କିନ୍ତୁ URL ମିଳିଲା ନାହିଁ");
     return null;
