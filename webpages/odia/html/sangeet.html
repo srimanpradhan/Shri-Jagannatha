@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ମନ୍ଦିର ସଙ୍ଗୀତ - ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ</title>
+  <meta name="description" content="ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ — ଶ୍ରୀମନ୍ଦିରର ପବିତ୍ର ଭଜନ, ଆଳତି ଓ ଜଣାଣ ଶ୍ରବଣ କରନ୍ତୁ।">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/sangeet.css?v=4">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
+  <link rel="preconnect" href="https://shri-jagannatha-backend.onrender.com" crossorigin>
+  <script>document.documentElement.setAttribute("data-sj-dom-state","loading");</script>
+  <link rel="stylesheet" href="../../../css/common.css?v=38">
+</head>
+<body class="sangeet-page">
+  <header class="top-header-bar">
+    <a href="home.html" id="backHomeLink" class="header-back-btn" aria-label="ମୁଖ୍ୟ ପୃଷ୍ଠାକୁ ଫେରନ୍ତୁ">
+      <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+      <h1 class="header-page-title">ମନ୍ଦିର ସଙ୍ଗୀତ</h1>
+    </a>
+  </header>
+
+  <main class="page-wrapper">
+    <section class="page-header-card">
+      <div class="page-header-text">
+        <h2 class="page-heading">ଶ୍ରୀମନ୍ଦିର ସଙ୍ଗୀତ</h2>
+        <p class="page-subheading">ଶ୍ରୀଜଗନ୍ନାଥଙ୍କ ପବିତ୍ର ଭଜନ, ଆଳତି ଓ ଜଣାଣ ଶ୍ରବଣ କରନ୍ତୁ।</p>
+      </div>
+      <div class="sangeet-count-badge" id="sangeetCountBadge" aria-live="polite">
+        <i class="fa-solid fa-music" aria-hidden="true"></i>
+        <span id="sangeetCountText">୦ ସଙ୍ଗୀତ</span>
+      </div>
+    </section>
+
+    <div class="tab-switch-card" id="sangeetCategoryBar" role="tablist" aria-label="ସଙ୍ଗୀତ ବିଭାଗ ଚୟନ">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-category="ALL">
+        <i class="fa-solid fa-compact-disc" aria-hidden="true"></i><span>ସମସ୍ତ</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="BHAJAN">
+        <i class="fa-solid fa-music" aria-hidden="true"></i><span>ଭଜନ</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="ALATI">
+        <i class="fa-solid fa-fire-flame-curved" aria-hidden="true"></i><span>ଆଳତି</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="JANANA">
+        <i class="fa-solid fa-hands-praying" aria-hidden="true"></i><span>ଜଣାଣ</span>
+      </button>
+    </div>
+
+    <div class="sangeet-search-card" id="sangeetSearchCard" hidden>
+      <i class="fa-solid fa-magnifying-glass sangeet-search-icon" aria-hidden="true"></i>
+      <input
+        type="search"
+        id="sangeetSearchInput"
+        class="sangeet-search-input"
+        placeholder="ସଙ୍ଗୀତ କିମ୍ବା ଗାୟକଙ୍କ ନାମ ଖୋଜନ୍ତୁ..."
+        aria-label="ସଙ୍ଗୀତ ଖୋଜନ୍ତୁ"
+        autocomplete="off"
+      >
+      <button type="button" id="sangeetSearchClear" class="sangeet-search-clear" aria-label="ଖୋଜ ସଫା କରନ୍ତୁ" hidden>
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <section class="sangeet-panel" aria-label="ସଙ୍ଗୀତ ତାଲିକା">
+      <div class="sangeet-grid" id="sangeetGrid" hidden></div>
+
+      <div class="sangeet-empty-state" id="sangeetEmptyState" role="status">
+        <p class="empty-state-message" id="sangeetEmptyMessage">ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।</p>
+      </div>
+    </section>
+  </main>
+
+  <aside class="mini-player" id="miniPlayer" aria-label="ସଙ୍ଗୀତ ପ୍ଲେୟାର" hidden>
+    <div class="mini-player-inner">
+      <div class="mini-player-info">
+        <div class="mini-player-cover" id="miniPlayerCover" aria-hidden="true">
+          <i class="fa-solid fa-music"></i>
+        </div>
+        <div class="mini-player-meta">
+          <strong class="mini-player-title" id="miniPlayerTitle"></strong>
+          <span class="mini-player-artist" id="miniPlayerArtist"></span>
+          <span class="mini-player-error" id="miniPlayerError" role="alert" hidden>ଏହି ସଙ୍ଗୀତଟି ଏବେ ଚାଲିପାରୁ ନାହିଁ।</span>
+        </div>
+      </div>
+
+      <div class="mini-player-center">
+        <div class="mini-player-controls">
+          <button type="button" class="player-icon-btn" id="playerPrevBtn" aria-label="ପୂର୍ବ ସଙ୍ଗୀତ">
+            <i class="fa-solid fa-backward-step" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="player-play-btn" id="playerPlayBtn" aria-label="ଚଲାନ୍ତୁ">
+            <i class="fa-solid fa-play" id="playerPlayIcon" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="player-icon-btn" id="playerNextBtn" aria-label="ପରବର୍ତ୍ତୀ ସଙ୍ଗୀତ">
+            <i class="fa-solid fa-forward-step" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="mini-player-progress">
+          <span class="player-time" id="playerCurrentTime">୦୦:୦୦</span>
+          <input
+            type="range"
+            id="playerSeekBar"
+            class="player-seek-bar"
+            min="0"
+            max="100"
+            value="0"
+            step="0.1"
+            aria-label="ସମୟ ନିୟନ୍ତ୍ରଣ"
+          >
+          <span class="player-time" id="playerDuration">୦୦:୦୦</span>
+        </div>
+      </div>
+
+      <div class="mini-player-actions">
+        <button type="button" class="player-icon-btn" id="playerRepeatBtn" aria-label="ପୁନରାବୃତ୍ତି" aria-pressed="false" title="ପୁନରାବୃତ୍ତି">
+          <i class="fa-solid fa-repeat" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="player-icon-btn" id="playerMuteBtn" aria-label="ଶବ୍ଦ ବନ୍ଦ/ଚାଲୁ" aria-pressed="false" title="ଶବ୍ଦ ବନ୍ଦ/ଚାଲୁ">
+          <i class="fa-solid fa-volume-high" id="playerMuteIcon" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="modal-close mini-player-close" id="playerCloseBtn" aria-label="ପ୍ଲେୟାର ବନ୍ଦ କରନ୍ତୁ">&times;</button>
+      </div>
+    </div>
+    <audio id="sangeetAudio" preload="metadata"></audio>
+  </aside>
+
+  <footer id="footer" class="temple-footer portal-footer">
+    <div class="footer-inner">
+      <div class="footer-grid footer-grid-single">
+        <div class="footer-col footer-col-contact">
+          <h3 class="footer-col-heading">ଅଫିସିଆଲ୍ ଯୋଗାଯୋଗ (ସନ୍ଦର୍ଭ)</h3>
+          <p class="footer-contact-note">ଶ୍ରୀଜଗନ୍ନାଥ ମନ୍ଦିର ପ୍ରଶାସନ, ପୁରୀ (ଅଫିସିଆଲ୍ କାର୍ଯ୍ୟାଳୟ):</p>
+          <ul class="footer-contact-list">
+            <li><i class="fa-solid fa-globe" aria-hidden="true"></i><a href="https://www.shreejagannatha.in" target="_blank" rel="noopener noreferrer">www.shreejagannatha.in</a></li>
+            <li><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:jagannatha.or@nic.in">jagannatha.or@nic.in</a></li>
+            <li><i class="fa-solid fa-phone" aria-hidden="true"></i><span>(୦୬୭୫୨) ୨୨୨୦୧</span></li>
+            <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>ଜରୁରୀକାଳୀନ ସହାୟତା: ୧୧୨</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <div class="footer-brand-title">ଜୟ ଜଗନ୍ନାଥ 🙏</div>
+        <p class="footer-copyright">ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ — ଭକ୍ତି ଓ ତଥ୍ୟ ପୋର୍ଟାଲ୍</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/sangeet.js?v=1" defer></script>
+  <script src="../../../js/portal-config.js?v=2" defer></script>
+  <script src="../../../js/portal-api.js?v=3" defer></script>
+  <script src="../../../js/portal-skeleton.js?v=3" defer></script>
+</body>
+</html>
