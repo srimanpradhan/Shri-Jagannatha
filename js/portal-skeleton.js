@@ -39,6 +39,65 @@
   var navShowTimer = null;
   var navSafetyTimer = null;
   var fontSafetyTimer = null;
+  var userHasInteractedScroll = false;
+
+  try {
+    if (window.history && "scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+  } catch (_err) {
+    // Ignore restricted history API contexts
+  }
+
+  function markUserScrollInteraction() {
+    userHasInteractedScroll = true;
+  }
+
+  window.addEventListener("touchstart", markUserScrollInteraction, { passive: true, once: true });
+  window.addEventListener("wheel", markUserScrollInteraction, { passive: true, once: true });
+  window.addEventListener("keydown", markUserScrollInteraction, { passive: true, once: true });
+
+  function hasValidHashTarget() {
+    var hash = window.location && window.location.hash ? window.location.hash : "";
+    if (!hash || hash === "#") return false;
+    var rawId = hash.charAt(0) === "#" ? hash.slice(1) : hash;
+    try {
+      rawId = decodeURIComponent(rawId);
+    } catch (_err) {
+      // Keep rawId as-is for malformed percent-encoding
+    }
+    if (!rawId) return false;
+    return Boolean(document.getElementById(rawId));
+  }
+
+  function hasLiveTimelineItem() {
+    return Boolean(document.querySelector && document.querySelector(".timeline-row.is-live"));
+  }
+
+  function scrollToTopInstant() {
+    var html = document.documentElement;
+    var body = document.body;
+    var prevHtmlBehavior = html ? html.style.scrollBehavior : "";
+    var prevBodyBehavior = body ? body.style.scrollBehavior : "";
+    try {
+      if (html) html.style.scrollBehavior = "auto";
+      if (body) body.style.scrollBehavior = "auto";
+      try {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      } catch (_err) {
+        window.scrollTo(0, 0);
+      }
+      if (html) html.scrollTop = 0;
+      if (body) body.scrollTop = 0;
+    } finally {
+      if (html) html.style.scrollBehavior = prevHtmlBehavior;
+      if (body) body.style.scrollBehavior = prevBodyBehavior;
+    }
+  }
+
+  if (!hasValidHashTarget() && !hasLiveTimelineItem()) {
+    scrollToTopInstant();
+  }
 
   var EXCLUDED_SELECTOR =
     "script, style, noscript, template, #sjNavSkeletonOverlay";
@@ -459,6 +518,9 @@
     //    slow photos, external CDN fonts, or backend API requests.
     markSkeletonTargets(document.body);
     setDomReady();
+    if (!userHasInteractedScroll && !hasValidHashTarget() && !hasLiveTimelineItem()) {
+      scrollToTopInstant();
+    }
 
     // 2. Track EVERY image independently (header/nav logos, body, popups)
     trackImages(document);
@@ -524,7 +586,16 @@
       }
     });
 
-    window.addEventListener("pageshow", hideOverlay);
+    window.addEventListener("pageshow", function (event) {
+      hideOverlay();
+      if (
+        !hasValidHashTarget() &&
+        !hasLiveTimelineItem() &&
+        ((event && event.persisted) || !userHasInteractedScroll)
+      ) {
+        scrollToTopInstant();
+      }
+    });
     window.addEventListener("online", function () {
       hideOverlay();
       retryOfflineImages();
