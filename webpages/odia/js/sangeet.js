@@ -2,7 +2,7 @@
   "use strict";
 
   /* ==========================================================================
-   * ମନ୍ଦିର ସଙ୍ଗୀତ — ପବ୍ଲିକ୍ ଅଡିଓ ପ୍ଲେୟାର ଓ ତାଲିକା ପ୍ରଦର୍ଶନ
+   * ସଙ୍ଗୀତ — ପବ୍ଲିକ୍ ଅଡିଓ ପ୍ଲେୟାର ଓ ତାଲିକା ପ୍ରଦର୍ଶନ
    *
    * - କୌଣସି Cloudinary API secret କିମ୍ବା ନକଲି (sample) ଗୀତ ଏଠାରେ ରଖାଯାଇନାହିଁ।
    * - Spring Boot ବ୍ୟାକଏଣ୍ଡରେ ପବ୍ଲିକ୍ ସଙ୍ଗୀତ endpoint ଯୋଡ଼ାଗଲା ପରେ
@@ -98,7 +98,7 @@
     const audioUrl = sanitizeMediaUrl(raw.audioUrl || raw.url || raw.secureUrl || raw.mediaUrl || raw.src || "");
     if (!audioUrl) return null;
 
-    const title = String(raw.title || raw.name || raw.songName || "ମନ୍ଦିର ସଙ୍ଗୀତ").trim();
+    const title = String(raw.title || raw.name || raw.songName || "ସଙ୍ଗୀତ").trim();
     const artist = String(raw.artist || raw.singer || raw.performer || "").trim();
     const categoryKey = normalizeCategory(raw.category || raw.type || raw.genre || raw.section);
     const coverUrl = sanitizeMediaUrl(raw.coverUrl || raw.thumbnailUrl || raw.poster || raw.imageUrl || "");

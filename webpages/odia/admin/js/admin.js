@@ -39,7 +39,7 @@ const SECTION_META = {
     subheading: "ହୁଣ୍ଡି ସଂଗ୍ରହର ଟଙ୍କା, ସୁନା ଓ ରୂପା ପରିମାଣର ସଠିକ ଅପଡେଟ ।"
   },
   gallery: {
-    title: "ମନ୍ଦିର ଗ୍ୟାଲେରୀ",
+    title: "ଗ୍ୟାଲେରୀ",
     subheading: "ଫଟୋ, ଦୈନିକ ଭିଡିଓ ଏବଂ ବିଶେଷ ଭିଡିଓର ପରିଚାଳନା ।"
   }
 };
@@ -1185,7 +1185,7 @@ function renderHomeOverview() {
 
     <button type="button" class="home-summary-card" onclick="switchTab('gallery')">
       <div class="home-card-top">
-        <span class="home-card-title">ମନ୍ଦିର ଗ୍ୟାଲେରୀ</span>
+        <span class="home-card-title">ଗ୍ୟାଲେରୀ</span>
         <span class="niti-pill ${mediaLibrary.length ? "pill-live" : "pill-upcoming"}">${esc(toOdiaNum(mediaLibrary.length))}</span>
       </div>
       <div class="home-card-sub">ମିଡିଆ ଫାଇଲ୍: ${esc(toOdiaNum(mediaLibrary.length))} • ଫଟୋ ଓ ଭିଡିଓ</div>
