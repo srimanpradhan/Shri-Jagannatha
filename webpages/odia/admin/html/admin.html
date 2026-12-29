@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>ପ୍ରଶାସନିକ ପରିଚାଳନା ଫଳକ</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="../css/admin.css?v=8">
+  <link rel="stylesheet" href="../css/admin.css?v=9">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="preconnect" href="https://shri-jagannatha-backend.onrender.com" crossorigin>
   <script>document.documentElement.setAttribute("data-sj-dom-state","loading");</script>
   <link rel="stylesheet" href="../../../../css/common.css?v=38">
 </head>
-<body class="has-two-level-nav">
+<body class="has-two-level-nav admin-logged-out">
   <nav class="golden-navbar" aria-label="ପ୍ରଶାସନିକ ନେଭିଗେସନ୍">
     <div class="nav-brand-row">
       <div class="left-section">
@@ -59,20 +59,64 @@
     </section>
 
     <section id="adminAuthGate" class="panel active" aria-label="ପ୍ରଶାସକ ଲଗ୍‌ଇନ୍">
-      <div class="timeline-card">
-        <div class="grid-2">
-          <div class="field">
-            <label for="adminUsername">ୟୁଜରନେମ୍</label>
-            <input type="text" id="adminUsername" autocomplete="username" placeholder="Username">
-          </div>
-          <div class="field">
-            <label for="adminPassword">ପାସୱାର୍ଡ</label>
-            <input type="password" id="adminPassword" autocomplete="current-password" placeholder="Password">
+      <div class="admin-login-card">
+        <div class="admin-login-brand">
+          <div class="admin-login-brand-scrim" aria-hidden="true"></div>
+          <div class="admin-login-brand-content">
+            <div class="admin-login-emblem-wrap">
+              <img src="jaga3.png" alt="ଶ୍ରୀଜଗନ୍ନାଥ ଲୋଗୋ" class="admin-login-emblem" onerror="this.onerror=null;this.src='../../../../images/srimandir.jpg';">
+            </div>
+            <h2 class="admin-login-brand-title">ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ</h2>
+            <div class="admin-login-gold-divider" aria-hidden="true"></div>
+            <p class="admin-login-brand-role">ପ୍ରଶାସନିକ ପରିଚାଳନା ଫଳକ</p>
+            <p class="admin-login-brand-desc">ଆଜିର ନୀତି, ମହାପ୍ରସାଦ, ଦର୍ଶନ, ସୂଚନା, ହୁଣ୍ଡି ସଂଗ୍ରହ ଏବଂ ଗ୍ୟାଲେରୀ ତଥ୍ୟର ସୁରକ୍ଷିତ ଓ ସୁବ୍ୟବସ୍ଥିତ ପରିଚାଳନା କେନ୍ଦ୍ର।</p>
+            <div class="admin-login-brand-foot">
+              <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+              <span>କେବଳ ଅନୁମୋଦିତ ପ୍ରଶାସକଙ୍କ ପାଇଁ</span>
+            </div>
           </div>
         </div>
-        <div id="adminAuthMessage" class="file-label" style="max-width:none;"></div>
-        <div class="editor-actions">
-          <button type="button" class="action-btn" id="adminLoginBtn" onclick="handleAdminLogin()">ଲଗ୍‌ଇନ୍</button>
+
+        <div class="admin-login-form-side">
+          <div class="admin-login-form-head">
+            <h1 class="admin-login-heading">ପ୍ରଶାସକ ଲଗ୍‌ଇନ୍</h1>
+            <p class="admin-login-subheading">ଆଗକୁ ବଢ଼ିବା ପାଇଁ ଆପଣଙ୍କର ୟୁଜରନେମ୍ ଓ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ।</p>
+          </div>
+
+          <form id="adminLoginForm" class="admin-login-form" novalidate>
+            <div class="auth-field">
+              <label for="adminUsername">ୟୁଜରନେମ୍</label>
+              <div class="auth-input-wrap">
+                <i class="fa-regular fa-user auth-input-icon" aria-hidden="true"></i>
+                <input type="text" id="adminUsername" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="ୟୁଜରନେମ୍ ଲେଖନ୍ତୁ" required>
+              </div>
+            </div>
+
+            <div class="auth-field">
+              <label for="adminPassword">ପାସୱାର୍ଡ</label>
+              <div class="auth-input-wrap">
+                <i class="fa-solid fa-lock auth-input-icon" aria-hidden="true"></i>
+                <input type="password" id="adminPassword" name="password" autocomplete="current-password" placeholder="ପାସୱାର୍ଡ ଲେଖନ୍ତୁ" required>
+                <button type="button" class="auth-eye-btn" id="toggleAdminPassword" aria-label="ପାସୱାର୍ଡ ଦେଖନ୍ତୁ" aria-pressed="false" onclick="toggleAdminPasswordVisibility()">
+                  <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <div id="adminAuthMessage" class="admin-auth-message" role="status" aria-live="polite" data-tone=""></div>
+
+            <button type="submit" class="admin-login-submit" id="adminLoginBtn">
+              <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
+              <span class="admin-login-btn-label">ଲଗ୍‌ଇନ୍ କରନ୍ତୁ</span>
+            </button>
+          </form>
+
+          <div class="admin-login-footer-row">
+            <a href="../../html/home.html" class="admin-login-back-link">
+              <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+              <span>ମୁଖ୍ୟ ୱେବସାଇଟ୍‌କୁ ଫେରନ୍ତୁ</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -430,10 +474,10 @@
     </div>
   </footer>
 
-  <script src="../js/admin.js?v=7"></script>
+  <script src="../js/admin.js?v=8"></script>
   <script src="../../../../js/portal-config.js?v=2" defer></script>
   <script src="../../../../js/portal-api.js?v=3" defer></script>
   <script src="../../../../js/portal-nav.js?v=2" defer></script>
-  <script src="../../../../js/portal-skeleton.js?v=3" defer></script>
+  <script src="../../../../js/portal-skeleton.js?v=4" defer></script>
 </body>
 </html>

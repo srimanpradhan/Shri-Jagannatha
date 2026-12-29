@@ -229,16 +229,62 @@ function notify(msg) {
   toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
 }
 
-function setAuthUi(loggedIn, message) {
+function inferAuthTone(message) {
+  const txt = String(message || "");
+  if (!txt) return "";
+  if (/ବିଫଳ|ତ୍ରୁଟି|ନାହିଁ|ସମାପ୍ତ|Forbidden|401|403/i.test(txt)) return "error";
+  if (/ସଫଳ|ଲଗ୍‌ଆଉଟ୍ ହୋଇଛନ୍ତି/.test(txt)) return "success";
+  if (/ଯାଞ୍ଚ ହେଉଛି/.test(txt)) return "loading";
+  return "info";
+}
+
+function resetPasswordVisibility() {
+  const passInput = document.getElementById("adminPassword");
+  const toggleBtn = document.getElementById("toggleAdminPassword");
+  if (passInput) passInput.type = "password";
+  if (toggleBtn) {
+    toggleBtn.setAttribute("aria-pressed", "false");
+    toggleBtn.setAttribute("aria-label", "ପାସୱାର୍ଡ ଦେଖନ୍ତୁ");
+    const icon = toggleBtn.querySelector("i");
+    if (icon) icon.className = "fa-regular fa-eye";
+  }
+}
+
+function toggleAdminPasswordVisibility() {
+  const passInput = document.getElementById("adminPassword");
+  const toggleBtn = document.getElementById("toggleAdminPassword");
+  if (!passInput) return;
+  const show = passInput.type === "password";
+  passInput.type = show ? "text" : "password";
+  if (toggleBtn) {
+    toggleBtn.setAttribute("aria-pressed", show ? "true" : "false");
+    toggleBtn.setAttribute("aria-label", show ? "ପାସୱାର୍ଡ ଲୁଚାନ୍ତୁ" : "ପାସୱାର୍ଡ ଦେଖନ୍ତୁ");
+    const icon = toggleBtn.querySelector("i");
+    if (icon) icon.className = show ? "fa-regular fa-eye-slash" : "fa-regular fa-eye";
+  }
+  passInput.focus({ preventScroll: true });
+}
+
+function setAuthUi(loggedIn, message, tone) {
   isAuthenticated = Boolean(loggedIn);
   const authGate = document.getElementById("adminAuthGate");
   const logoutBtn = document.getElementById("adminLogoutBtn");
+  const topAddBtn = document.getElementById("topAddBtn");
   const saveWrap = document.querySelector(".save-only-wrap");
   const msgEl = document.getElementById("adminAuthMessage");
 
-  if (msgEl) msgEl.textContent = message || "";
+  if (document.body && document.body.classList) {
+    document.body.classList.toggle("admin-logged-out", !isAuthenticated);
+  }
+
+  if (msgEl) {
+    const text = message || "";
+    msgEl.textContent = text;
+    msgEl.setAttribute("data-tone", text ? (tone || inferAuthTone(text)) : "");
+  }
   if (authGate) authGate.classList.toggle("active", !isAuthenticated);
   if (logoutBtn) logoutBtn.style.display = isAuthenticated ? "inline-flex" : "none";
+  if (!isAuthenticated && topAddBtn) topAddBtn.style.display = "none";
   if (saveWrap) saveWrap.style.display = (isAuthenticated && currentTab !== "gallery") ? "" : "none";
 
   document.querySelectorAll(".panel").forEach((p) => {
@@ -247,9 +293,23 @@ function setAuthUi(loggedIn, message) {
   });
 }
 
+function setLoginBtnBusy(busy) {
+  const loginBtn = document.getElementById("adminLoginBtn");
+  if (!loginBtn) return;
+  loginBtn.disabled = Boolean(busy);
+  const icon = loginBtn.querySelector("i");
+  const label = loginBtn.querySelector(".admin-login-btn-label");
+  if (icon) {
+    icon.className = busy ? "fa-solid fa-spinner fa-spin" : "fa-solid fa-right-to-bracket";
+  }
+  if (label) {
+    label.textContent = busy ? "ଯାଞ୍ଚ ହେଉଛି..." : "ଲଗ୍‌ଇନ୍ କରନ୍ତୁ";
+  }
+}
+
 function handleApiFailure(res, contextLabel) {
   if (res && res.unauthenticated) {
-    setAuthUi(false, "ସେସନ୍ ସମାପ୍ତ ହୋଇଛି। ଦୟାକରି ପୁଣି ଲଗ୍‌ଇନ୍ କରନ୍ତୁ।");
+    setAuthUi(false, "ସେସନ୍ ସମାପ୍ତ ହୋଇଛି। ଦୟାକରି ପୁଣି ଲଗ୍‌ଇନ୍ କରନ୍ତୁ।", "error");
     notify("ଲଗ୍‌ଇନ୍ ଆବଶ୍ୟକ (401)");
     return true;
   }
@@ -266,26 +326,48 @@ function handleApiFailure(res, contextLabel) {
 async function handleAdminLogin() {
   const api = window.PortalAPI;
   if (!api) {
+    setAuthUi(false, "API କ୍ଲାଏଣ୍ଟ ଲୋଡ୍ ହୋଇନାହିଁ।", "error");
     notify("API କ୍ଲାଏଣ୍ଟ ଲୋଡ୍ ହୋଇନାହିଁ");
     return;
   }
-  const user = document.getElementById("adminUsername").value;
-  const pass = document.getElementById("adminPassword").value;
-  const loginBtn = document.getElementById("adminLoginBtn");
-  const msgEl = document.getElementById("adminAuthMessage");
-  if (loginBtn) loginBtn.disabled = true;
-  if (msgEl) msgEl.textContent = "ଲଗ୍‌ଇନ୍ ଯାଞ୍ଚ ହେଉଛି...";
+  const userEl = document.getElementById("adminUsername");
+  const passEl = document.getElementById("adminPassword");
+  const user = userEl ? userEl.value.trim() : "";
+  const pass = passEl ? passEl.value : "";
 
-  const res = await api.login(user, pass);
-  if (loginBtn) loginBtn.disabled = false;
-
-  if (!res.ok) {
-    setAuthUi(false, res.error || "ଲଗ୍‌ଇନ୍ ବିଫଳ ହୋଇଛି।");
-    notify(res.error || "ଲଗ୍‌ଇନ୍ ବିଫଳ");
+  if (!user) {
+    setAuthUi(false, "ଦୟାକରି ୟୁଜରନେମ୍ ଲେଖନ୍ତୁ।", "error");
+    if (userEl) userEl.focus();
+    return;
+  }
+  if (!pass) {
+    setAuthUi(false, "ଦୟାକରି ପାସୱାର୍ଡ ଲେଖନ୍ତୁ।", "error");
+    if (passEl) passEl.focus();
     return;
   }
 
-  document.getElementById("adminPassword").value = "";
+  setLoginBtnBusy(true);
+  const msgEl = document.getElementById("adminAuthMessage");
+  if (msgEl) {
+    msgEl.textContent = "ଲଗ୍‌ଇନ୍ ଯାଞ୍ଚ ହେଉଛି...";
+    msgEl.setAttribute("data-tone", "loading");
+  }
+
+  let res;
+  try {
+    res = await api.login(user, pass);
+  } finally {
+    setLoginBtnBusy(false);
+  }
+
+  if (!res || !res.ok) {
+    setAuthUi(false, (res && res.error) || "ଲଗ୍‌ଇନ୍ ବିଫଳ ହୋଇଛି।", "error");
+    notify((res && res.error) || "ଲଗ୍‌ଇନ୍ ବିଫଳ");
+    return;
+  }
+
+  if (passEl) passEl.value = "";
+  resetPasswordVisibility();
   setAuthUi(true, "");
   await loadAllFromBackend();
   notify("ଲଗ୍‌ଇନ୍ ସଫଳ ହେଲା");
@@ -305,7 +387,8 @@ async function handleAdminLogout() {
   specialDraft = createEmptySpecialDraft();
   editingSpecialIndex = -1;
   backendSynced = false;
-  setAuthUi(false, "ଆପଣ ସଫଳତାର ସହ ଲଗ୍‌ଆଉଟ୍ ହୋଇଛନ୍ତି।");
+  resetPasswordVisibility();
+  setAuthUi(false, "ଆପଣ ସଫଳତାର ସହ ଲଗ୍‌ଆଉଟ୍ ହୋଇଛନ୍ତି।", "success");
   notify("ଲଗ୍‌ଆଉଟ୍ ହୋଇଗଲା");
 }
 
@@ -2110,10 +2193,10 @@ document.addEventListener("keydown", function (e) {
 
 async function bootAdmin() {
   renderAll();
-  setAuthUi(false, "ସେସନ୍ ଯାଞ୍ଚ ହେଉଛି...");
+  setAuthUi(false, "ସେସନ୍ ଯାଞ୍ଚ ହେଉଛି...", "loading");
   const api = window.PortalAPI;
   if (!api) {
-    setAuthUi(false, "API କ୍ଲାଏଣ୍ଟ ଲୋଡ୍ ହୋଇନାହିଁ।");
+    setAuthUi(false, "API କ୍ଲାଏଣ୍ଟ ଲୋଡ୍ ହୋଇନାହିଁ।", "error");
     return;
   }
   const session = await api.checkAdminSession();
@@ -2123,17 +2206,22 @@ async function bootAdmin() {
     return;
   }
   if (session.authenticated && !session.authorized) {
-    setAuthUi(false, "ଏହି ଖାତାରେ ADMIN ଅଧିକାର ନାହିଁ।");
+    setAuthUi(false, "ଏହି ଖାତାରେ ADMIN ଅଧିକାର ନାହିଁ।", "error");
     return;
   }
-  setAuthUi(false, session.error ? `ସେସନ୍ ଯାଞ୍ଚ ତ୍ରୁଟି: ${session.error}` : "ପ୍ରଶାସନିକ ପରିଚାଳନା ପାଇଁ ଦୟାକରି ଲଗ୍‌ଇନ୍ କରନ୍ତୁ।");
+  setAuthUi(
+    false,
+    session.error ? `ସେସନ୍ ଯାଞ୍ଚ ତ୍ରୁଟି: ${session.error}` : "ପ୍ରଶାସନିକ ପରିଚାଳନା ପାଇଁ ଦୟାକରି ଲଗ୍‌ଇନ୍ କରନ୍ତୁ।",
+    session.error ? "error" : "info"
+  );
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-  const passInput = document.getElementById("adminPassword");
-  if (passInput) {
-    passInput.addEventListener("keydown", function (e) {
-      if (e.key === "Enter") handleAdminLogin();
+  const loginForm = document.getElementById("adminLoginForm");
+  if (loginForm) {
+    loginForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      handleAdminLogin();
     });
   }
   bootAdmin();
