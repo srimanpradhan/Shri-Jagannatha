@@ -92,7 +92,7 @@ let currentItems = [];
 let userHasScrolled = false;
 let hasAutoScrolled = false;
 
-const EMPTY_MAHA_MESSAGE = "ବର୍ତ୍ତମାନ ସର୍ବସାଧାରଣଙ୍କ ନିମନ୍ତେ ମହାପ୍ରସାଦ ଉପଲବ୍ଧ ନାହିଁ।";
+const EMPTY_MAHA_MESSAGE = "ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ମହାପ୍ରସାଦ ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।";
 const UNAVAILABLE_MAHA_MESSAGE = "ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ମହାପ୍ରସାଦ ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।";
 
 function markUserScrolled() {
