@@ -6,7 +6,7 @@
   <title>ସଙ୍ଗୀତ - ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ</title>
   <meta name="description" content="ଶ୍ରୀଜଗନ୍ନାଥଙ୍କ ପବିତ୍ର ଭଜନ ଓ ଜଣାଣ ଶ୍ରବଣ କରନ୍ତୁ।">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="../css/sangeet.css?v=4">
+  <link rel="stylesheet" href="../css/sangeet.css?v=6">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
   <link rel="preconnect" href="https://shri-jagannatha-backend.onrender.com" crossorigin>
@@ -28,81 +28,133 @@
         <p class="page-subheading">ଶ୍ରୀଜଗନ୍ନାଥଙ୍କ ପବିତ୍ର ଭଜନ ଓ ଜଣାଣ ଶ୍ରବଣ କରନ୍ତୁ।</p>
       </div>
       <div class="sangeet-count-badge" id="sangeetCountBadge" aria-live="polite">
-        <i class="fa-solid fa-music" aria-hidden="true"></i>
-        <span id="sangeetCountText">୦ ସଙ୍ଗୀତ</span>
+        <i class="fa-solid fa-music" id="sangeetCountIcon" aria-hidden="true"></i>
+        <span id="sangeetCountText">୦ ଗୀତ</span>
       </div>
     </section>
 
-    <div class="tab-switch-card" id="sangeetCategoryBar" role="tablist" aria-label="ସଙ୍ଗୀତ ବିଭାଗ ଚୟନ">
-      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-category="ALL">
-        <i class="fa-solid fa-compact-disc" aria-hidden="true"></i><span>ସମସ୍ତ</span>
+    <!-- One Advanced Unified Search Bar (searches Songs, Artists/Singers, Albums, Alt-language titles & Aliases) -->
+    <div class="sangeet-search-wrap" id="sangeetSearchWrap">
+      <div class="sangeet-search-card" role="search">
+        <i class="fa-solid fa-magnifying-glass sangeet-search-icon" aria-hidden="true"></i>
+        <input
+          type="search"
+          id="sangeetSearchInput"
+          class="sangeet-search-input"
+          placeholder="ଗୀତ, ଗାୟକ/କଳାକାର କିମ୍ବା ଆଲବମ୍ ଖୋଜନ୍ତୁ..."
+          aria-label="ସଙ୍ଗୀତ ଖୋଜନ୍ତୁ"
+          aria-autocomplete="list"
+          aria-controls="sangeetSearchDropdown"
+          aria-expanded="false"
+          role="combobox"
+          autocomplete="off"
+        >
+        <button type="button" id="sangeetSearchClear" class="sangeet-search-clear" aria-label="ଖୋଜ ସଫା କରନ୍ତୁ" hidden>
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="sangeet-search-dropdown" id="sangeetSearchDropdown" role="listbox" aria-label="ଖୋଜ ପରାମର୍ଶ" hidden></div>
+    </div>
+
+    <!-- Exactly TWO main sections: ସମସ୍ତ ଗୀତ & ଆଲବମ୍ -->
+    <div class="tab-switch-card" id="sangeetMainTabs" role="tablist" aria-label="ସଙ୍ଗୀତ ବିଭାଗ ଚୟନ">
+      <button type="button" id="tabAllSongs" class="tab-btn active" role="tab" aria-selected="true" aria-controls="allSongsPanel" data-section="songs">
+        <i class="fa-solid fa-music" aria-hidden="true"></i><span>ସମସ୍ତ ଗୀତ</span>
       </button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="BHAJAN">
-        <i class="fa-solid fa-music" aria-hidden="true"></i><span>ଭଜନ</span>
-      </button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="ALATI">
-        <i class="fa-solid fa-fire-flame-curved" aria-hidden="true"></i><span>ଆଳତି</span>
-      </button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="JANANA">
-        <i class="fa-solid fa-hands-praying" aria-hidden="true"></i><span>ଜଣାଣ</span>
+      <button type="button" id="tabAlbums" class="tab-btn" role="tab" aria-selected="false" aria-controls="albumsPanel" data-section="albums">
+        <i class="fa-solid fa-compact-disc" aria-hidden="true"></i><span>ଆଲବମ୍</span>
       </button>
     </div>
 
-    <div class="sangeet-search-card" id="sangeetSearchCard" hidden>
-      <i class="fa-solid fa-magnifying-glass sangeet-search-icon" aria-hidden="true"></i>
-      <input
-        type="search"
-        id="sangeetSearchInput"
-        class="sangeet-search-input"
-        placeholder="ସଙ୍ଗୀତ କିମ୍ବା ଗାୟକଙ୍କ ନାମ ଖୋଜନ୍ତୁ..."
-        aria-label="ସଙ୍ଗୀତ ଖୋଜନ୍ତୁ"
-        autocomplete="off"
-      >
-      <button type="button" id="sangeetSearchClear" class="sangeet-search-clear" aria-label="ଖୋଜ ସଫା କରନ୍ତୁ" hidden>
-        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-      </button>
-    </div>
+    <!-- Section A: All Songs -->
+    <section id="allSongsPanel" class="sangeet-panel" role="tabpanel" aria-labelledby="tabAllSongs">
+      <div class="sangeet-toolbar" id="allSongsToolbar">
+        <label class="sangeet-sort-label" for="sangeetSortSelect">
+          <i class="fa-solid fa-arrow-down-a-z" aria-hidden="true"></i>
+          <span id="sangeetSortLabelText">ସଜାଇବା କ୍ରମ:</span>
+        </label>
+        <select id="sangeetSortSelect" class="sangeet-sort-select" aria-label="ସଜାଇବା କ୍ରମ">
+          <option value="alpha_asc">ବର୍ଣ୍ଣାନୁକ୍ରମ (କ-ହ)</option>
+          <option value="alpha_desc">ବିପରୀତ ବର୍ଣ୍ଣାନୁକ୍ରମ (ହ-କ)</option>
+          <option value="recent">ନିକଟରେ ଯୋଡ଼ାଯାଇଥିବା</option>
+          <option value="most_played" id="sortMostPlayedOption" hidden>ସର୍ବାଧିକ ଶୁଣାଯାଇଥିବା</option>
+        </select>
+      </div>
 
-    <section class="sangeet-panel" aria-label="ସଙ୍ଗୀତ ତାଲିକା">
-      <div class="sangeet-grid" id="sangeetGrid" hidden></div>
+      <div class="sangeet-songs-grid" id="allSongsGrid" aria-label="ସମସ୍ତ ଗୀତ ତାଲିକା" hidden></div>
 
-      <div class="sangeet-empty-state" id="sangeetEmptyState" role="status">
-        <p class="empty-state-message" id="sangeetEmptyMessage">ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।</p>
+      <div class="sangeet-empty-state" id="allSongsEmptyState" role="status">
+        <p class="empty-state-message" id="allSongsEmptyMessage">ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।</p>
       </div>
     </section>
+
+    <!-- Section B: Albums (with in-page album detail view) -->
+    <section id="albumsPanel" class="sangeet-panel" role="tabpanel" aria-labelledby="tabAlbums" hidden>
+      <div id="albumsCollectionView">
+        <div class="sangeet-albums-grid" id="albumsGrid" aria-label="ଆଲବମ୍ ତାଲିକା" hidden></div>
+
+        <div class="sangeet-empty-state" id="albumsEmptyState" role="status">
+          <p class="empty-state-message" id="albumsEmptyMessage">ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।</p>
+        </div>
+      </div>
+
+      <div id="albumDetailView" class="album-detail-view" hidden>
+        <button type="button" class="album-back-btn" id="albumBackBtn">
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+          <span id="albumBackBtnText">ଆଲବମ୍ ତାଲିକାକୁ ଫେରନ୍ତୁ</span>
+        </button>
+
+        <div class="album-detail-header" id="albumDetailHeader">
+          <div class="album-detail-cover" id="albumDetailCover" aria-hidden="true">
+            <i class="fa-solid fa-compact-disc"></i>
+          </div>
+          <div class="album-detail-info">
+            <h3 class="album-detail-title" id="albumDetailTitle"></h3>
+            <p class="album-detail-count" id="albumDetailCount"></p>
+          </div>
+        </div>
+
+        <div class="sangeet-songs-grid" id="albumSongsGrid" aria-label="ଆଲବମ୍ ଗୀତ ତାଲିକା" hidden></div>
+
+        <div class="sangeet-empty-state" id="albumSongsEmptyState" role="status" hidden>
+          <p class="empty-state-message" id="albumSongsEmptyMessage">ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shared Status Notice (loading/error banner without fabricating data) -->
+    <div class="sangeet-empty-state" id="sangeetErrorState" role="alert" hidden>
+      <p class="empty-state-message" id="sangeetErrorMessage">ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।</p>
+    </div>
   </main>
 
-  <aside class="mini-player" id="miniPlayer" aria-label="ସଙ୍ଗୀତ ପ୍ଲେୟାର" hidden>
-    <div class="mini-player-inner">
-      <div class="mini-player-info">
-        <div class="mini-player-cover" id="miniPlayerCover" aria-hidden="true">
-          <i class="fa-solid fa-music"></i>
+  <!-- Normal Centred Popup Music Player (NOT full-screen; closing keeps playback running) -->
+  <div class="sangeet-modal-backdrop" id="playerModalBackdrop" hidden>
+    <div class="sangeet-modal-box" id="playerModalBox" role="dialog" aria-modal="true" aria-labelledby="popupPlayerHeading">
+      <div class="sangeet-modal-header">
+        <div class="sangeet-modal-title-wrap">
+          <i class="fa-solid fa-music" aria-hidden="true"></i>
+          <span id="popupPlayerHeading">ସଙ୍ଗୀତ ପ୍ଲେୟାର</span>
         </div>
-        <div class="mini-player-meta">
-          <strong class="mini-player-title" id="miniPlayerTitle"></strong>
-          <span class="mini-player-artist" id="miniPlayerArtist"></span>
-          <span class="mini-player-error" id="miniPlayerError" role="alert" hidden>ଏହି ସଙ୍ଗୀତଟି ଏବେ ଚାଲିପାରୁ ନାହିଁ।</span>
-        </div>
+        <button type="button" class="modal-close" id="popupCloseBtn" aria-label="ବନ୍ଦ କରନ୍ତୁ">&times;</button>
       </div>
 
-      <div class="mini-player-center">
-        <div class="mini-player-controls">
-          <button type="button" class="player-icon-btn" id="playerPrevBtn" aria-label="ପୂର୍ବ ସଙ୍ଗୀତ">
-            <i class="fa-solid fa-backward-step" aria-hidden="true"></i>
-          </button>
-          <button type="button" class="player-play-btn" id="playerPlayBtn" aria-label="ଚଲାନ୍ତୁ">
-            <i class="fa-solid fa-play" id="playerPlayIcon" aria-hidden="true"></i>
-          </button>
-          <button type="button" class="player-icon-btn" id="playerNextBtn" aria-label="ପରବର୍ତ୍ତୀ ସଙ୍ଗୀତ">
-            <i class="fa-solid fa-forward-step" aria-hidden="true"></i>
-          </button>
+      <div class="sangeet-modal-body">
+        <div class="popup-cover-wrap" id="popupCoverWrap" aria-hidden="true">
+          <i class="fa-solid fa-music"></i>
         </div>
 
-        <div class="mini-player-progress">
-          <span class="player-time" id="playerCurrentTime">୦୦:୦୦</span>
+        <div class="popup-track-meta">
+          <h3 class="popup-track-title" id="popupTrackTitle"></h3>
+          <p class="popup-track-artist" id="popupTrackArtist"></p>
+          <p class="popup-track-status" id="popupTrackStatus" role="status" aria-live="polite" hidden></p>
+        </div>
+
+        <div class="popup-timeline-wrap">
+          <span class="player-time" id="popupCurrentTime">୦୦:୦୦</span>
           <input
             type="range"
-            id="playerSeekBar"
+            id="popupSeekBar"
             class="player-seek-bar"
             min="0"
             max="100"
@@ -110,22 +162,72 @@
             step="0.1"
             aria-label="ସମୟ ନିୟନ୍ତ୍ରଣ"
           >
-          <span class="player-time" id="playerDuration">୦୦:୦୦</span>
+          <span class="player-time" id="popupDuration">୦୦:୦୦</span>
+        </div>
+
+        <div class="popup-controls">
+          <button type="button" class="player-icon-btn" id="popupPrevBtn" aria-label="ପୂର୍ବ ଗୀତ">
+            <i class="fa-solid fa-backward-step" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="player-play-btn player-play-btn--lg" id="popupPlayBtn" aria-label="ଚଲାନ୍ତୁ">
+            <i class="fa-solid fa-play" id="popupPlayIcon" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="player-icon-btn" id="popupNextBtn" aria-label="ପରବର୍ତ୍ତୀ ଗୀତ">
+            <i class="fa-solid fa-forward-step" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="popup-volume-row">
+          <button type="button" class="player-icon-btn" id="popupMuteBtn" aria-label="ଶବ୍ଦ ବନ୍ଦ/ଚାଲୁ" aria-pressed="false">
+            <i class="fa-solid fa-volume-high" id="popupMuteIcon" aria-hidden="true"></i>
+          </button>
+          <input
+            type="range"
+            id="popupVolumeBar"
+            class="player-volume-bar"
+            min="0"
+            max="1"
+            step="0.01"
+            value="1"
+            aria-label="ଶବ୍ଦ ନିୟନ୍ତ୍ରଣ"
+          >
         </div>
       </div>
+    </div>
+  </div>
 
-      <div class="mini-player-actions">
-        <button type="button" class="player-icon-btn" id="playerRepeatBtn" aria-label="ପୁନରାବୃତ୍ତି" aria-pressed="false" title="ପୁନରାବୃତ୍ତି">
-          <i class="fa-solid fa-repeat" aria-hidden="true"></i>
+  <!-- Persistent Bottom Mini Player (shared single HTMLAudioElement) -->
+  <aside class="mini-player" id="miniPlayer" aria-label="ସଙ୍ଗୀତ ପ୍ଲେୟାର" hidden>
+    <div class="mini-player-progress-track" aria-hidden="true">
+      <div class="mini-player-progress-fill" id="miniProgressFill"></div>
+    </div>
+    <div class="mini-player-inner">
+      <button type="button" class="mini-player-info-btn" id="miniOpenPopupBtn" aria-label="ବଡ଼ ପ୍ଲେୟାର ଖୋଲନ୍ତୁ">
+        <div class="mini-player-cover" id="miniPlayerCover" aria-hidden="true">
+          <i class="fa-solid fa-music"></i>
+        </div>
+        <div class="mini-player-meta">
+          <strong class="mini-player-title" id="miniPlayerTitle"></strong>
+          <span class="mini-player-artist" id="miniPlayerArtist"></span>
+        </div>
+      </button>
+
+      <div class="mini-player-controls">
+        <button type="button" class="player-icon-btn mini-step-btn" id="miniPrevBtn" aria-label="ପୂର୍ବ ଗୀତ">
+          <i class="fa-solid fa-backward-step" aria-hidden="true"></i>
         </button>
-        <button type="button" class="player-icon-btn" id="playerMuteBtn" aria-label="ଶବ୍ଦ ବନ୍ଦ/ଚାଲୁ" aria-pressed="false" title="ଶବ୍ଦ ବନ୍ଦ/ଚାଲୁ">
-          <i class="fa-solid fa-volume-high" id="playerMuteIcon" aria-hidden="true"></i>
+        <button type="button" class="player-play-btn" id="miniPlayBtn" aria-label="ଚଲାନ୍ତୁ">
+          <i class="fa-solid fa-play" id="miniPlayIcon" aria-hidden="true"></i>
         </button>
-        <button type="button" class="modal-close mini-player-close" id="playerCloseBtn" aria-label="ପ୍ଲେୟାର ବନ୍ଦ କରନ୍ତୁ">&times;</button>
+        <button type="button" class="player-icon-btn mini-step-btn" id="miniNextBtn" aria-label="ପରବର୍ତ୍ତୀ ଗୀତ">
+          <i class="fa-solid fa-forward-step" aria-hidden="true"></i>
+        </button>
       </div>
     </div>
-    <audio id="sangeetAudio" preload="metadata"></audio>
   </aside>
+
+  <!-- ONE shared audio instance for the entire Sangeet webpage -->
+  <audio id="sangeetAudio" preload="metadata"></audio>
 
   <footer id="footer" class="temple-footer portal-footer">
     <div class="footer-inner">
@@ -151,7 +253,7 @@
     </div>
   </footer>
 
-  <script src="../js/sangeet.js?v=2" defer></script>
+  <script src="../js/sangeet.js?v=3" defer></script>
   <script src="../../../js/portal-config.js?v=2" defer></script>
   <script src="../../../js/portal-api.js?v=3" defer></script>
   <script src="../../../js/portal-skeleton.js?v=3" defer></script>
