@@ -210,7 +210,7 @@
     }
   }
 
-  function isPermittedSourceUrl(parsedUrl) {
+  function isPermittedSourceUrl(parsedUrl, allowExternal) {
     if (!parsedUrl) return false;
     if (parsedUrl.protocol !== "https:" && parsedUrl.protocol !== "http:") return false;
     const host = (parsedUrl.hostname || "").toLowerCase();
@@ -232,10 +232,13 @@
     /* 3. Creator portfolio returned by the backend */
     if (host === "shrimanpradhan.com.np" || host.endsWith(".shrimanpradhan.com.np")) return true;
 
+    if (allowExternal && parsedUrl.protocol === "https:" && host && host !== "localhost" && host !== "127.0.0.1"
+      && host !== "::1" && !host.endsWith(".local") && !host.endsWith(".internal")) return true;
+
     return false;
   }
 
-  function sanitizeSources(rawSources) {
+  function sanitizeSources(rawSources, allowExternal) {
     if (!Array.isArray(rawSources)) return [];
     const safe = [];
     const seen = new Set();
@@ -251,7 +254,7 @@
       } catch (_err) {
         continue;
       }
-      if (!isPermittedSourceUrl(parsedUrl)) continue;
+      if (!isPermittedSourceUrl(parsedUrl, Boolean(allowExternal))) continue;
       if (seen.has(parsedUrl.href)) continue;
       seen.add(parsedUrl.href);
       const rawTitle = (item && typeof item === "object" && typeof item.title === "string")
@@ -470,9 +473,11 @@
           const combinedSources = []
             .concat(Array.isArray(data.sourceUrls) ? data.sourceUrls : [])
             .concat(Array.isArray(data.sources) ? data.sources : []);
-          const sanitizedSources = sanitizeSources(combinedSources);
+          const sourceLabel = typeof data.source === "string" ? data.source.trim() : "";
+          const hasExternalSearchSources = /Google Search/i.test(sourceLabel);
+          const sanitizedSources = sanitizeSources(combinedSources, hasExternalSearchSources);
           const userAskedForLinks = LINK_REQUEST_RE.test(message);
-          const sources = userAskedForLinks ? sanitizedSources : [];
+          const sources = (userAskedForLinks || hasExternalSearchSources) ? sanitizedSources : [];
           return {
             success: true,
             answer,
