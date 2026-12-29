@@ -456,12 +456,12 @@ body.gallery-page .page-wrapper {
   border-radius: 999px;
 }
 
-/* Empty States */
+/* Empty States — exact parity with niti.html & mahaprasada.html */
 .gallery-empty-state {
   background: var(--surface-white);
-  border: 1px dashed var(--border-gold-soft);
-  border-radius: 16px;
-  padding: 36px 18px;
+  border: 1px solid var(--border-hairline);
+  border-radius: 20px;
+  padding: 20px 18px;
   text-align: center;
   box-shadow: var(--shadow-soft);
 }
@@ -471,21 +471,22 @@ body.gallery-page .page-wrapper {
   display: none !important;
 }
 
-.gallery-empty-state > i {
-  font-size: 32px;
-  color: var(--gold);
-  margin-bottom: 10px;
-}
-
 .gallery-empty-title {
   margin: 0;
-  color: var(--maroon);
-  font-size: 16.5px;
+  padding: 28px 18px;
+  text-align: center;
+  color: var(--ink-secondary);
+  font-size: 16px;
   font-weight: bold;
-  line-height: 1.45;
+  line-height: 1.65;
 }
 
 @media (max-width: 560px) {
+  .gallery-empty-state {
+    padding: 14px 12px;
+    border-radius: 16px;
+  }
+
   .gallery-special-section {
     margin-top: 18px;
   }

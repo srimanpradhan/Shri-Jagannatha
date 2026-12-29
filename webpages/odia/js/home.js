@@ -489,8 +489,8 @@ function buildHundiPopupHtml() {
   const hasNumeric = hundiState.cash > 0 || hundiState.gold.grams > 0 || hundiState.gold.mg > 0 || hundiState.silver.grams > 0 || hundiState.silver.mg > 0;
   if (!hasNumeric) {
     const emptyMsg = backendSyncState.hundiFailed && !backendSyncState.hundiLoaded
-      ? "ବର୍ତ୍ତମାନ ହୁଣ୍ଡି ସଂଗ୍ରହ ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।"
-      : "ବର୍ତ୍ତମାନ କୌଣସି ହୁଣ୍ଡି ସଂଗ୍ରହ ତଥ୍ୟ ଅପଡେଟ୍ ହୋଇନାହିଁ।";
+      ? "ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ହୁଣ୍ଡି ସଂଗ୍ରହ ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।"
+      : "ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ହୁଣ୍ଡି ସଂଗ୍ରହ ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।";
     return `
       <div class="hundi-hybrid-list">
         <div class="hundi-hybrid-box hundi-hybrid-box--date">ତାରିଖ: _</div>
@@ -522,7 +522,7 @@ function buildDarshanaPopupHtml(viewState) {
     `;
   }
   if (viewState === "error") {
-    return `<p class="darshana-popup-status">ଦର୍ଶନ ସୂଚନା ବର୍ତ୍ତମାନ ଉପଲବ୍ଧ ନାହିଁ।</p>`;
+    return `<p class="darshana-popup-status">ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ଦର୍ଶନ ସୂଚନା ଉପଲବ୍ଧ ନାହିଁ।</p>`;
   }
   const rawType = String(darshanaState.type || darshanaState.rawType || "").trim().toUpperCase();
   const kathaText = darshanaState.label || (
@@ -1046,7 +1046,7 @@ const popupData = {
     icon: "fa fa-bullhorn",
     title: "ସୂଚନା ଫଳକ",
     text: `
-      <p>ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ସ୍ୱତନ୍ତ୍ର ସାମୟିକ ଘୋଷଣା ବା ପରିବର୍ତ୍ତନ ଅପଡେଟ୍ ହୋଇନାହିଁ। ସାଧାରଣ ଦିନମାନଙ୍କରେ ଶ୍ରୀମନ୍ଦିରର ଦୈନିକ ନୀତିକାନ୍ତି ଓ ଦର୍ଶନ ବ୍ୟବସ୍ଥା ନିୟମିତ ଭାବେ ଚାଲିଥାଏ।</p>
+      <p>ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ସ୍ୱତନ୍ତ୍ର ସାମୟିକ ଘୋଷଣା ବା ପରିବର୍ତ୍ତନ ଉପଲବ୍ଧ ନାହିଁ। ସାଧାରଣ ଦିନମାନଙ୍କରେ ଶ୍ରୀମନ୍ଦିରର ଦୈନିକ ନୀତିକାନ୍ତି ଓ ଦର୍ଶନ ବ୍ୟବସ୍ଥା ନିୟମିତ ଭାବେ ଚାଲିଥାଏ।</p>
       <p>କୌଣସି ଜରୁରୀ, ପର୍ବପର୍ବାଣୀ ବା ସାମୟିକ ବନ୍ଦ ସମ୍ବନ୍ଧୀୟ ସୂଚନା ପାଇଁ ସର୍ବଦା ଶ୍ରୀମନ୍ଦିର ପ୍ରଶାସନର ଅଫିସିଆଲ୍ ସୂଚନା ଓ ୱେବସାଇଟ୍ (shreejagannatha.in) ଯାଞ୍ଚ କରନ୍ତୁ।</p>
     `
   },
