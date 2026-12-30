@@ -196,6 +196,15 @@
       }
 
       if (!res.ok) {
+        if (isMutation && opts.csrf !== false && !opts._retriedCsrf && res.status === 403 && endpointKey !== "login" && endpointKey !== "logout") {
+          try {
+            csrfTokenCache = "";
+            await fetchCsrfToken(true);
+            return await request(endpointKey, Object.assign({}, opts, { forceCsrf: false, _retriedCsrf: true }));
+          } catch (_retryErr) {
+            // Fall through to standard 403 error return
+          }
+        }
         var msg = (parsed.data && (parsed.data.message || parsed.data.error)) || parsed.rawText.slice(0, 200) || ("HTTP " + res.status);
         return {
           ok: false,
@@ -203,7 +212,8 @@
           unauthenticated: res.status === 401,
           forbidden: res.status === 403,
           error: msg,
-          data: parsed.data
+          data: parsed.data,
+          rawText: parsed.rawText
         };
       }
 
@@ -213,7 +223,8 @@
         unauthenticated: false,
         forbidden: false,
         error: "",
-        data: parsed.data !== null ? parsed.data : parsed.rawText
+        data: parsed.data !== null ? parsed.data : parsed.rawText,
+        rawText: parsed.rawText
       };
     } catch (err) {
       var isTimeout = err && err.name === "AbortError";

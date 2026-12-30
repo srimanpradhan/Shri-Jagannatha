@@ -511,7 +511,7 @@ function setAuthUi(loggedIn, message, tone) {
   if (authGate) authGate.classList.toggle("active", !isAuthenticated);
   if (logoutBtn) logoutBtn.style.display = isAuthenticated ? "inline-flex" : "none";
   if (!isAuthenticated && topAddBtn) topAddBtn.style.display = "none";
-  if (saveWrap) saveWrap.style.display = (isAuthenticated && currentTab !== "gallery") ? "" : "none";
+  if (saveWrap) saveWrap.style.display = isAuthenticated ? "" : "none";
 
   document.querySelectorAll(".panel").forEach((p) => {
     if (p.id === "adminAuthGate") return;
@@ -978,6 +978,54 @@ async function saveAll(publishFlag = true) {
     } else {
       notify("ଦୟାକରି ଗୀତର ନାମ ଓ ଅଡିଓ ଫାଇଲ୍ ଦିଅନ୍ତୁ।");
     }
+    return;
+  }
+
+  if (tab === "gallery") {
+    if (activeGallerySubTab === "photos") {
+      await saveAllGalleryPhotos(shouldPublish);
+      return;
+    }
+    if (activeGallerySubTab === "daily") {
+      let savedSlots = 0;
+      for (const cat of GALLERY_DAILY_CATEGORIES) {
+        const slot = getDailySlotModel(cat);
+        if (slot && (slot.mediaId || slot.url)) {
+          await saveDailyVideo(cat.key, shouldPublish);
+          savedSlots += 1;
+        }
+      }
+      if (!savedSlots) {
+        notify("ପ୍ରଥମେ ଏକ ଦୈନିକ ଭିଡିଓ ଅପଲୋଡ୍ କରନ୍ତୁ।");
+      }
+      return;
+    }
+    if (activeGallerySubTab === "special") {
+      const titleEl = document.getElementById("specialVideoTitle");
+      const draftHasInput = Boolean((titleEl && titleEl.value.trim()) || (specialDraft && (specialDraft.mediaId || specialDraft.url)));
+      if (draftHasInput) {
+        await saveSpecialVideo(shouldPublish);
+        return;
+      }
+      if (!gallerySpecialVideos.length) {
+        notify("ପ୍ରଥମେ ଏକ ବିଶେଷ ଭିଡିଓ ଯୋଡ଼ନ୍ତୁ।");
+        return;
+      }
+      let updated = 0;
+      for (const item of gallerySpecialVideos) {
+        if (!hasBackendGalleryId(item)) continue;
+        const needChange = shouldPublish ? item.isPublished === false : item.isPublished !== false;
+        if (needChange) {
+          const ok = await toggleGalleryItemPublishState(item, item.title || "ବିଶେଷ ଭିଡିଓ");
+          if (ok) updated += 1;
+        }
+      }
+      markSectionClean("gallery");
+      saveAdminDraft();
+      notify(updated
+        ? `${toOdiaNum(updated)} ବିଶେଷ ଭିଡିଓ ${shouldPublish ? "ପ୍ରକାଶିତ" : "ଡ୍ରାଫ୍ଟ"} ହେଲା।`
+        : (shouldPublish ? "ସବୁ ବିଶେଷ ଭିଡିଓ ପ୍ରକାଶିତ ଅଛି।" : "ସବୁ ବିଶେଷ ଭିଡିଓ ଡ୍ରାଫ୍ଟ ଅଛି।"));
+    }
   }
 }
 
@@ -1161,7 +1209,7 @@ function switchTab(name) {
   });
   updateHeaderChrome();
   const saveWrap = document.querySelector(".save-only-wrap");
-  if (saveWrap) saveWrap.style.display = (isAuthenticated && currentTab !== "gallery") ? "" : "none";
+  if (saveWrap) saveWrap.style.display = isAuthenticated ? "" : "none";
   const menuToggle = document.getElementById("menu-toggle");
   if (menuToggle) menuToggle.checked = false;
   saveAdminDraft();
@@ -1463,42 +1511,81 @@ function onFieldChange(listKey, idx, key, val) {
 
 async function readUpload(file) {
   if (!file) return null;
+  if (!isAuthenticated) {
+    handleApiFailure({ unauthenticated: true }, "ଫାଇଲ୍ ଅପଲୋଡ୍");
+    return null;
+  }
   const api = window.PortalAPI;
   if (!api) {
     notify("API କ୍ଲାଏଣ୍ଟ ଉପଲବ୍ଧ ନାହିଁ");
     return null;
   }
   const res = await api.uploadMedia(file);
-  if (!res.ok) {
+  if (!res || !res.ok) {
     handleApiFailure(res, "ଫଟୋ ଅପଲୋଡ୍");
     return null;
   }
-  const data = res.data || {};
-  const rawUrl = (typeof data === "string")
-    ? data
-    : (data.url || data.fileUrl || data.mediaUrl || data.filePath || data.path || data.location || "");
+  const root = res.data;
+  const candidates = [];
+  if (root && typeof root === "object") {
+    candidates.push(root);
+    if (root.data && typeof root.data === "object") candidates.push(root.data);
+    if (root.media && typeof root.media === "object") candidates.push(root.media);
+    if (root.file && typeof root.file === "object") candidates.push(root.file);
+  }
+  let rawUrl = "";
+  let rawId = null;
+  let resolvedName = "";
+  if (typeof root === "string" && /^(https?:\/\/|\/)/i.test(root.trim())) {
+    rawUrl = root.trim();
+  }
+  for (const obj of candidates) {
+    if (!rawUrl) {
+      rawUrl = obj.url || obj.fileUrl || obj.mediaUrl || obj.filePath || obj.path || obj.location || obj.src || "";
+    }
+    if (rawId === null || rawId === undefined) {
+      if (obj.id !== undefined && obj.id !== null) rawId = obj.id;
+      else if (obj.mediaId !== undefined && obj.mediaId !== null) rawId = obj.mediaId;
+    }
+    if (!resolvedName) {
+      resolvedName = obj.fileName || obj.originalFilename || obj.name || "";
+    }
+  }
+  if (!rawUrl && typeof res.rawText === "string" && /^(https?:\/\/|\/)/i.test(res.rawText.trim())) {
+    rawUrl = res.rawText.trim();
+  }
+  const contract = window.PORTAL_GALLERY_CONTRACT;
+  const mediaId = (contract && typeof contract.toPositiveNumericId === "function")
+    ? contract.toPositiveNumericId(rawId)
+    : (/^\d+$/.test(String(rawId ?? "").trim()) && Number(rawId) > 0 ? Number(rawId) : null);
+
+  if (!rawUrl && mediaId !== null && typeof refreshMediaLibraryFromBackend === "function") {
+    await refreshMediaLibraryFromBackend();
+    const matched = mediaLibrary.find((m) => m && getNumericMediaId(m.id ?? m.mediaId) === mediaId);
+    if (matched) {
+      rawUrl = matched.url || matched.fileUrl || matched.mediaUrl || matched.filePath || matched.path || "";
+      if (!resolvedName) resolvedName = matched.fileName || matched.originalFilename || "";
+    }
+  }
   if (!rawUrl) {
     notify("ଫଟୋ ଅପଲୋଡ୍ ସଫଳ ହେଲା କିନ୍ତୁ URL ମିଳିଲା ନାହିଁ");
     return null;
   }
   const resolvedUrl = api.resolveMediaUrl(rawUrl);
-  const rawId = (data && typeof data === "object") ? (data.id ?? data.mediaId) : null;
-  const contract = window.PORTAL_GALLERY_CONTRACT;
-  const mediaId = (contract && typeof contract.toPositiveNumericId === "function")
-    ? contract.toPositiveNumericId(rawId)
-    : (/^\d+$/.test(String(rawId ?? "").trim()) && Number(rawId) > 0 ? Number(rawId) : null);
   return {
     id: mediaId,
     mediaId: mediaId,
     url: resolvedUrl,
-    name: (data && typeof data === "object" && (data.fileName || data.originalFilename)) || file.name,
-    raw: data
+    name: resolvedName || file.name,
+    raw: root
   };
 }
 
 async function onItemPhoto(listKey, idx, inputEl) {
-  const file = inputEl.files && inputEl.files[0];
+  const file = inputEl && inputEl.files && inputEl.files[0];
+  if (!file) return;
   const up = await readUpload(file);
+  if (inputEl) inputEl.value = "";
   if (!up) return;
   state[listKey][idx].photo = up.url;
   state[listKey][idx].photoName = up.name;
@@ -1507,13 +1594,28 @@ async function onItemPhoto(listKey, idx, inputEl) {
 }
 
 async function onNoticePhoto(inputEl) {
-  const file = inputEl.files && inputEl.files[0];
+  const file = inputEl && inputEl.files && inputEl.files[0];
+  if (!file) return;
+  if (!isAuthenticated) {
+    handleApiFailure({ unauthenticated: true }, "ଫଟୋ ଅପଲୋଡ୍");
+    inputEl.value = "";
+    return;
+  }
+  if (!validateUploadMime(file, "image")) {
+    notify("ଦୟାକରି ବୈଧ ଫଟୋ ଫାଇଲ୍ ବାଛନ୍ତୁ।");
+    inputEl.value = "";
+    return;
+  }
+  notify("ଫଟୋ ଅପଲୋଡ୍ ହେଉଛି...");
   const up = await readUpload(file);
+  inputEl.value = "";
   if (!up) return;
   state.notice.photo = up.url;
   state.notice.photoName = up.name;
-  persist();
+  markSectionDirty("notice");
+  saveAdminDraft();
   renderSections();
+  notify("ଫଟୋ ଅପଲୋଡ୍ ସଫଳ ହେଲା — ସେଭ୍ କରନ୍ତୁ।");
 }
 
 function clearNoticePhoto() {
@@ -1521,7 +1623,8 @@ function clearNoticePhoto() {
   state.notice.photoName = "";
   const inp = document.getElementById("noticePhotoInput");
   if (inp) inp.value = "";
-  persist();
+  markSectionDirty("notice");
+  saveAdminDraft();
   renderSections();
 }
 
@@ -2437,11 +2540,15 @@ async function onGalleryPhotoUpload(inputEl) {
   if (statusEl) {
     statusEl.textContent = savedCount
       ? `${toOdiaNum(savedCount)} ଫଟୋ ଡ୍ରାଫ୍ଟ ଭାବେ ସେଭ୍ ହେଲା।`
-      : (uploadedCount ? `${toOdiaNum(uploadedCount)} ଫଟୋ ଅପଲୋଡ୍ ହେଲା।` : "");
+      : (uploadedCount ? `${toOdiaNum(uploadedCount)} ଫଟୋ ଅପଲୋଡ୍ ହେଲା, କିନ୍ତୁ ଗ୍ୟାଲେରୀରେ ସେଭ୍ ହୋଇପାରିଲା ନାହିଁ।` : "ଫଟୋ ଅପଲୋଡ୍ ବିଫଳ ହେଲା।");
   }
   if (savedCount) {
-    setGalleryBannerStatus(`${toOdiaNum(savedCount)} ଫଟୋ ଡ୍ରାଫ୍ଟ (DRAFT) ଭାବେ ସେଭ୍ ହେଲା। ପ୍ରକାଶ କରିବାକୁ 'ପ୍ରକାଶ କରନ୍ତୁ' କ୍ଲିକ୍ କରନ୍ତୁ।`, "success");
+    markSectionClean("gallery");
+    saveAdminDraft();
+    setGalleryBannerStatus(`${toOdiaNum(savedCount)} ଫଟୋ ଡ୍ରାଫ୍ଟ ଭାବେ ସେଭ୍ ହେଲା। ପ୍ରକାଶ କରିବାକୁ 'ସେଭ୍' କ୍ଲିକ୍ କରନ୍ତୁ।`, "success");
     notify(`${toOdiaNum(savedCount)} ଫଟୋ ଡ୍ରାଫ୍ଟ ଭାବେ ସେଭ୍ ହେଲା।`);
+  } else if (!uploadedCount) {
+    setGalleryBannerStatus("ଫଟୋ ଅପଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ। ଦୟାକରି ଲଗ୍‌ଇନ୍ ଓ ଫାଇଲ୍ ପ୍ରକାର ଯାଞ୍ଚ କରନ୍ତୁ।", "error");
   }
   renderGalleryAdminPanel();
 }
@@ -2535,6 +2642,58 @@ async function deleteGalleryBackendItem(item, label) {
     galleryBusyKeys.delete(busyKey);
     renderGalleryAdminPanel();
   }
+}
+
+async function setGalleryPhotoPublishState(idx, shouldPublish) {
+  const item = galleryPhotos[idx];
+  if (!item) return false;
+  const targetPub = Boolean(shouldPublish);
+  if (hasBackendGalleryId(item)) {
+    const isAlready = targetPub ? item.isPublished !== false : item.isPublished === false;
+    if (isAlready) {
+      notify(targetPub ? "ଫଟୋ ପୂର୍ବରୁ ପ୍ରକାଶିତ ଅଛି।" : "ଫଟୋ ପୂର୍ବରୁ ଡ୍ରାଫ୍ଟ ଅଛି।");
+      return true;
+    }
+    return toggleGalleryItemPublishState(item, "ଫଟୋ");
+  }
+  item.isPublished = targetPub;
+  item.status = targetPub ? "PUBLISHED" : "DRAFT";
+  notify("ପ୍ରକାଶନ ସ୍ଥିତି ବଦଳାଇବାକୁ ଫଟୋଟି /api/gallery/admin ରେ ସେଭ୍ ହେବା ଆବଶ୍ୟକ।");
+  renderGalleryAdminPanel();
+  return false;
+}
+
+async function saveAllGalleryPhotos(shouldPublish) {
+  if (!isAuthenticated) {
+    handleApiFailure({ unauthenticated: true }, "ଗ୍ୟାଲେରୀ ଫଟୋ ସେଭ୍");
+    return;
+  }
+  if (!galleryPhotos.length) {
+    notify("ପ୍ରଥମେ ଏକ ଫଟୋ ଅପଲୋଡ୍ କରନ୍ତୁ।");
+    return;
+  }
+  const targetPub = Boolean(shouldPublish);
+  let changed = 0;
+  for (let i = 0; i < galleryPhotos.length; i++) {
+    const item = galleryPhotos[i];
+    if (!hasBackendGalleryId(item)) continue;
+    const isAlready = targetPub ? item.isPublished !== false : item.isPublished === false;
+    if (!isAlready) {
+      const ok = await toggleGalleryItemPublishState(item, item.title || "ଫଟୋ");
+      if (ok) changed += 1;
+    }
+  }
+  markSectionClean("gallery");
+  saveAdminDraft();
+  if (changed > 0) {
+    notify(targetPub
+      ? `${toOdiaNum(changed)} ଫଟୋ ସେଭ୍ ଓ ପ୍ରକାଶିତ ହେଲା।`
+      : `${toOdiaNum(changed)} ଫଟୋ ଡ୍ରାଫ୍ଟ ଭାବେ ସେଭ୍ ହେଲା।`);
+  } else {
+    notify(targetPub ? "ସବୁ ଫଟୋ ପ୍ରକାଶିତ ଅଛି।" : "ସବୁ ଫଟୋ ଡ୍ରାଫ୍ଟ ଭାବେ ସେଭ୍ ଅଛି।");
+  }
+  renderGalleryAdminPanel();
+  renderHomeOverview();
 }
 
 async function toggleGalleryPhotoPublish(idx) {
@@ -3043,16 +3202,20 @@ function renderGalleryAdminPanel() {
       photosGrid.innerHTML = `<div class="file-label" style="max-width:none;grid-column:1/-1;">ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ଫଟୋ ଉପଲବ୍ଧ ନାହିଁ।</div>`;
     } else {
       photosGrid.innerHTML = galleryPhotos.map((item, idx) => {
-        const pubClass = item.isPublished === false ? "is-unpub" : "is-pub";
-        const pubText = item.isPublished === false ? "ଅପ୍ରକାଶିତ" : "ପ୍ରକାଶିତ";
+        const isPub = item.isPublished !== false;
+        const pubClass = isPub ? "is-pub" : "is-unpub";
+        const pubText = isPub ? "ପ୍ରକାଶିତ" : "ଅପ୍ରକାଶିତ";
         return `
           <div class="admin-media-card">
             <div class="admin-media-thumb-wrap">
               <img src="${esc(safeAdminMediaUrl(item.url))}" alt="ଗ୍ୟାଲେରୀ ଫଟୋ">
             </div>
             <div class="admin-media-card-actions">
-              <button type="button" class="admin-mini-btn ${pubClass}" onclick="toggleGalleryPhotoPublish(${idx})"><i class="${item.isPublished === false ? "fa-solid fa-check" : "fa-regular fa-eye-slash"}" aria-hidden="true"></i><span>${pubText}</span></button>
+              <span class="niti-pill ${isPub ? "pill-live" : "pill-upcoming"}">${pubText}</span>
+              ${isPub ? `<button type="button" class="admin-mini-btn ${pubClass}" onclick="setGalleryPhotoPublishState(${idx}, false)"><i class="fa-regular fa-eye-slash" aria-hidden="true"></i><span>ଅପ୍ରକାଶ କରନ୍ତୁ</span></button>` : ""}
               <button type="button" class="admin-mini-btn" onclick="deleteGalleryPhoto(${idx})"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ଡିଲିଟ୍</span></button>
+              <button type="button" class="admin-mini-btn" onclick="setGalleryPhotoPublishState(${idx}, false)"><i class="fa-regular fa-file-lines" aria-hidden="true"></i><span>ଡ୍ରାଫ୍ଟ</span></button>
+              <button type="button" class="admin-mini-btn is-pub" onclick="setGalleryPhotoPublishState(${idx}, true)"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span>ସେଭ୍</span></button>
             </div>
           </div>
         `;

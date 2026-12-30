@@ -197,6 +197,10 @@
           </div>
         </div>
         <div class="darshana-preview-box" id="dsPreviewBox"></div>
+        <div class="editor-actions" style="margin-top:14px;">
+          <button type="button" class="action-btn soft" onclick="saveAll(false)"><i class="fa-regular fa-file-lines" aria-hidden="true"></i><span>ଡ୍ରାଫ୍ଟ</span></button>
+          <button type="button" class="action-btn" onclick="saveAll(true)"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span>ସେଭ୍</span></button>
+        </div>
       </div>
     </section>
 
@@ -220,6 +224,10 @@
           </div>
           <div id="noticePhotoPreviewWrap"></div>
           <div id="noticeRecordsList" class="file-label" style="max-width:none;"></div>
+          <div class="editor-actions" style="margin-top:8px;">
+            <button type="button" class="action-btn soft" onclick="saveAll(false)"><i class="fa-regular fa-file-lines" aria-hidden="true"></i><span>ଡ୍ରାଫ୍ଟ</span></button>
+            <button type="button" class="action-btn" onclick="saveAll(true)"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span>ସେଭ୍</span></button>
+          </div>
         </div>
       </div>
     </section>
@@ -279,6 +287,10 @@
         </div>
 
         <div class="darshana-preview-box" id="hundiPreviewBox"></div>
+        <div class="editor-actions" style="margin-top:14px;">
+          <button type="button" class="action-btn soft" onclick="saveAll(false)"><i class="fa-regular fa-file-lines" aria-hidden="true"></i><span>ଡ୍ରାଫ୍ଟ</span></button>
+          <button type="button" class="action-btn" onclick="saveAll(true)"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span>ସେଭ୍</span></button>
+        </div>
       </div>
     </section>
 
@@ -307,6 +319,10 @@
             <span class="file-label" id="galleryPhotoStatus" style="max-width:none;"></span>
           </div>
           <div id="adminGalleryPhotosGrid" class="admin-media-grid"></div>
+          <div class="editor-actions" style="margin-top:14px;">
+            <button type="button" class="action-btn soft" onclick="saveAllGalleryPhotos(false)"><i class="fa-regular fa-file-lines" aria-hidden="true"></i><span>ଡ୍ରାଫ୍ଟ</span></button>
+            <button type="button" class="action-btn" onclick="saveAllGalleryPhotos(true)"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span>ସେଭ୍</span></button>
+          </div>
         </div>
 
         <div id="gallerySubDaily" class="admin-gsubpanel" hidden>
@@ -460,9 +476,9 @@
     </div>
   </footer>
 
-  <script src="../js/admin.js?v=13"></script>
+  <script src="../js/admin.js?v=14"></script>
   <script src="../../../../js/portal-config.js?v=3" defer></script>
-  <script src="../../../../js/portal-api.js?v=5" defer></script>
+  <script src="../../../../js/portal-api.js?v=6" defer></script>
   <script src="../../../../js/portal-nav.js?v=2" defer></script>
   <script src="../../../../js/portal-skeleton.js?v=4" defer></script>
 </body>
