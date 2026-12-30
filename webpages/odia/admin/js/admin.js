@@ -41,6 +41,10 @@ const SECTION_META = {
   gallery: {
     title: "ଗ୍ୟାଲେରୀ",
     subheading: "ଫଟୋ, ଦୈନିକ ଭିଡିଓ ଏବଂ ବିଶେଷ ଭିଡିଓର ପରିଚାଳନା ।"
+  },
+  sangeet: {
+    title: "ସଙ୍ଗୀତ",
+    subheading: "ଭଜନ, ଜଣାଣ ଓ ଭକ୍ତି ସଙ୍ଗୀତର ପରିଚାଳନା ।"
   }
 };
 
@@ -82,9 +86,70 @@ function createEmptySpecialDraft() {
   };
 }
 
+const SANGEET_STORAGE_KEY = "sri_mandira_sangeet_v1";
+let sangeetSongs = [];
+
+function normalizeSangeetRecord(raw, idx) {
+  const obj = raw && typeof raw === "object" ? raw : {};
+  const singerVal = String(obj.singer || obj.artist || "").trim();
+  const parsedNo = parseInt(obj.no, 10);
+  return {
+    id: obj.id || `song-${Date.now()}-${idx}`,
+    no: (!Number.isNaN(parsedNo) && parsedNo >= 1) ? parsedNo : (idx + 1),
+    customNoMode: false,
+    title: String(obj.title || ""),
+    artist: singerVal,
+    singer: singerVal,
+    audioUrl: safeAdminMediaUrl(obj.audioUrl || ""),
+    audioName: String(obj.audioName || ""),
+    coverUrl: safeAdminMediaUrl(obj.coverUrl || ""),
+    coverName: String(obj.coverName || ""),
+    durationSeconds: obj.durationSeconds || null,
+    isPublished: obj.isPublished === true,
+    isSaved: true,
+    addedAt: String(obj.addedAt || "")
+  };
+}
+
+function loadSangeetSongs() {
+  try {
+    const raw = localStorage.getItem(SANGEET_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter((x) => x && typeof x === "object")
+      .map((x, idx) => normalizeSangeetRecord(x, idx));
+  } catch (_) {
+    return [];
+  }
+}
+
+function saveSangeetSongsToStorage() {
+  try {
+    const persisted = sangeetSongs
+      .filter((s) => s && s.isSaved === true)
+      .map((s) => ({
+        id: s.id,
+        no: s.no,
+        title: String(s.title || "").trim(),
+        artist: String(s.singer || s.artist || "").trim(),
+        singer: String(s.singer || s.artist || "").trim(),
+        audioUrl: safeAdminMediaUrl(s.audioUrl || ""),
+        audioName: String(s.audioName || ""),
+        coverUrl: safeAdminMediaUrl(s.coverUrl || ""),
+        coverName: String(s.coverName || ""),
+        durationSeconds: s.durationSeconds || null,
+        isPublished: s.isPublished === true,
+        addedAt: s.addedAt || new Date().toISOString()
+      }));
+    localStorage.setItem(SANGEET_STORAGE_KEY, JSON.stringify(persisted));
+  } catch (_) {}
+}
+
 const STATUSES = ["ସମ୍ପୂର୍ଣ୍ଣ", "ଚାଲୁଅଛି", "ଆଗାମୀ", "ଅପେକ୍ଷାରତ"];
 const HOURS = ["01","02","03","04","05","06","07","08","09","10","11","12"];
-const MINUTES = ["00","05","10","15","20","25","30","35","40","45","50","55"];
+const MINUTES = Array.from({ length: 60 }, (_, i) => String(i).padStart(2, "0"));
 
 const NITI_CATALOG = [
   { title: "ଦ୍ୱାରଫିଟା", startH: "04", startM: "30", startP: "AM", endH: "05", endM: "30", endP: "AM", info: "ଶ୍ରୀମନ୍ଦିରର ମୁଖ୍ୟ ଦ୍ୱାର ଖୋଲାଯାଏ। ପୁଜାରୀମାନେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କ ଦର୍ଶନ ପାଇଁ ଦ୍ୱାର ଖୋଲନ୍ତି।" },
@@ -189,6 +254,7 @@ function applyAutoStatuses(list, changedIdx, chosenStatus) {
   if (chosenStatus === "ଚାଲୁଅଛି") {
     for (let i = 0; i < changedIdx; i++) list[i].status = "ସମ୍ପୂର୍ଣ୍ଣ";
     list[changedIdx].status = "ଚାଲୁଅଛି";
+    list[changedIdx].endTime = "";
     if (changedIdx + 1 < n) {
       list[changedIdx + 1].status = "ଆଗାମୀ";
       for (let i = changedIdx + 2; i < n; i++) list[i].status = "ଅପେକ୍ଷାରତ";
@@ -200,6 +266,7 @@ function applyAutoStatuses(list, changedIdx, chosenStatus) {
     } else {
       for (let i = 0; i < changedIdx - 1; i++) list[i].status = "ସମ୍ପୂର୍ଣ୍ଣ";
       list[changedIdx - 1].status = "ଚାଲୁଅଛି";
+      list[changedIdx - 1].endTime = "";
       list[changedIdx].status = "ଆଗାମୀ";
       for (let i = changedIdx + 1; i < n; i++) list[i].status = "ଅପେକ୍ଷାରତ";
     }
@@ -207,6 +274,7 @@ function applyAutoStatuses(list, changedIdx, chosenStatus) {
     for (let i = 0; i <= changedIdx; i++) list[i].status = "ସମ୍ପୂର୍ଣ୍ଣ";
     if (changedIdx + 1 < n) {
       list[changedIdx + 1].status = "ଚାଲୁଅଛି";
+      list[changedIdx + 1].endTime = "";
       if (changedIdx + 2 < n) {
         list[changedIdx + 2].status = "ଆଗାମୀ";
         for (let i = changedIdx + 3; i < n; i++) list[i].status = "ଅପେକ୍ଷାରତ";
@@ -215,6 +283,150 @@ function applyAutoStatuses(list, changedIdx, chosenStatus) {
   } else {
     for (let i = changedIdx; i < n; i++) list[i].status = "ଅପେକ୍ଷାରତ";
   }
+}
+
+const ADMIN_DRAFT_KEY = "sri_mandira_admin_drafts_v1";
+const VALID_ADMIN_TABS = ["home", "niti", "mahaprasada", "darshana", "notice", "hundi", "gallery", "sangeet"];
+let dirtySections = {};
+let draftLang = "or";
+let selectedLangUrl = "";
+let selectedLangCode = "or";
+let toastTimer = null;
+
+function readAdminDraftStorage() {
+  try {
+    const raw = localStorage.getItem(ADMIN_DRAFT_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? parsed : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+function hasUnsavedRows(list) {
+  return Array.isArray(list) && list.some((row) => row && (row.backendId === null || row.backendId === undefined));
+}
+
+function hasUnsavedSongs() {
+  return Array.isArray(sangeetSongs) && sangeetSongs.some((song) => song && song.isSaved !== true);
+}
+
+function markSectionDirty(sectionKey) {
+  if (!sectionKey || sectionKey === "home") return;
+  if (["niti", "mahaprasada", "darshana", "notice", "hundi", "sangeet", "gallery"].includes(sectionKey)) {
+    dirtySections[sectionKey] = true;
+  }
+}
+
+function markSectionClean(sectionKey) {
+  if (!sectionKey) return;
+  delete dirtySections[sectionKey];
+}
+
+function saveAdminDraft() {
+  try {
+    const payload = {
+      version: 1,
+      savedAt: new Date().toISOString(),
+      currentTab: VALID_ADMIN_TABS.includes(currentTab) ? currentTab : "home",
+      activeEdit: activeEdit && typeof activeEdit === "object"
+        ? { listKey: activeEdit.listKey || null, index: activeEdit.index }
+        : { listKey: null, index: null },
+      dirtySections: Object.assign({}, dirtySections),
+      state: {
+        language: state.language || "or",
+        niti: Array.isArray(state.niti) ? state.niti : [],
+        mahaprasada: Array.isArray(state.mahaprasada) ? state.mahaprasada : [],
+        darshana: state.darshana || cloneValue(DEFAULT_STATE.darshana),
+        notice: state.notice || cloneValue(DEFAULT_STATE.notice),
+        hundi: state.hundi || cloneValue(DEFAULT_STATE.hundi)
+      },
+      sangeetSongs: Array.isArray(sangeetSongs) ? sangeetSongs : [],
+      galleryDraft: {
+        specialDraft: typeof specialDraft === "object" && specialDraft ? specialDraft : null,
+        editingSpecialIndex: typeof editingSpecialIndex === "number" ? editingSpecialIndex : -1
+      }
+    };
+    localStorage.setItem(ADMIN_DRAFT_KEY, JSON.stringify(payload));
+  } catch (_) {}
+}
+
+function applyPreBootDraft() {
+  const draft = readAdminDraftStorage();
+  if (!draft) return;
+  if (draft.currentTab && VALID_ADMIN_TABS.includes(draft.currentTab)) {
+    currentTab = draft.currentTab;
+  }
+  if (draft.dirtySections && typeof draft.dirtySections === "object") {
+    dirtySections = Object.assign({}, draft.dirtySections);
+  }
+  if (dirtySections.sangeet && Array.isArray(draft.sangeetSongs)) {
+    sangeetSongs = draft.sangeetSongs.map((s, idx) => {
+      const normalized = normalizeSangeetRecord(s, idx);
+      normalized.isSaved = s && s.isSaved === true;
+      return normalized;
+    });
+  }
+  if (draft.activeEdit && draft.activeEdit.listKey === "sangeet" && Number.isInteger(draft.activeEdit.index)) {
+    if (draft.activeEdit.index >= 0 && draft.activeEdit.index < sangeetSongs.length) {
+      activeEdit = { listKey: "sangeet", index: draft.activeEdit.index };
+    }
+  }
+}
+
+function restoreBackendDraftsAfterLoad() {
+  const draft = readAdminDraftStorage();
+  if (!draft || !draft.state) return false;
+  let restored = false;
+  const dDirty = draft.dirtySections && typeof draft.dirtySections === "object" ? draft.dirtySections : {};
+  dirtySections = Object.assign({}, dDirty);
+
+  if (dDirty.niti && Array.isArray(draft.state.niti)) {
+    state.niti = draft.state.niti;
+    restored = true;
+  }
+  if (dDirty.mahaprasada && Array.isArray(draft.state.mahaprasada)) {
+    state.mahaprasada = draft.state.mahaprasada;
+    restored = true;
+  }
+  if (dDirty.darshana && draft.state.darshana && typeof draft.state.darshana === "object") {
+    state.darshana = Object.assign({}, state.darshana, draft.state.darshana);
+    restored = true;
+  }
+  if (dDirty.notice && draft.state.notice && typeof draft.state.notice === "object") {
+    state.notice = Object.assign({}, state.notice, draft.state.notice);
+    restored = true;
+  }
+  if (dDirty.hundi && draft.state.hundi && typeof draft.state.hundi === "object") {
+    state.hundi = Object.assign({}, state.hundi, draft.state.hundi);
+    restored = true;
+  }
+  if (dDirty.sangeet && Array.isArray(draft.sangeetSongs)) {
+    sangeetSongs = draft.sangeetSongs.map((s, idx) => {
+      const normalized = normalizeSangeetRecord(s, idx);
+      normalized.isSaved = s && s.isSaved === true;
+      return normalized;
+    });
+    restored = true;
+  }
+  if (dDirty.gallery && draft.galleryDraft && draft.galleryDraft.specialDraft) {
+    specialDraft = Object.assign(createEmptySpecialDraft(), draft.galleryDraft.specialDraft);
+    editingSpecialIndex = typeof draft.galleryDraft.editingSpecialIndex === "number" ? draft.galleryDraft.editingSpecialIndex : -1;
+    restored = true;
+  }
+  if (draft.currentTab && VALID_ADMIN_TABS.includes(draft.currentTab)) {
+    currentTab = draft.currentTab;
+  }
+  if (draft.activeEdit && draft.activeEdit.listKey && Number.isInteger(draft.activeEdit.index)) {
+    const k = draft.activeEdit.listKey;
+    const idx = draft.activeEdit.index;
+    const targetList = k === "sangeet" ? sangeetSongs : state[k];
+    if (Array.isArray(targetList) && idx >= 0 && idx < targetList.length) {
+      activeEdit = { listKey: k, index: idx };
+    }
+  }
+  return restored;
 }
 
 function loadState() {
@@ -226,11 +438,14 @@ let currentTab = "home";
 let activeEdit = { listKey: null, index: null };
 let modalListKey = "niti";
 let modalChosenPos = 1;
-let draftLang = state.language || "or";
-let toastTimer = null;
 
-// Intentionally does NOT silently save backend data to localStorage
-function persist() {}
+// Auto-save working drafts locally on every edit/back/tab-close (never publishes live)
+function persist() {
+  if (["niti", "mahaprasada", "darshana", "notice", "hundi", "sangeet", "gallery"].includes(currentTab)) {
+    markSectionDirty(currentTab);
+  }
+  saveAdminDraft();
+}
 
 function notify(msg) {
   const el = document.getElementById("toast");
@@ -402,6 +617,9 @@ async function handleAdminLogout() {
   galleryBusyKeys.clear();
   specialDraft = createEmptySpecialDraft();
   editingSpecialIndex = -1;
+  if (activeEdit.listKey === "sangeet") {
+    activeEdit = { listKey: null, index: null };
+  }
   backendSynced = false;
   resetPasswordVisibility();
   setAuthUi(false, "ଆପଣ ସଫଳତାର ସହ ଲଗ୍‌ଆଉଟ୍ ହୋଇଛନ୍ତି।", "success");
@@ -423,20 +641,24 @@ function mapBackendStatusToApi(odiaStatus) {
   return "PENDING";
 }
 
-function buildTimelinePayload(listKey, row) {
+function buildTimelinePayload(listKey, row, publishOverride) {
+  const isLive = row.status === "ଚାଲୁଅଛି";
   const startTime = fmtTime(row.startH, row.startM, row.startP).replace(/--:--\s*/g, "").trim();
-  const endTime = fmtTime(row.endH, row.endM, row.endP).replace(/--:--\s*/g, "").trim();
+  const endTime = isLive ? "" : fmtTime(row.endH, row.endM, row.endP).replace(/--:--\s*/g, "").trim();
+  const resolvedPublished = typeof publishOverride === "boolean"
+    ? publishOverride
+    : (row.isPublished !== false);
   return {
-    title: (row.isCustom ? row.customTitle : row.title) || "",
-    description: row.info || "",
-    content: row.info || "",
+    title: String((row.isCustom ? row.customTitle : row.title) || "").trim(),
+    description: "",
+    content: "",
     status: mapBackendStatusToApi(row.status),
     startTime: row.startTime || startTime,
-    endTime: row.endTime || endTime,
-    imageUrl: row.photo || "",
+    endTime: isLive ? "" : (row.endTime || endTime),
+    imageUrl: "",
     displayOrder: Number(row.no) || 1,
     languageCode: state.language || "or",
-    isPublished: row.isPublished !== false,
+    isPublished: resolvedPublished,
     nitiType: listKey === "niti" ? (row.nitiType || "DAILY") : undefined
   };
 }
@@ -467,6 +689,9 @@ function parseAdminTimeParts(value, fallbackHour, fallbackMinute, fallbackPeriod
 function adaptAdminTimelineItem(item, idx, prefix) {
   const api = window.PortalAPI;
   const mapped = api && (prefix === "n" ? api.mapNitiItemFromApi(item, idx) : api.mapMahaprasadaItemFromApi(item, idx));
+  const status = (mapped && mapped.status) || "ଅପେକ୍ଷାରତ";
+  const isLive = status === "ଚାଲୁଅଛି";
+  const rawTitle = (mapped && mapped.title) || item.title || "";
   const startParts = parseAdminTimeParts((mapped && mapped.startTime) || item.startTime, "05", "00", "AM");
   const endParts = parseAdminTimeParts((mapped && mapped.endTime) || item.endTime, "06", "00", "AM");
   return {
@@ -474,10 +699,10 @@ function adaptAdminTimelineItem(item, idx, prefix) {
     backendId: item.id !== undefined && item.id !== null ? item.id : null,
     no: (mapped && mapped.no) || (idx + 1),
     customNoMode: false,
-    title: (mapped && mapped.title) || item.title || "",
-    customTitle: "",
-    isCustom: false,
-    status: (mapped && mapped.status) || "ଅପେକ୍ଷାରତ",
+    title: rawTitle,
+    customTitle: rawTitle,
+    isCustom: true,
+    status: status,
     startH: startParts.hour,
     startM: startParts.minute,
     startP: startParts.period,
@@ -485,11 +710,11 @@ function adaptAdminTimelineItem(item, idx, prefix) {
     endM: endParts.minute,
     endP: endParts.period,
     startTime: (mapped && mapped.startTime) || item.startTime || "",
-    endTime: (mapped && mapped.endTime) || item.endTime || "",
+    endTime: isLive ? "" : ((mapped && mapped.endTime) || item.endTime || ""),
     nitiType: item.nitiType || "DAILY",
-    photo: (mapped && mapped.photo) || "",
-    photoName: item.photoName || (item.imageUrl ? String(item.imageUrl).split("/").pop() : ""),
-    info: (mapped && mapped.info) || "",
+    photo: "",
+    photoName: "",
+    info: "",
     languageCode: item.languageCode || state.language || "or",
     isPublished: item.isPublished !== false && item.published !== false
   };
@@ -603,10 +828,14 @@ async function loadAllFromBackend() {
   }
 
   await loadGalleryMetadataIfConfigured();
-  renderAll();
+  const restoredAny = restoreBackendDraftsAfterLoad();
+  switchTab(currentTab);
+  if (restoredAny) {
+    notify("ଅସେଭ୍ ହୋଇଥିବା ଡ୍ରାଫ୍ଟ ପୁନରୁଦ୍ଧାର ହେଲା।");
+  }
 }
 
-async function saveAll() {
+async function saveAll(publishFlag = true) {
   if (!isAuthenticated) {
     handleApiFailure({ unauthenticated: true }, "ସେଭ୍");
     return;
@@ -616,8 +845,9 @@ async function saveAll() {
     notify("API କ୍ଲାଏଣ୍ଟ ଉପଲବ୍ଧ ନାହିଁ");
     return;
   }
-
+  const shouldPublish = Boolean(publishFlag);
   const tab = currentTab;
+
   if (tab === "darshana" || tab === "home") {
     const res = await api.updateDarshanStatus({
       status: state.darshana.status === "closed" ? "CLOSED" : "OPEN",
@@ -627,17 +857,22 @@ async function saveAll() {
       handleApiFailure(res, "ଦର୍ଶନ ଅପଡେଟ୍");
       return;
     }
-    notify("ଦର୍ଶନ ସ୍ଥିତି ବ୍ୟାକଏଣ୍ଡରେ ସେଭ୍ ହେଲା");
-    await loadAllFromBackend();
+    state.darshana.isPublished = shouldPublish;
+    markSectionClean("darshana");
+    saveAdminDraft();
+    notify(shouldPublish ? "ଦର୍ଶନ ସ୍ଥିତି ସେଭ୍ ଓ ପ୍ରକାଶିତ ହେଲା" : "ଦର୍ଶନ ସ୍ଥିତି ଡ୍ରାଫ୍ଟ ଭାବେ ସେଭ୍ ହେଲା");
+    renderHomeOverview();
+    renderDarshanaSection();
     return;
   }
 
   if (tab === "hundi") {
+    state.hundi.isPublished = shouldPublish;
     const payload = {
       title: state.hundi.title || "ହୁଣ୍ଡି ସଂଗ୍ରହ",
       content: state.hundi.content || "",
       languageCode: state.language || "or",
-      isPublished: state.hundi.isPublished !== false,
+      isPublished: shouldPublish,
       date: state.hundi.date || "",
       cash: Math.max(0, Number(state.hundi.cash) || 0),
       gold: {
@@ -656,18 +891,23 @@ async function saveAll() {
       handleApiFailure(res, "ହୁଣ୍ଡି ସେଭ୍");
       return;
     }
-    notify("ହୁଣ୍ଡି ତଥ୍ୟ ବ୍ୟାକଏଣ୍ଡରେ ସେଭ୍ ହେଲା");
-    await loadAllFromBackend();
+    if (res.data && res.data.id !== undefined) state.hundi.id = res.data.id;
+    markSectionClean("hundi");
+    saveAdminDraft();
+    notify(shouldPublish ? "ହୁଣ୍ଡି ତଥ୍ୟ ସେଭ୍ ଓ ପ୍ରକାଶିତ ହେଲା" : "ହୁଣ୍ଡି ତଥ୍ୟ ଡ୍ରାଫ୍ଟ ଭାବେ ସେଭ୍ ହେଲା");
+    renderHomeOverview();
+    renderHundiSection();
     return;
   }
 
   if (tab === "notice") {
+    state.notice.isPublished = shouldPublish;
     const payload = {
       title: state.notice.title || "ସୂଚନା",
       content: state.notice.content || "",
       imageUrl: state.notice.photo || "",
       languageCode: state.language || "or",
-      isPublished: state.notice.isPublished !== false
+      isPublished: shouldPublish
     };
     const res = state.notice.id !== null && state.notice.id !== undefined
       ? await api.updateNotice(state.notice.id, payload)
@@ -676,50 +916,149 @@ async function saveAll() {
       handleApiFailure(res, "ସୂଚନା ସେଭ୍");
       return;
     }
-    notify("ସୂଚନା ବ୍ୟାକଏଣ୍ଡରେ ସେଭ୍ ହେଲା");
-    await loadAllFromBackend();
+    if (res.data && res.data.id !== undefined) state.notice.id = res.data.id;
+    markSectionClean("notice");
+    saveAdminDraft();
+    notify(shouldPublish ? "ସୂଚନା ସେଭ୍ ଓ ପ୍ରକାଶିତ ହେଲା" : "ସୂଚନା ଡ୍ରାଫ୍ଟ ଭାବେ ସେଭ୍ ହେଲା");
+    renderHomeOverview();
+    renderSections();
     return;
   }
 
   if (tab === "niti" || tab === "mahaprasada") {
     const listKey = tab;
-    const idx = activeEdit.listKey === listKey ? activeEdit.index : null;
-    if (idx === null || !state[listKey][idx]) {
-      notify("ପ୍ରଥମେ ଯେକୌଣସି ଆଇଟମ୍ ବାଛି ସମ୍ପାଦନ କରନ୍ତୁ");
+    const list = state[listKey];
+    if (!list.length) {
+      notify(listKey === "niti" ? "ପ୍ରଥମେ ଏକ ନୀତି ଯୋଡ଼ନ୍ତୁ" : "ପ୍ରଥମେ ଏକ ମହାପ୍ରସାଦ ଯୋଡ଼ନ୍ତୁ");
       return;
     }
-    await saveTimelineItemToBackend(listKey, idx);
+    let savedCount = 0;
+    for (let i = 0; i < list.length; i++) {
+      const ok = await saveTimelineItemToBackend(listKey, i, shouldPublish, { silent: true, keepOpen: true });
+      if (ok) savedCount += 1;
+    }
+    if (savedCount > 0) {
+      activeEdit = { listKey: null, index: null };
+      renderTimeline(listKey);
+      renderHomeOverview();
+      const label = listKey === "niti" ? "ନୀତି" : "ମହାପ୍ରସାଦ";
+      notify(shouldPublish
+        ? `${toOdiaNum(savedCount)} ${label} ସେଭ୍ ଓ ପ୍ରକାଶିତ ହେଲା`
+        : `${toOdiaNum(savedCount)} ${label} ଡ୍ରାଫ୍ଟ ଭାବେ ସେଭ୍ ହେଲା`);
+    }
+    return;
+  }
+
+  if (tab === "sangeet") {
+    if (!sangeetSongs.length) {
+      notify("ପ୍ରଥମେ ଏକ ଗୀତ ଯୋଡ଼ନ୍ତୁ");
+      return;
+    }
+    let savedCount = 0;
+    let skippedCount = 0;
+    for (let i = 0; i < sangeetSongs.length; i++) {
+      const song = sangeetSongs[i];
+      const hasTitle = Boolean(String(song && song.title || "").trim());
+      const hasAudio = Boolean(safeAdminMediaUrl(song && song.audioUrl || ""));
+      if (!hasTitle || !hasAudio) {
+        skippedCount += 1;
+        continue;
+      }
+      const ok = saveSangeetItem(null, i, shouldPublish, { silent: true, keepOpen: true });
+      if (ok) savedCount += 1;
+    }
+    if (savedCount > 0) {
+      activeEdit = { listKey: null, index: null };
+      renderSangeetAdminPanel();
+      renderHomeOverview();
+      const baseMsg = shouldPublish
+        ? `${toOdiaNum(savedCount)} ଗୀତ ସେଭ୍ ଓ ପ୍ରକାଶିତ ହେଲା`
+        : `${toOdiaNum(savedCount)} ଗୀତ ଡ୍ରାଫ୍ଟ ଭାବେ ସେଭ୍ ହେଲା`;
+      notify(skippedCount > 0 ? `${baseMsg} (${toOdiaNum(skippedCount)} ଅସମ୍ପୂର୍ଣ୍ଣ ବାକି ଅଛି)` : baseMsg);
+    } else {
+      notify("ଦୟାକରି ଗୀତର ନାମ ଓ ଅଡିଓ ଫାଇଲ୍ ଦିଅନ୍ତୁ।");
+    }
   }
 }
 
-async function saveTimelineItemToBackend(listKey, idx) {
+async function saveTimelineItemToBackend(listKey, idx, publishFlag, options) {
   const api = window.PortalAPI;
   const row = state[listKey][idx];
-  if (!api || !row) return;
-  const payload = buildTimelinePayload(listKey, row);
+  const opts = options || {};
+  if (!api || !row) return false;
+  const itemTitle = String((row.isCustom ? row.customTitle : row.title) || "").trim();
+  if (!itemTitle) {
+    if (!opts.silent) {
+      notify(listKey === "niti" ? "ଦୟାକରି ନୀତିର ନାମ ଲେଖନ୍ତୁ" : "ଦୟାକରି ମହାପ୍ରସାଦର ନାମ ଲେଖନ୍ତୁ");
+    }
+    return false;
+  }
+  const shouldPublish = typeof publishFlag === "boolean" ? publishFlag : (row.isPublished !== false);
+  if (row.status === "ଚାଲୁଅଛି") {
+    row.endTime = "";
+  }
+  row.title = itemTitle;
+  row.customTitle = itemTitle;
+  row.isCustom = true;
+
+  const payload = buildTimelinePayload(listKey, row, shouldPublish);
   const isExisting = row.backendId !== null && row.backendId !== undefined;
   const res = listKey === "niti"
     ? (isExisting ? await api.updateNitiItem(row.backendId, payload) : await api.createNitiItem(payload))
     : (isExisting ? await api.updateMahaprasadaItem(row.backendId, payload) : await api.createMahaprasadaItem(payload));
 
-  if (!res.ok) {
+  if (!res || !res.ok) {
     handleApiFailure(res, listKey === "niti" ? "ନୀତି ସେଭ୍" : "ମହାପ୍ରସାଦ ସେଭ୍");
-    return;
+    return false;
   }
-  activeEdit = { listKey: null, index: null };
-  notify(listKey === "niti" ? "ନୀତି ବ୍ୟାକଏଣ୍ଡରେ ସେଭ୍ ହେଲା" : "ମହାପ୍ରସାଦ ବ୍ୟାକଏଣ୍ଡରେ ସେଭ୍ ହେଲା");
-  await loadAllFromBackend();
+
+  // Update ONLY this row in-place so other unsaved newly added boxes are never lost
+  if (res.data && typeof res.data === "object") {
+    if (res.data.id !== undefined && res.data.id !== null) {
+      row.id = res.data.id;
+      row.backendId = res.data.id;
+    }
+    if (res.data.isPublished !== undefined) {
+      row.isPublished = res.data.isPublished !== false && res.data.published !== false;
+    } else {
+      row.isPublished = shouldPublish;
+    }
+  } else {
+    row.isPublished = shouldPublish;
+  }
+
+  if (!opts.keepOpen) {
+    activeEdit = { listKey: null, index: null };
+  }
+  if (!hasUnsavedRows(state[listKey])) {
+    markSectionClean(listKey);
+  } else {
+    markSectionDirty(listKey);
+  }
+  saveAdminDraft();
+  if (!opts.silent) {
+    const label = listKey === "niti" ? "ନୀତି" : "ମହାପ୍ରସାଦ";
+    notify(shouldPublish ? `${label} ସେଭ୍ ଓ ପ୍ରକାଶିତ ହେଲା` : `${label} ଡ୍ରାଫ୍ଟ ଭାବେ ସେଭ୍ ହେଲା`);
+  }
+  renderTimeline(listKey);
+  renderHomeOverview();
+  return true;
 }
 
 async function toggleTimelinePublish(ev, listKey, idx) {
   ev.stopPropagation();
   const row = state[listKey][idx];
   if (!row) return;
-  row.isPublished = !row.isPublished;
+  const nextPub = row.isPublished === false;
   if (row.backendId !== null && row.backendId !== undefined) {
-    await saveTimelineItemToBackend(listKey, idx);
+    await saveTimelineItemToBackend(listKey, idx, nextPub, { keepOpen: true });
   } else {
+    row.isPublished = nextPub;
+    markSectionDirty(listKey);
+    saveAdminDraft();
+    notify(nextPub ? "ପ୍ରକାଶିତ ଚିହ୍ନଟ ହେଲା — ସେଭ୍ କରନ୍ତୁ" : "ଡ୍ରାଫ୍ଟ ଭାବେ ଚିହ୍ନଟ ହେଲା");
     renderTimeline(listKey);
+    renderHomeOverview();
   }
 }
 
@@ -730,8 +1069,17 @@ async function deleteTimelineItem(ev, listKey, idx) {
   if (!api || !row) return;
   if (row.backendId === null || row.backendId === undefined) {
     state[listKey].splice(idx, 1);
+    renumberCascade(state[listKey], 0, 1);
     activeEdit = { listKey: null, index: null };
+    if (!hasUnsavedRows(state[listKey])) {
+      markSectionClean(listKey);
+    } else {
+      markSectionDirty(listKey);
+    }
+    saveAdminDraft();
+    notify("ଆଇଟମ୍ ହଟାଗଲା");
     renderTimeline(listKey);
+    renderHomeOverview();
     return;
   }
   const res = listKey === "niti"
@@ -741,9 +1089,19 @@ async function deleteTimelineItem(ev, listKey, idx) {
     handleApiFailure(res, "ଡିଲିଟ୍");
     return;
   }
+  // Remove ONLY this row in-place so unsaved sibling boxes remain untouched
+  state[listKey].splice(idx, 1);
+  renumberCascade(state[listKey], 0, 1);
   activeEdit = { listKey: null, index: null };
+  if (!hasUnsavedRows(state[listKey])) {
+    markSectionClean(listKey);
+  } else {
+    markSectionDirty(listKey);
+  }
+  saveAdminDraft();
   notify("ଆଇଟମ୍ ଡିଲିଟ୍ ହେଲା");
-  await loadAllFromBackend();
+  renderTimeline(listKey);
+  renderHomeOverview();
 }
 
 function updateHeaderChrome() {
@@ -756,20 +1114,42 @@ function updateHeaderChrome() {
 
   const addBtn = document.getElementById("topAddBtn");
   if (currentTab === "niti") {
-    addBtn.style.display = "inline-block";
-    addBtn.textContent = "+ ନୀତି ଯୋଡ଼ନ୍ତୁ";
+    addBtn.style.display = "inline-flex";
+    addBtn.innerHTML = `<i class="fa-solid fa-plus" aria-hidden="true"></i><span>ନୀତି ଯୋଡ଼ନ୍ତୁ</span>`;
   } else if (currentTab === "mahaprasada") {
-    addBtn.style.display = "inline-block";
-    addBtn.textContent = "+ ମହାପ୍ରସାଦ ଯୋଡ଼ନ୍ତୁ";
+    addBtn.style.display = "inline-flex";
+    addBtn.innerHTML = `<i class="fa-solid fa-plus" aria-hidden="true"></i><span>ମହାପ୍ରସାଦ ଯୋଡ଼ନ୍ତୁ</span>`;
+  } else if (currentTab === "sangeet") {
+    addBtn.style.display = "inline-flex";
+    addBtn.innerHTML = `<i class="fa-solid fa-plus" aria-hidden="true"></i><span>ଗୀତ ଯୋଡ଼ନ୍ତୁ</span>`;
   } else {
     addBtn.style.display = "none";
   }
 }
 
+function scrollAdminToLiveRow(listKey) {
+  if (listKey !== "niti" && listKey !== "mahaprasada") return;
+  const containerId = listKey === "mahaprasada" ? "mahaprasadaTimelineList" : "nitiTimelineList";
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  const liveRow = container.querySelector(".timeline-row.is-live");
+  if (!liveRow || typeof liveRow.scrollIntoView !== "function") return;
+  const doScroll = () => liveRow.scrollIntoView({ behavior: "smooth", block: "center" });
+  if (typeof requestAnimationFrame === "function") {
+    requestAnimationFrame(() => requestAnimationFrame(doScroll));
+  } else {
+    setTimeout(doScroll, 40);
+  }
+}
+
 function switchTab(name) {
-  currentTab = name;
+  const prevTab = currentTab;
+  if (prevTab && prevTab !== name) {
+    saveAdminDraft();
+  }
+  currentTab = VALID_ADMIN_TABS.includes(name) ? name : "home";
   document.querySelectorAll(".nav-tab-btn").forEach((b) => {
-    b.classList.toggle("active", b.dataset.tab === name);
+    b.classList.toggle("active", b.dataset.tab === currentTab);
     b.blur();
   });
   document.querySelectorAll(".panel").forEach((p) => {
@@ -777,62 +1157,126 @@ function switchTab(name) {
       p.classList.toggle("active", !isAuthenticated);
       return;
     }
-    p.classList.toggle("active", isAuthenticated && p.id === "panel-" + name);
+    p.classList.toggle("active", isAuthenticated && p.id === "panel-" + currentTab);
   });
   updateHeaderChrome();
   const saveWrap = document.querySelector(".save-only-wrap");
-  if (saveWrap) saveWrap.style.display = (isAuthenticated && name !== "gallery") ? "" : "none";
+  if (saveWrap) saveWrap.style.display = (isAuthenticated && currentTab !== "gallery") ? "" : "none";
   const menuToggle = document.getElementById("menu-toggle");
   if (menuToggle) menuToggle.checked = false;
+  saveAdminDraft();
   renderAll();
+  if (isAuthenticated && (currentTab === "niti" || currentTab === "mahaprasada")) {
+    scrollAdminToLiveRow(currentTab);
+  }
+}
+
+const LANGUAGE_OPTIONS = [
+  { label: "ଓଡ଼ିଆ", lang: "or", url: "admin.html", available: true },
+  { label: "हिन्दी", lang: "hi", url: "", available: false },
+  { label: "English", lang: "en", url: "", available: false }
+];
+
+function renderLangOptions() {
+  const langOptionsList = document.getElementById("langOptionsList");
+  if (!langOptionsList) return;
+  const activeLang = (document.documentElement.getAttribute("lang") || "or").toLowerCase();
+  langOptionsList.innerHTML = LANGUAGE_OPTIONS.map((opt) => {
+    const isAvailable = opt.available !== false && Boolean(opt.url);
+    const isSelected = isAvailable && (opt.lang === selectedLangCode || (opt.lang === activeLang && !selectedLangCode));
+    const unavailableAttr = isAvailable ? "" : ` disabled aria-disabled="true" title="ଏହି ଭାଷାର ପୃଷ୍ଠା ବର୍ତ୍ତମାନ ଉପଲବ୍ଧ ନାହିଁ"`;
+    const rightHtml = isAvailable
+      ? `<span class="lang-check" aria-hidden="true">✓</span>`
+      : `<span class="lang-unavailable-tag">ଉପଲବ୍ଧ ନାହିଁ</span>`;
+    return `
+      <button type="button" class="lang-option-btn${isSelected ? " selected" : ""}" lang="${esc(opt.lang)}" data-lang="${esc(opt.lang)}" data-url="${esc(opt.url || "")}"${unavailableAttr} onclick="pickLangOption(this)">
+        <span>${esc(opt.label)}</span>
+        ${rightHtml}
+      </button>
+    `;
+  }).join("");
 }
 
 function openLangModal() {
-  draftLang = state.language || "or";
-  document.querySelectorAll(".lang-option-btn").forEach((b) => {
-    b.classList.toggle("selected", b.dataset.lang === draftLang);
-  });
-  if (document.activeElement) document.activeElement.blur();
+  const langModal = document.getElementById("langModal");
+  if (!langModal) return;
+  if (document.activeElement && typeof document.activeElement.blur === "function") {
+    document.activeElement.blur();
+  }
   const menuToggle = document.getElementById("menu-toggle");
-  if (menuToggle) menuToggle.checked = false;
-  document.getElementById("langModal").classList.add("show");
+  if (menuToggle && menuToggle.checked) {
+    menuToggle.checked = false;
+    menuToggle.dispatchEvent(new Event("change"));
+  }
+  renderLangOptions();
+  langModal.classList.add("show");
 }
 
-function pickLang(code) {
-  draftLang = code;
-  document.querySelectorAll(".lang-option-btn").forEach((b) => {
-    b.classList.toggle("selected", b.dataset.lang === draftLang);
+function pickLangOption(btn) {
+  if (!btn || btn.disabled || btn.getAttribute("aria-disabled") === "true") return;
+  const nextUrl = btn.getAttribute("data-url") || "";
+  if (!nextUrl) return;
+  document.querySelectorAll("#langModal .lang-option-btn").forEach((b) => {
+    b.classList.toggle("selected", b === btn);
   });
+  selectedLangUrl = nextUrl;
+  selectedLangCode = btn.getAttribute("data-lang") || "or";
 }
 
 function closeLangModal(ev) {
+  const langModal = document.getElementById("langModal");
+  if (!langModal) return;
   if (!ev || ev.target.id === "langModal") {
-    document.getElementById("langModal").classList.remove("show");
+    langModal.classList.remove("show");
   }
 }
 
 function applyLangModal() {
-  state.language = draftLang;
-  persist();
-  closeLangModal();
-  renderAll();
+  const langModal = document.getElementById("langModal");
+  const targetUrl = selectedLangUrl;
+  if (langModal) langModal.classList.remove("show");
+  if (targetUrl && targetUrl !== "admin.html") {
+    window.location.href = targetUrl;
+  }
 }
+
+window.openLangModal = openLangModal;
+window.pickLangOption = pickLangOption;
+window.closeLangModal = closeLangModal;
+window.applyLangModal = applyLangModal;
 
 function openBoxForEdit(listKey, idx) {
   if (activeEdit.listKey !== listKey || activeEdit.index !== idx) {
     activeEdit = { listKey, index: idx };
+    saveAdminDraft();
+    if (listKey === "sangeet") {
+      renderSangeetAdminPanel();
+    } else {
+      renderTimeline(listKey);
+    }
+  }
+}
+
+function closeBoxEdit(ev, listKey, _idx) {
+  if (ev) ev.stopPropagation();
+  activeEdit = { listKey: null, index: null };
+  saveAdminDraft();
+  if (listKey === "sangeet") {
+    renderSangeetAdminPanel();
+  } else {
     renderTimeline(listKey);
   }
 }
 
-async function closeBoxEdit(ev, listKey, idx) {
-  ev.stopPropagation();
-  await saveTimelineItemToBackend(listKey, idx);
-}
-
 function openAddItemModal() {
-  modalListKey = currentTab === "mahaprasada" ? "mahaprasada" : "niti";
-  const list = state[modalListKey];
+  if (currentTab === "mahaprasada") {
+    modalListKey = "mahaprasada";
+  } else if (currentTab === "sangeet") {
+    modalListKey = "sangeet";
+  } else {
+    modalListKey = "niti";
+  }
+  const list = modalListKey === "sangeet" ? sangeetSongs : state[modalListKey];
   const sel = document.getElementById("insertPositionSelect");
   const customInp = document.getElementById("insertCustomPosInput");
   const defaultPos = list.length + 1;
@@ -875,8 +1319,7 @@ function closeAddModal(ev) {
 
 function confirmAddItem() {
   const listKey = modalListKey;
-  const list = state[listKey];
-  const catalog = listKey === "mahaprasada" ? MAHAPRASADA_CATALOG : NITI_CATALOG;
+  const list = listKey === "sangeet" ? sangeetSongs : state[listKey];
   const customInp = document.getElementById("insertCustomPosInput");
   const selVal = document.getElementById("insertPositionSelect").value;
   let chosenPos = modalChosenPos;
@@ -887,25 +1330,55 @@ function confirmAddItem() {
   }
 
   const insertIdx = Math.min(chosenPos - 1, list.length);
-  const base = catalog[insertIdx % catalog.length] || catalog[0];
+
+  if (listKey === "sangeet") {
+    const newSong = {
+      id: `song-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+      no: chosenPos,
+      customNoMode: false,
+      title: "",
+      artist: "",
+      singer: "",
+      audioUrl: "",
+      audioName: "",
+      coverUrl: "",
+      coverName: "",
+      durationSeconds: null,
+      isPublished: false,
+      isSaved: false,
+      addedAt: ""
+    };
+    list.splice(insertIdx, 0, newSong);
+    renumberCascade(list, insertIdx, chosenPos);
+    activeEdit = { listKey: "sangeet", index: insertIdx };
+    markSectionDirty("sangeet");
+    saveAdminDraft();
+    closeAddModal();
+    renderSangeetAdminPanel();
+    return;
+  }
 
   const newItem = {
     id: `${listKey}-${Date.now()}`,
+    backendId: null,
     no: chosenPos,
     customNoMode: false,
-    title: base.title,
+    title: "",
     customTitle: "",
-    isCustom: false,
+    isCustom: true,
     status: "ଅପେକ୍ଷାରତ",
-    startH: base.startH,
-    startM: base.startM,
-    startP: base.startP,
-    endH: base.endH,
-    endM: base.endM,
-    endP: base.endP,
+    startH: "05",
+    startM: "00",
+    startP: "AM",
+    endH: "06",
+    endM: "00",
+    endP: "AM",
+    startTime: "",
+    endTime: "",
     photo: "",
     photoName: "",
-    info: base.info
+    info: "",
+    isPublished: false
   };
 
   list.splice(insertIdx, 0, newItem);
@@ -1194,10 +1667,8 @@ function renderHundiSection() {
   document.getElementById("hundiDate").value = h.date || "";
   const titleEl = document.getElementById("hundiTitle");
   const contentEl = document.getElementById("hundiContent");
-  const pubEl = document.getElementById("hundiPublished");
   if (titleEl) titleEl.value = h.title || "";
   if (contentEl) contentEl.value = h.content || "";
-  if (pubEl) pubEl.value = h.isPublished === false ? "false" : "true";
   document.getElementById("hundiCash").value = h.cash ?? 0;
   document.getElementById("goldGrams").value = h.gold?.grams ?? 0;
   document.getElementById("goldMg").value = h.gold?.mg ?? 0;
@@ -1256,7 +1727,7 @@ function renderHomeOverview() {
   const grid = document.getElementById("homeOverviewGrid");
   if (isBackendLoading && !backendSynced && grid) {
     grid.setAttribute("aria-busy", "true");
-    grid.innerHTML = Array.from({ length: 5 }).map(() => `
+    grid.innerHTML = Array.from({ length: 6 }).map(() => `
       <div class="home-summary-card sj-skeleton-summary" aria-hidden="true">
         <div class="home-card-top">
           <span class="sj-skeleton-block sj-skeleton-title"></span>
@@ -1278,43 +1749,48 @@ function renderHomeOverview() {
     ? "ବନ୍ଦ ଅଛି"
     : `ଚାଲୁଅଛି • ${dsLabel}`;
 
-  const nitiStatus = liveNiti?.status || "ଅପେକ୍ଷାରତ";
-  const mahaStatus = liveMaha?.status || "ଅପେକ୍ଷାରତ";
-  const nitiMeta = getStatusMeta(nitiStatus);
-  const mahaMeta = getStatusMeta(mahaStatus);
-  const dsBadgeText = state.darshana.status === "closed" ? "ବନ୍ଦ ଅଛି" : "ଚାଲୁଅଛି";
-  const dsBadgeClass = state.darshana.status === "closed" ? "pill-upcoming" : "pill-live";
-  const hasNoticePhoto = Boolean(state.notice.photo);
-  const noticeBadgeClass = hasNoticePhoto ? "pill-live" : "pill-upcoming";
-  const noticeBadgeText = hasNoticePhoto ? "✓" : "-";
-
+  const nitiPublished = state.niti.some((n) => n.isPublished !== false && n.backendId !== null);
+  const mahaPublished = state.mahaprasada.some((m) => m.isPublished !== false && m.backendId !== null);
+  const dsPublished = state.darshana.isPublished !== false && backendSynced;
+  const noticePublished = Boolean(state.notice.id !== null && state.notice.id !== undefined) && state.notice.isPublished !== false;
   const h = state.hundi || DEFAULT_STATE.hundi;
-  const hasHundiData = Boolean(h.date) || Number(h.cash) > 0 || (Number(h.gold?.grams) || 0) > 0 || (Number(h.gold?.mg) || 0) > 0 || (Number(h.silver?.grams) || 0) > 0 || (Number(h.silver?.mg) || 0) > 0;
-  const hundiBadgeClass = hasHundiData ? "pill-live" : "pill-upcoming";
-  const hundiBadgeText = hasHundiData ? "✓" : "-";
+  const hundiPublished = Boolean(h.id !== null && h.id !== undefined) && h.isPublished !== false;
   const hundiSubText = `${formatOdiaCash(h.cash)} • ସୁନା ${formatOdiaWeight(h.gold)} • ରୂପା ${formatOdiaWeight(h.silver)}`;
+
+  const totalGalleryItems = galleryPhotos.length + Object.keys(galleryDailyVideos).filter((k) => galleryDailyVideos[k]?.url).length + gallerySpecialVideos.length;
+  const galleryPublishedCount =
+    galleryPhotos.filter((p) => p.isPublished === true).length +
+    Object.values(galleryDailyVideos).filter((v) => v && v.isPublished === true).length +
+    gallerySpecialVideos.filter((v) => v.isPublished === true).length;
+  const galleryPublished = galleryPublishedCount > 0;
+
+  const sangeetSavedCount = sangeetSongs.filter((s) => s && s.isSaved === true).length;
+  const sangeetPublishedCount = sangeetSongs.filter((s) => s && s.isSaved === true && s.isPublished === true).length;
+  const sangeetPublished = sangeetPublishedCount > 0;
+
+  const pubBadge = (flag) => `<span class="niti-pill ${flag ? "pill-live" : "pill-upcoming"}">${flag ? "ପ୍ରକାଶିତ" : "ଅପ୍ରକାଶିତ"}</span>`;
 
   grid.innerHTML = `
     <button type="button" class="home-summary-card" onclick="switchTab('niti')">
       <div class="home-card-top">
         <span class="home-card-title">ଆଜିର ନୀତି</span>
-        <span class="niti-pill ${nitiMeta.pillClass}">${esc(nitiStatus)}</span>
+        ${pubBadge(nitiPublished)}
       </div>
-      <div class="home-card-sub">${esc(liveNiti?.title || "")}</div>
+      <div class="home-card-sub">${esc((liveNiti && (liveNiti.isCustom ? liveNiti.customTitle : liveNiti.title)) || "କୌଣସି ନୀତି ନାହିଁ")}</div>
     </button>
 
     <button type="button" class="home-summary-card" onclick="switchTab('mahaprasada')">
       <div class="home-card-top">
         <span class="home-card-title">ମହାପ୍ରସାଦ</span>
-        <span class="niti-pill ${mahaMeta.pillClass}">${esc(mahaStatus)}</span>
+        ${pubBadge(mahaPublished)}
       </div>
-      <div class="home-card-sub">${esc(liveMaha?.title || "")}</div>
+      <div class="home-card-sub">${esc((liveMaha && (liveMaha.isCustom ? liveMaha.customTitle : liveMaha.title)) || "କୌଣସି ମହାପ୍ରସାଦ ନାହିଁ")}</div>
     </button>
 
     <button type="button" class="home-summary-card" onclick="switchTab('darshana')">
       <div class="home-card-top">
         <span class="home-card-title">ଦର୍ଶନ</span>
-        <span class="niti-pill ${dsBadgeClass}">${esc(dsBadgeText)}</span>
+        ${pubBadge(dsPublished)}
       </div>
       <div class="home-card-sub">${esc(dsText)}</div>
     </button>
@@ -1322,15 +1798,15 @@ function renderHomeOverview() {
     <button type="button" class="home-summary-card" onclick="switchTab('notice')">
       <div class="home-card-top">
         <span class="home-card-title">ସୂଚନା</span>
-        <span class="niti-pill ${noticeBadgeClass}">${esc(noticeBadgeText)}</span>
+        ${pubBadge(noticePublished)}
       </div>
-      <div class="home-card-sub">${esc(state.notice.photoName || "ସୂଚନା")}</div>
+      <div class="home-card-sub">${esc(state.notice.title || state.notice.photoName || "ସୂଚନା")}</div>
     </button>
 
     <button type="button" class="home-summary-card" onclick="switchTab('hundi')">
       <div class="home-card-top">
         <span class="home-card-title">ହୁଣ୍ଡି ସଂଗ୍ରହ</span>
-        <span class="niti-pill ${hundiBadgeClass}">${esc(hundiBadgeText)}</span>
+        ${pubBadge(hundiPublished)}
       </div>
       <div class="home-card-sub">${esc(hundiSubText)}</div>
     </button>
@@ -1338,18 +1814,26 @@ function renderHomeOverview() {
     <button type="button" class="home-summary-card" onclick="switchTab('gallery')">
       <div class="home-card-top">
         <span class="home-card-title">ଗ୍ୟାଲେରୀ</span>
-        <span class="niti-pill ${mediaLibrary.length ? "pill-live" : "pill-upcoming"}">${esc(toOdiaNum(mediaLibrary.length))}</span>
+        ${pubBadge(galleryPublished)}
       </div>
-      <div class="home-card-sub">ମିଡିଆ ଫାଇଲ୍: ${esc(toOdiaNum(mediaLibrary.length))} • ଫଟୋ ଓ ଭିଡିଓ</div>
+      <div class="home-card-sub">ମୋଟ: ${esc(toOdiaNum(totalGalleryItems))} • ପ୍ରକାଶିତ: ${esc(toOdiaNum(galleryPublishedCount))}</div>
+    </button>
+
+    <button type="button" class="home-summary-card" onclick="switchTab('sangeet')">
+      <div class="home-card-top">
+        <span class="home-card-title">ସଙ୍ଗୀତ</span>
+        ${pubBadge(sangeetPublished)}
+      </div>
+      <div class="home-card-sub">ମୋଟ ଗୀତ: ${esc(toOdiaNum(sangeetSavedCount))} • ପ୍ରକାଶିତ: ${esc(toOdiaNum(sangeetPublishedCount))}</div>
     </button>
   `;
 }
 
 function renderTimeline(listKey) {
   const list = state[listKey];
-  const catalog = listKey === "mahaprasada" ? MAHAPRASADA_CATALOG : NITI_CATALOG;
   const containerId = listKey === "mahaprasada" ? "mahaprasadaTimelineList" : "nitiTimelineList";
   const timelineListEl = document.getElementById(containerId);
+  const labelFallback = listKey === "mahaprasada" ? "ମହାପ୍ରସାଦ" : "ନୀତି";
 
   if (isBackendLoading && !backendSynced && !list.length && timelineListEl) {
     timelineListEl.setAttribute("aria-busy", "true");
@@ -1377,17 +1861,22 @@ function renderTimeline(listKey) {
   }
   if (timelineListEl) timelineListEl.removeAttribute("aria-busy");
 
+  if (!list.length && timelineListEl) {
+    timelineListEl.innerHTML = `<div class="file-label" style="max-width:none;text-align:center;padding:18px 10px;">ବର୍ତ୍ତମାନ କୌଣସି ${esc(labelFallback)} ଯୋଡ଼ାଯାଇନାହିଁ।</div>`;
+    return;
+  }
+
   timelineListEl.innerHTML = list.map((item, idx) => {
     const isEditing = activeEdit.listKey === listKey && activeEdit.index === idx;
+    const isLive = item.status === "ଚାଲୁଅଛି";
     const meta = getStatusMeta(item.status);
     const displayNo = item.no ?? (idx + 1);
-    const displayTitle = (item.isCustom ? item.customTitle : item.title) || "ନୀତି";
+    const currentName = String((item.isCustom ? item.customTitle : item.title) || "").trim();
+    const displayTitle = currentName || `ନୂଆ ${labelFallback}`;
     const startStr = fmtTime(item.startH, item.startM, item.startP);
-    const endStr = fmtTime(item.endH, item.endM, item.endP);
-
-    const catOptions = catalog
-      .map((c) => `<option value="${esc(c.title)}" ${!item.isCustom && item.title === c.title ? "selected" : ""}>${esc(c.title)}</option>`)
-      .join("");
+    const endStr = isLive ? "--:--" : fmtTime(item.endH, item.endM, item.endP);
+    const isUnsaved = item.backendId === null || item.backendId === undefined;
+    const pubLabel = item.isPublished === false ? "ଡ୍ରାଫ୍ଟ" : "ପ୍ରକାଶିତ";
 
     return `
       <div class="timeline-row ${meta.rowClass}">
@@ -1395,7 +1884,7 @@ function renderTimeline(listKey) {
           <span class="step-badge">${esc(toOdiaNum(displayNo))}</span>
         </div>
 
-        <div class="niti-item-box ${isEditing ? "is-editing" : ""}" onclick="openBoxForEdit('${listKey}', ${idx})">
+        <div class="niti-item-box ${isEditing ? "is-editing is-open" : ""}" onclick="openBoxForEdit('${listKey}', ${idx})">
           <div class="niti-item-top">
             <h3 class="niti-item-title">${esc(displayTitle)}</h3>
             <span class="niti-pill ${meta.pillClass}">${esc(item.status)}</span>
@@ -1403,7 +1892,8 @@ function renderTimeline(listKey) {
 
           <div class="niti-time-line">
             <span><i class="fa-regular fa-clock"></i> ଆରମ୍ଭ ସମୟ: ${esc(startStr)}</span>
-            <span><i class="fa-regular fa-hourglass-half"></i> ସମାପନ ସମୟ: ${esc(endStr)}</span>
+            <span class="${isLive ? "is-end-empty" : ""}"><i class="fa-regular fa-hourglass-half"></i> ଶେଷ ସମୟ: ${esc(endStr)}</span>
+            <span class="file-label" style="max-width:none;">${isUnsaved ? "ସେଭ୍ ହୋଇନାହିଁ" : pubLabel}</span>
           </div>
 
           ${isEditing ? `
@@ -1420,10 +1910,7 @@ function renderTimeline(listKey) {
                 </div>
                 <div class="field">
                   <label>ନାମ</label>
-                  <select onchange="onNameSelect('${listKey}', ${idx}, this.value)">
-                    ${catOptions}
-                    <option value="__CUSTOM__" ${item.isCustom ? "selected" : ""}>+ ନୂଆ ଯୋଡ଼ନ୍ତୁ</option>
-                  </select>
+                  <input type="text" value="${esc(currentName)}" placeholder="${esc(labelFallback)} ନାମ ଲେଖନ୍ତୁ" oninput="onCustomInput('${listKey}', ${idx}, this.value)">
                 </div>
                 <div class="field">
                   <label>ସ୍ଥିତି</label>
@@ -1432,13 +1919,6 @@ function renderTimeline(listKey) {
                   </select>
                 </div>
               </div>
-
-              ${item.isCustom ? `
-                <div class="field">
-                  <label>ନୂଆ ନାମ</label>
-                  <input type="text" value="${esc(item.customTitle)}" placeholder="ନୂଆ ନାମ ଲେଖନ୍ତୁ" oninput="onCustomInput('${listKey}', ${idx}, this.value)">
-                </div>
-              ` : ""}
 
               <div class="grid-2">
                 <div class="field">
@@ -1450,37 +1930,22 @@ function renderTimeline(listKey) {
                   </div>
                 </div>
                 <div class="field">
-                  <label>ସମାପନ ସମୟ (୧୨ ଘଣ୍ଟିଆ)</label>
+                  <label>ଶେଷ ସମୟ (୧୨ ଘଣ୍ଟିଆ)</label>
                   <div class="hm-picker">
-                    <select onchange="onFieldChange('${listKey}', ${idx}, 'endH', this.value)">${opts(HOURS, item.endH, true)}</select>
-                    <select onchange="onFieldChange('${listKey}', ${idx}, 'endM', this.value)">${opts(MINUTES, item.endM, true)}</select>
-                    <select onchange="onFieldChange('${listKey}', ${idx}, 'endP', this.value)">${opts(["AM", "PM"], item.endP)}</select>
+                    <select ${isLive ? "disabled" : ""} onchange="onFieldChange('${listKey}', ${idx}, 'endH', this.value)">${opts(HOURS, item.endH, true)}</select>
+                    <select ${isLive ? "disabled" : ""} onchange="onFieldChange('${listKey}', ${idx}, 'endM', this.value)">${opts(MINUTES, item.endM, true)}</select>
+                    <select ${isLive ? "disabled" : ""} onchange="onFieldChange('${listKey}', ${idx}, 'endP', this.value)">${opts(["AM", "PM"], item.endP)}</select>
                   </div>
-                </div>
-              </div>
-
-              <div class="grid-2">
-                <div class="field">
-                  <label>ଫଟୋ</label>
-                  <div class="photo-row">
-                    <label class="upload-btn">
-                      <i class="fa fa-upload"></i> ଫଟୋ ଅପଲୋଡ୍
-                      <input type="file" accept="image/*" onchange="onItemPhoto('${listKey}', ${idx}, this)">
-                    </label>
-                    ${item.photo ? `<img class="thumb" src="${esc(item.photo)}" alt="">` : `<span class="thumb"></span>`}
-                    <span class="file-label">${esc(item.photoName || "ଫଟୋ ନାହିଁ")}</span>
-                  </div>
-                </div>
-                <div class="field">
-                  <label>ବିବରଣୀ</label>
-                  <textarea oninput="onFieldChange('${listKey}', ${idx}, 'info', this.value)">${esc(item.info)}</textarea>
+                  ${isLive ? `<span class="field-hint">ଚାଲୁଅଛି ସ୍ଥିତିରେ ଶେଷ ସମୟ --:-- ରହିବ।</span>` : ""}
                 </div>
               </div>
 
               <div class="editor-actions">
-                <button type="button" class="action-btn soft" onclick="toggleTimelinePublish(event, '${listKey}', ${idx})">${item.isPublished === false ? "ପ୍ରକାଶ କରନ୍ତୁ" : "ଅପ୍ରକାଶ କରନ୍ତୁ"}</button>
-                <button type="button" class="action-btn soft" onclick="deleteTimelineItem(event, '${listKey}', ${idx})">ଡିଲିଟ୍</button>
-                <button type="button" class="action-btn" onclick="closeBoxEdit(event, '${listKey}', ${idx})">ସେଭ୍</button>
+                <button type="button" class="action-btn soft" onclick="closeBoxEdit(event, '${listKey}', ${idx})"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ବନ୍ଦ</span></button>
+                ${item.isPublished !== false && !isUnsaved ? `<button type="button" class="action-btn soft" onclick="toggleTimelinePublish(event, '${listKey}', ${idx})"><i class="fa-regular fa-eye-slash" aria-hidden="true"></i><span>ଅପ୍ରକାଶ କରନ୍ତୁ</span></button>` : ""}
+                <button type="button" class="action-btn soft" onclick="deleteTimelineItem(event, '${listKey}', ${idx})"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ଡିଲିଟ୍</span></button>
+                <button type="button" class="action-btn soft" onclick="saveTimelineItemToBackend('${listKey}', ${idx}, false)"><i class="fa-regular fa-file-lines" aria-hidden="true"></i><span>ଡ୍ରାଫ୍ଟ</span></button>
+                <button type="button" class="action-btn" onclick="saveTimelineItemToBackend('${listKey}', ${idx}, true)"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span>ସେଭ୍</span></button>
               </div>
             </div>
           ` : ""}
@@ -1500,11 +1965,9 @@ function renderSections() {
 
   const nTitle = document.getElementById("noticeTitle");
   const nContent = document.getElementById("noticeContent");
-  const nPub = document.getElementById("noticePublished");
   const nRecords = document.getElementById("noticeRecordsList");
   if (nTitle) nTitle.value = state.notice.title || "";
   if (nContent) nContent.value = state.notice.content || "";
-  if (nPub) nPub.value = state.notice.isPublished === false ? "false" : "true";
   if (nRecords) {
     nRecords.textContent = `ବ୍ୟାକଏଣ୍ଡ ସୂଚନା: ${toOdiaNum(noticesList.length)} | ମିଡିଆ ଫାଇଲ୍: ${toOdiaNum(mediaLibrary.length)}`;
   }
@@ -1519,6 +1982,7 @@ function renderSections() {
   renderScheduleDateControls();
   renderHundiSection();
   renderGalleryAdminPanel();
+  renderSangeetAdminPanel();
 }
 
 function renderAll() {
@@ -1874,6 +2338,7 @@ function validateUploadMime(file, expectedPrefix) {
   if (mime.startsWith(expectedPrefix + "/")) return true;
   if (expectedPrefix === "image" && /\.(jpe?g|png|webp|gif)$/i.test(file.name || "")) return true;
   if (expectedPrefix === "video" && /\.(mp4|webm|mov|m4v)$/i.test(file.name || "")) return true;
+  if (expectedPrefix === "audio" && /\.(mp3|wav|ogg|m4a|aac|flac)$/i.test(file.name || "")) return true;
   return false;
 }
 
@@ -2160,7 +2625,7 @@ async function toggleDailyVideoPublish(catKey) {
   renderGalleryAdminPanel();
 }
 
-async function saveDailyVideo(catKey) {
+async function saveDailyVideo(catKey, shouldPublish = false) {
   const cat = GALLERY_DAILY_CATEGORIES.find((c) => c.key === catKey);
   if (!cat) return;
   const slot = getDailySlotModel(cat);
@@ -2229,11 +2694,26 @@ async function saveDailyVideo(catKey) {
     // Backend create and update both set status to DRAFT
     slot.status = "DRAFT";
     slot.isPublished = false;
-    setGalleryBannerStatus(`${cat.label} ଡ୍ରାଫ୍ଟ (DRAFT) ଭାବେ ସେଭ୍ ହେଲା। ପ୍ରକାଶ କରିବାକୁ 'ପ୍ରକାଶ କରନ୍ତୁ' କ୍ଲିକ୍ କରନ୍ତୁ।`, "success");
-    notify(`${cat.label} ଡ୍ରାଫ୍ଟ ଭାବେ ସେଭ୍ ହେଲା।`);
+
+    if (shouldPublish && hasBackendGalleryId(slot)) {
+      const pubRes = await api.publishGalleryItem(slot.id);
+      if (pubRes && pubRes.ok) {
+        slot.status = "PUBLISHED";
+        slot.isPublished = true;
+        setGalleryBannerStatus(`${cat.label} ସେଭ୍ ଓ ପ୍ରକାଶିତ ହେଲା।`, "success");
+        notify(`${cat.label} ସେଭ୍ ଓ ପ୍ରକାଶିତ ହେଲା।`);
+      } else {
+        handleApiFailure(pubRes, `${cat.label} ପ୍ରକାଶ`);
+        setGalleryBannerStatus(`${cat.label} ଡ୍ରାଫ୍ଟ ଭାବେ ସେଭ୍ ହେଲା, କିନ୍ତୁ ପ୍ରକାଶ ହୋଇପାରିଲା ନାହିଁ।`, "error");
+      }
+    } else {
+      setGalleryBannerStatus(`${cat.label} ଡ୍ରାଫ୍ଟ ଭାବେ ସେଭ୍ ହେଲା।`, "success");
+      notify(`${cat.label} ଡ୍ରାଫ୍ଟ ଭାବେ ସେଭ୍ ହେଲା।`);
+    }
   } finally {
     galleryBusyKeys.delete(busyKey);
     renderGalleryAdminPanel();
+    renderHomeOverview();
   }
 }
 
@@ -2341,7 +2821,6 @@ function syncSpecialFormFields() {
   const headingEl = document.getElementById("specialFormHeading");
   const titleEl = document.getElementById("specialVideoTitle");
   const dateEl = document.getElementById("specialVideoDate");
-  const pubEl = document.getElementById("specialVideoPublished");
   const fileNameEl = document.getElementById("specialVideoFileName");
   const thumbNameEl = document.getElementById("specialVideoThumbName");
   const cancelBtn = document.getElementById("specialCancelEditBtn");
@@ -2349,7 +2828,6 @@ function syncSpecialFormFields() {
   if (headingEl) headingEl.textContent = editingSpecialIndex >= 0 ? "ବିଶେଷ ଭିଡିଓ ସମ୍ପାଦନ କରନ୍ତୁ" : "ନୂଆ ବିଶେଷ ଭିଡିଓ ଯୋଡ଼ନ୍ତୁ";
   if (titleEl) titleEl.value = specialDraft.title || "";
   if (dateEl) dateEl.value = specialDraft.eventDate || "";
-  if (pubEl) pubEl.value = specialDraft.isPublished === true ? "true" : "false";
   if (fileNameEl) fileNameEl.textContent = specialDraft.videoName || (specialDraft.mediaId ? `ଭିଡିଓ (#${toOdiaNum(specialDraft.mediaId)})` : (specialDraft.url ? "ଭିଡିଓ ସଂଯୁକ୍ତ" : "ଭିଡିଓ ନାହିଁ"));
   if (thumbNameEl) thumbNameEl.textContent = specialDraft.thumbName || (specialDraft.posterMediaId ? `ଥମ୍ବନେଲ୍ (#${toOdiaNum(specialDraft.posterMediaId)})` : (specialDraft.thumbnailUrl ? "କଷ୍ଟମ୍ ଥମ୍ବନେଲ୍" : "ସ୍ୱୟଂଚାଳିତ"));
   if (cancelBtn) cancelBtn.style.display = editingSpecialIndex >= 0 ? "inline-flex" : "none";
@@ -2370,7 +2848,7 @@ function editSpecialVideo(idx) {
   syncSpecialFormFields();
 }
 
-async function saveSpecialVideoDraft() {
+async function saveSpecialVideo(shouldPublish = false) {
   const titleEl = document.getElementById("specialVideoTitle");
   const dateEl = document.getElementById("specialVideoDate");
 
@@ -2462,18 +2940,37 @@ async function saveSpecialVideoDraft() {
     record.status = "DRAFT";
     record.isPublished = false;
 
+    if (shouldPublish && hasBackendGalleryId(record)) {
+      const pubRes = await api.publishGalleryItem(record.id);
+      if (pubRes && pubRes.ok) {
+        record.status = "PUBLISHED";
+        record.isPublished = true;
+        setGalleryBannerStatus("ବିଶେଷ ଭିଡିଓ ସେଭ୍ ଓ ପ୍ରକାଶିତ ହେଲା।", "success");
+        notify("ବିଶେଷ ଭିଡିଓ ସେଭ୍ ଓ ପ୍ରକାଶିତ ହେଲା।");
+      } else {
+        handleApiFailure(pubRes, "ବିଶେଷ ଭିଡିଓ ପ୍ରକାଶ");
+        setGalleryBannerStatus("ବିଶେଷ ଭିଡିଓ ଡ୍ରାଫ୍ଟ ଭାବେ ସେଭ୍ ହେଲା, କିନ୍ତୁ ପ୍ରକାଶ ହୋଇପାରିଲା ନାହିଁ।", "error");
+      }
+    } else {
+      setGalleryBannerStatus("ବିଶେଷ ଭିଡିଓ ଡ୍ରାଫ୍ଟ ଭାବେ ସେଭ୍ ହେଲା।", "success");
+      notify("ବିଶେଷ ଭିଡିଓ ଡ୍ରାଫ୍ଟ ଭାବେ ସେଭ୍ ହେଲା।");
+    }
+
     if (editingSpecialIndex >= 0) {
       gallerySpecialVideos[editingSpecialIndex] = record;
     } else {
       gallerySpecialVideos.unshift(record);
     }
     resetSpecialVideoForm();
-    setGalleryBannerStatus("ବିଶେଷ ଭିଡିଓ ଡ୍ରାଫ୍ଟ (DRAFT) ଭାବେ ସେଭ୍ ହେଲା। ପ୍ରକାଶ କରିବାକୁ 'ପ୍ରକାଶ କରନ୍ତୁ' କ୍ଲିକ୍ କରନ୍ତୁ।", "success");
-    notify("ବିଶେଷ ଭିଡିଓ ଡ୍ରାଫ୍ଟ ଭାବେ ସେଭ୍ ହେଲା।");
   } finally {
     galleryBusyKeys.delete(busyKey);
     renderGalleryAdminPanel();
+    renderHomeOverview();
   }
+}
+
+async function saveSpecialVideoDraft() {
+  return saveSpecialVideo(false);
 }
 
 async function toggleSpecialVideoPublish(idx) {
@@ -2554,8 +3051,8 @@ function renderGalleryAdminPanel() {
               <img src="${esc(safeAdminMediaUrl(item.url))}" alt="ଗ୍ୟାଲେରୀ ଫଟୋ">
             </div>
             <div class="admin-media-card-actions">
-              <button type="button" class="admin-mini-btn ${pubClass}" onclick="toggleGalleryPhotoPublish(${idx})">${pubText}</button>
-              <button type="button" class="admin-mini-btn" onclick="deleteGalleryPhoto(${idx})">ଡିଲିଟ୍</button>
+              <button type="button" class="admin-mini-btn ${pubClass}" onclick="toggleGalleryPhotoPublish(${idx})"><i class="${item.isPublished === false ? "fa-solid fa-check" : "fa-regular fa-eye-slash"}" aria-hidden="true"></i><span>${pubText}</span></button>
+              <button type="button" class="admin-mini-btn" onclick="deleteGalleryPhoto(${idx})"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ଡିଲିଟ୍</span></button>
             </div>
           </div>
         `;
@@ -2598,12 +3095,13 @@ function renderGalleryAdminPanel() {
                 <i class="fa-regular fa-image" aria-hidden="true"></i> ଥମ୍ବନେଲ୍ ବଦଳାନ୍ତୁ
                 <input type="file" accept="image/*" onchange="onDailyThumbUpload('${cat.key}', this)">
               </label>
-              ${slot.thumbnailUrl ? `<button type="button" class="admin-mini-btn" onclick="clearDailyThumb('${cat.key}')">ସ୍ୱୟଂଚାଳିତ ଥମ୍ବନେଲ୍</button>` : ""}
+              ${slot.thumbnailUrl ? `<button type="button" class="admin-mini-btn" onclick="clearDailyThumb('${cat.key}')"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span>ସ୍ୱୟଂଚାଳିତ ଥମ୍ବନେଲ୍</span></button>` : ""}
             </div>
             <div class="editor-actions">
-              <button type="button" class="admin-mini-btn ${pubClass}" onclick="toggleDailyVideoPublish('${cat.key}')">${slot.isPublished === false ? "ପ୍ରକାଶ କରନ୍ତୁ" : "ଅପ୍ରକାଶ କରନ୍ତୁ"}</button>
-              <button type="button" class="admin-mini-btn" onclick="deleteDailyVideo('${cat.key}')">ଡିଲିଟ୍</button>
-              <button type="button" class="action-btn" onclick="saveDailyVideo('${cat.key}')">ସେଭ୍</button>
+              <button type="button" class="admin-mini-btn ${pubClass}" onclick="toggleDailyVideoPublish('${cat.key}')"><i class="${slot.isPublished === false ? "fa-solid fa-check" : "fa-regular fa-eye-slash"}" aria-hidden="true"></i><span>${slot.isPublished === false ? "ପ୍ରକାଶ କରନ୍ତୁ" : "ଅପ୍ରକାଶ କରନ୍ତୁ"}</span></button>
+              <button type="button" class="admin-mini-btn" onclick="deleteDailyVideo('${cat.key}')"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ଡିଲିଟ୍</span></button>
+              <button type="button" class="action-btn soft" onclick="saveDailyVideo('${cat.key}', false)"><i class="fa-regular fa-file-lines" aria-hidden="true"></i><span>ଡ୍ରାଫ୍ଟ</span></button>
+              <button type="button" class="action-btn" onclick="saveDailyVideo('${cat.key}', true)"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span>ସେଭ୍</span></button>
             </div>
           </div>
         </div>
@@ -2633,9 +3131,9 @@ function renderGalleryAdminPanel() {
               </div>
               <div class="file-label" style="max-width:none;">ତାରିଖ: ${esc(formatHundiDateDDMMYYYY(item.eventDate))}</div>
               <div class="editor-actions">
-                <button type="button" class="admin-mini-btn" onclick="editSpecialVideo(${idx})">ସମ୍ପାଦନ</button>
-                <button type="button" class="admin-mini-btn ${pubClass}" onclick="toggleSpecialVideoPublish(${idx})">${item.isPublished === false ? "ପ୍ରକାଶ କରନ୍ତୁ" : "ଅପ୍ରକାଶ କରନ୍ତୁ"}</button>
-                <button type="button" class="admin-mini-btn" onclick="deleteSpecialVideo(${idx})">ଡିଲିଟ୍</button>
+                <button type="button" class="admin-mini-btn" onclick="editSpecialVideo(${idx})"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i><span>ସମ୍ପାଦନ</span></button>
+                <button type="button" class="admin-mini-btn ${pubClass}" onclick="toggleSpecialVideoPublish(${idx})"><i class="${item.isPublished === false ? "fa-solid fa-check" : "fa-regular fa-eye-slash"}" aria-hidden="true"></i><span>${item.isPublished === false ? "ପ୍ରକାଶ କରନ୍ତୁ" : "ଅପ୍ରକାଶ କରନ୍ତୁ"}</span></button>
+                <button type="button" class="admin-mini-btn" onclick="deleteSpecialVideo(${idx})"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ଡିଲିଟ୍</span></button>
               </div>
             </div>
           </div>
@@ -2665,8 +3163,8 @@ function renderGalleryAdminPanel() {
         const idTag = mediaId !== null ? ` #${toOdiaNum(mediaId)}` : "";
         const actionsHtml = mediaId !== null
           ? (isVid
-            ? `<button type="button" class="admin-mini-btn" onclick="selectMediaLibraryAsset(${rawIdx}, 'special-video')">ଭିଡିଓ ବାଛନ୍ତୁ</button>`
-            : `<button type="button" class="admin-mini-btn" onclick="selectMediaLibraryAsset(${rawIdx}, 'photo')">ଫଟୋ ଯୋଡ଼ନ୍ତୁ</button><button type="button" class="admin-mini-btn" onclick="selectMediaLibraryAsset(${rawIdx}, 'special-poster')">ଥମ୍ବନେଲ୍</button>`)
+            ? `<button type="button" class="admin-mini-btn" onclick="selectMediaLibraryAsset(${rawIdx}, 'special-video')"><i class="fa-solid fa-video" aria-hidden="true"></i><span>ଭିଡିଓ ବାଛନ୍ତୁ</span></button>`
+            : `<button type="button" class="admin-mini-btn" onclick="selectMediaLibraryAsset(${rawIdx}, 'photo')"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>ଫଟୋ ଯୋଡ଼ନ୍ତୁ</span></button><button type="button" class="admin-mini-btn" onclick="selectMediaLibraryAsset(${rawIdx}, 'special-poster')"><i class="fa-regular fa-image" aria-hidden="true"></i><span>ଥମ୍ବନେଲ୍</span></button>`)
           : "";
         return `
           <div class="admin-lib-item">
@@ -2681,6 +3179,321 @@ function renderGalleryAdminPanel() {
       }).join("");
     }
   }
+}
+
+/* ==========================================================================
+ * ସଙ୍ଗୀତ ପରିଚାଳନା (Admin Panel — Niti-style multi-box timeline)
+ * - ଅଡିଓ / ଥମ୍ବନେଲ୍ ଅପଲୋଡ୍: ବିଦ୍ୟମାନ POST /api/media/upload
+ * - ସେଭ୍ ହୋଇଥିବା ଗୀତ ତାଲିକା localStorage (sri_mandira_sangeet_v1) ରେ ସୁରକ୍ଷିତ ରହେ।
+ * ========================================================================== */
+function onSangeetNoOptionChange(idx, val) {
+  const song = sangeetSongs[idx];
+  if (!song) return;
+  if (val === "__CUSTOM_NO__") {
+    song.customNoMode = true;
+    renderSangeetAdminPanel();
+    return;
+  }
+  song.customNoMode = false;
+  const targetNo = Math.max(1, parseInt(val, 10) || 1);
+  renumberCascade(sangeetSongs, idx, targetNo);
+  if (sangeetSongs.some((s) => s && s.isSaved === true)) {
+    saveSangeetSongsToStorage();
+  }
+  markSectionDirty("sangeet");
+  saveAdminDraft();
+  renderSangeetAdminPanel();
+}
+
+function onSangeetCustomNoInput(idx, val) {
+  const num = parseInt(val, 10);
+  if (Number.isNaN(num) || num < 1) return;
+  renumberCascade(sangeetSongs, idx, num);
+  if (sangeetSongs.some((s) => s && s.isSaved === true)) {
+    saveSangeetSongsToStorage();
+  }
+  markSectionDirty("sangeet");
+  saveAdminDraft();
+  renderSangeetAdminPanel();
+}
+
+function onSangeetFieldChange(idx, field, val) {
+  const song = sangeetSongs[idx];
+  if (!song) return;
+  const strVal = String(val ?? "");
+  if (field === "title") {
+    song.title = strVal;
+    const titleEl = document.getElementById(`sangeetRowTitle-${idx}`);
+    if (titleEl) titleEl.textContent = strVal.trim() || "ନୂଆ ଗୀତ";
+  } else if (field === "singer") {
+    song.singer = strVal;
+    song.artist = strVal;
+    const singerEl = document.getElementById(`sangeetRowSinger-${idx}`);
+    if (singerEl) singerEl.textContent = strVal.trim() || "ଅଜ୍ଞାତ ଗାୟକ";
+  }
+  markSectionDirty("sangeet");
+  saveAdminDraft();
+}
+
+async function onSangeetItemAudioUpload(idx, inputEl) {
+  const song = sangeetSongs[idx];
+  const file = inputEl && inputEl.files && inputEl.files[0];
+  if (!song || !file) return;
+  if (!isAuthenticated) {
+    handleApiFailure({ unauthenticated: true }, "ଅଡିଓ ଅପଲୋଡ୍");
+    inputEl.value = "";
+    return;
+  }
+  if (!validateUploadMime(file, "audio")) {
+    notify("ଦୟାକରି ବୈଧ ଅଡିଓ ଫାଇଲ୍ ବାଛନ୍ତୁ।");
+    inputEl.value = "";
+    return;
+  }
+  notify("ଅଡିଓ ଅପଲୋଡ୍ ହେଉଛି...");
+  const up = await readUpload(file);
+  inputEl.value = "";
+  if (!up) return;
+  song.audioUrl = safeAdminMediaUrl(up.url);
+  song.audioName = up.name || file.name;
+  markSectionDirty("sangeet");
+  saveAdminDraft();
+  renderSangeetAdminPanel();
+  notify("ଅଡିଓ ଅପଲୋଡ୍ ସଫଳ ହେଲା।");
+}
+
+async function onSangeetItemThumbUpload(idx, inputEl) {
+  const song = sangeetSongs[idx];
+  const file = inputEl && inputEl.files && inputEl.files[0];
+  if (!song || !file) return;
+  if (!isAuthenticated) {
+    handleApiFailure({ unauthenticated: true }, "ଥମ୍ବନେଲ୍ ଅପଲୋଡ୍");
+    inputEl.value = "";
+    return;
+  }
+  if (!validateUploadMime(file, "image")) {
+    notify("ଦୟାକରି ବୈଧ ଫଟୋ ଫାଇଲ୍ ବାଛନ୍ତୁ।");
+    inputEl.value = "";
+    return;
+  }
+  const up = await readUpload(file);
+  inputEl.value = "";
+  if (!up) return;
+  song.coverUrl = safeAdminMediaUrl(up.url);
+  song.coverName = up.name || file.name;
+  markSectionDirty("sangeet");
+  saveAdminDraft();
+  renderSangeetAdminPanel();
+  notify("ଥମ୍ବନେଲ୍ ଅପଲୋଡ୍ ହେଲା।");
+}
+
+function clearSangeetItemThumb(idx) {
+  const song = sangeetSongs[idx];
+  if (!song) return;
+  song.coverUrl = "";
+  song.coverName = "";
+  markSectionDirty("sangeet");
+  saveAdminDraft();
+  renderSangeetAdminPanel();
+}
+
+function saveSangeetItem(ev, idx, shouldPublish, options) {
+  if (ev) ev.stopPropagation();
+  const opts = options || {};
+  const song = sangeetSongs[idx];
+  if (!song) return false;
+  const title = String(song.title || "").trim();
+  const singer = String(song.singer || song.artist || "").trim();
+  const audioUrl = safeAdminMediaUrl(song.audioUrl || "");
+
+  if (!title) {
+    if (!opts.silent) notify("ଦୟାକରି ଗୀତର ନାମ ଲେଖନ୍ତୁ।");
+    return false;
+  }
+  if (!audioUrl) {
+    if (!opts.silent) notify("ଦୟାକରି ଏକ ଅଡିଓ ଫାଇଲ୍ ଅପଲୋଡ୍ କରନ୍ତୁ।");
+    return false;
+  }
+
+  song.id = song.id || `song-${Date.now()}-${idx}`;
+  song.title = title;
+  song.singer = singer;
+  song.artist = singer;
+  song.audioUrl = audioUrl;
+  song.coverUrl = safeAdminMediaUrl(song.coverUrl || "");
+  song.isPublished = typeof shouldPublish === "boolean" ? shouldPublish : (song.isPublished === true);
+  song.isSaved = true;
+  song.addedAt = song.addedAt || new Date().toISOString();
+
+  // Persist ONLY saved songs so unsaved sibling boxes remain untouched in the UI
+  saveSangeetSongsToStorage();
+  if (!hasUnsavedSongs()) {
+    markSectionClean("sangeet");
+  } else {
+    markSectionDirty("sangeet");
+  }
+  saveAdminDraft();
+
+  if (!opts.keepOpen) {
+    activeEdit = { listKey: null, index: null };
+  }
+  if (!opts.silent) {
+    notify(song.isPublished ? "ଗୀତ ସେଭ୍ ଓ ପ୍ରକାଶିତ ହେଲା।" : "ଗୀତ ଡ୍ରାଫ୍ଟ ଭାବେ ସେଭ୍ ହେଲା।");
+  }
+  renderSangeetAdminPanel();
+  renderHomeOverview();
+  return true;
+}
+
+function toggleSangeetPublish(ev, idx, nextState) {
+  if (ev) ev.stopPropagation();
+  const song = sangeetSongs[idx];
+  if (!song) return;
+  const targetPub = typeof nextState === "boolean" ? nextState : !song.isPublished;
+  if (song.isSaved === true) {
+    saveSangeetItem(null, idx, targetPub, { keepOpen: true });
+    return;
+  }
+  song.isPublished = targetPub;
+  markSectionDirty("sangeet");
+  saveAdminDraft();
+  notify(targetPub ? "ପ୍ରକାଶିତ ଚିହ୍ନଟ ହେଲା — ସେଭ୍ କରନ୍ତୁ" : "ଡ୍ରାଫ୍ଟ ଭାବେ ଚିହ୍ନଟ ହେଲା");
+  renderSangeetAdminPanel();
+  renderHomeOverview();
+}
+
+function deleteSangeetSong(ev, idx) {
+  if (ev) ev.stopPropagation();
+  if (!sangeetSongs[idx]) return;
+  sangeetSongs.splice(idx, 1);
+  renumberCascade(sangeetSongs, 0, 1);
+  saveSangeetSongsToStorage();
+  if (!hasUnsavedSongs()) {
+    markSectionClean("sangeet");
+  } else {
+    markSectionDirty("sangeet");
+  }
+  activeEdit = { listKey: null, index: null };
+  saveAdminDraft();
+  renderSangeetAdminPanel();
+  renderHomeOverview();
+  notify("ଗୀତ ହଟାଗଲା।");
+}
+
+function renderSangeetAdminPanel() {
+  const listEl = document.getElementById("sangeetTimelineList");
+  if (!listEl) return;
+
+  if (!sangeetSongs.length) {
+    listEl.innerHTML = `<div class="file-label" style="max-width:none;text-align:center;padding:18px 10px;">ବର୍ତ୍ତମାନ କୌଣସି ଗୀତ ଯୋଡ଼ାଯାଇନାହିଁ।</div>`;
+    return;
+  }
+
+  listEl.innerHTML = sangeetSongs.map((song, idx) => {
+    const isEditing = activeEdit.listKey === "sangeet" && activeEdit.index === idx;
+    const isSaved = song.isSaved === true;
+    const isPub = isSaved && song.isPublished === true;
+    const displayNo = song.no ?? (idx + 1);
+    const displayTitle = String(song.title || "").trim() || "ନୂଆ ଗୀତ";
+    const displaySinger = String(song.singer || song.artist || "").trim() || "ଅଜ୍ଞାତ ଗାୟକ";
+    const statusText = !isSaved ? "ସେଭ୍ ହୋଇନାହିଁ" : (isPub ? "ପ୍ରକାଶିତ" : "ଡ୍ରାଫ୍ଟ");
+    const audioLabel = song.audioName || (song.audioUrl ? "ଅଡିଓ ସଂଯୁକ୍ତ" : "ଅଡିଓ ନାହିଁ");
+    const thumbLabel = song.coverName || (song.coverUrl ? "ଥମ୍ବନେଲ୍ ସଂଯୁକ୍ତ" : "ଥମ୍ବନେଲ୍ ନାହିଁ");
+    const thumbHtml = song.coverUrl
+      ? `<img src="${esc(safeAdminMediaUrl(song.coverUrl))}" alt="${esc(displayTitle)}">`
+      : `<i class="fa-solid fa-music" aria-hidden="true"></i>`;
+    const rowClass = isPub ? "is-live" : (isSaved ? "is-upcoming" : "is-pending");
+    const pillClass = isPub ? "pill-live" : (isSaved ? "pill-upcoming" : "pill-pending");
+    const pillLabel = isPub ? "ପ୍ରକାଶିତ" : "ଅପ୍ରକାଶିତ";
+    const iconClass = isPub
+      ? "fa-regular fa-circle-check"
+      : (isSaved ? "fa-regular fa-file-lines" : "fa-regular fa-clock");
+
+    return `
+      <div class="timeline-row ${rowClass}">
+        <div class="node-col">
+          <span class="step-badge">${esc(toOdiaNum(displayNo))}</span>
+        </div>
+
+        <div class="niti-item-box ${isEditing ? "is-editing is-open" : ""}" onclick="openBoxForEdit('sangeet', ${idx})">
+          <div class="sangeet-row-head">
+            <div class="sangeet-row-thumb">${thumbHtml}</div>
+            <div class="sangeet-row-meta">
+              <div class="niti-item-top">
+                <h3 class="niti-item-title" id="sangeetRowTitle-${idx}">${esc(displayTitle)}</h3>
+                <span class="niti-pill ${pillClass}">${esc(pillLabel)}</span>
+              </div>
+              <div class="niti-time-line">
+                <span><i class="fa-solid fa-microphone" aria-hidden="true"></i> <span id="sangeetRowSinger-${idx}">${esc(displaySinger)}</span></span>
+                <span class="file-label" style="max-width:none;">${esc(statusText)}</span>
+              </div>
+            </div>
+          </div>
+
+          ${song.audioUrl ? `<audio class="sangeet-row-audio" controls preload="metadata" src="${esc(safeAdminMediaUrl(song.audioUrl))}" onclick="event.stopPropagation()"></audio>` : ""}
+
+          ${isEditing ? `
+            <div class="admin-editor-box" onclick="event.stopPropagation()">
+              <div class="grid-3">
+                <div class="field">
+                  <label>ନମ୍ବର</label>
+                  <select onchange="onSangeetNoOptionChange(${idx}, this.value)">
+                    ${numberOptions20(displayNo, Boolean(song.customNoMode))}
+                  </select>
+                  ${song.customNoMode ? `
+                    <input type="number" min="1" value="${esc(displayNo)}" placeholder="ନମ୍ବର ଲେଖନ୍ତୁ" oninput="onSangeetCustomNoInput(${idx}, this.value)">
+                  ` : ""}
+                </div>
+                <div class="field">
+                  <label>ଗୀତ ନାମ</label>
+                  <input type="text" value="${esc(song.title || "")}" placeholder="ଗୀତର ନାମ ଲେଖନ୍ତୁ" oninput="onSangeetFieldChange(${idx}, 'title', this.value)">
+                </div>
+                <div class="field">
+                  <label>ଗାୟକଙ୍କ ନାମ</label>
+                  <input type="text" value="${esc(song.singer || song.artist || "")}" placeholder="ଗାୟକଙ୍କ ନାମ ଲେଖନ୍ତୁ" oninput="onSangeetFieldChange(${idx}, 'singer', this.value)">
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label>ଅଡିଓ ଫାଇଲ୍</label>
+                  <div class="photo-row">
+                    <label class="upload-btn">
+                      <i class="fa fa-upload" aria-hidden="true"></i> ଅଡିଓ ଅପଲୋଡ୍
+                      <input type="file" accept="audio/*" onchange="onSangeetItemAudioUpload(${idx}, this)">
+                    </label>
+                    <span class="file-label">${esc(audioLabel)}</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label>ଥମ୍ବନେଲ୍ (ଇଚ୍ଛାଧୀନ)</label>
+                  <div class="photo-row">
+                    <label class="upload-btn">
+                      <i class="fa-regular fa-image" aria-hidden="true"></i> ଥମ୍ବନେଲ୍ ଅପଲୋଡ୍
+                      <input type="file" accept="image/*" onchange="onSangeetItemThumbUpload(${idx}, this)">
+                    </label>
+                    ${song.coverUrl ? `<button type="button" class="action-btn soft" onclick="clearSangeetItemThumb(${idx})"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ହଟାନ୍ତୁ</span></button>` : ""}
+                    <span class="file-label">${esc(thumbLabel)}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="editor-actions">
+                <button type="button" class="action-btn soft" onclick="closeBoxEdit(event, 'sangeet', ${idx})"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ବନ୍ଦ</span></button>
+                ${isPub ? `<button type="button" class="action-btn soft" onclick="toggleSangeetPublish(event, ${idx}, false)"><i class="fa-regular fa-eye-slash" aria-hidden="true"></i><span>ଅପ୍ରକାଶ କରନ୍ତୁ</span></button>` : ""}
+                <button type="button" class="action-btn soft" onclick="deleteSangeetSong(event, ${idx})"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ଡିଲିଟ୍</span></button>
+                <button type="button" class="action-btn soft" onclick="saveSangeetItem(event, ${idx}, false)"><i class="fa-regular fa-file-lines" aria-hidden="true"></i><span>ଡ୍ରାଫ୍ଟ</span></button>
+                <button type="button" class="action-btn" onclick="saveSangeetItem(event, ${idx}, true)"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span>ସେଭ୍</span></button>
+              </div>
+            </div>
+          ` : ""}
+        </div>
+
+        <div class="right-mark-col">
+          <span class="right-status-icon"><i class="${iconClass}"></i></span>
+        </div>
+      </div>
+    `;
+  }).join("");
 }
 
 function esc(v) {
@@ -2724,6 +3537,31 @@ async function bootAdmin() {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
+  sangeetSongs = loadSangeetSongs();
+  applyPreBootDraft();
+
+  // Auto-save working drafts on any edit inside any admin section panel
+  ["niti", "mahaprasada", "darshana", "notice", "hundi", "sangeet", "gallery"].forEach((sectionKey) => {
+    const panelEl = document.getElementById("panel-" + sectionKey);
+    if (!panelEl || typeof panelEl.addEventListener !== "function") return;
+    const onPanelEdit = () => {
+      if (!isAuthenticated) return;
+      markSectionDirty(sectionKey);
+      saveAdminDraft();
+    };
+    panelEl.addEventListener("input", onPanelEdit, true);
+    panelEl.addEventListener("change", onPanelEdit, true);
+  });
+
+  // Always flush drafts on tab close, refresh, or switching away
+  if (typeof window.addEventListener === "function") {
+    window.addEventListener("beforeunload", saveAdminDraft);
+    window.addEventListener("pagehide", saveAdminDraft);
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") saveAdminDraft();
+  });
+
   const loginForm = document.getElementById("adminLoginForm");
   if (loginForm) {
     loginForm.addEventListener("submit", function (e) {

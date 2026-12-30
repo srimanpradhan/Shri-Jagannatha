@@ -16,14 +16,15 @@ function escapeHtml(value) {
 }
 
 function fmtTime(item) {
+  const isLive = item.status === "ଚାଲୁଅଛି" || item.status === "live" || item.state === "live";
   if (item.startTime || item.endTime) {
     return {
       start: toOdiaNum((item.startTime && String(item.startTime).trim()) || "--:--"),
-      end: toOdiaNum((item.endTime && String(item.endTime).trim()) || "--:--")
+      end: isLive ? "--:--" : toOdiaNum((item.endTime && String(item.endTime).trim()) || "--:--")
     };
   }
   const s = `${toOdiaNum(item.startH || "--")}:${toOdiaNum(item.startM || "--")} ${item.startP || ""}`.trim();
-  const e = `${toOdiaNum(item.endH || "--")}:${toOdiaNum(item.endM || "--")} ${item.endP || ""}`.trim();
+  const e = isLive ? "--:--" : `${toOdiaNum(item.endH || "--")}:${toOdiaNum(item.endM || "--")} ${item.endP || ""}`.trim();
   return { start: s || "--:--", end: e || "--:--" };
 }
 
@@ -72,12 +73,6 @@ let backendMahaDate = "";
 
 const timelineListEl = document.getElementById("mahaTimelineList");
 const mahaDateTextEl = document.getElementById("mahaDateText");
-const mahaModalBackdrop = document.getElementById("mahaModalBackdrop");
-const mahaModalTitle = document.getElementById("mahaModalTitle");
-const mahaModalPhoto = document.getElementById("mahaModalPhoto");
-const mahaModalInfo = document.getElementById("mahaModalInfo");
-const mahaModalClose = document.getElementById("mahaModalClose");
-const mahaModalOk = document.getElementById("mahaModalOk");
 
 function renderMahaDate(rawDateOverride) {
   if (!mahaDateTextEl) return;
@@ -158,22 +153,6 @@ function renderMahaEmpty(message) {
   timelineListEl.innerHTML = `<p class="empty-state-message" role="status">${escapeHtml(message)}</p>`;
 }
 
-function openMahaPopup(item) {
-  const title = (item.isCustom ? item.customTitle : item.title) || "ମହାପ୍ରସାଦ ବିବରଣୀ";
-  mahaModalTitle.textContent = title;
-  mahaModalPhoto.src = (item.photo && item.photo.trim()) ? item.photo.trim() : "../../../images/srimandir.jpg";
-  mahaModalPhoto.alt = title;
-  mahaModalInfo.textContent = item.info || "";
-
-  mahaModalBackdrop.classList.add("show");
-  document.body.style.overflow = "hidden";
-}
-
-function closeMahaPopup() {
-  mahaModalBackdrop.classList.remove("show");
-  document.body.style.overflow = "";
-}
-
 function renderMahaTimeline(items) {
   if (!Array.isArray(items) || !items.length) {
     renderMahaEmpty(EMPTY_MAHA_MESSAGE);
@@ -185,7 +164,6 @@ function renderMahaTimeline(items) {
 
   timelineListEl.innerHTML = currentItems.map((item, idx) => {
     const meta = getStatusMeta(item.status);
-    const safeId = escapeHtml(item.id || `maha_${idx}`);
     const displayNo = toOdiaNum(item.no ?? (idx + 1));
     const rawTitle = (item.isCustom ? item.customTitle : item.title) || "ମହାପ୍ରସାଦ";
     const times = fmtTime(item);
@@ -196,7 +174,7 @@ function renderMahaTimeline(items) {
           <span class="step-badge">${escapeHtml(displayNo)}</span>
         </div>
 
-        <button type="button" class="niti-item-box" data-maha-id="${safeId}">
+        <div class="niti-item-box">
           <div class="niti-item-top">
             <h3 class="niti-item-title">${escapeHtml(rawTitle)}</h3>
             <span class="niti-pill ${meta.pillClass}">${escapeHtml(meta.pillLabel)}</span>
@@ -204,9 +182,9 @@ function renderMahaTimeline(items) {
 
           <div class="niti-time-line">
             <span><i class="fa-regular fa-clock"></i> ଆରମ୍ଭ ସମୟ: ${escapeHtml(times.start)}</span>
-            <span><i class="fa-regular fa-hourglass-half"></i> ସମାପନ ସମୟ: ${escapeHtml(times.end)}</span>
+            <span><i class="fa-regular fa-hourglass-half"></i> ଶେଷ ସମୟ: ${escapeHtml(times.end)}</span>
           </div>
-        </button>
+        </div>
 
         <div class="right-mark-col">
           <span class="right-status-icon"><i class="${meta.iconClass}"></i></span>
@@ -214,14 +192,6 @@ function renderMahaTimeline(items) {
       </div>
     `;
   }).join("");
-
-  timelineListEl.querySelectorAll(".niti-item-box").forEach((btn) => {
-    btn.addEventListener("click", function () {
-      const targetId = this.getAttribute("data-maha-id");
-      const found = currentItems.find((x, i) => String(x.id || `maha_${i}`) === targetId);
-      if (found) openMahaPopup(found);
-    });
-  });
 
   scrollToCurrentMahaprasada();
 }
@@ -286,17 +256,7 @@ async function initMahaprasada() {
   });
 })();
 
-mahaModalClose.addEventListener("click", closeMahaPopup);
-mahaModalOk.addEventListener("click", closeMahaPopup);
-mahaModalBackdrop.addEventListener("click", function (e) {
-  if (e.target === mahaModalBackdrop) closeMahaPopup();
-});
 
-document.addEventListener("keydown", function (e) {
-  if (e.key === "Escape" && mahaModalBackdrop.classList.contains("show")) {
-    closeMahaPopup();
-  }
-});
 
 window.addEventListener("storage", function (e) {
   if (e.key === STORAGE_KEY || e.key === null) {

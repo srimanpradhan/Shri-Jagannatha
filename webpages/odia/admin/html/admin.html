@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>ପ୍ରଶାସନିକ ପରିଚାଳନା ଫଳକ</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="../css/admin.css?v=11">
+  <link rel="stylesheet" href="../css/admin.css?v=14">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="preconnect" href="https://shri-jagannatha-backend.onrender.com" crossorigin>
   <script>document.documentElement.setAttribute("data-sj-dom-state","loading");</script>
@@ -14,30 +14,32 @@
 <body class="has-two-level-nav admin-logged-out">
   <nav class="golden-navbar" aria-label="ପ୍ରଶାସନିକ ନେଭିଗେସନ୍">
     <div class="nav-brand-row">
-      <div class="left-section">
+      <a href="../../html/home.html" class="left-section" aria-label="ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ — ମୁଖ୍ୟ ପୃଷ୍ଠା">
         <img src="jaga3.png" alt="ଜଗନ୍ନାଥ ଲୋଗୋ" class="logo" onerror="this.onerror=null;this.src='../../../../images/srimandir.jpg';">
         <span class="logo-text">ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ</span>
-      </div>
+      </a>
     </div>
 
-    <input type="checkbox" id="menu-toggle">
+    <input type="checkbox" id="menu-toggle" aria-label="ମେନୁ ଟୋଗଲ୍">
     <label class="hamburger" for="menu-toggle" aria-label="ମେନୁ ଖୋଲନ୍ତୁ">
-      <svg viewBox="0 0 32 32">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
         <path class="line line-top-bottom" d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"></path>
         <path class="line" d="M7 16 27 16"></path>
       </svg>
     </label>
+    <label class="nav-drawer-backdrop" for="menu-toggle" aria-hidden="true"></label>
 
     <div class="nav-menu-row">
       <ul class="right-section">
-        <li><button type="button" class="nav-tab-btn" data-tab="home" onclick="switchTab('home')"><i class="fa fa-home"></i><span>ମୁଖ୍ୟ ପୃଷ୍ଠା</span></button></li>
-        <li><button type="button" class="nav-tab-btn" data-tab="niti" onclick="switchTab('niti')"><i class="fa fa-bell"></i><span>ଆଜିର ନୀତି</span></button></li>
-        <li><button type="button" class="nav-tab-btn" data-tab="mahaprasada" onclick="switchTab('mahaprasada')"><i class="fa fa-utensils"></i><span>ମହାପ୍ରସାଦ</span></button></li>
-        <li><button type="button" class="nav-tab-btn" data-tab="darshana" onclick="switchTab('darshana')"><i class="fa fa-gopuram"></i><span>ଦର୍ଶନ</span></button></li>
-        <li><button type="button" class="nav-tab-btn" data-tab="notice" onclick="switchTab('notice')"><i class="fa fa-bullhorn"></i><span>ସୂଚନା</span></button></li>
-        <li><button type="button" class="nav-tab-btn" data-tab="hundi" onclick="switchTab('hundi')"><i class="fa fa-coins"></i><span>ହୁଣ୍ଡି ସଂଗ୍ରହ</span></button></li>
-        <li><button type="button" class="nav-tab-btn" data-tab="gallery" onclick="switchTab('gallery')"><i class="fa-solid fa-photo-film"></i><span>ଗ୍ୟାଲେରୀ</span></button></li>
-        <li><button type="button" class="nav-tab-btn" onclick="openLangModal()"><i class="fa fa-globe"></i><span id="navLangLabel">ଭାଷା</span></button></li>
+        <li class="nav-item" data-nav-key="home"><button type="button" class="nav-tab-btn" data-tab="home" onclick="switchTab('home')"><i class="fa-solid fa-house" aria-hidden="true"></i><span>ମୁଖ୍ୟ ପୃଷ୍ଠା</span></button></li>
+        <li class="nav-item" data-nav-key="niti"><button type="button" class="nav-tab-btn" data-tab="niti" onclick="switchTab('niti')"><i class="fa-solid fa-bell" aria-hidden="true"></i><span>ଆଜିର ନୀତି</span></button></li>
+        <li class="nav-item" data-nav-key="mahaprasada"><button type="button" class="nav-tab-btn" data-tab="mahaprasada" onclick="switchTab('mahaprasada')"><i class="fa-solid fa-utensils" aria-hidden="true"></i><span>ମହାପ୍ରସାଦ</span></button></li>
+        <li class="nav-item" data-nav-key="darshana"><button type="button" class="nav-tab-btn" data-tab="darshana" onclick="switchTab('darshana')"><i class="fa-solid fa-gopuram" aria-hidden="true"></i><span>ଦର୍ଶନ</span></button></li>
+        <li class="nav-item" data-nav-key="notice"><button type="button" class="nav-tab-btn" data-tab="notice" onclick="switchTab('notice')"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span>ସୂଚନା</span></button></li>
+        <li class="nav-item" data-nav-key="hundi"><button type="button" class="nav-tab-btn" data-tab="hundi" onclick="switchTab('hundi')"><i class="fa-solid fa-coins" aria-hidden="true"></i><span>ହୁଣ୍ଡି ସଂଗ୍ରହ</span></button></li>
+        <li class="nav-item" data-nav-key="gallery"><button type="button" class="nav-tab-btn" data-tab="gallery" onclick="switchTab('gallery')"><i class="fa-solid fa-photo-film" aria-hidden="true"></i><span>ଗ୍ୟାଲେରୀ</span></button></li>
+        <li class="nav-item" data-nav-key="sangeet"><button type="button" class="nav-tab-btn" data-tab="sangeet" onclick="switchTab('sangeet')"><i class="fa-solid fa-music" aria-hidden="true"></i><span>ସଙ୍ଗୀତ</span></button></li>
+        <li class="nav-item" data-nav-key="language"><button type="button" class="nav-tab-btn" id="lang-btn" onclick="openLangModal()" aria-haspopup="dialog" aria-controls="langModal"><i class="fa-solid fa-globe" aria-hidden="true"></i><span id="navLangLabel">ଭାଷା</span></button></li>
       </ul>
     </div>
   </nav>
@@ -54,8 +56,10 @@
         <p class="list-sub-text" id="pageSubheading">ଶ୍ରୀ ଜଗନ୍ନାଥ ଧାମ ୱେବସାଇଟ ର ପରିଚାଳନା ପାଇଁ ଏକ ବ୍ୟବସ୍ଥିତ ଓ ସୁଗମ କେନ୍ଦ୍ର ।</p>
       </div>
 
-      <button type="button" class="add-niti-btn" id="topAddBtn" onclick="openAddItemModal()" style="display:none;">+ ନୀତି ଯୋଡ଼ନ୍ତୁ</button>
-      <button type="button" class="action-btn soft" id="adminLogoutBtn" onclick="handleAdminLogout()" style="display:none;">ଲଗ୍‌ଆଉଟ୍</button>
+      <div class="page-head-actions">
+        <button type="button" class="add-niti-btn" id="topAddBtn" onclick="openAddItemModal()" style="display:none;"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>ନୀତି ଯୋଡ଼ନ୍ତୁ</span></button>
+        <button type="button" class="action-btn soft" id="adminLogoutBtn" onclick="handleAdminLogout()" style="display:none;"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span>ଲଗ୍‌ଆଉଟ୍</span></button>
+      </div>
     </section>
 
     <section id="adminAuthGate" class="panel active" aria-label="ପ୍ରଶାସକ ଲଗ୍‌ଇନ୍">
@@ -142,7 +146,7 @@
           </div>
           <div class="schedule-date-actions">
             <span class="schedule-date-preview" id="nitiScheduleDatePreview"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <span>ତାରିଖ: _</span></span>
-            <button type="button" class="action-btn soft" onclick="clearScheduleDate('niti')">ହଟାନ୍ତୁ</button>
+            <button type="button" class="action-btn soft" onclick="clearScheduleDate('niti')"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ହଟାନ୍ତୁ</span></button>
           </div>
         </div>
         <div class="timeline-list" id="nitiTimelineList" aria-busy="true">
@@ -162,7 +166,7 @@
           </div>
           <div class="schedule-date-actions">
             <span class="schedule-date-preview" id="mahaScheduleDatePreview"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <span>ତାରିଖ: _</span></span>
-            <button type="button" class="action-btn soft" onclick="clearScheduleDate('mahaprasada')">ହଟାନ୍ତୁ</button>
+            <button type="button" class="action-btn soft" onclick="clearScheduleDate('mahaprasada')"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ହଟାନ୍ତୁ</span></button>
           </div>
         </div>
         <div class="timeline-list" id="mahaprasadaTimelineList" aria-busy="true">
@@ -204,20 +208,11 @@
               <i class="fa fa-upload"></i> ସୂଚନା ଫଟୋ ବାଛନ୍ତୁ
               <input type="file" accept="image/*" id="noticePhotoInput" onchange="onNoticePhoto(this)">
             </label>
-            <button type="button" class="action-btn soft" onclick="clearNoticePhoto()">ହଟାନ୍ତୁ</button>
+            <button type="button" class="action-btn soft" onclick="clearNoticePhoto()"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ହଟାନ୍ତୁ</span></button>
           </div>
-          <div class="grid-2">
-            <div class="field">
-              <label for="noticeTitle">ଶୀର୍ଷକ</label>
-              <input type="text" id="noticeTitle" placeholder="ସୂଚନା ଶୀର୍ଷକ" oninput="onNoticeFieldChange('title', this.value)">
-            </div>
-            <div class="field">
-              <label for="noticePublished">ପ୍ରକାଶନ ସ୍ଥିତି</label>
-              <select id="noticePublished" onchange="onNoticeFieldChange('isPublished', this.value === 'true')">
-                <option value="true">ପ୍ରକାଶିତ</option>
-                <option value="false">ଅପ୍ରକାଶିତ</option>
-              </select>
-            </div>
+          <div class="field">
+            <label for="noticeTitle">ଶୀର୍ଷକ</label>
+            <input type="text" id="noticeTitle" placeholder="ସୂଚନା ଶୀର୍ଷକ" oninput="onNoticeFieldChange('title', this.value)">
           </div>
           <div class="field">
             <label for="noticeContent">ବିବରଣୀ</label>
@@ -231,18 +226,9 @@
 
     <section id="panel-hundi" class="panel">
       <div class="timeline-card">
-        <div class="grid-2">
-          <div class="field">
-            <label>ତାରିଖ</label>
-            <input type="date" id="hundiDate" onchange="onHundiDateChange(this.value)">
-          </div>
-          <div class="field">
-            <label for="hundiPublished">ପ୍ରକାଶନ ସ୍ଥିତି</label>
-            <select id="hundiPublished" onchange="onHundiMetaChange('isPublished', this.value === 'true')">
-              <option value="true">ପ୍ରକାଶିତ</option>
-              <option value="false">ଅପ୍ରକାଶିତ</option>
-            </select>
-          </div>
+        <div class="field">
+          <label>ତାରିଖ</label>
+          <input type="date" id="hundiDate" onchange="onHundiDateChange(this.value)">
         </div>
 
         <div class="grid-2">
@@ -359,25 +345,15 @@
                     <i class="fa-regular fa-image" aria-hidden="true"></i> ଥମ୍ବନେଲ୍ ବଦଳାନ୍ତୁ
                     <input type="file" accept="image/*" id="specialVideoThumbInput" onchange="onSpecialVideoThumbUpload(this)">
                   </label>
-                  <button type="button" class="action-btn soft" onclick="clearSpecialDraftThumb()">ହଟାନ୍ତୁ</button>
+                  <button type="button" class="action-btn soft" onclick="clearSpecialDraftThumb()"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ହଟାନ୍ତୁ</span></button>
                   <span class="file-label" id="specialVideoThumbName">ସ୍ୱୟଂଚାଳିତ</span>
                 </div>
               </div>
             </div>
-            <div class="grid-2" style="margin-top:10px;">
-              <div class="field">
-                <label for="specialVideoPublished">ପ୍ରକାଶନ ସ୍ଥିତି</label>
-                <select id="specialVideoPublished">
-                  <option value="true">ପ୍ରକାଶିତ</option>
-                  <option value="false">ଅପ୍ରକାଶିତ</option>
-                </select>
-              </div>
-              <div class="field admin-special-actions-field">
-                <div class="editor-actions">
-                  <button type="button" class="action-btn soft" id="specialCancelEditBtn" onclick="resetSpecialVideoForm()" style="display:none;">ବାତିଲ୍</button>
-                  <button type="button" class="action-btn" onclick="saveSpecialVideoDraft()">ସେଭ୍ କରନ୍ତୁ</button>
-                </div>
-              </div>
+            <div class="editor-actions" style="margin-top:12px;">
+              <button type="button" class="action-btn soft" id="specialCancelEditBtn" onclick="resetSpecialVideoForm()" style="display:none;"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ବାତିଲ୍</span></button>
+              <button type="button" class="action-btn soft" onclick="saveSpecialVideo(false)"><i class="fa-regular fa-file-lines" aria-hidden="true"></i><span>ଡ୍ରାଫ୍ଟ</span></button>
+              <button type="button" class="action-btn" onclick="saveSpecialVideo(true)"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span>ସେଭ୍</span></button>
             </div>
           </div>
 
@@ -394,32 +370,42 @@
       </div>
     </section>
 
+    <section id="panel-sangeet" class="panel" aria-label="ସଙ୍ଗୀତ ପରିଚାଳନା">
+      <div class="timeline-card">
+        <div id="sangeetTimelineList" class="timeline-list"></div>
+      </div>
+    </section>
+
     <div class="save-only-wrap">
-      <button type="button" class="main-save-btn" onclick="saveAll()">
-        <i class="fa-solid fa-floppy-disk"></i>
+      <button type="button" class="main-draft-btn" onclick="saveAll(false)">
+        <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+        <span>ଡ୍ରାଫ୍ଟ</span>
+      </button>
+      <button type="button" class="main-save-btn" onclick="saveAll(true)">
+        <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>
         <span>ସେଭ୍</span>
       </button>
     </div>
   </main>
 
-  <div class="modal-backdrop" id="langModal" onclick="closeLangModal(event)">
+  <div class="modal-backdrop" id="langModal" role="dialog" aria-modal="true" aria-labelledby="langModalTitle" onclick="closeLangModal(event)">
     <div class="modal-box" onclick="event.stopPropagation()">
       <div class="modal-header">
-        <h3 class="modal-title">ଭାଷା ବାଛନ୍ତୁ</h3>
-        <button type="button" class="modal-close" onclick="closeLangModal()">&times;</button>
+        <h3 class="modal-title" id="langModalTitle">ଭାଷା ବାଛନ୍ତୁ</h3>
+        <button type="button" class="modal-close" aria-label="ବନ୍ଦ କରନ୍ତୁ" onclick="closeLangModal()">&times;</button>
       </div>
-      <div class="modal-body">
-        <button type="button" class="lang-option-btn" data-lang="or" onclick="pickLang('or')">
+      <div class="modal-body" id="langOptionsList">
+        <button type="button" class="lang-option-btn selected" lang="or" data-lang="or" data-url="admin.html" onclick="pickLangOption(this)">
           <span>ଓଡ଼ିଆ</span>
-          <span class="lang-check">✓</span>
+          <span class="lang-check" aria-hidden="true">✓</span>
         </button>
-        <button type="button" class="lang-option-btn" data-lang="hi" onclick="pickLang('hi')">
+        <button type="button" class="lang-option-btn" lang="hi" data-lang="hi" data-url="" disabled aria-disabled="true" title="ହିନ୍ଦୀ ପୃଷ୍ଠା ବର୍ତ୍ତମାନ ଉପଲବ୍ଧ ନାହିଁ">
           <span>हिन्दी</span>
-          <span class="lang-check">✓</span>
+          <span class="lang-unavailable-tag">ଉପଲବ୍ଧ ନାହିଁ</span>
         </button>
-        <button type="button" class="lang-option-btn" data-lang="en" onclick="pickLang('en')">
+        <button type="button" class="lang-option-btn" lang="en" data-lang="en" data-url="" disabled aria-disabled="true" title="English page is not available yet">
           <span>English</span>
-          <span class="lang-check">✓</span>
+          <span class="lang-unavailable-tag">ଉପଲବ୍ଧ ନାହିଁ</span>
         </button>
       </div>
       <div class="modal-footer">
@@ -442,8 +428,8 @@
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="action-btn soft" onclick="closeAddModal()">ବାତିଲ୍</button>
-        <button type="button" class="action-btn" onclick="confirmAddItem()">ଯୋଡ଼ନ୍ତୁ</button>
+        <button type="button" class="action-btn soft" onclick="closeAddModal()"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ବାତିଲ୍</span></button>
+        <button type="button" class="action-btn" onclick="confirmAddItem()"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>ଯୋଡ଼ନ୍ତୁ</span></button>
       </div>
     </div>
   </div>
@@ -474,7 +460,7 @@
     </div>
   </footer>
 
-  <script src="../js/admin.js?v=10"></script>
+  <script src="../js/admin.js?v=13"></script>
   <script src="../../../../js/portal-config.js?v=3" defer></script>
   <script src="../../../../js/portal-api.js?v=5" defer></script>
   <script src="../../../../js/portal-nav.js?v=2" defer></script>

@@ -1875,6 +1875,7 @@
         updateActiveCardStates();
       });
       audioEl.addEventListener("loadedmetadata", syncProgressUi);
+      audioEl.addEventListener("durationchange", syncProgressUi);
       audioEl.addEventListener("timeupdate", syncProgressUi);
       audioEl.addEventListener("volumechange", syncVolumeUi);
       audioEl.addEventListener("ended", () => {
@@ -1930,9 +1931,36 @@
       return "";
     }
 
+    const SANGEET_ADMIN_STORAGE_KEY = "sri_mandira_sangeet_v1";
+
+    function loadPublishedSongsFromAdminStore() {
+      try {
+        if (typeof localStorage === "undefined") return [];
+        const raw = localStorage.getItem(SANGEET_ADMIN_STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter((song) => song && typeof song === "object" && song.isPublished === true && song.audioUrl);
+      } catch (_err) {
+        return [];
+      }
+    }
+
+    function applyAdminStoreIfAvailable() {
+      const songs = loadPublishedSongsFromAdminStore();
+      if (songs.length) {
+        applyData({ songs: songs, albums: [] });
+        return true;
+      }
+      return false;
+    }
+
     async function loadFromBackend() {
       const url = resolveConfiguredEndpoint();
-      if (!url) return;
+      if (!url) {
+        applyAdminStoreIfAvailable();
+        return;
+      }
 
       setLoading(true);
       try {
@@ -1947,20 +1975,29 @@
         });
         if (timer !== null) window.clearTimeout(timer);
         if (!res.ok) {
-          setError(true);
+          if (!applyAdminStoreIfAvailable()) setError(true);
           return;
         }
         const contentType = String(res.headers.get("content-type") || "").toLowerCase();
         if (contentType.indexOf("json") === -1) {
-          setError(true);
+          if (!applyAdminStoreIfAvailable()) setError(true);
           return;
         }
         const payload = await res.json();
         applyData(payload);
+        if (!catalog.songs.length) applyAdminStoreIfAvailable();
       } catch (_err) {
-        setError(true);
+        if (!applyAdminStoreIfAvailable()) setError(true);
       }
     }
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === SANGEET_ADMIN_STORAGE_KEY || e.key === null) {
+        if (!resolveConfiguredEndpoint()) {
+          applyData({ songs: loadPublishedSongsFromAdminStore(), albums: [] });
+        }
+      }
+    });
 
     window.PortalSangeet = {
       lang: CURRENT_LANG,

@@ -80,12 +80,6 @@ let backendNitiDate = "";
 
 const timelineListEl = document.getElementById("nitiTimelineList");
 const nitiDateTextEl = document.getElementById("nitiDateText");
-const nitiModalBackdrop = document.getElementById("nitiModalBackdrop");
-const nitiModalTitle = document.getElementById("nitiModalTitle");
-const nitiModalPhoto = document.getElementById("nitiModalPhoto");
-const nitiModalInfo = document.getElementById("nitiModalInfo");
-const nitiModalClose = document.getElementById("nitiModalClose");
-const nitiModalOk = document.getElementById("nitiModalOk");
 
 function renderNitiDate(rawDateOverride) {
   if (!nitiDateTextEl) return;
@@ -166,28 +160,6 @@ function renderNitiEmpty(message) {
   timelineListEl.innerHTML = `<p class="empty-state-message" role="status">${escapeHtml(message)}</p>`;
 }
 
-function extractPlainInfo(item) {
-  const raw = item.info !== undefined ? item.info : (item.infoHtml || "");
-  return String(raw)
-    .replace(/\{\{term:([a-zA-Z0-9_-]+)\}\}/g, "$1")
-    .replace(/<[^>]*>/g, "");
-}
-
-function openNitiPopup(item) {
-  nitiModalTitle.textContent = item.title || "ନୀତି ବିବରଣୀ";
-  nitiModalPhoto.src = (item.photo && item.photo.trim()) ? item.photo.trim() : "../../../images/srimandir.jpg";
-  nitiModalPhoto.alt = item.title || "ନୀତି ଫଟୋ";
-  nitiModalInfo.textContent = extractPlainInfo(item);
-
-  nitiModalBackdrop.classList.add("show");
-  document.body.style.overflow = "hidden";
-}
-
-function closeNitiPopup() {
-  nitiModalBackdrop.classList.remove("show");
-  document.body.style.overflow = "";
-}
-
 function renderNitiTimeline(itemsOverride, emptyMessage) {
   if (emptyMessage) {
     renderNitiEmpty(emptyMessage);
@@ -205,17 +177,17 @@ function renderNitiTimeline(itemsOverride, emptyMessage) {
 
   timelineListEl.innerHTML = currentItems.map((item, idx) => {
     const meta = getStateMeta(item.state);
-    const safeId = escapeHtml(item.id || `niti_${idx}`);
+    const isLive = item.state === "live";
     const safeTitle = escapeHtml(item.title || "");
     const safeStart = escapeHtml((item.startTime && String(item.startTime).trim()) || "--:--");
-    const safeEnd = escapeHtml((item.endTime && String(item.endTime).trim()) || "--:--");
+    const safeEnd = isLive ? "--:--" : escapeHtml((item.endTime && String(item.endTime).trim()) || "--:--");
     return `
       <div class="timeline-row ${meta.rowClass}">
         <div class="node-col">
           <span class="step-badge">${idx + 1}</span>
         </div>
 
-        <button type="button" class="niti-item-box" data-niti-id="${safeId}">
+        <div class="niti-item-box">
           <div class="niti-item-top">
             <h3 class="niti-item-title">${safeTitle}</h3>
             <span class="niti-pill ${meta.pillClass}">${meta.pillLabel}</span>
@@ -223,9 +195,9 @@ function renderNitiTimeline(itemsOverride, emptyMessage) {
 
           <div class="niti-time-line">
             <span><i class="fa-regular fa-clock"></i> ଆରମ୍ଭ ସମୟ: ${safeStart}</span>
-            <span><i class="fa-regular fa-hourglass-half"></i> ସମାପନ ସମୟ: ${safeEnd}</span>
+            <span><i class="fa-regular fa-hourglass-half"></i> ଶେଷ ସମୟ: ${safeEnd}</span>
           </div>
-        </button>
+        </div>
 
         <div class="right-mark-col">
           <span class="right-status-icon"><i class="${meta.iconClass}"></i></span>
@@ -233,14 +205,6 @@ function renderNitiTimeline(itemsOverride, emptyMessage) {
       </div>
     `;
   }).join("");
-
-  timelineListEl.querySelectorAll(".niti-item-box").forEach((btn) => {
-    btn.addEventListener("click", function () {
-      const targetId = this.getAttribute("data-niti-id");
-      const found = currentItems.find((x, i) => String(x.id || `niti_${i}`) === targetId);
-      if (found) openNitiPopup(found);
-    });
-  });
 
   scrollToCurrentNiti();
 }
@@ -292,17 +256,7 @@ async function loadNitiFromBackend() {
   }
 }
 
-nitiModalClose.addEventListener("click", closeNitiPopup);
-nitiModalOk.addEventListener("click", closeNitiPopup);
-nitiModalBackdrop.addEventListener("click", function (e) {
-  if (e.target === nitiModalBackdrop) closeNitiPopup();
-});
 
-document.addEventListener("keydown", function (e) {
-  if (e.key === "Escape" && nitiModalBackdrop.classList.contains("show")) {
-    closeNitiPopup();
-  }
-});
 
 window.addEventListener("storage", function (e) {
   if (e.key === PORTAL_STORAGE_KEY || e.key === null) {
