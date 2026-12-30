@@ -468,6 +468,7 @@
     getPublishedHundi: function () { return request("hundiPublished"); },
     getPublishedMahaprasada: function () { return request("mahaprasadaPublished"); },
     getPublishedMahaprasadaItems: function () { return request("mahaprasadaItemsPublished"); },
+    getPublishedGallery: function () { return request("galleryPublished"); },
 
     // Admin endpoints (require Spring Security session + ADMIN role + CSRF)
     updateDarshanStatus: function (payload) { return request("darshanStatus", { method: "PUT", json: payload }); },
@@ -491,6 +492,291 @@
     createMahaprasadaItem: function (payload) { return request("mahaprasadaItemsAdmin", { method: "POST", json: payload }); },
     updateMahaprasadaItem: function (id, payload) { return request("mahaprasadaItemsAdmin", { method: "PUT", suffix: String(id), json: payload }); },
     deleteMahaprasadaItem: function (id) { return request("mahaprasadaItemsAdmin", { method: "DELETE", suffix: String(id) }); },
+    listAdminGallery: function () { return request("galleryAdmin"); },
+    createGalleryItem: function (payload) { return request("galleryAdmin", { method: "POST", json: payload }); },
+    updateGalleryItem: function (id, payload) { return request("galleryAdmin", { method: "PUT", suffix: encodeURIComponent(String(id)), json: payload }); },
+    publishGalleryItem: function (id) { return request("galleryAdmin", { method: "POST", suffix: encodeURIComponent(String(id)) + "/publish" }); },
+    unpublishGalleryItem: function (id) { return request("galleryAdmin", { method: "POST", suffix: encodeURIComponent(String(id)) + "/unpublish" }); },
+    deleteGalleryItem: function (id) { return request("galleryAdmin", { method: "DELETE", suffix: encodeURIComponent(String(id)) }); },
     listMedia: function () { return request("mediaList"); }
+  };
+
+  /*
+   * Verified Shri Jagannatha Gallery Backend Contract
+   * --------------------------------------------------------------------------
+   * Request fields (POST /api/gallery/admin & PUT /api/gallery/admin/{id}):
+   *   title (required string), description (optional string),
+   *   mediaType (PHOTO | VIDEO), mediaId (required numeric ID),
+   *   posterMediaId (optional numeric ID), videoGroup (DAILY | SPECIAL, video only),
+   *   videoCategory (DAILY: DWARA_PHITA | MANGALA_ALATI | SRIKSHETRA_DARSHANA | DHWAJA_BANDHA; SPECIAL: SPECIAL),
+   *   eventDate (YYYY-MM-DD), durationSeconds (non-negative int), sortOrder (non-negative int, default 0).
+   *   NOTE: mediaUrl is intentionally omitted. Create & update both reset status to DRAFT.
+   * Response fields:
+   *   id, title, description, mediaType, mediaId, posterMediaId, url, poster,
+   *   eventDate, durationSeconds, videoGroup, videoCategory, sortOrder, status,
+   *   createdAt, updatedAt.
+   */
+  var GALLERY_DAILY_CATEGORIES = Object.freeze([
+    "DWARA_PHITA",
+    "MANGALA_ALATI",
+    "SRIKSHETRA_DARSHANA",
+    "DHWAJA_BANDHA"
+  ]);
+  var GALLERY_DAILY_CATEGORY_SET = new Set(GALLERY_DAILY_CATEGORIES);
+
+  function toPositiveNumericId(val) {
+    if (val === null || val === undefined || val === "") return null;
+    if (typeof val === "number") {
+      return Number.isSafeInteger(val) && val > 0 ? val : null;
+    }
+    var s = String(val).trim();
+    if (!/^\d+$/.test(s)) return null;
+    var n = Number(s);
+    return Number.isSafeInteger(n) && n > 0 ? n : null;
+  }
+
+  function toNonNegativeInt(val, defaultVal) {
+    if (val === null || val === undefined || val === "") return defaultVal;
+    if (typeof val === "number") {
+      return Number.isFinite(val) && Math.floor(val) === val && val >= 0 ? val : null;
+    }
+    var s = String(val).trim();
+    if (!/^\d+$/.test(s)) return null;
+    var n = Number(s);
+    return Number.isSafeInteger(n) && n >= 0 ? n : null;
+  }
+
+  function isValidEventDate(val) {
+    var s = String(val || "").trim();
+    if (!s) return false;
+    var m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return false;
+    var year = Number(m[1]);
+    var month = Number(m[2]);
+    var day = Number(m[3]);
+    if (month < 1 || month > 12 || day < 1 || day > 31) return false;
+    var dt = new Date(Date.UTC(year, month - 1, day));
+    return dt.getUTCFullYear() === year && dt.getUTCMonth() === month - 1 && dt.getUTCDate() === day;
+  }
+
+  function detectMediaKind(entry) {
+    if (!entry || typeof entry !== "object") return "";
+    var rawType = String(entry.mediaType || entry.resourceType || entry.type || entry.kind || "").trim().toUpperCase();
+    var mime = String(entry.contentType || entry.mimeType || "").trim().toLowerCase();
+    if (rawType === "VIDEO" || mime.indexOf("video/") === 0) return "VIDEO";
+    if (rawType === "PHOTO" || rawType === "IMAGE" || mime.indexOf("image/") === 0) return "PHOTO";
+    var url = String(entry.url || entry.fileUrl || entry.mediaUrl || entry.secureUrl || "").trim();
+    if (/\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(url) || /\/video\/upload\//i.test(url)) return "VIDEO";
+    if (/\.(jpe?g|png|webp|gif|avif)(\?.*)?$/i.test(url) || /\/image\/upload\//i.test(url)) return "PHOTO";
+    return "";
+  }
+
+  function formatDurationSeconds(seconds) {
+    var n = toNonNegativeInt(seconds, null);
+    if (n === null || n === 0) return "";
+    var hrs = Math.floor(n / 3600);
+    var mins = Math.floor((n % 3600) / 60);
+    var secs = n % 60;
+    var mm = String(mins).padStart(hrs > 0 ? 2 : 1, "0");
+    var ss = String(secs).padStart(2, "0");
+    return hrs > 0 ? (hrs + ":" + mm + ":" + ss) : (mm + ":" + ss);
+  }
+
+  function validateAndBuildWritePayload(kindHint, model) {
+    if (!model || typeof model !== "object") {
+      return { ok: false, error: "ଗ୍ୟାଲେରୀ ତଥ୍ୟ ଖାଲି ଅଛି।" };
+    }
+
+    var hint = String(kindHint || model.mediaType || "").trim().toUpperCase();
+    var mediaType = (hint === "VIDEO" || hint === "DAILY" || hint === "SPECIAL")
+      ? "VIDEO"
+      : (hint === "PHOTO" || hint === "IMAGE" ? "PHOTO" : "");
+    if (!mediaType) {
+      return { ok: false, error: "ମିଡିଆ ପ୍ରକାର (PHOTO/VIDEO) ବୈଧ ନୁହେଁ।" };
+    }
+
+    var title = String(model.title || "").trim();
+    if (!title) {
+      return { ok: false, error: "ଦୟାକରି ଶୀର୍ଷକ (title) ଲେଖନ୍ତୁ।" };
+    }
+
+    var mediaId = toPositiveNumericId(model.mediaId);
+    if (mediaId === null) {
+      return {
+        ok: false,
+        error: mediaType === "VIDEO"
+          ? "ଦୟାକରି ମିଡିଆ ଲାଇବ୍ରେରୀରୁ ଏକ ବୈଧ ଭିଡିଓ (numeric mediaId) ବାଛନ୍ତୁ।"
+          : "ଦୟାକରି ମିଡିଆ ଲାଇବ୍ରେରୀରୁ ଏକ ବୈଧ ଫଟୋ (numeric mediaId) ବାଛନ୍ତୁ।"
+      };
+    }
+
+    if (model.mediaKind) {
+      var expectedKind = String(model.mediaKind).trim().toUpperCase();
+      if (mediaType === "PHOTO" && expectedKind === "VIDEO") {
+        return { ok: false, error: "ଫଟୋ ପାଇଁ ଭିଡିଓ ଫାଇଲ୍ ବ୍ୟବହାର କରାଯାଇପାରିବ ନାହିଁ।" };
+      }
+      if (mediaType === "VIDEO" && (expectedKind === "PHOTO" || expectedKind === "IMAGE")) {
+        return { ok: false, error: "ଭିଡିଓ ପାଇଁ ଫଟୋ ଫାଇଲ୍ ବ୍ୟବହାର କରାଯାଇପାରିବ ନାହିଁ।" };
+      }
+    }
+
+    var sortOrder = toNonNegativeInt(model.sortOrder, 0);
+    if (sortOrder === null) {
+      return { ok: false, error: "କ୍ରମ ସଂଖ୍ୟା (sortOrder) ୦ କିମ୍ବା ଅଧିକ ପୂର୍ଣ୍ଣସଂଖ୍ୟା ହେବା ଆବଶ୍ୟକ।" };
+    }
+
+    var payload = {
+      title: title,
+      mediaType: mediaType,
+      mediaId: mediaId,
+      sortOrder: sortOrder
+    };
+
+    if (model.description !== undefined && model.description !== null) {
+      var desc = String(model.description).trim();
+      if (desc) payload.description = desc;
+    }
+
+    var hasPosterInput = model.posterMediaId !== undefined && model.posterMediaId !== null && String(model.posterMediaId).trim() !== "";
+    if (hasPosterInput) {
+      var posterMediaId = toPositiveNumericId(model.posterMediaId);
+      if (posterMediaId === null) {
+        return { ok: false, error: "ଥମ୍ବନେଲ୍ posterMediaId ଏକ ବୈଧ ସଂଖ୍ୟାତ୍ମକ ID ହେବା ଆବଶ୍ୟକ।" };
+      }
+      if (model.posterMediaKind && String(model.posterMediaKind).trim().toUpperCase() === "VIDEO") {
+        return { ok: false, error: "ଥମ୍ବନେଲ୍ (posterMediaId) ପାଇଁ ଏକ ଫଟୋ ID ବାଛନ୍ତୁ।" };
+      }
+      payload.posterMediaId = posterMediaId;
+    }
+
+    var hasEventDate = model.eventDate !== undefined && model.eventDate !== null && String(model.eventDate).trim() !== "";
+    if (hasEventDate) {
+      var eventDate = String(model.eventDate).trim();
+      if (!isValidEventDate(eventDate)) {
+        return { ok: false, error: "ଘଟଣା ତାରିଖ (eventDate) YYYY-MM-DD ଫର୍ମାଟରେ ହେବା ଆବଶ୍ୟକ।" };
+      }
+      payload.eventDate = eventDate;
+    }
+
+    var hasDuration = model.durationSeconds !== undefined && model.durationSeconds !== null && String(model.durationSeconds).trim() !== "";
+    if (hasDuration) {
+      var durationSeconds = toNonNegativeInt(model.durationSeconds, null);
+      if (durationSeconds === null) {
+        return { ok: false, error: "ଭିଡିଓ ଅବଧି (durationSeconds) ୦ କିମ୍ବା ଅଧିକ ପୂର୍ଣ୍ଣସଂଖ୍ୟା ହେବା ଆବଶ୍ୟକ।" };
+      }
+      payload.durationSeconds = durationSeconds;
+    }
+
+    if (mediaType === "VIDEO") {
+      var rawGroup = String(
+        model.videoGroup || (hint === "DAILY" ? "DAILY" : (hint === "SPECIAL" ? "SPECIAL" : ""))
+      ).trim().toUpperCase();
+      if (rawGroup !== "DAILY" && rawGroup !== "SPECIAL") {
+        return { ok: false, error: "ଭିଡିଓ ପାଇଁ ବୈଧ videoGroup (DAILY/SPECIAL) ଆବଶ୍ୟକ।" };
+      }
+      payload.videoGroup = rawGroup;
+
+      if (rawGroup === "DAILY") {
+        var cat = String(model.videoCategory || model.category || "").trim().toUpperCase();
+        if (!GALLERY_DAILY_CATEGORY_SET.has(cat)) {
+          return { ok: false, error: "ଦୈନିକ ଭିଡିଓ ପାଇଁ ବୈଧ ବର୍ଗ ବାଛନ୍ତୁ।" };
+        }
+        payload.videoCategory = cat;
+      } else {
+        // Backend normalizes SPECIAL category to "SPECIAL"
+        payload.videoCategory = "SPECIAL";
+      }
+    }
+
+    return { ok: true, payload: payload };
+  }
+
+  function buildWritePayload(kindHint, model) {
+    var result = validateAndBuildWritePayload(kindHint, model);
+    if (!result.ok) {
+      throw new Error(result.error);
+    }
+    return result.payload;
+  }
+
+  function mapResponseItem(entry) {
+    if (!entry || typeof entry !== "object") return null;
+    var mediaType = String(entry.mediaType || "").trim().toUpperCase();
+    var url = resolveMediaUrl(entry.url || "");
+    if (!url) return null;
+    if (mediaType !== "PHOTO" && mediaType !== "VIDEO") return null;
+
+    var status = String(entry.status || "").trim().toUpperCase();
+    var isPublished = status === "PUBLISHED";
+    var sortOrder = toNonNegativeInt(entry.sortOrder, 0);
+    var durationSeconds = toNonNegativeInt(entry.durationSeconds, null);
+    var mediaId = toPositiveNumericId(entry.mediaId);
+    var posterMediaId = toPositiveNumericId(entry.posterMediaId);
+    var poster = resolveMediaUrl(entry.poster || "");
+    var eventDate = entry.eventDate ? String(entry.eventDate).trim() : "";
+    var title = String(entry.title || "").trim();
+    var description = entry.description !== undefined && entry.description !== null ? String(entry.description).trim() : "";
+
+    if (mediaType === "PHOTO") {
+      return {
+        kind: "photo",
+        id: entry.id,
+        title: title,
+        description: description,
+        mediaType: "PHOTO",
+        mediaId: mediaId,
+        posterMediaId: posterMediaId,
+        url: url,
+        poster: poster,
+        eventDate: eventDate,
+        durationSeconds: durationSeconds,
+        sortOrder: sortOrder === null ? 0 : sortOrder,
+        status: status || "DRAFT",
+        isPublished: isPublished,
+        createdAt: entry.createdAt ? String(entry.createdAt) : "",
+        updatedAt: entry.updatedAt ? String(entry.updatedAt) : ""
+      };
+    }
+
+    var videoGroup = String(entry.videoGroup || "").trim().toUpperCase() === "DAILY" ? "DAILY" : "SPECIAL";
+    var rawCategory = String(entry.videoCategory || "").trim().toUpperCase();
+    var videoCategory = videoGroup === "DAILY" && GALLERY_DAILY_CATEGORY_SET.has(rawCategory)
+      ? rawCategory
+      : "SPECIAL";
+
+    return {
+      kind: videoGroup === "DAILY" && videoCategory !== "SPECIAL" ? "daily" : "special",
+      id: entry.id,
+      title: title,
+      description: description,
+      mediaType: "VIDEO",
+      mediaId: mediaId,
+      posterMediaId: posterMediaId,
+      url: url,
+      poster: poster,
+      eventDate: eventDate,
+      durationSeconds: durationSeconds,
+      videoGroup: videoGroup,
+      videoCategory: videoCategory,
+      category: videoCategory,
+      sortOrder: sortOrder === null ? 0 : sortOrder,
+      status: status || "DRAFT",
+      isPublished: isPublished,
+      createdAt: entry.createdAt ? String(entry.createdAt) : "",
+      updatedAt: entry.updatedAt ? String(entry.updatedAt) : ""
+    };
+  }
+
+  window.PORTAL_GALLERY_CONTRACT = {
+    DAILY_CATEGORIES: GALLERY_DAILY_CATEGORIES,
+    SPECIAL_CATEGORY: "SPECIAL",
+    toPositiveNumericId: toPositiveNumericId,
+    toNonNegativeInt: toNonNegativeInt,
+    isValidEventDate: isValidEventDate,
+    detectMediaKind: detectMediaKind,
+    formatDurationSeconds: formatDurationSeconds,
+    validateAndBuildWritePayload: validateAndBuildWritePayload,
+    buildWritePayload: buildWritePayload,
+    mapResponseItem: mapResponseItem
   };
 })();

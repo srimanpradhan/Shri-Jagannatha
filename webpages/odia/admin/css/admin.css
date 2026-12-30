@@ -1251,6 +1251,29 @@ html, body {
   font-size: 13.5px;
   line-height: 1.5;
   font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.admin-info-banner.is-error {
+  background: #FFF1F0;
+  border-color: #E7B3AE;
+  color: var(--maroon);
+}
+
+.admin-info-banner.is-success {
+  background: #F0FAF3;
+  border-color: #B9DFC5;
+  color: #1B5E35;
+}
+
+.admin-info-banner.is-loading {
+  background: var(--surface-gold-light);
+  border-color: var(--border-gold-soft);
+  color: var(--maroon-deep);
 }
 
 .admin-info-banner[hidden],

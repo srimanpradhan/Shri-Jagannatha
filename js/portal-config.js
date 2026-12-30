@@ -45,6 +45,8 @@
     mahaprasadaAdmin: "/api/mahaprasada/admin",
     mahaprasadaItemsPublished: "/api/mahaprasada-items/published",
     mahaprasadaItemsAdmin: "/api/mahaprasada-items/admin",
+    galleryPublished: "/api/gallery/published",
+    galleryAdmin: "/api/gallery/admin",
     mediaList: "/api/media",
     mediaUpload: "/api/media/upload",
     login: "/login",

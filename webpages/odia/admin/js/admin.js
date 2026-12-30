@@ -55,6 +55,11 @@ let activeGallerySubTab = "photos";
 let galleryPhotos = [];
 let galleryDailyVideos = {};
 let gallerySpecialVideos = [];
+let galleryLoadState = "idle";
+let galleryLoadError = "";
+let galleryStatusMessage = "";
+let galleryStatusTone = "info";
+const galleryBusyKeys = new Set();
 let specialDraft = createEmptySpecialDraft();
 let editingSpecialIndex = -1;
 
@@ -62,12 +67,18 @@ function createEmptySpecialDraft() {
   return {
     id: null,
     title: "",
+    description: "",
     eventDate: "",
+    mediaId: null,
+    posterMediaId: null,
     url: "",
     videoName: "",
     thumbnailUrl: "",
     thumbName: "",
-    isPublished: true
+    durationSeconds: "",
+    sortOrder: 0,
+    status: "DRAFT",
+    isPublished: false
   };
 }
 
@@ -384,6 +395,11 @@ async function handleAdminLogout() {
   galleryPhotos = [];
   galleryDailyVideos = {};
   gallerySpecialVideos = [];
+  galleryLoadState = "idle";
+  galleryLoadError = "";
+  galleryStatusMessage = "";
+  galleryStatusTone = "info";
+  galleryBusyKeys.clear();
   specialDraft = createEmptySpecialDraft();
   editingSpecialIndex = -1;
   backendSynced = false;
@@ -992,7 +1008,19 @@ async function readUpload(file) {
     notify("ଫଟୋ ଅପଲୋଡ୍ ସଫଳ ହେଲା କିନ୍ତୁ URL ମିଳିଲା ନାହିଁ");
     return null;
   }
-  return { url: api.resolveMediaUrl(rawUrl), name: data.fileName || data.originalFilename || file.name };
+  const resolvedUrl = api.resolveMediaUrl(rawUrl);
+  const rawId = (data && typeof data === "object") ? (data.id ?? data.mediaId) : null;
+  const contract = window.PORTAL_GALLERY_CONTRACT;
+  const mediaId = (contract && typeof contract.toPositiveNumericId === "function")
+    ? contract.toPositiveNumericId(rawId)
+    : (/^\d+$/.test(String(rawId ?? "").trim()) && Number(rawId) > 0 ? Number(rawId) : null);
+  return {
+    id: mediaId,
+    mediaId: mediaId,
+    url: resolvedUrl,
+    name: (data && typeof data === "object" && (data.fileName || data.originalFilename)) || file.name,
+    raw: data
+  };
 }
 
 async function onItemPhoto(listKey, idx, inputEl) {
@@ -1534,15 +1562,55 @@ function autoVideoThumbFromUrl(videoUrl) {
   return jpgUrl.replace("/video/upload/", "/video/upload/so_0,f_auto,q_auto,c_fill,g_auto,ar_1:1,w_320/");
 }
 
+function setGalleryBannerStatus(message, tone) {
+  galleryStatusMessage = String(message || "");
+  galleryStatusTone = (tone === "error" || tone === "success" || tone === "loading") ? tone : "info";
+}
+
+function getGalleryContractAdapter() {
+  const adapter = window.PORTAL_GALLERY_CONTRACT;
+  return adapter && typeof adapter === "object" ? adapter : null;
+}
+
 function isGalleryMetadataApiConfigured() {
   const cfg = window.PORTAL_CONFIG;
   return Boolean(cfg && cfg.endpoints && cfg.endpoints.galleryAdmin);
 }
 
+/*
+ * Isolated write DTO contract guard.
+ * POST /api/gallery/admin and PUT /api/gallery/admin/{id} request bodies are
+ * only sent when window.PORTAL_GALLERY_CONTRACT.buildWritePayload is supplied
+ * with the verified backend DTO contract — never guessed.
+ */
+function isGalleryWriteContractReady() {
+  const adapter = getGalleryContractAdapter();
+  return Boolean(adapter && typeof adapter.buildWritePayload === "function");
+}
+
+function buildGalleryWritePayload(kind, model) {
+  const adapter = getGalleryContractAdapter();
+  if (!adapter || typeof adapter.buildWritePayload !== "function") return null;
+  return adapter.buildWritePayload(kind, model);
+}
+
+function hasBackendGalleryId(item) {
+  return Boolean(item && item.id !== null && item.id !== undefined && String(item.id).trim() !== "");
+}
+
+async function refreshMediaLibraryFromBackend() {
+  const api = window.PortalAPI;
+  if (!api || typeof api.listMedia !== "function") return;
+  const mediaRes = await api.listMedia();
+  if (mediaRes && mediaRes.ok && Array.isArray(mediaRes.data)) {
+    mediaLibrary = mediaRes.data;
+  }
+}
+
 async function galleryAdminRequest(method, suffix, jsonBody) {
   const api = window.PortalAPI;
   if (!api || !isGalleryMetadataApiConfigured()) {
-    return { ok: false, missingEndpoint: true, error: "ଗ୍ୟାଲେରୀ ମେଟାଡାଟା ବ୍ୟାକଏଣ୍ଡ API ଏପର୍ଯ୍ୟନ୍ତ ସଂଯୁକ୍ତ ହୋଇନାହିଁ।" };
+    return { ok: false, missingEndpoint: true, error: "ଗ୍ୟାଲେରୀ ବ୍ୟାକଏଣ୍ଡ API ସଂଯୁକ୍ତ ହୋଇନାହିଁ।" };
   }
   return api.request("galleryAdmin", {
     method: method,
@@ -1551,62 +1619,213 @@ async function galleryAdminRequest(method, suffix, jsonBody) {
   });
 }
 
+function getNumericMediaId(raw) {
+  const contract = window.PORTAL_GALLERY_CONTRACT;
+  if (contract && typeof contract.toPositiveNumericId === "function") {
+    return contract.toPositiveNumericId(raw);
+  }
+  if (raw === null || raw === undefined || raw === "") return null;
+  const s = String(raw).trim();
+  if (!/^\d+$/.test(s)) return null;
+  const n = Number(s);
+  return Number.isSafeInteger(n) && n > 0 ? n : null;
+}
+
+function getMediaEntryKind(entry) {
+  const contract = window.PORTAL_GALLERY_CONTRACT;
+  if (contract && typeof contract.detectMediaKind === "function") {
+    return contract.detectMediaKind(entry);
+  }
+  if (!entry || typeof entry !== "object") return "";
+  const url = String(entry.url || entry.fileUrl || entry.mediaUrl || entry.secureUrl || "").trim();
+  if (/\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(url) || isCloudinaryVideoUrlAdmin(url)) return "VIDEO";
+  return "PHOTO";
+}
+
+function findMediaIdByUrl(targetUrl, expectedKind) {
+  const cleanTarget = safeAdminMediaUrl(targetUrl);
+  if (!cleanTarget || !Array.isArray(mediaLibrary)) return null;
+  for (const m of mediaLibrary) {
+    if (!m || typeof m !== "object") continue;
+    const rawUrl = m.url || m.fileUrl || m.mediaUrl || m.secureUrl || "";
+    if (safeAdminMediaUrl(rawUrl) !== cleanTarget) continue;
+    const id = getNumericMediaId(m.id ?? m.mediaId);
+    if (id === null) continue;
+    if (expectedKind) {
+      const kind = getMediaEntryKind(m);
+      if (kind && kind !== expectedKind) continue;
+    }
+    return id;
+  }
+  return null;
+}
+
+function derivePhotoTitleFromFile(fileName) {
+  const base = String(fileName || "")
+    .replace(/\.[^/.]+$/, "")
+    .replace(/[-_]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return base || "ମନ୍ଦିର ଫଟୋ";
+}
+
+function mapAdminGalleryEntry(entry) {
+  const adapter = getGalleryContractAdapter();
+  if (adapter && typeof adapter.mapResponseItem === "function") {
+    const mapped = adapter.mapResponseItem(entry);
+    if (!mapped) return null;
+    const safeUrl = safeAdminMediaUrl(mapped.url);
+    if (!safeUrl) return null;
+    const safePoster = safeAdminMediaUrl(mapped.poster || "");
+    if (mapped.kind === "photo") {
+      return {
+        kind: "photo",
+        id: mapped.id,
+        title: mapped.title || "",
+        description: mapped.description || "",
+        mediaId: mapped.mediaId,
+        posterMediaId: mapped.posterMediaId,
+        url: safeUrl,
+        name: mapped.title || String(safeUrl).split("/").pop(),
+        eventDate: mapped.eventDate || "",
+        sortOrder: mapped.sortOrder || 0,
+        status: mapped.status || "DRAFT",
+        isPublished: mapped.isPublished === true
+      };
+    }
+    return {
+      kind: mapped.kind === "daily" ? "daily" : "special",
+      id: mapped.id,
+      category: mapped.videoCategory || (mapped.kind === "daily" ? "" : "SPECIAL"),
+      videoGroup: mapped.videoGroup || (mapped.kind === "daily" ? "DAILY" : "SPECIAL"),
+      videoCategory: mapped.videoCategory || "SPECIAL",
+      title: mapped.title || (mapped.kind === "daily" ? "" : "ବିଶେଷ ଭିଡିଓ"),
+      description: mapped.description || "",
+      mediaId: mapped.mediaId,
+      posterMediaId: mapped.posterMediaId,
+      eventDate: mapped.eventDate || "",
+      url: safeUrl,
+      videoName: mapped.title || String(safeUrl).split("/").pop(),
+      thumbnailUrl: safePoster,
+      thumbName: mapped.posterMediaId ? `ମିଡିଆ #${toOdiaNum(mapped.posterMediaId)}` : "",
+      durationSeconds: mapped.durationSeconds,
+      sortOrder: mapped.sortOrder || 0,
+      status: mapped.status || "DRAFT",
+      isPublished: mapped.isPublished === true
+    };
+  }
+  return null;
+}
+
 async function loadGalleryMetadataIfConfigured() {
-  if (!isGalleryMetadataApiConfigured()) return;
-  const res = await galleryAdminRequest("GET");
-  if (!res.ok || !res.data) return;
+  const api = window.PortalAPI;
+  if (!isGalleryMetadataApiConfigured() || !api) {
+    galleryLoadState = "error";
+    galleryLoadError = "ଗ୍ୟାଲେରୀ ବ୍ୟାକଏଣ୍ଡ API ସଂଯୁକ୍ତ ହୋଇନାହିଁ।";
+    renderGalleryAdminPanel();
+    return;
+  }
+
+  galleryLoadState = "loading";
+  galleryLoadError = "";
+  renderGalleryAdminPanel();
+
+  const res = typeof api.listAdminGallery === "function"
+    ? await api.listAdminGallery()
+    : await galleryAdminRequest("GET");
+
+  if (!res || !res.ok) {
+    galleryLoadState = "error";
+    galleryLoadError = (res && res.unauthenticated)
+      ? "ସେସନ୍ ସମାପ୍ତ ହୋଇଛି। ଦୟାକରି ପୁନଃ ଲଗ୍‌ଇନ୍ କରନ୍ତୁ।"
+      : ((res && res.forbidden)
+        ? "ଏହି ଖାତାରେ ADMIN ଅଧିକାର ନାହିଁ।"
+        : "ଗ୍ୟାଲେରୀ ତାଲିକା ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ।");
+    if (res && (res.unauthenticated || res.forbidden)) {
+      handleApiFailure(res, "ଗ୍ୟାଲେରୀ ଲୋଡ୍");
+    }
+    renderGalleryAdminPanel();
+    return;
+  }
 
   const list = Array.isArray(res.data)
     ? res.data
-    : (Array.isArray(res.data.items) ? res.data.items : []);
-  if (!list.length && !Array.isArray(res.data)) return;
+    : (res.data && Array.isArray(res.data.items) ? res.data.items : null);
+  if (!list) {
+    galleryLoadState = "error";
+    galleryLoadError = "ବ୍ୟାକଏଣ୍ଡରୁ ଅପ୍ରତ୍ୟାଶିତ ଗ୍ୟାଲେରୀ ତଥ୍ୟ ଫର୍ମାଟ୍ ଆସିଲା।";
+    renderGalleryAdminPanel();
+    return;
+  }
 
   galleryPhotos = [];
   galleryDailyVideos = {};
   gallerySpecialVideos = [];
 
   list.forEach((entry) => {
-    if (!entry || typeof entry !== "object") return;
-    const type = String(entry.mediaType || entry.type || "").toUpperCase();
-    const url = safeAdminMediaUrl(entry.url || entry.mediaUrl || entry.secureUrl || entry.videoUrl || entry.imageUrl || "");
-    if (!url) return;
-    const eventDate = String(entry.eventDate || entry.recordedDate || entry.videoDate || entry.date || "").trim();
-    const isPublished = entry.isPublished !== false && entry.published !== false;
-    if (type === "PHOTO" || type === "IMAGE") {
+    const mapped = mapAdminGalleryEntry(entry);
+    if (!mapped) return;
+    if (mapped.kind === "photo") {
       galleryPhotos.push({
-        id: entry.id,
-        url: url,
-        name: entry.fileName || entry.name || String(url).split("/").pop(),
-        isPublished: isPublished
+        id: mapped.id,
+        title: mapped.title,
+        description: mapped.description,
+        mediaId: mapped.mediaId,
+        posterMediaId: mapped.posterMediaId,
+        url: mapped.url,
+        name: mapped.name,
+        eventDate: mapped.eventDate,
+        sortOrder: mapped.sortOrder,
+        status: mapped.status,
+        isPublished: mapped.isPublished
       });
-    } else if (type === "VIDEO") {
-      const cat = String(entry.category || entry.videoCategory || "").toUpperCase();
-      const matchedDaily = GALLERY_DAILY_CATEGORIES.find((c) => c.key === cat);
-      if (matchedDaily && String(entry.videoGroup || "").toUpperCase() !== "SPECIAL") {
-        galleryDailyVideos[matchedDaily.key] = {
-          id: entry.id,
-          category: matchedDaily.key,
-          title: entry.title || matchedDaily.label,
-          eventDate: eventDate,
-          url: url,
-          videoName: entry.fileName || String(url).split("/").pop(),
-          thumbnailUrl: safeAdminMediaUrl(entry.thumbnailUrl || entry.poster || ""),
-          isPublished: isPublished
-        };
-      } else {
-        gallerySpecialVideos.push({
-          id: entry.id,
-          category: "SPECIAL",
-          title: entry.title || "ବିଶେଷ ଭିଡିଓ",
-          eventDate: eventDate,
-          url: url,
-          videoName: entry.fileName || String(url).split("/").pop(),
-          thumbnailUrl: safeAdminMediaUrl(entry.thumbnailUrl || entry.poster || ""),
-          isPublished: isPublished
-        });
-      }
+    } else if (mapped.kind === "daily" && mapped.category) {
+      const catMeta = GALLERY_DAILY_CATEGORIES.find((c) => c.key === mapped.category);
+      galleryDailyVideos[mapped.category] = {
+        id: mapped.id,
+        category: mapped.category,
+        videoCategory: mapped.category,
+        videoGroup: "DAILY",
+        title: mapped.title || (catMeta ? catMeta.label : ""),
+        description: mapped.description,
+        mediaId: mapped.mediaId,
+        posterMediaId: mapped.posterMediaId,
+        eventDate: mapped.eventDate,
+        url: mapped.url,
+        videoName: mapped.videoName,
+        thumbnailUrl: mapped.thumbnailUrl,
+        thumbName: mapped.thumbName,
+        durationSeconds: mapped.durationSeconds,
+        sortOrder: mapped.sortOrder,
+        status: mapped.status,
+        isPublished: mapped.isPublished
+      };
+    } else if (mapped.kind === "special") {
+      gallerySpecialVideos.push({
+        id: mapped.id,
+        category: "SPECIAL",
+        videoCategory: "SPECIAL",
+        videoGroup: "SPECIAL",
+        title: mapped.title,
+        description: mapped.description,
+        mediaId: mapped.mediaId,
+        posterMediaId: mapped.posterMediaId,
+        eventDate: mapped.eventDate,
+        url: mapped.url,
+        videoName: mapped.videoName,
+        thumbnailUrl: mapped.thumbnailUrl,
+        thumbName: mapped.thumbName,
+        durationSeconds: mapped.durationSeconds,
+        sortOrder: mapped.sortOrder,
+        status: mapped.status,
+        isPublished: mapped.isPublished
+      });
     }
   });
+
+  galleryLoadState = "ready";
+  galleryLoadError = "";
+  renderGalleryAdminPanel();
 }
 
 function getDailySlotModel(cat) {
@@ -1614,12 +1833,21 @@ function getDailySlotModel(cat) {
     galleryDailyVideos[cat.key] = {
       id: null,
       category: cat.key,
+      videoCategory: cat.key,
+      videoGroup: "DAILY",
       title: cat.label,
+      description: "",
+      mediaId: null,
+      posterMediaId: null,
       eventDate: "",
       url: "",
       videoName: "",
       thumbnailUrl: "",
-      isPublished: true
+      thumbName: "",
+      durationSeconds: "",
+      sortOrder: 0,
+      status: "DRAFT",
+      isPublished: false
     };
   }
   return galleryDailyVideos[cat.key];
@@ -1661,83 +1889,207 @@ async function uploadGalleryAsset(file, expectedKind) {
   return readUpload(file);
 }
 
+async function createPhotoRecordFromMedia(mediaId, url, title, fileName) {
+  const contract = window.PORTAL_GALLERY_CONTRACT;
+  const numericId = getNumericMediaId(mediaId);
+  if (numericId === null) {
+    setGalleryBannerStatus("ଫଟୋ ପାଇଁ ବୈଧ ସଂଖ୍ୟାତ୍ମକ mediaId ମିଳିଲା ନାହିଁ। ଦୟାକରି ମିଡିଆ ଲାଇବ୍ରେରୀ ଯାଞ୍ଚ କରନ୍ତୁ।", "error");
+    return null;
+  }
+  const cleanTitle = String(title || derivePhotoTitleFromFile(fileName)).trim();
+  const validation = contract && typeof contract.validateAndBuildWritePayload === "function"
+    ? contract.validateAndBuildWritePayload("photo", {
+      title: cleanTitle,
+      mediaType: "PHOTO",
+      mediaId: numericId,
+      mediaKind: "PHOTO",
+      sortOrder: 0
+    })
+    : { ok: false, error: "ଗ୍ୟାଲେରୀ contract ଲୋଡ୍ ହୋଇନାହିଁ।" };
+  if (!validation.ok) {
+    setGalleryBannerStatus(validation.error, "error");
+    notify(validation.error);
+    return null;
+  }
+  const api = window.PortalAPI;
+  const saveRes = api && typeof api.createGalleryItem === "function"
+    ? await api.createGalleryItem(validation.payload)
+    : await galleryAdminRequest("POST", "", validation.payload);
+  if (!saveRes || !saveRes.ok) {
+    handleApiFailure(saveRes, "ଫଟୋ ସେଭ୍");
+    setGalleryBannerStatus("ଫଟୋ ମିଡିଆ ଲାଇବ୍ରେରୀରେ ଅପଲୋଡ୍ ହେଲା, କିନ୍ତୁ ଗ୍ୟାଲେରୀ ରେକର୍ଡ ସେଭ୍ ହୋଇପାରିଲା ନାହିଁ।", "error");
+    return null;
+  }
+  const mapped = mapAdminGalleryEntry(saveRes.data);
+  if (mapped && mapped.kind === "photo") return mapped;
+  return {
+    id: saveRes.data && saveRes.data.id !== undefined ? saveRes.data.id : null,
+    title: cleanTitle,
+    description: "",
+    mediaId: numericId,
+    posterMediaId: null,
+    url: safeAdminMediaUrl(url),
+    name: fileName || cleanTitle,
+    eventDate: "",
+    sortOrder: 0,
+    status: "DRAFT",
+    isPublished: false
+  };
+}
+
 async function onGalleryPhotoUpload(inputEl) {
   const files = inputEl.files ? Array.from(inputEl.files) : [];
   const statusEl = document.getElementById("galleryPhotoStatus");
   if (!files.length) return;
+  if (galleryBusyKeys.has("photo-upload")) return;
+  galleryBusyKeys.add("photo-upload");
 
   let uploadedCount = 0;
-  for (const file of files) {
-    if (statusEl) statusEl.textContent = `ଅପଲୋଡ୍ ହେଉଛି (${toOdiaNum(uploadedCount + 1)}/${toOdiaNum(files.length)})...`;
-    const up = await uploadGalleryAsset(file, "image");
-    if (!up) continue;
+  let savedCount = 0;
+  try {
+    for (const file of files) {
+      if (statusEl) statusEl.textContent = `ଅପଲୋଡ୍ ହେଉଛି (${toOdiaNum(uploadedCount + 1)}/${toOdiaNum(files.length)})...`;
+      const up = await uploadGalleryAsset(file, "image");
+      if (!up) continue;
+      uploadedCount += 1;
+      await refreshMediaLibraryFromBackend();
 
-    const item = {
-      id: null,
-      url: safeAdminMediaUrl(up.url),
-      name: up.name || file.name,
-      isPublished: true
-    };
-
-    if (isGalleryMetadataApiConfigured()) {
-      const saveRes = await galleryAdminRequest("POST", "", {
-        mediaType: "PHOTO",
-        url: item.url,
-        fileName: item.name,
-        isPublished: true
-      });
-      if (!saveRes.ok) {
-        handleApiFailure(saveRes, "ଫଟୋ ସେଭ୍");
-      } else if (saveRes.data && saveRes.data.id !== undefined) {
-        item.id = saveRes.data.id;
+      const resolvedMediaId = getNumericMediaId(up.mediaId ?? up.id) ?? findMediaIdByUrl(up.url, "PHOTO");
+      const saved = await createPhotoRecordFromMedia(resolvedMediaId, up.url, derivePhotoTitleFromFile(up.name || file.name), up.name || file.name);
+      if (saved) {
+        // Backend create always sets status to DRAFT
+        saved.status = "DRAFT";
+        saved.isPublished = false;
+        galleryPhotos.unshift(saved);
+        savedCount += 1;
       }
     }
-    galleryPhotos.unshift(item);
-    uploadedCount += 1;
+  } finally {
+    galleryBusyKeys.delete("photo-upload");
+    inputEl.value = "";
   }
 
-  inputEl.value = "";
   if (statusEl) {
-    statusEl.textContent = uploadedCount
-      ? `${toOdiaNum(uploadedCount)} ଫଟୋ ଅପଲୋଡ୍ ହେଲା।`
-      : "";
+    statusEl.textContent = savedCount
+      ? `${toOdiaNum(savedCount)} ଫଟୋ ଡ୍ରାଫ୍ଟ ଭାବେ ସେଭ୍ ହେଲା।`
+      : (uploadedCount ? `${toOdiaNum(uploadedCount)} ଫଟୋ ଅପଲୋଡ୍ ହେଲା।` : "");
   }
-  if (uploadedCount && !isGalleryMetadataApiConfigured()) {
-    notify("ଫଟୋ ମିଡିଆ ସର୍ଭରରେ ଅପଲୋଡ୍ ହେଲା। ଗ୍ୟାଲେରୀ ପ୍ରକାଶନ ପାଇଁ ବ୍ୟାକଏଣ୍ଡ ମେଟାଡାଟା API ଆବଶ୍ୟକ।");
+  if (savedCount) {
+    setGalleryBannerStatus(`${toOdiaNum(savedCount)} ଫଟୋ ଡ୍ରାଫ୍ଟ (DRAFT) ଭାବେ ସେଭ୍ ହେଲା। ପ୍ରକାଶ କରିବାକୁ 'ପ୍ରକାଶ କରନ୍ତୁ' କ୍ଲିକ୍ କରନ୍ତୁ।`, "success");
+    notify(`${toOdiaNum(savedCount)} ଫଟୋ ଡ୍ରାଫ୍ଟ ଭାବେ ସେଭ୍ ହେଲା।`);
   }
   renderGalleryAdminPanel();
+}
+
+async function addMediaLibraryPhotoToGallery(mediaId, url, name) {
+  if (!isAuthenticated) {
+    handleApiFailure({ unauthenticated: true }, "ଫଟୋ ଯୋଡ଼ିବା");
+    return;
+  }
+  const numericId = getNumericMediaId(mediaId);
+  if (numericId === null) {
+    notify("ବୈଧ ସଂଖ୍ୟାତ୍ମକ mediaId ମିଳିଲା ନାହିଁ।");
+    return;
+  }
+  const busyKey = `lib-photo:${numericId}`;
+  if (galleryBusyKeys.has(busyKey)) return;
+  galleryBusyKeys.add(busyKey);
+  try {
+    setGalleryBannerStatus("ଫଟୋ ଗ୍ୟାଲେରୀରେ ଯୋଡ଼ାଯାଉଛି...", "loading");
+    renderGalleryAdminPanel();
+    const saved = await createPhotoRecordFromMedia(numericId, url, derivePhotoTitleFromFile(name), name);
+    if (saved) {
+      saved.status = "DRAFT";
+      saved.isPublished = false;
+      galleryPhotos.unshift(saved);
+      setGalleryBannerStatus("ଫଟୋ ଡ୍ରାଫ୍ଟ (DRAFT) ଭାବେ ଗ୍ୟାଲେରୀରେ ସେଭ୍ ହେଲା। ପ୍ରକାଶ କରିବାକୁ 'ପ୍ରକାଶ କରନ୍ତୁ' କ୍ଲିକ୍ କରନ୍ତୁ।", "success");
+      notify("ଫଟୋ ଡ୍ରାଫ୍ଟ ଭାବେ ସେଭ୍ ହେଲା।");
+    }
+  } finally {
+    galleryBusyKeys.delete(busyKey);
+    renderGalleryAdminPanel();
+  }
+}
+
+async function toggleGalleryItemPublishState(item, label) {
+  const api = window.PortalAPI;
+  if (!hasBackendGalleryId(item) || !api) {
+    notify("ପ୍ରକାଶନ ସ୍ଥିତି ବଦଳାଇବାକୁ ପ୍ରଥମେ ଏହି ଆଇଟମ୍ ବ୍ୟାକଏଣ୍ଡରେ ସେଭ୍ ହେବା ଆବଶ୍ୟକ।");
+    return false;
+  }
+  const busyKey = `pub:${item.id}`;
+  if (galleryBusyKeys.has(busyKey)) return false;
+  galleryBusyKeys.add(busyKey);
+
+  const nextPublished = item.isPublished === false;
+  try {
+    setGalleryBannerStatus(nextPublished ? "ପ୍ରକାଶ ହେଉଛି..." : "ଅପ୍ରକାଶ ହେଉଛି...", "loading");
+    renderGalleryAdminPanel();
+    const res = nextPublished
+      ? await api.publishGalleryItem(item.id)
+      : await api.unpublishGalleryItem(item.id);
+    if (!res || !res.ok) {
+      handleApiFailure(res, "ସ୍ଥିତି ଅପଡେଟ୍");
+      setGalleryBannerStatus(`${label} ସ୍ଥିତି ଅପଡେଟ୍ ହୋଇପାରିଲା ନାହିଁ।`, "error");
+      return false;
+    }
+    item.status = nextPublished ? "PUBLISHED" : "DRAFT";
+    item.isPublished = nextPublished;
+    setGalleryBannerStatus(nextPublished ? `${label} ପ୍ରକାଶିତ ହେଲା।` : `${label} ଅପ୍ରକାଶିତ ହେଲା।`, "success");
+    notify(nextPublished ? `${label} ପ୍ରକାଶିତ ହେଲା।` : `${label} ଅପ୍ରକାଶିତ ହେଲା।`);
+    return true;
+  } finally {
+    galleryBusyKeys.delete(busyKey);
+    renderGalleryAdminPanel();
+  }
+}
+
+async function deleteGalleryBackendItem(item, label) {
+  if (!hasBackendGalleryId(item)) return true;
+  const api = window.PortalAPI;
+  if (!api || typeof api.deleteGalleryItem !== "function") {
+    notify("API କ୍ଲାଏଣ୍ଟ ଉପଲବ୍ଧ ନାହିଁ।");
+    return false;
+  }
+  const busyKey = `del:${item.id}`;
+  if (galleryBusyKeys.has(busyKey)) return false;
+  galleryBusyKeys.add(busyKey);
+
+  try {
+    setGalleryBannerStatus("ଡିଲିଟ୍ ହେଉଛି...", "loading");
+    renderGalleryAdminPanel();
+    const res = await api.deleteGalleryItem(item.id);
+    if (!res || !res.ok) {
+      handleApiFailure(res, "ଡିଲିଟ୍");
+      setGalleryBannerStatus(`${label} ଡିଲିଟ୍ ହୋଇପାରିଲା ନାହିଁ।`, "error");
+      return false;
+    }
+    setGalleryBannerStatus(`${label} ହଟାଗଲା।`, "success");
+    return true;
+  } finally {
+    galleryBusyKeys.delete(busyKey);
+    renderGalleryAdminPanel();
+  }
 }
 
 async function toggleGalleryPhotoPublish(idx) {
   const item = galleryPhotos[idx];
   if (!item) return;
-  item.isPublished = !item.isPublished;
-  if (isGalleryMetadataApiConfigured() && item.id !== null && item.id !== undefined) {
-    const res = await galleryAdminRequest("PUT", String(item.id), {
-      mediaType: "PHOTO",
-      url: item.url,
-      isPublished: item.isPublished
-    });
-    if (!res.ok) {
-      item.isPublished = !item.isPublished;
-      handleApiFailure(res, "ସ୍ଥିତି ଅପଡେଟ୍");
-      return;
-    }
-  } else if (!isGalleryMetadataApiConfigured()) {
-    notify("ପ୍ରକାଶନ ସ୍ଥିତି ସ୍ଥାୟୀ କରିବାକୁ ବ୍ୟାକଏଣ୍ଡ ଗ୍ୟାଲେରୀ API ଆବଶ୍ୟକ।");
+  if (hasBackendGalleryId(item)) {
+    await toggleGalleryItemPublishState(item, "ଫଟୋ");
+    return;
   }
+  item.isPublished = !item.isPublished;
+  setGalleryBannerStatus("ପ୍ରକାଶନ ସ୍ଥିତି ବଦଳାଇବାକୁ ଫଟୋଟି /api/gallery/admin ରେ ସେଭ୍ ହେବା ଆବଶ୍ୟକ।", "info");
   renderGalleryAdminPanel();
 }
 
 async function deleteGalleryPhoto(idx) {
   const item = galleryPhotos[idx];
   if (!item) return;
-  if (isGalleryMetadataApiConfigured() && item.id !== null && item.id !== undefined) {
-    const res = await galleryAdminRequest("DELETE", String(item.id));
-    if (!res.ok) {
-      handleApiFailure(res, "ଡିଲିଟ୍");
-      return;
-    }
+  if (hasBackendGalleryId(item)) {
+    const ok = await deleteGalleryBackendItem(item, "ଫଟୋ");
+    if (!ok) return;
   }
   galleryPhotos.splice(idx, 1);
   notify("ଫଟୋ ହଟାଗଲା।");
@@ -1762,6 +2114,9 @@ async function onDailyVideoUpload(catKey, inputEl) {
   const slot = getDailySlotModel(cat);
   slot.url = safeAdminMediaUrl(up.url);
   slot.videoName = up.name || file.name;
+  await refreshMediaLibraryFromBackend();
+  slot.mediaId = getNumericMediaId(up.mediaId ?? up.id) ?? findMediaIdByUrl(up.url, "VIDEO");
+  setGalleryBannerStatus(`${cat.label} ଭିଡିଓ ଅପଲୋଡ୍ ହେଲା${slot.mediaId ? ` (ID: #${toOdiaNum(slot.mediaId)})` : ""}। ରେକର୍ଡିଂ ତାରିଖ ଦେଇ ସେଭ୍ କରନ୍ତୁ।`, "success");
   notify(`${cat.label} ଭିଡିଓ ଅପଲୋଡ୍ ହେଲା। ରେକର୍ଡିଂ ତାରିଖ ଦେଇ ସେଭ୍ କରନ୍ତୁ।`);
   renderGalleryAdminPanel();
 }
@@ -1775,6 +2130,9 @@ async function onDailyThumbUpload(catKey, inputEl) {
   if (!up) return;
   const slot = getDailySlotModel(cat);
   slot.thumbnailUrl = safeAdminMediaUrl(up.url);
+  await refreshMediaLibraryFromBackend();
+  slot.posterMediaId = getNumericMediaId(up.mediaId ?? up.id) ?? findMediaIdByUrl(up.url, "PHOTO");
+  slot.thumbName = up.name || file.name;
   notify(`${cat.label} ଥମ୍ବନେଲ୍ ବଦଳାଗଲା।`);
   renderGalleryAdminPanel();
 }
@@ -1784,6 +2142,8 @@ function clearDailyThumb(catKey) {
   if (!cat) return;
   const slot = getDailySlotModel(cat);
   slot.thumbnailUrl = "";
+  slot.posterMediaId = null;
+  slot.thumbName = "";
   renderGalleryAdminPanel();
 }
 
@@ -1791,11 +2151,12 @@ async function toggleDailyVideoPublish(catKey) {
   const cat = GALLERY_DAILY_CATEGORIES.find((c) => c.key === catKey);
   if (!cat) return;
   const slot = getDailySlotModel(cat);
-  slot.isPublished = !slot.isPublished;
-  if (isGalleryMetadataApiConfigured() && slot.id !== null && slot.id !== undefined) {
-    await saveDailyVideo(catKey);
+  if (hasBackendGalleryId(slot)) {
+    await toggleGalleryItemPublishState(slot, cat.label);
     return;
   }
+  notify("ପ୍ରକାଶନ ସ୍ଥିତି ବଦଳାଇବାକୁ ପ୍ରଥମେ ଏହି ଭିଡିଓଟି ସେଭ୍ କରନ୍ତୁ।");
+  setGalleryBannerStatus("ପ୍ରକାଶନ ସ୍ଥିତି ବଦଳାଇବାକୁ ଭିଡିଓଟି /api/gallery/admin ରେ ସେଭ୍ ହେବା ଆବଶ୍ୟକ।", "info");
   renderGalleryAdminPanel();
 }
 
@@ -1803,54 +2164,138 @@ async function saveDailyVideo(catKey) {
   const cat = GALLERY_DAILY_CATEGORIES.find((c) => c.key === catKey);
   if (!cat) return;
   const slot = getDailySlotModel(cat);
-  if (!slot.url) {
-    notify("ପ୍ରଥମେ ଭିଡିଓ ଅପଲୋଡ୍ କରନ୍ତୁ।");
+  const resolvedMediaId = getNumericMediaId(slot.mediaId) ?? findMediaIdByUrl(slot.url, "VIDEO");
+  if (resolvedMediaId === null) {
+    notify("ପ୍ରଥମେ ମିଡିଆ ଲାଇବ୍ରେରୀରୁ ଏକ ବୈଧ ଭିଡିଓ ଅପଲୋଡ୍ କିମ୍ବା ଚୟନ କରନ୍ତୁ।");
+    setGalleryBannerStatus(`${cat.label} ପାଇଁ ବୈଧ ସଂଖ୍ୟାତ୍ମକ mediaId ଆବଶ୍ୟକ।`, "error");
+    renderGalleryAdminPanel();
     return;
   }
   if (!slot.eventDate) {
     notify("ଦୟାକରି ଭିଡିଓର ରେକର୍ଡିଂ / ଘଟଣା ତାରିଖ ବାଛନ୍ତୁ।");
     return;
   }
-  const payload = {
-    mediaType: "VIDEO",
-    videoGroup: "DAILY",
-    category: cat.key,
-    title: String(slot.title || cat.label).trim(),
-    eventDate: slot.eventDate,
-    url: slot.url,
-    thumbnailUrl: slot.thumbnailUrl || autoVideoThumbFromUrl(slot.url),
-    isPublished: slot.isPublished !== false
-  };
-  if (!isGalleryMetadataApiConfigured()) {
-    notify("ବ୍ୟାକଏଣ୍ଡ ଗ୍ୟାଲେରୀ ମେଟାଡାଟା API ସଂଯୁକ୍ତ ହୋଇନାହିଁ — ସେଭ୍ ଅପେକ୍ଷାରେ ଅଛି।");
+  const resolvedPosterId = slot.posterMediaId
+    ? getNumericMediaId(slot.posterMediaId)
+    : (slot.thumbnailUrl ? findMediaIdByUrl(slot.thumbnailUrl, "PHOTO") : null);
+
+  const contract = window.PORTAL_GALLERY_CONTRACT;
+  const validation = contract && typeof contract.validateAndBuildWritePayload === "function"
+    ? contract.validateAndBuildWritePayload("daily", {
+      title: String(slot.title || cat.label).trim(),
+      description: slot.description || "",
+      mediaType: "VIDEO",
+      mediaId: resolvedMediaId,
+      mediaKind: "VIDEO",
+      posterMediaId: resolvedPosterId,
+      posterMediaKind: resolvedPosterId ? "PHOTO" : "",
+      videoGroup: "DAILY",
+      videoCategory: cat.key,
+      eventDate: slot.eventDate,
+      durationSeconds: slot.durationSeconds,
+      sortOrder: slot.sortOrder ?? 0
+    })
+    : { ok: false, error: "ଗ୍ୟାଲେରୀ contract ଲୋଡ୍ ହୋଇନାହିଁ।" };
+  if (!validation.ok) {
+    notify(validation.error);
+    setGalleryBannerStatus(validation.error, "error");
+    renderGalleryAdminPanel();
     return;
   }
-  const res = slot.id !== null && slot.id !== undefined
-    ? await galleryAdminRequest("PUT", String(slot.id), payload)
-    : await galleryAdminRequest("POST", "", payload);
-  if (!res.ok) {
-    handleApiFailure(res, `${cat.label} ସେଭ୍`);
-    return;
+
+  const busyKey = `save-daily:${cat.key}`;
+  if (galleryBusyKeys.has(busyKey)) return;
+  galleryBusyKeys.add(busyKey);
+
+  try {
+    const api = window.PortalAPI;
+    const isUpdate = hasBackendGalleryId(slot);
+    const res = isUpdate
+      ? await api.updateGalleryItem(slot.id, validation.payload)
+      : await api.createGalleryItem(validation.payload);
+    if (!res || !res.ok) {
+      handleApiFailure(res, `${cat.label} ସେଭ୍`);
+      setGalleryBannerStatus(`${cat.label} ସେଭ୍ ହୋଇପାରିଲା ନାହିଁ।`, "error");
+      return;
+    }
+    const mapped = mapAdminGalleryEntry(res.data);
+    if (mapped) {
+      Object.assign(slot, mapped);
+    } else if (res.data && res.data.id !== undefined) {
+      slot.id = res.data.id;
+    }
+    slot.mediaId = resolvedMediaId;
+    slot.posterMediaId = resolvedPosterId;
+    // Backend create and update both set status to DRAFT
+    slot.status = "DRAFT";
+    slot.isPublished = false;
+    setGalleryBannerStatus(`${cat.label} ଡ୍ରାଫ୍ଟ (DRAFT) ଭାବେ ସେଭ୍ ହେଲା। ପ୍ରକାଶ କରିବାକୁ 'ପ୍ରକାଶ କରନ୍ତୁ' କ୍ଲିକ୍ କରନ୍ତୁ।`, "success");
+    notify(`${cat.label} ଡ୍ରାଫ୍ଟ ଭାବେ ସେଭ୍ ହେଲା।`);
+  } finally {
+    galleryBusyKeys.delete(busyKey);
+    renderGalleryAdminPanel();
   }
-  if (res.data && res.data.id !== undefined) slot.id = res.data.id;
-  notify(`${cat.label} ବ୍ୟାକଏଣ୍ଡରେ ସେଭ୍ ହେଲା।`);
-  renderGalleryAdminPanel();
 }
 
 async function deleteDailyVideo(catKey) {
   const cat = GALLERY_DAILY_CATEGORIES.find((c) => c.key === catKey);
   if (!cat) return;
   const slot = getDailySlotModel(cat);
-  if (isGalleryMetadataApiConfigured() && slot.id !== null && slot.id !== undefined) {
-    const res = await galleryAdminRequest("DELETE", String(slot.id));
-    if (!res.ok) {
-      handleApiFailure(res, "ଡିଲିଟ୍");
-      return;
-    }
+  if (hasBackendGalleryId(slot)) {
+    const ok = await deleteGalleryBackendItem(slot, cat.label);
+    if (!ok) return;
   }
   delete galleryDailyVideos[cat.key];
   notify(`${cat.label} ହଟାଗଲା।`);
   renderGalleryAdminPanel();
+}
+
+function selectMediaLibraryAsset(idx, role) {
+  const m = mediaLibrary[idx];
+  if (!m || typeof m !== "object") return;
+  const id = getNumericMediaId(m.id ?? m.mediaId);
+  const url = safeAdminMediaUrl(m.url || m.fileUrl || m.mediaUrl || m.secureUrl || "");
+  const name = m.fileName || m.originalFilename || m.name || (url ? url.split("/").pop() : `ମିଡିଆ #${id}`);
+  const kind = getMediaEntryKind(m);
+  if (id === null || !url) {
+    notify("ଏହି ମିଡିଆ ଫାଇଲ୍‌ରେ ବୈଧ ସଂଖ୍ୟାତ୍ମକ mediaId ନାହିଁ।");
+    return;
+  }
+  if (role === "photo") {
+    if (kind === "VIDEO") {
+      notify("ଫଟୋ ପାଇଁ ଭିଡିଓ ଫାଇଲ୍ ବ୍ୟବହାର କରାଯାଇପାରିବ ନାହିଁ।");
+      return;
+    }
+    addMediaLibraryPhotoToGallery(id, url, name);
+    return;
+  }
+  if (role === "special-video") {
+    if (kind === "PHOTO") {
+      notify("ଭିଡିଓ ପାଇଁ ଫଟୋ ଫାଇଲ୍ ବ୍ୟବହାର କରାଯାଇପାରିବ ନାହିଁ।");
+      return;
+    }
+    specialDraft.mediaId = id;
+    specialDraft.url = url;
+    specialDraft.videoName = `${name} (#${toOdiaNum(id)})`;
+    switchGallerySubTab("special");
+    syncSpecialFormFields();
+    setGalleryBannerStatus(`ବିଶେଷ ଭିଡିଓ ପାଇଁ ମିଡିଆ #${toOdiaNum(id)} ବଛାଗଲା।`, "info");
+    renderGalleryAdminPanel();
+    return;
+  }
+  if (role === "special-poster") {
+    if (kind === "VIDEO") {
+      notify("ଥମ୍ବନେଲ୍ ପାଇଁ ଫଟୋ ଫାଇଲ୍ ବାଛନ୍ତୁ।");
+      return;
+    }
+    specialDraft.posterMediaId = id;
+    specialDraft.thumbnailUrl = url;
+    specialDraft.thumbName = `${name} (#${toOdiaNum(id)})`;
+    switchGallerySubTab("special");
+    syncSpecialFormFields();
+    setGalleryBannerStatus(`ଥମ୍ବନେଲ୍ ପାଇଁ ମିଡିଆ #${toOdiaNum(id)} ବଛାଗଲା।`, "info");
+    renderGalleryAdminPanel();
+  }
 }
 
 async function onSpecialVideoFileUpload(inputEl) {
@@ -1861,9 +2306,13 @@ async function onSpecialVideoFileUpload(inputEl) {
   inputEl.value = "";
   if (!up) return;
   specialDraft.url = safeAdminMediaUrl(up.url);
-  specialDraft.videoName = up.name || file.name;
+  await refreshMediaLibraryFromBackend();
+  specialDraft.mediaId = getNumericMediaId(up.mediaId ?? up.id) ?? findMediaIdByUrl(up.url, "VIDEO");
+  specialDraft.videoName = (up.name || file.name) + (specialDraft.mediaId ? ` (#${toOdiaNum(specialDraft.mediaId)})` : "");
   syncSpecialFormFields();
+  setGalleryBannerStatus(`ବିଶେଷ ଭିଡିଓ ଅପଲୋଡ୍ ହେଲା${specialDraft.mediaId ? ` (ID: #${toOdiaNum(specialDraft.mediaId)})` : ""}।`, "success");
   notify("ବିଶେଷ ଭିଡିଓ ଅପଲୋଡ୍ ହେଲା।");
+  renderGalleryAdminPanel();
 }
 
 async function onSpecialVideoThumbUpload(inputEl) {
@@ -1873,13 +2322,17 @@ async function onSpecialVideoThumbUpload(inputEl) {
   inputEl.value = "";
   if (!up) return;
   specialDraft.thumbnailUrl = safeAdminMediaUrl(up.url);
-  specialDraft.thumbName = up.name || file.name;
+  await refreshMediaLibraryFromBackend();
+  specialDraft.posterMediaId = getNumericMediaId(up.mediaId ?? up.id) ?? findMediaIdByUrl(up.url, "PHOTO");
+  specialDraft.thumbName = (up.name || file.name) + (specialDraft.posterMediaId ? ` (#${toOdiaNum(specialDraft.posterMediaId)})` : "");
   syncSpecialFormFields();
   notify("ଥମ୍ବନେଲ୍ ଅପଲୋଡ୍ ହେଲା।");
+  renderGalleryAdminPanel();
 }
 
 function clearSpecialDraftThumb() {
   specialDraft.thumbnailUrl = "";
+  specialDraft.posterMediaId = null;
   specialDraft.thumbName = "";
   syncSpecialFormFields();
 }
@@ -1896,9 +2349,9 @@ function syncSpecialFormFields() {
   if (headingEl) headingEl.textContent = editingSpecialIndex >= 0 ? "ବିଶେଷ ଭିଡିଓ ସମ୍ପାଦନ କରନ୍ତୁ" : "ନୂଆ ବିଶେଷ ଭିଡିଓ ଯୋଡ଼ନ୍ତୁ";
   if (titleEl) titleEl.value = specialDraft.title || "";
   if (dateEl) dateEl.value = specialDraft.eventDate || "";
-  if (pubEl) pubEl.value = specialDraft.isPublished === false ? "false" : "true";
-  if (fileNameEl) fileNameEl.textContent = specialDraft.videoName || (specialDraft.url ? "ଭିଡିଓ ସଂଯୁକ୍ତ" : "ଭିଡିଓ ନାହିଁ");
-  if (thumbNameEl) thumbNameEl.textContent = specialDraft.thumbName || (specialDraft.thumbnailUrl ? "କଷ୍ଟମ୍ ଥମ୍ବନେଲ୍" : "ସ୍ୱୟଂଚାଳିତ");
+  if (pubEl) pubEl.value = specialDraft.isPublished === true ? "true" : "false";
+  if (fileNameEl) fileNameEl.textContent = specialDraft.videoName || (specialDraft.mediaId ? `ଭିଡିଓ (#${toOdiaNum(specialDraft.mediaId)})` : (specialDraft.url ? "ଭିଡିଓ ସଂଯୁକ୍ତ" : "ଭିଡିଓ ନାହିଁ"));
+  if (thumbNameEl) thumbNameEl.textContent = specialDraft.thumbName || (specialDraft.posterMediaId ? `ଥମ୍ବନେଲ୍ (#${toOdiaNum(specialDraft.posterMediaId)})` : (specialDraft.thumbnailUrl ? "କଷ୍ଟମ୍ ଥମ୍ବନେଲ୍" : "ସ୍ୱୟଂଚାଳିତ"));
   if (cancelBtn) cancelBtn.style.display = editingSpecialIndex >= 0 ? "inline-flex" : "none";
 }
 
@@ -1913,17 +2366,16 @@ function editSpecialVideo(idx) {
   if (!item) return;
   editingSpecialIndex = idx;
   specialDraft = Object.assign(createEmptySpecialDraft(), item);
+  switchGallerySubTab("special");
   syncSpecialFormFields();
 }
 
 async function saveSpecialVideoDraft() {
   const titleEl = document.getElementById("specialVideoTitle");
   const dateEl = document.getElementById("specialVideoDate");
-  const pubEl = document.getElementById("specialVideoPublished");
 
   specialDraft.title = String(titleEl ? titleEl.value : "").trim();
   specialDraft.eventDate = String(dateEl ? dateEl.value : "").trim();
-  specialDraft.isPublished = pubEl ? pubEl.value !== "false" : true;
 
   if (!specialDraft.title) {
     notify("ଦୟାକରି ବିଶେଷ ଭିଡିଓର ନାମ ଲେଖନ୍ତୁ।");
@@ -1933,89 +2385,115 @@ async function saveSpecialVideoDraft() {
     notify("ଦୟାକରି ରେକର୍ଡିଂ / ଘଟଣା ତାରିଖ ବାଛନ୍ତୁ।");
     return;
   }
-  if (!specialDraft.url) {
-    notify("ଦୟାକରି ଭିଡିଓ ଫାଇଲ୍ ଅପଲୋଡ୍ କରନ୍ତୁ।");
+  const resolvedMediaId = getNumericMediaId(specialDraft.mediaId) ?? findMediaIdByUrl(specialDraft.url, "VIDEO");
+  if (resolvedMediaId === null) {
+    notify("ଦୟାକରି ମିଡିଆ ଲାଇବ୍ରେରୀରୁ ଏକ ବୈଧ ଭିଡିଓ ଫାଇଲ୍ ଅପଲୋଡ୍ କିମ୍ବା ଚୟନ କରନ୍ତୁ।");
+    setGalleryBannerStatus("ବିଶେଷ ଭିଡିଓ ପାଇଁ ବୈଧ ସଂଖ୍ୟାତ୍ମକ mediaId ଆବଶ୍ୟକ।", "error");
+    renderGalleryAdminPanel();
+    return;
+  }
+  const resolvedPosterId = specialDraft.posterMediaId
+    ? getNumericMediaId(specialDraft.posterMediaId)
+    : (specialDraft.thumbnailUrl ? findMediaIdByUrl(specialDraft.thumbnailUrl, "PHOTO") : null);
+
+  const contract = window.PORTAL_GALLERY_CONTRACT;
+  const validation = contract && typeof contract.validateAndBuildWritePayload === "function"
+    ? contract.validateAndBuildWritePayload("special", {
+      title: specialDraft.title,
+      description: specialDraft.description || "",
+      mediaType: "VIDEO",
+      mediaId: resolvedMediaId,
+      mediaKind: "VIDEO",
+      posterMediaId: resolvedPosterId,
+      posterMediaKind: resolvedPosterId ? "PHOTO" : "",
+      videoGroup: "SPECIAL",
+      videoCategory: "SPECIAL",
+      eventDate: specialDraft.eventDate,
+      durationSeconds: specialDraft.durationSeconds,
+      sortOrder: specialDraft.sortOrder ?? 0
+    })
+    : { ok: false, error: "ଗ୍ୟାଲେରୀ contract ଲୋଡ୍ ହୋଇନାହିଁ।" };
+  if (!validation.ok) {
+    notify(validation.error);
+    setGalleryBannerStatus(validation.error, "error");
+    renderGalleryAdminPanel();
     return;
   }
 
-  const record = {
-    id: specialDraft.id,
-    category: "SPECIAL",
-    title: specialDraft.title,
-    eventDate: specialDraft.eventDate,
-    url: specialDraft.url,
-    videoName: specialDraft.videoName,
-    thumbnailUrl: specialDraft.thumbnailUrl,
-    thumbName: specialDraft.thumbName,
-    isPublished: specialDraft.isPublished
-  };
+  const busyKey = "save-special";
+  if (galleryBusyKeys.has(busyKey)) return;
+  galleryBusyKeys.add(busyKey);
 
-  if (isGalleryMetadataApiConfigured()) {
-    const payload = {
-      mediaType: "VIDEO",
-      videoGroup: "SPECIAL",
-      category: "SPECIAL",
-      title: record.title,
-      eventDate: record.eventDate,
-      url: record.url,
-      thumbnailUrl: record.thumbnailUrl || autoVideoThumbFromUrl(record.url),
-      isPublished: record.isPublished
-    };
-    const res = record.id !== null && record.id !== undefined
-      ? await galleryAdminRequest("PUT", String(record.id), payload)
-      : await galleryAdminRequest("POST", "", payload);
-    if (!res.ok) {
+  try {
+    const api = window.PortalAPI;
+    const isUpdate = hasBackendGalleryId(specialDraft);
+    const res = isUpdate
+      ? await api.updateGalleryItem(specialDraft.id, validation.payload)
+      : await api.createGalleryItem(validation.payload);
+    if (!res || !res.ok) {
       handleApiFailure(res, "ବିଶେଷ ଭିଡିଓ ସେଭ୍");
+      setGalleryBannerStatus("ବିଶେଷ ଭିଡିଓ ସେଭ୍ ହୋଇପାରିଲା ନାହିଁ।", "error");
       return;
     }
-    if (res.data && res.data.id !== undefined) record.id = res.data.id;
-    notify("ବିଶେଷ ଭିଡିଓ ବ୍ୟାକଏଣ୍ଡରେ ସେଭ୍ ହେଲା।");
-  } else {
-    notify("ବ୍ୟାକଏଣ୍ଡ ଗ୍ୟାଲେରୀ ମେଟାଡାଟା API ସଂଯୁକ୍ତ ହୋଇନାହିଁ — ଡ୍ରାଫ୍ଟ କେବଳ ଏହି ସେସନ୍‌ରେ ଅଛି।");
-  }
 
-  if (editingSpecialIndex >= 0) {
-    gallerySpecialVideos[editingSpecialIndex] = record;
-  } else {
-    gallerySpecialVideos.unshift(record);
+    const mapped = mapAdminGalleryEntry(res.data);
+    const record = mapped && mapped.kind === "special"
+      ? mapped
+      : {
+        id: res.data && res.data.id !== undefined ? res.data.id : specialDraft.id,
+        category: "SPECIAL",
+        videoCategory: "SPECIAL",
+        videoGroup: "SPECIAL",
+        title: specialDraft.title,
+        description: specialDraft.description || "",
+        mediaId: resolvedMediaId,
+        posterMediaId: resolvedPosterId,
+        eventDate: specialDraft.eventDate,
+        url: specialDraft.url,
+        videoName: specialDraft.videoName,
+        thumbnailUrl: specialDraft.thumbnailUrl,
+        thumbName: specialDraft.thumbName,
+        durationSeconds: specialDraft.durationSeconds,
+        sortOrder: specialDraft.sortOrder ?? 0,
+        status: "DRAFT",
+        isPublished: false
+      };
+    // Backend create and update both set status to DRAFT
+    record.status = "DRAFT";
+    record.isPublished = false;
+
+    if (editingSpecialIndex >= 0) {
+      gallerySpecialVideos[editingSpecialIndex] = record;
+    } else {
+      gallerySpecialVideos.unshift(record);
+    }
+    resetSpecialVideoForm();
+    setGalleryBannerStatus("ବିଶେଷ ଭିଡିଓ ଡ୍ରାଫ୍ଟ (DRAFT) ଭାବେ ସେଭ୍ ହେଲା। ପ୍ରକାଶ କରିବାକୁ 'ପ୍ରକାଶ କରନ୍ତୁ' କ୍ଲିକ୍ କରନ୍ତୁ।", "success");
+    notify("ବିଶେଷ ଭିଡିଓ ଡ୍ରାଫ୍ଟ ଭାବେ ସେଭ୍ ହେଲା।");
+  } finally {
+    galleryBusyKeys.delete(busyKey);
+    renderGalleryAdminPanel();
   }
-  resetSpecialVideoForm();
-  renderGalleryAdminPanel();
 }
 
 async function toggleSpecialVideoPublish(idx) {
   const item = gallerySpecialVideos[idx];
   if (!item) return;
-  item.isPublished = !item.isPublished;
-  if (isGalleryMetadataApiConfigured() && item.id !== null && item.id !== undefined) {
-    const res = await galleryAdminRequest("PUT", String(item.id), {
-      mediaType: "VIDEO",
-      videoGroup: "SPECIAL",
-      category: "SPECIAL",
-      title: item.title,
-      eventDate: item.eventDate,
-      url: item.url,
-      thumbnailUrl: item.thumbnailUrl || autoVideoThumbFromUrl(item.url),
-      isPublished: item.isPublished
-    });
-    if (!res.ok) {
-      item.isPublished = !item.isPublished;
-      handleApiFailure(res, "ସ୍ଥିତି ଅପଡେଟ୍");
-      return;
-    }
+  if (hasBackendGalleryId(item)) {
+    await toggleGalleryItemPublishState(item, "ବିଶେଷ ଭିଡିଓ");
+    return;
   }
+  item.isPublished = !item.isPublished;
+  setGalleryBannerStatus("ପ୍ରକାଶନ ସ୍ଥିତି ବଦଳାଇବାକୁ ଭିଡିଓଟି /api/gallery/admin ରେ ସେଭ୍ ହେବା ଆବଶ୍ୟକ।", "info");
   renderGalleryAdminPanel();
 }
 
 async function deleteSpecialVideo(idx) {
   const item = gallerySpecialVideos[idx];
   if (!item) return;
-  if (isGalleryMetadataApiConfigured() && item.id !== null && item.id !== undefined) {
-    const res = await galleryAdminRequest("DELETE", String(item.id));
-    if (!res.ok) {
-      handleApiFailure(res, "ଡିଲିଟ୍");
-      return;
-    }
+  if (hasBackendGalleryId(item)) {
+    const ok = await deleteGalleryBackendItem(item, "ବିଶେଷ ଭିଡିଓ");
+    if (!ok) return;
   }
   gallerySpecialVideos.splice(idx, 1);
   if (editingSpecialIndex === idx) resetSpecialVideoForm();
@@ -2036,18 +2514,35 @@ function renderVideoThumbMarkup(url, manualThumbUrl) {
 function renderGalleryAdminPanel() {
   const noticeEl = document.getElementById("galleryBackendNotice");
   if (noticeEl) {
-    if (isGalleryMetadataApiConfigured()) {
+    noticeEl.classList.remove("is-error", "is-success", "is-loading");
+    if (galleryLoadState === "loading") {
+      noticeEl.hidden = false;
+      noticeEl.classList.add("is-loading");
+      noticeEl.textContent = "ଗ୍ୟାଲେରୀ ତଥ୍ୟ ବ୍ୟାକଏଣ୍ଡରୁ ଲୋଡ୍ ହେଉଛି...";
+    } else if (galleryLoadState === "error") {
+      noticeEl.hidden = false;
+      noticeEl.classList.add("is-error");
+      noticeEl.innerHTML = `<span>${esc(galleryLoadError || "ଗ୍ୟାଲେରୀ ତାଲିକା ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ।")}</span><button type="button" class="admin-mini-btn" onclick="loadGalleryMetadataIfConfigured()">ପୁନଃ ଚେଷ୍ଟା କରନ୍ତୁ</button>`;
+    } else if (galleryStatusMessage) {
+      noticeEl.hidden = false;
+      if (galleryStatusTone === "error") noticeEl.classList.add("is-error");
+      else if (galleryStatusTone === "success") noticeEl.classList.add("is-success");
+      else if (galleryStatusTone === "loading") noticeEl.classList.add("is-loading");
+      noticeEl.textContent = galleryStatusMessage;
+    } else if (!isGalleryWriteContractReady()) {
+      noticeEl.hidden = false;
+      noticeEl.textContent = "ଗ୍ୟାଲେରୀ contract (window.PORTAL_GALLERY_CONTRACT) ଲୋଡ୍ ହୋଇନାହିଁ।";
+    } else {
       noticeEl.hidden = true;
       noticeEl.textContent = "";
-    } else {
-      noticeEl.hidden = false;
-      noticeEl.textContent = "ଫଟୋ/ଭିଡିଓ ଫାଇଲ୍ ଅପଲୋଡ୍ (POST /api/media/upload) ଓ ମିଡିଆ ତାଲିକା (GET /api/media) ବ୍ୟାକଏଣ୍ଡ ସହିତ ସଂଯୁକ୍ତ ଅଛି। ଗ୍ୟାଲେରୀ ମେଟାଡାଟା (ବର୍ଗ, ଘଟଣା ତାରିଖ, ପ୍ରକାଶନ ସ୍ଥିତି) ସ୍ଥାୟୀ ସେଭ୍ ପାଇଁ ବ୍ୟାକଏଣ୍ଡ ଗ୍ୟାଲେରୀ API ଆବଶ୍ୟକ।";
     }
   }
 
   const photosGrid = document.getElementById("adminGalleryPhotosGrid");
   if (photosGrid) {
-    if (!galleryPhotos.length) {
+    if (galleryLoadState === "loading" && !galleryPhotos.length) {
+      photosGrid.innerHTML = `<div class="file-label" style="max-width:none;grid-column:1/-1;">ଫଟୋ ଲୋଡ୍ ହେଉଛି...</div>`;
+    } else if (!galleryPhotos.length) {
       photosGrid.innerHTML = `<div class="file-label" style="max-width:none;grid-column:1/-1;">ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ଫଟୋ ଉପଲବ୍ଧ ନାହିଁ।</div>`;
     } else {
       photosGrid.innerHTML = galleryPhotos.map((item, idx) => {
@@ -2118,7 +2613,9 @@ function renderGalleryAdminPanel() {
 
   const specialList = document.getElementById("adminSpecialVideosList");
   if (specialList) {
-    if (!gallerySpecialVideos.length) {
+    if (galleryLoadState === "loading" && !gallerySpecialVideos.length) {
+      specialList.innerHTML = `<div class="file-label" style="max-width:none;">ବିଶେଷ ଭିଡିଓ ଲୋଡ୍ ହେଉଛି...</div>`;
+    } else if (!gallerySpecialVideos.length) {
       specialList.innerHTML = `<div class="file-label" style="max-width:none;">କୌଣସି ବିଶେଷ ଭିଡିଓ ଯୋଡ଼ାଯାଇନାହିଁ।</div>`;
     } else {
       specialList.innerHTML = gallerySpecialVideos.map((item, idx) => {
@@ -2156,18 +2653,28 @@ function renderGalleryAdminPanel() {
     if (!mediaLibrary.length) {
       libList.innerHTML = `<div class="file-label" style="max-width:none;grid-column:1/-1;">ବ୍ୟାକଏଣ୍ଡରେ କୌଣସି ମିଡିଆ ଫାଇଲ୍ ନାହିଁ।</div>`;
     } else {
-      libList.innerHTML = mediaLibrary.slice(0, 24).map((m) => {
-        const rawUrl = (typeof m === "string") ? m : (m.url || m.fileUrl || m.mediaUrl || m.secureUrl || "");
+      libList.innerHTML = mediaLibrary.slice(0, 24).map((m, rawIdx) => {
+        if (!m || typeof m !== "object") return "";
+        const rawUrl = m.url || m.fileUrl || m.mediaUrl || m.secureUrl || "";
         const safeUrl = safeAdminMediaUrl(rawUrl);
-        const name = (m && typeof m === "object" && (m.fileName || m.originalFilename || m.name)) || (safeUrl ? safeUrl.split("/").pop() : "ମିଡିଆ");
-        const isVid = /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(safeUrl) || isCloudinaryVideoUrlAdmin(safeUrl);
+        const mediaId = getNumericMediaId(m.id ?? m.mediaId);
+        const name = m.fileName || m.originalFilename || m.name || (safeUrl ? safeUrl.split("/").pop() : "ମିଡିଆ");
+        const kind = getMediaEntryKind(m);
+        const isVid = kind === "VIDEO";
         const thumb = isVid ? (autoVideoThumbFromUrl(safeUrl) || "../../../../images/srimandir.jpg") : (safeUrl || "../../../../images/srimandir.jpg");
+        const idTag = mediaId !== null ? ` #${toOdiaNum(mediaId)}` : "";
+        const actionsHtml = mediaId !== null
+          ? (isVid
+            ? `<button type="button" class="admin-mini-btn" onclick="selectMediaLibraryAsset(${rawIdx}, 'special-video')">ଭିଡିଓ ବାଛନ୍ତୁ</button>`
+            : `<button type="button" class="admin-mini-btn" onclick="selectMediaLibraryAsset(${rawIdx}, 'photo')">ଫଟୋ ଯୋଡ଼ନ୍ତୁ</button><button type="button" class="admin-mini-btn" onclick="selectMediaLibraryAsset(${rawIdx}, 'special-poster')">ଥମ୍ବନେଲ୍</button>`)
+          : "";
         return `
           <div class="admin-lib-item">
             <img src="${esc(thumb)}" alt="">
             <div class="admin-lib-meta">
               <span class="admin-lib-name">${esc(name)}</span>
-              <span class="admin-lib-type">${isVid ? "ଭିଡିଓ" : "ଫଟୋ"}</span>
+              <span class="admin-lib-type">${isVid ? "ଭିଡିଓ" : "ଫଟୋ"}${esc(idTag)}</span>
+              ${actionsHtml ? `<div class="editor-actions" style="margin-top:4px;gap:4px;flex-wrap:wrap;justify-content:flex-start;">${actionsHtml}</div>` : ""}
             </div>
           </div>
         `;

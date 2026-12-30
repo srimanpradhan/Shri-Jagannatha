@@ -481,6 +481,46 @@ body.gallery-page .page-wrapper {
   line-height: 1.65;
 }
 
+.gallery-empty-state.is-error .gallery-empty-title {
+  color: var(--maroon);
+  padding-bottom: 14px;
+}
+
+.gallery-state-retry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 0 auto 22px;
+  padding: 9px 18px;
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--gold-bright);
+  background: var(--maroon);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: bold;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.12s ease;
+}
+
+.gallery-state-retry:hover,
+.gallery-state-retry:focus-visible {
+  background: var(--maroon-deep);
+  color: var(--gold-bright);
+  outline: none;
+}
+
+.gallery-state-retry:active {
+  transform: scale(0.97);
+}
+
+.gallery-state-retry[hidden] {
+  display: none !important;
+}
+
 @media (max-width: 560px) {
   .gallery-empty-state {
     padding: 14px 12px;
