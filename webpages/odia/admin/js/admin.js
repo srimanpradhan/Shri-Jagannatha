@@ -1993,19 +1993,22 @@ async function saveSpecialVideoDraft() {
   };
 
   if (isGalleryMetadataApiConfigured()) {
+    if (!specialDraft.mediaId) {
+      notify("ଭିଡିଓର Media ID ମିଳିଲା ନାହିଁ। ଭିଡିଓକୁ ପୁଣି ଅପଲୋଡ୍ କରନ୍ତୁ।");
+      return;
+    }
     const payload = {
       mediaType: "VIDEO",
       videoGroup: "SPECIAL",
-      category: "SPECIAL",
+      videoCategory: "SPECIAL",
       title: record.title,
       eventDate: record.eventDate,
-      url: record.url,
-      thumbnailUrl: record.thumbnailUrl || autoVideoThumbFromUrl(record.url),
-      isPublished: record.isPublished
+      mediaUrl: record.url,
+      posterMediaId: specialDraft.posterMediaId || null,
+      durationSeconds: null,
+      sortOrder: 0
     };
-    const res = record.id !== null && record.id !== undefined
-      ? await galleryAdminRequest("PUT", String(record.id), payload)
-      : await galleryAdminRequest("POST", "", payload);
+    const res = await saveGalleryRecord(payload, record.id, record.isPublished);
     if (!res.ok) {
       handleApiFailure(res, "ବିଶେଷ ଭିଡିଓ ସେଭ୍");
       return;
@@ -2028,24 +2031,17 @@ async function saveSpecialVideoDraft() {
 async function toggleSpecialVideoPublish(idx) {
   const item = gallerySpecialVideos[idx];
   if (!item) return;
-  item.isPublished = !item.isPublished;
-  if (isGalleryMetadataApiConfigured() && item.id !== null && item.id !== undefined) {
-    const res = await galleryAdminRequest("PUT", String(item.id), {
-      mediaType: "VIDEO",
-      videoGroup: "SPECIAL",
-      category: "SPECIAL",
-      title: item.title,
-      eventDate: item.eventDate,
-      url: item.url,
-      thumbnailUrl: item.thumbnailUrl || autoVideoThumbFromUrl(item.url),
-      isPublished: item.isPublished
-    });
-    if (!res.ok) {
-      item.isPublished = !item.isPublished;
-      handleApiFailure(res, "ସ୍ଥିତି ଅପଡେଟ୍");
-      return;
-    }
+  const nextPublished = !item.isPublished;
+  if (!isGalleryMetadataApiConfigured() || item.id === null || item.id === undefined) {
+    notify("ଏହି ଭିଡିଓର backend record ମିଳିଲା ନାହିଁ।");
+    return;
   }
+  const res = await setGalleryRecordPublished(item.id, nextPublished);
+  if (!res.ok) {
+    handleApiFailure(res, "ସ୍ଥିତି ଅପଡେଟ୍");
+    return;
+  }
+  item.isPublished = nextPublished;
   renderGalleryAdminPanel();
 }
 
