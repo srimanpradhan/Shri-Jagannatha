@@ -1871,9 +1871,17 @@ function switchGallerySubTab(nextTab) {
 function validateUploadMime(file, expectedPrefix) {
   if (!file) return false;
   const mime = String(file.type || "").toLowerCase();
-  if (mime.startsWith(expectedPrefix + "/")) return true;
-  if (expectedPrefix === "image" && /\.(jpe?g|png|webp|gif)$/i.test(file.name || "")) return true;
-  if (expectedPrefix === "video" && /\.(mp4|webm|mov|m4v)$/i.test(file.name || "")) return true;
+  const name = String(file.name || "");
+  if (expectedPrefix === "image") {
+    if (file.size > 5 * 1024 * 1024) return false;
+    return mime === "image/jpeg" || mime === "image/png"
+      || (!mime && /\.(jpe?g|png)$/i.test(name));
+  }
+  if (expectedPrefix === "video") {
+    if (file.size > 50 * 1024 * 1024) return false;
+    return mime === "video/mp4" || mime === "video/webm"
+      || (!mime && /\.(mp4|webm)$/i.test(name));
+  }
   return false;
 }
 
