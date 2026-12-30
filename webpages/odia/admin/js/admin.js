@@ -1821,11 +1821,17 @@ async function toggleDailyVideoPublish(catKey) {
   const cat = GALLERY_DAILY_CATEGORIES.find((c) => c.key === catKey);
   if (!cat) return;
   const slot = getDailySlotModel(cat);
-  slot.isPublished = !slot.isPublished;
-  if (isGalleryMetadataApiConfigured() && slot.id !== null && slot.id !== undefined) {
-    await saveDailyVideo(catKey);
+  const nextPublished = !slot.isPublished;
+  if (!isGalleryMetadataApiConfigured() || slot.id === null || slot.id === undefined) {
+    notify("ପ୍ରଥମେ ଭିଡିଓ ସେଭ୍ କରନ୍ତୁ।");
     return;
   }
+  const res = await setGalleryRecordPublished(slot.id, nextPublished);
+  if (!res.ok) {
+    handleApiFailure(res, "ସ୍ଥିତି ଅପଡେଟ୍");
+    return;
+  }
+  slot.isPublished = nextPublished;
   renderGalleryAdminPanel();
 }
 
@@ -1841,23 +1847,26 @@ async function saveDailyVideo(catKey) {
     notify("ଦୟାକରି ଭିଡିଓର ରେକର୍ଡିଂ / ଘଟଣା ତାରିଖ ବାଛନ୍ତୁ।");
     return;
   }
+  if (!slot.mediaId) {
+    notify("ଭିଡିଓର Media ID ମିଳିଲା ନାହିଁ। ଭିଡିଓକୁ ପୁଣି ଅପଲୋଡ୍ କରନ୍ତୁ।");
+    return;
+  }
   const payload = {
     mediaType: "VIDEO",
     videoGroup: "DAILY",
-    category: cat.key,
+    videoCategory: cat.key,
     title: String(slot.title || cat.label).trim(),
     eventDate: slot.eventDate,
-    url: slot.url,
-    thumbnailUrl: slot.thumbnailUrl || autoVideoThumbFromUrl(slot.url),
-    isPublished: slot.isPublished !== false
+    mediaUrl: slot.url,
+    posterMediaId: slot.posterMediaId || null,
+    durationSeconds: null,
+    sortOrder: 0
   };
   if (!isGalleryMetadataApiConfigured()) {
     notify("ବ୍ୟାକଏଣ୍ଡ ଗ୍ୟାଲେରୀ ମେଟାଡାଟା API ସଂଯୁକ୍ତ ହୋଇନାହିଁ — ସେଭ୍ ଅପେକ୍ଷାରେ ଅଛି।");
     return;
   }
-  const res = slot.id !== null && slot.id !== undefined
-    ? await galleryAdminRequest("PUT", String(slot.id), payload)
-    : await galleryAdminRequest("POST", "", payload);
+  const res = await saveGalleryRecord(payload, slot.id, slot.isPublished !== false);
   if (!res.ok) {
     handleApiFailure(res, `${cat.label} ସେଭ୍`);
     return;
