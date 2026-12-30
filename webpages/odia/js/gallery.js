@@ -157,7 +157,7 @@
       poster: sanitizeMediaUrl(raw.poster || raw.thumbnailUrl || raw.thumbnail || ""),
       eventDate: formatEventDate(eventDateRaw),
       rawEventDate: eventDateRaw,
-      duration: String(raw.duration || "").trim(),
+      duration: String(raw.duration || raw.durationSeconds || "").trim(),
       videoGroup: dailyCat ? "DAILY" : "SPECIAL",
       categoryKey: dailyCat ? dailyCat.key : "SPECIAL",
       _type: "video"
