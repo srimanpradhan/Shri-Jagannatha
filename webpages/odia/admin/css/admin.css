@@ -209,23 +209,25 @@ html, body {
   gap: 8px;
   background: var(--surface-gold-light);
   color: var(--maroon);
-  border: 1px solid var(--border-gold-soft);
-  border-radius: 12px;
-  padding: 9px 14px;
-  font-size: 15px;
+  border: 1px solid var(--gold-bright);
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-size: 14.5px;
   font-weight: bold;
   font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
 }
 
 .back-home-btn:hover,
+.back-home-btn:active,
 .back-home-btn:focus-visible {
-  background: var(--maroon);
+  background: var(--maroon-deep);
   color: var(--gold-bright);
-  transform: translateY(-1px);
+  border-color: var(--gold-bright);
+  transform: scale(0.97);
   outline: none;
 }
 
@@ -263,22 +265,25 @@ html, body {
 .add-niti-btn {
   background: var(--maroon);
   color: #FFFFFF;
-  border: 1px solid var(--gold);
-  border-radius: 12px;
-  padding: 9px 14px;
+  border: 1px solid var(--gold-bright);
+  border-radius: 10px;
+  padding: 8px 16px;
   font-size: 14.5px;
   font-weight: bold;
   font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 2px 6px rgba(122, 21, 21, 0.2);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
 }
 
 .add-niti-btn:hover,
+.add-niti-btn:active,
 .add-niti-btn:focus-visible {
   background: var(--maroon-deep);
   color: var(--gold-bright);
-  transform: translateY(-1px);
+  border-color: var(--gold-bright);
+  transform: scale(0.97);
   outline: none;
 }
 
@@ -745,27 +750,42 @@ html, body {
 .action-btn {
   background: var(--maroon);
   color: #FFFFFF;
-  border: 1px solid var(--gold);
+  border: 1px solid var(--gold-bright);
   border-radius: 10px;
   padding: 8px 18px;
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: bold;
   font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  box-shadow: 0 2px 6px rgba(122, 21, 21, 0.2);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
 }
 
 .action-btn:hover,
+.action-btn:active,
 .action-btn:focus-visible {
   background: var(--maroon-deep);
   color: var(--gold-bright);
+  border-color: var(--gold-bright);
+  transform: scale(0.97);
   outline: none;
 }
 
 .action-btn.soft {
   background: var(--surface-gold-light);
   color: var(--maroon);
-  border-color: var(--border-gold-soft);
+  border-color: var(--gold-bright);
+  box-shadow: none;
+}
+
+.action-btn.soft:hover,
+.action-btn.soft:active,
+.action-btn.soft:focus-visible {
+  background: var(--maroon-deep);
+  color: var(--gold-bright);
+  border-color: var(--gold-bright);
+  transform: scale(0.97);
+  outline: none;
 }
 
 .save-only-wrap {
@@ -780,33 +800,30 @@ html, body {
   justify-content: center;
   gap: 8px;
   background: var(--maroon);
-  color: var(--gold-bright);
-  border: 1px solid var(--gold);
-  border-radius: 12px;
-  padding: 10px 24px;
-  font-size: 15.5px;
+  color: #FFFFFF;
+  border: 1px solid var(--gold-bright);
+  border-radius: 10px;
+  padding: 9px 24px;
+  font-size: 15px;
   font-weight: bold;
   font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(76, 9, 9, 0.16);
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 6px rgba(122, 21, 21, 0.2);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
 }
 
 .main-save-btn i {
-  font-size: 15px;
+  font-size: 14.5px;
 }
 
 .main-save-btn:hover,
+.main-save-btn:active,
 .main-save-btn:focus-visible {
   background: var(--maroon-deep);
-  color: #FFFFFF;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(76, 9, 9, 0.24);
+  color: var(--gold-bright);
+  border-color: var(--gold-bright);
+  transform: scale(0.97);
   outline: none;
-}
-
-.main-save-btn:active {
-  transform: scale(0.98);
 }
 
 .modal-backdrop {
@@ -1826,10 +1843,10 @@ body.admin-logged-out .page-shell {
 .auth-eye-btn {
   position: absolute;
   right: 4px;
-  width: 40px;
-  height: 40px;
-  border: none;
-  border-radius: 9px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid transparent;
+  border-radius: 8px;
   background: transparent;
   color: var(--ink-secondary);
   font-size: 15px;
@@ -1837,14 +1854,22 @@ body.admin-logged-out .page-shell {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: color 0.16s ease, background-color 0.16s ease;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 }
 
 .auth-eye-btn:hover,
 .auth-eye-btn:focus-visible {
   color: var(--maroon);
-  background: rgba(255, 212, 59, 0.18);
+  background: var(--surface-gold-light);
+  border-color: var(--gold-bright);
   outline: none;
+}
+
+.auth-eye-btn:active {
+  color: var(--gold-bright);
+  background: var(--maroon-deep);
+  border-color: var(--gold-bright);
+  transform: scale(0.94);
 }
 
 .admin-auth-message {
@@ -1909,35 +1934,35 @@ body.admin-logged-out .page-shell {
 
 .admin-login-submit {
   width: 100%;
-  min-height: 48px;
+  min-height: 42px;
   margin-top: 2px;
-  padding: 11px 22px;
-  border-radius: 12px;
-  border: 1.5px solid var(--gold-bright);
-  background: linear-gradient(100deg, var(--nav-bg-start) 0%, var(--maroon) 58%, var(--nav-bg-end) 100%);
+  padding: 9px 24px;
+  border-radius: 10px;
+  border: 1px solid var(--gold-bright);
+  background: var(--maroon);
   color: #FFFFFF;
   font-family: var(--font-body, Cambria, Cochin, Georgia, Times, 'Times New Roman', serif);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: bold;
+  line-height: 1.25;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
+  gap: 8px;
   cursor: pointer;
-  box-shadow: 0 6px 16px rgba(76, 9, 9, 0.22);
-  transition: color 0.18s ease, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease, filter 0.18s ease;
+  touch-action: manipulation;
+  box-shadow: 0 2px 6px rgba(122, 21, 21, 0.2);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
 }
 
 .admin-login-submit:hover:not(:disabled),
+.admin-login-submit:active:not(:disabled),
 .admin-login-submit:focus-visible:not(:disabled) {
+  background: var(--maroon-deep);
   color: var(--gold-bright);
-  transform: translateY(-1px);
-  box-shadow: 0 9px 22px rgba(76, 9, 9, 0.28);
+  border-color: var(--gold-bright);
+  transform: scale(0.97);
   outline: none;
-}
-
-.admin-login-submit:active:not(:disabled) {
-  transform: scale(0.985);
 }
 
 .admin-login-submit:disabled {
@@ -1955,21 +1980,30 @@ body.admin-logged-out .page-shell {
 .admin-login-back-link {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 6px 10px;
-  border-radius: 8px;
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--gold-bright);
+  background: var(--surface-gold-light);
   color: var(--maroon);
+  font-family: var(--font-body, Cambria, Cochin, Georgia, Times, 'Times New Roman', serif);
   font-size: 14.5px;
   font-weight: bold;
+  line-height: 1.25;
   text-decoration: none;
-  transition: color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+  touch-action: manipulation;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
 }
 
 .admin-login-back-link:hover,
+.admin-login-back-link:active,
 .admin-login-back-link:focus-visible {
-  color: var(--maroon-deep);
-  background: var(--surface-gold-light);
-  transform: translateX(-2px);
+  background: var(--maroon-deep);
+  color: var(--gold-bright);
+  border-color: var(--gold-bright);
+  transform: scale(0.97);
   outline: none;
 }
 
@@ -2033,8 +2067,8 @@ body.admin-logged-out .page-shell {
   }
 
   .admin-login-submit {
-    min-height: 46px;
-    font-size: 15.5px;
+    min-height: 40px;
+    font-size: 14.5px;
   }
 }
 

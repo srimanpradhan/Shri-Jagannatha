@@ -158,6 +158,119 @@ function clearSliderNitiCards() {
   liveNitiConfig.special.statusText = "";
 }
 
+const NITI_SHORT_MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+function toAsciiDigits(val) {
+  return String(val ?? "").replace(/[୦-୯]/g, (ch) => {
+    const idx = ODIA_DIGITS.indexOf(ch);
+    return idx >= 0 ? String(idx) : ch;
+  });
+}
+
+function parseClockTimeParts(rawTime) {
+  const clean = toAsciiDigits(rawTime).trim();
+  if (!clean || /^[-—–:\s]+$/.test(clean)) return null;
+  const match = clean.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?$/i);
+  if (!match) return null;
+  let hour = Number(match[1]);
+  const minute = Number(match[2]);
+  const second = Number(match[3] || 0);
+  const meridiem = match[4] ? match[4].toUpperCase() : "";
+  if (!Number.isFinite(hour) || !Number.isFinite(minute) || minute > 59 || second > 59) return null;
+  if (meridiem) {
+    if (hour < 1 || hour > 12) return null;
+    if (meridiem === "AM") hour = hour === 12 ? 0 : hour;
+    else hour = hour === 12 ? 12 : hour + 12;
+  } else if (hour > 23) {
+    return null;
+  }
+  return { hour24: hour, minute, second };
+}
+
+function formatStartTime12h(rawTime) {
+  const parts = parseClockTimeParts(rawTime);
+  if (!parts) {
+    const clean = String(rawTime || "").trim();
+    return clean || "--:--";
+  }
+  const period = parts.hour24 >= 12 ? "PM" : "AM";
+  const h12 = parts.hour24 % 12 || 12;
+  return `${String(h12).padStart(2, "0")}:${String(parts.minute).padStart(2, "0")} ${period}`;
+}
+
+function getTodayIstDateParts() {
+  const istNow = new Date(Date.now() + (5.5 * 60 * 60 * 1000));
+  return {
+    yyyy: String(istNow.getUTCFullYear()),
+    mm: String(istNow.getUTCMonth() + 1).padStart(2, "0"),
+    dd: String(istNow.getUTCDate()).padStart(2, "0")
+  };
+}
+
+function extractIsoDatePart(rawDate) {
+  const value = toAsciiDigits(rawDate).trim();
+  if (!value) return "";
+  const iso = value.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+  if (iso) {
+    return `${iso[1]}-${iso[2].padStart(2, "0")}-${iso[3].padStart(2, "0")}`;
+  }
+  const dmy = value.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+  if (dmy) {
+    return `${dmy[3]}-${dmy[2].padStart(2, "0")}-${dmy[1].padStart(2, "0")}`;
+  }
+  return "";
+}
+
+function extractNitiDateFromRaw(item, allRawItems) {
+  if (item && item.raw) {
+    const direct = item.raw.scheduleDate || item.raw.nitiDate || item.raw.date || item.raw.updatedAt || item.raw.createdAt;
+    if (direct && String(direct).trim()) return String(direct).trim();
+  }
+  if (Array.isArray(allRawItems)) {
+    for (const entry of allRawItems) {
+      const candidate = entry && (entry.scheduleDate || entry.nitiDate || entry.date);
+      if (candidate && String(candidate).trim()) return String(candidate).trim();
+    }
+  }
+  return "";
+}
+
+function resolveStartTimestampMs(liveItem, allRawItems) {
+  const raw = liveItem && liveItem.raw ? liveItem.raw : null;
+  if (raw) {
+    const numericTs = Number(raw.startedAtMs ?? raw.startTimestamp ?? raw.startTimeMs);
+    if (Number.isFinite(numericTs) && numericTs > 0) return numericTs;
+    const isoStarted = raw.startedAt || raw.startTimeIso || "";
+    if (isoStarted) {
+      const parsedIso = Date.parse(String(isoStarted));
+      if (Number.isFinite(parsedIso) && parsedIso > 0) return parsedIso;
+    }
+  }
+  const parts = parseClockTimeParts(liveItem && liveItem.startTime);
+  if (!parts) return null;
+  const isoDate = extractIsoDatePart(extractNitiDateFromRaw(liveItem, allRawItems));
+  const dateStr = isoDate || (() => {
+    const t = getTodayIstDateParts();
+    return `${t.yyyy}-${t.mm}-${t.dd}`;
+  })();
+  const hh = String(parts.hour24).padStart(2, "0");
+  const mm = String(parts.minute).padStart(2, "0");
+  const ss = String(parts.second).padStart(2, "0");
+  const parsed = Date.parse(`${dateStr}T${hh}:${mm}:${ss}+05:30`);
+  if (!Number.isFinite(parsed) || parsed <= 0) return null;
+  return parsed;
+}
+
+function formatNitiDateShort(rawDate) {
+  const iso = extractIsoDatePart(rawDate);
+  if (!iso) return "_";
+  const match = iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) return "_";
+  const monthIdx = Number(match[2]) - 1;
+  if (monthIdx < 0 || monthIdx > 11) return "_";
+  return `${toOdiaNum(match[3])} ${NITI_SHORT_MONTHS[monthIdx]} ${toOdiaNum(match[1])}`;
+}
+
 function applyNitiArrayToSlider(rawItems) {
   if (!Array.isArray(rawItems) || !rawItems.length) {
     clearSliderNitiCards();
@@ -178,20 +291,26 @@ function applyNitiArrayToSlider(rawItems) {
     };
   }).filter(Boolean);
 
-  // Only treat an item as currently running (ଚାଲୁଅଛି) when explicitly live AND no end time is set
-  const liveItem = mapped.find((n) => n.state === "live" && !hasEndTimeValue(n.endTime)) || null;
-  const nextItem = mapped.find((n) => n !== liveItem && (n.state === "upcoming" || n.state === "pending")) || null;
+  // Treat an item as currently running (ଚାଲୁଅଛି) whenever backend marks it live/ongoing,
+  // matching niti.html even when a scheduled endTime is present.
+  const liveItem = mapped.find((n) => n.state === "live") || null;
+  const liveIdx = liveItem ? mapped.indexOf(liveItem) : -1;
+  const nextItem =
+    mapped.find((n) => n !== liveItem && n.state === "upcoming") ||
+    mapped.find((n, i) => n !== liveItem && i > liveIdx && n.state === "pending") ||
+    mapped.find((n) => n !== liveItem && n.state === "pending") ||
+    null;
   const specialItem = mapped.find((n) => /SPECIAL|OCCASIONAL/i.test(n.nitiType || "") && n !== liveItem && n.state !== "done" && !hasEndTimeValue(n.endTime)) || null;
 
   if (liveItem && liveItem.title) {
     liveNitiConfig.current.title = liveItem.title;
     liveNitiConfig.current.badge = liveItem.status || "ଚାଲୁଅଛି";
     liveNitiConfig.current.badgeType = "live";
+    // Show ONLY starting time on the current live niti card (never end time)
     liveNitiConfig.current.startTimeLabel = liveItem.startTime
-      ? `ଆରମ୍ଭ ସମୟ: ${liveItem.startTime}`
+      ? `ଆରମ୍ଭ ସମୟ: ${formatStartTime12h(liveItem.startTime)}`
       : "ଆରମ୍ଭ ସମୟ: --:--";
-    const apiStartMs = Number(liveItem.raw && (liveItem.raw.startedAtMs ?? liveItem.raw.startTimestamp ?? liveItem.raw.startTimeMs));
-    liveNitiConfig.current.startedAtMs = (Number.isFinite(apiStartMs) && apiStartMs > 0) ? apiStartMs : null;
+    liveNitiConfig.current.startedAtMs = resolveStartTimestampMs(liveItem, rawItems);
     liveNitiConfig.current.baseElapsedMs = null;
     liveNitiConfig.current.updatedAtMs = null;
   } else {
@@ -206,11 +325,15 @@ function applyNitiArrayToSlider(rawItems) {
     liveNitiConfig.next.title = nextItem.title;
     liveNitiConfig.next.badge = "ଆଗାମୀ";
     liveNitiConfig.next.badgeType = "upcoming";
-    const nextBackendDate = nextItem.raw && (nextItem.raw.scheduleDate || nextItem.raw.nitiDate || nextItem.raw.date);
+    // Show ONLY date on the upcoming card (never scheduled time)
+    const nextBackendDate = extractNitiDateFromRaw(nextItem, rawItems);
     liveNitiConfig.next.dateLabel = nextBackendDate
-      ? formatIsoDateForOdia(nextBackendDate)
-      : (nextItem.startTime || "_");
-    liveNitiConfig.next.statusText = nextItem.status === "ଆଗାମୀ" ? "ଆରମ୍ଭ ହୋଇନାହିଁ" : (nextItem.status || "");
+      ? formatNitiDateShort(nextBackendDate)
+      : "_";
+    liveNitiConfig.next.statusText =
+      (nextItem.state === "upcoming" || nextItem.state === "pending")
+        ? "ଆରମ୍ଭ ହୋଇନାହିଁ"
+        : (nextItem.status || "");
   } else {
     liveNitiConfig.next.title = "";
     liveNitiConfig.next.dateLabel = "_";
@@ -222,10 +345,10 @@ function applyNitiArrayToSlider(rawItems) {
     liveNitiConfig.special.title = specialItem.title;
     liveNitiConfig.special.badge = "ବିଶେଷ ନୀତି";
     liveNitiConfig.special.badgeType = specialItem.state === "live" ? "live" : "upcoming";
-    const spcBackendDate = specialItem.raw && (specialItem.raw.scheduleDate || specialItem.raw.nitiDate || specialItem.raw.date);
+    const spcBackendDate = extractNitiDateFromRaw(specialItem, rawItems);
     liveNitiConfig.special.dateLabel = spcBackendDate
-      ? formatIsoDateForOdia(spcBackendDate)
-      : (specialItem.startTime || "_");
+      ? formatNitiDateShort(spcBackendDate)
+      : "_";
     liveNitiConfig.special.statusText = specialItem.status || "";
   } else {
     liveNitiConfig.special.enabled = false;
@@ -619,7 +742,8 @@ function formatElapsed(ms) {
 function getCurrentElapsedText() {
   const startMs = Number(liveNitiConfig.current.startedAtMs);
   if (Number.isFinite(startMs) && startMs > 0) {
-    return formatElapsed(Date.now() - startMs);
+    const diff = Date.now() - startMs;
+    return diff >= 0 ? formatElapsed(diff) : "";
   }
   if (liveNitiConfig.current.baseElapsedMs !== null && Number.isFinite(Number(liveNitiConfig.current.baseElapsedMs))) {
     const anchorMs = Number(liveNitiConfig.current.updatedAtMs || pageBootMs);
