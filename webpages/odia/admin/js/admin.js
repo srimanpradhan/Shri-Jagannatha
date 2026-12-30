@@ -1857,7 +1857,7 @@ async function saveDailyVideo(catKey) {
     videoCategory: cat.key,
     title: String(slot.title || cat.label).trim(),
     eventDate: slot.eventDate,
-    mediaUrl: slot.url,
+    mediaId: slot.mediaId,
     posterMediaId: slot.posterMediaId || null,
     durationSeconds: null,
     sortOrder: 0
@@ -2005,7 +2005,7 @@ async function saveSpecialVideoDraft() {
       videoCategory: "SPECIAL",
       title: record.title,
       eventDate: record.eventDate,
-      mediaUrl: record.url,
+      mediaId: specialDraft.mediaId,
       posterMediaId: specialDraft.posterMediaId || null,
       durationSeconds: null,
       sortOrder: 0
