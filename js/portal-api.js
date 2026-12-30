@@ -603,12 +603,12 @@
       ? "VIDEO"
       : (hint === "PHOTO" || hint === "IMAGE" ? "PHOTO" : "");
     if (!mediaType) {
-      return { ok: false, error: "ମିଡିଆ ପ୍ରକାର (PHOTO/VIDEO) ବୈଧ ନୁହେଁ।" };
+      return { ok: false, error: "ମିଡିଆ ପ୍ରକାର ବୈଧ ନୁହେଁ।" };
     }
 
     var title = String(model.title || "").trim();
     if (!title) {
-      return { ok: false, error: "ଦୟାକରି ଶୀର୍ଷକ (title) ଲେଖନ୍ତୁ।" };
+      return { ok: false, error: "ଦୟାକରି ଶୀର୍ଷକ ଲେଖନ୍ତୁ।" };
     }
 
     var mediaId = toPositiveNumericId(model.mediaId);
@@ -616,8 +616,8 @@
       return {
         ok: false,
         error: mediaType === "VIDEO"
-          ? "ଦୟାକରି ମିଡିଆ ଲାଇବ୍ରେରୀରୁ ଏକ ବୈଧ ଭିଡିଓ (numeric mediaId) ବାଛନ୍ତୁ।"
-          : "ଦୟାକରି ମିଡିଆ ଲାଇବ୍ରେରୀରୁ ଏକ ବୈଧ ଫଟୋ (numeric mediaId) ବାଛନ୍ତୁ।"
+          ? "ଦୟାକରି ମିଡିଆ ଲାଇବ୍ରେରୀରୁ ଏକ ବୈଧ ଭିଡିଓ ବାଛନ୍ତୁ।"
+          : "ଦୟାକରି ମିଡିଆ ଲାଇବ୍ରେରୀରୁ ଏକ ବୈଧ ଫଟୋ ବାଛନ୍ତୁ।"
       };
     }
 
@@ -633,7 +633,7 @@
 
     var sortOrder = toNonNegativeInt(model.sortOrder, 0);
     if (sortOrder === null) {
-      return { ok: false, error: "କ୍ରମ ସଂଖ୍ୟା (sortOrder) ୦ କିମ୍ବା ଅଧିକ ପୂର୍ଣ୍ଣସଂଖ୍ୟା ହେବା ଆବଶ୍ୟକ।" };
+      return { ok: false, error: "କ୍ରମ ସଂଖ୍ୟା ୦ କିମ୍ବା ଅଧିକ ପୂର୍ଣ୍ଣସଂଖ୍ୟା ହେବା ଆବଶ୍ୟକ।" };
     }
 
     var payload = {
@@ -652,10 +652,10 @@
     if (hasPosterInput) {
       var posterMediaId = toPositiveNumericId(model.posterMediaId);
       if (posterMediaId === null) {
-        return { ok: false, error: "ଥମ୍ବନେଲ୍ posterMediaId ଏକ ବୈଧ ସଂଖ୍ୟାତ୍ମକ ID ହେବା ଆବଶ୍ୟକ।" };
+        return { ok: false, error: "ଥମ୍ବନେଲ୍ ପାଇଁ ଏକ ବୈଧ ଫଟୋ ବାଛନ୍ତୁ।" };
       }
       if (model.posterMediaKind && String(model.posterMediaKind).trim().toUpperCase() === "VIDEO") {
-        return { ok: false, error: "ଥମ୍ବନେଲ୍ (posterMediaId) ପାଇଁ ଏକ ଫଟୋ ID ବାଛନ୍ତୁ।" };
+        return { ok: false, error: "ଥମ୍ବନେଲ୍ ପାଇଁ ଏକ ଫଟୋ ବାଛନ୍ତୁ।" };
       }
       payload.posterMediaId = posterMediaId;
     }
@@ -664,7 +664,7 @@
     if (hasEventDate) {
       var eventDate = String(model.eventDate).trim();
       if (!isValidEventDate(eventDate)) {
-        return { ok: false, error: "ଘଟଣା ତାରିଖ (eventDate) YYYY-MM-DD ଫର୍ମାଟରେ ହେବା ଆବଶ୍ୟକ।" };
+        return { ok: false, error: "ଦୟାକରି ଏକ ସଠିକ୍ ତାରିଖ ବାଛନ୍ତୁ।" };
       }
       payload.eventDate = eventDate;
     }
@@ -673,7 +673,7 @@
     if (hasDuration) {
       var durationSeconds = toNonNegativeInt(model.durationSeconds, null);
       if (durationSeconds === null) {
-        return { ok: false, error: "ଭିଡିଓ ଅବଧି (durationSeconds) ୦ କିମ୍ବା ଅଧିକ ପୂର୍ଣ୍ଣସଂଖ୍ୟା ହେବା ଆବଶ୍ୟକ।" };
+        return { ok: false, error: "ଭିଡିଓ ଅବଧି ୦ କିମ୍ବା ଅଧିକ ପୂର୍ଣ୍ଣସଂଖ୍ୟା ହେବା ଆବଶ୍ୟକ।" };
       }
       payload.durationSeconds = durationSeconds;
     }
@@ -683,7 +683,7 @@
         model.videoGroup || (hint === "DAILY" ? "DAILY" : (hint === "SPECIAL" ? "SPECIAL" : ""))
       ).trim().toUpperCase();
       if (rawGroup !== "DAILY" && rawGroup !== "SPECIAL") {
-        return { ok: false, error: "ଭିଡିଓ ପାଇଁ ବୈଧ videoGroup (DAILY/SPECIAL) ଆବଶ୍ୟକ।" };
+        return { ok: false, error: "ଭିଡିଓ ପାଇଁ ବୈଧ ବର୍ଗ ବାଛନ୍ତୁ।" };
       }
       payload.videoGroup = rawGroup;
 
