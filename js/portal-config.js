@@ -47,6 +47,8 @@
     mahaprasadaItemsAdmin: "/api/mahaprasada-items/admin",
     mediaList: "/api/media",
     mediaUpload: "/api/media/upload",
+    galleryPublished: "/api/gallery/published",
+    galleryAdmin: "/api/gallery/admin",
     login: "/login",
     logout: "/logout"
   });
