@@ -67,6 +67,8 @@ function createEmptySpecialDraft() {
     videoName: "",
     thumbnailUrl: "",
     thumbName: "",
+    mediaId: null,
+    posterMediaId: null,
     isPublished: true
   };
 }
@@ -992,7 +994,7 @@ async function readUpload(file) {
     notify("ଫଟୋ ଅପଲୋଡ୍ ସଫଳ ହେଲା କିନ୍ତୁ URL ମିଳିଲା ନାହିଁ");
     return null;
   }
-  return { url: api.resolveMediaUrl(rawUrl), name: data.fileName || data.originalFilename || file.name };
+  return { id: data.id ?? null, url: api.resolveMediaUrl(rawUrl), name: data.fileName || data.originalFilename || file.name };
 }
 
 async function onItemPhoto(listKey, idx, inputEl) {
@@ -1551,6 +1553,25 @@ async function galleryAdminRequest(method, suffix, jsonBody) {
   });
 }
 
+
+async function saveGalleryRecord(payload, id, publishAfterSave) {
+  const res = id !== null && id !== undefined
+    ? await galleryAdminRequest("PUT", String(id), payload)
+    : await galleryAdminRequest("POST", "", payload);
+  if (!res.ok) return res;
+  const savedId = res.data && res.data.id !== undefined ? res.data.id : id;
+  if (publishAfterSave && savedId !== null && savedId !== undefined) {
+    const publishRes = await galleryAdminRequest("POST", String(savedId) + "/publish");
+    if (!publishRes.ok) return publishRes;
+    return publishRes;
+  }
+  return res;
+}
+
+async function setGalleryRecordPublished(id, published) {
+  return galleryAdminRequest("POST", String(id) + (published ? "/publish" : "/unpublish"));
+}
+
 async function loadGalleryMetadataIfConfigured() {
   if (!isGalleryMetadataApiConfigured()) return;
   const res = await galleryAdminRequest("GET");
@@ -1571,37 +1592,43 @@ async function loadGalleryMetadataIfConfigured() {
     const url = safeAdminMediaUrl(entry.url || entry.mediaUrl || entry.secureUrl || entry.videoUrl || entry.imageUrl || "");
     if (!url) return;
     const eventDate = String(entry.eventDate || entry.recordedDate || entry.videoDate || entry.date || "").trim();
-    const isPublished = entry.isPublished !== false && entry.published !== false;
+    const isPublished = String(entry.status || "").toUpperCase() === "PUBLISHED";
     if (type === "PHOTO" || type === "IMAGE") {
       galleryPhotos.push({
         id: entry.id,
+        mediaId: entry.mediaId,
+        title: entry.title,
         url: url,
-        name: entry.fileName || entry.name || String(url).split("/").pop(),
+        name: entry.title || String(url).split("/").pop(),
         isPublished: isPublished
       });
     } else if (type === "VIDEO") {
-      const cat = String(entry.category || entry.videoCategory || "").toUpperCase();
+      const cat = String(entry.videoCategory || entry.category || "").toUpperCase();
       const matchedDaily = GALLERY_DAILY_CATEGORIES.find((c) => c.key === cat);
       if (matchedDaily && String(entry.videoGroup || "").toUpperCase() !== "SPECIAL") {
         galleryDailyVideos[matchedDaily.key] = {
           id: entry.id,
+          mediaId: entry.mediaId,
+          posterMediaId: entry.posterMediaId,
           category: matchedDaily.key,
           title: entry.title || matchedDaily.label,
           eventDate: eventDate,
           url: url,
           videoName: entry.fileName || String(url).split("/").pop(),
-          thumbnailUrl: safeAdminMediaUrl(entry.thumbnailUrl || entry.poster || ""),
+          thumbnailUrl: safeAdminMediaUrl(entry.poster || entry.thumbnailUrl || ""),
           isPublished: isPublished
         };
       } else {
         gallerySpecialVideos.push({
           id: entry.id,
+          mediaId: entry.mediaId,
+          posterMediaId: entry.posterMediaId,
           category: "SPECIAL",
           title: entry.title || "ବିଶେଷ ଭିଡିଓ",
           eventDate: eventDate,
           url: url,
           videoName: entry.fileName || String(url).split("/").pop(),
-          thumbnailUrl: safeAdminMediaUrl(entry.thumbnailUrl || entry.poster || ""),
+          thumbnailUrl: safeAdminMediaUrl(entry.poster || entry.thumbnailUrl || ""),
           isPublished: isPublished
         });
       }
@@ -1613,6 +1640,8 @@ function getDailySlotModel(cat) {
   if (!galleryDailyVideos[cat.key]) {
     galleryDailyVideos[cat.key] = {
       id: null,
+      mediaId: null,
+      posterMediaId: null,
       category: cat.key,
       title: cat.label,
       eventDate: "",
