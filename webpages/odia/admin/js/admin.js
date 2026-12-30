@@ -1982,6 +1982,8 @@ async function saveSpecialVideoDraft() {
 
   const record = {
     id: specialDraft.id,
+    mediaId: specialDraft.mediaId,
+    posterMediaId: specialDraft.posterMediaId,
     category: "SPECIAL",
     title: specialDraft.title,
     eventDate: specialDraft.eventDate,
