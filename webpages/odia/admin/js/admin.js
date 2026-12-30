@@ -1701,26 +1701,28 @@ async function onGalleryPhotoUpload(inputEl) {
     const up = await uploadGalleryAsset(file, "image");
     if (!up) continue;
 
+    if (!isGalleryMetadataApiConfigured() || !Number.isInteger(Number(up.id))) {
+      notify("ମିଡିଆ ଆଇଡି ମିଳିଲା ନାହିଁ — ଗ୍ୟାଲେରୀରେ ସେଭ୍ ହୋଇପାରିବ ନାହିଁ।");
+      continue;
+    }
     const item = {
       id: null,
+      mediaId: Number(up.id),
       url: safeAdminMediaUrl(up.url),
       name: up.name || file.name,
       isPublished: true
     };
-
-    if (isGalleryMetadataApiConfigured()) {
-      const saveRes = await galleryAdminRequest("POST", "", {
-        mediaType: "PHOTO",
-        url: item.url,
-        fileName: item.name,
-        isPublished: true
-      });
-      if (!saveRes.ok) {
-        handleApiFailure(saveRes, "ଫଟୋ ସେଭ୍");
-      } else if (saveRes.data && saveRes.data.id !== undefined) {
-        item.id = saveRes.data.id;
-      }
+    const saveRes = await saveGalleryRecord({
+      title: item.name,
+      mediaType: "PHOTO",
+      mediaId: item.mediaId,
+      sortOrder: 0
+    }, null, true);
+    if (!saveRes.ok) {
+      handleApiFailure(saveRes, "ଫଟୋ ସେଭ୍");
+      continue;
     }
+    if (saveRes.data && saveRes.data.id !== undefined) item.id = saveRes.data.id;
     galleryPhotos.unshift(item);
     uploadedCount += 1;
   }
@@ -1740,21 +1742,17 @@ async function onGalleryPhotoUpload(inputEl) {
 async function toggleGalleryPhotoPublish(idx) {
   const item = galleryPhotos[idx];
   if (!item) return;
-  item.isPublished = !item.isPublished;
-  if (isGalleryMetadataApiConfigured() && item.id !== null && item.id !== undefined) {
-    const res = await galleryAdminRequest("PUT", String(item.id), {
-      mediaType: "PHOTO",
-      url: item.url,
-      isPublished: item.isPublished
-    });
-    if (!res.ok) {
-      item.isPublished = !item.isPublished;
-      handleApiFailure(res, "ସ୍ଥିତି ଅପଡେଟ୍");
-      return;
-    }
-  } else if (!isGalleryMetadataApiConfigured()) {
-    notify("ପ୍ରକାଶନ ସ୍ଥିତି ସ୍ଥାୟୀ କରିବାକୁ ବ୍ୟାକଏଣ୍ଡ ଗ୍ୟାଲେରୀ API ଆବଶ୍ୟକ।");
+  const nextPublished = !item.isPublished;
+  if (!isGalleryMetadataApiConfigured() || item.id === null || item.id === undefined) {
+    notify("ଏହି ଫଟୋର backend record ମିଳିଲା ନାହିଁ।");
+    return;
   }
+  const res = await setGalleryRecordPublished(item.id, nextPublished);
+  if (!res.ok) {
+    handleApiFailure(res, "ସ୍ଥିତି ଅପଡେଟ୍");
+    return;
+  }
+  item.isPublished = nextPublished;
   renderGalleryAdminPanel();
 }
 
@@ -1790,6 +1788,7 @@ async function onDailyVideoUpload(catKey, inputEl) {
   if (!up) return;
   const slot = getDailySlotModel(cat);
   slot.url = safeAdminMediaUrl(up.url);
+  slot.mediaId = up.id === null ? null : Number(up.id);
   slot.videoName = up.name || file.name;
   notify(`${cat.label} ଭିଡିଓ ଅପଲୋଡ୍ ହେଲା। ରେକର୍ଡିଂ ତାରିଖ ଦେଇ ସେଭ୍ କରନ୍ତୁ।`);
   renderGalleryAdminPanel();
@@ -1804,6 +1803,7 @@ async function onDailyThumbUpload(catKey, inputEl) {
   if (!up) return;
   const slot = getDailySlotModel(cat);
   slot.thumbnailUrl = safeAdminMediaUrl(up.url);
+  slot.posterMediaId = up.id === null ? null : Number(up.id);
   notify(`${cat.label} ଥମ୍ବନେଲ୍ ବଦଳାଗଲା।`);
   renderGalleryAdminPanel();
 }
@@ -1813,6 +1813,7 @@ function clearDailyThumb(catKey) {
   if (!cat) return;
   const slot = getDailySlotModel(cat);
   slot.thumbnailUrl = "";
+  slot.posterMediaId = null;
   renderGalleryAdminPanel();
 }
 
@@ -1890,6 +1891,7 @@ async function onSpecialVideoFileUpload(inputEl) {
   inputEl.value = "";
   if (!up) return;
   specialDraft.url = safeAdminMediaUrl(up.url);
+  specialDraft.mediaId = up.id === null ? null : Number(up.id);
   specialDraft.videoName = up.name || file.name;
   syncSpecialFormFields();
   notify("ବିଶେଷ ଭିଡିଓ ଅପଲୋଡ୍ ହେଲା।");
@@ -1902,6 +1904,7 @@ async function onSpecialVideoThumbUpload(inputEl) {
   inputEl.value = "";
   if (!up) return;
   specialDraft.thumbnailUrl = safeAdminMediaUrl(up.url);
+  specialDraft.posterMediaId = up.id === null ? null : Number(up.id);
   specialDraft.thumbName = up.name || file.name;
   syncSpecialFormFields();
   notify("ଥମ୍ବନେଲ୍ ଅପଲୋଡ୍ ହେଲା।");
@@ -1909,6 +1912,7 @@ async function onSpecialVideoThumbUpload(inputEl) {
 
 function clearSpecialDraftThumb() {
   specialDraft.thumbnailUrl = "";
+  specialDraft.posterMediaId = null;
   specialDraft.thumbName = "";
   syncSpecialFormFields();
 }
