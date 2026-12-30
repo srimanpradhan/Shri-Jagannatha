@@ -28,5 +28,6 @@ jobs:
           node --check js/portal-api.js
           node --check js/portal-config.js
           node --check js/garuda.js
+          node --check webpages/odia/js/gallery.js
       - name: Validate admin script
         run: node --check webpages/odia/admin/js/admin.js
