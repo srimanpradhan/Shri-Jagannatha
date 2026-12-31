@@ -3468,7 +3468,7 @@ function renderGalleryAdminPanel() {
         const actionsHtml = mediaId !== null
           ? `${isAudio ? "" : (isVid
             ? `<button type="button" class="admin-mini-btn" onclick="selectMediaLibraryAsset(${rawIdx}, 'special-video')"><i class="fa-solid fa-video" aria-hidden="true"></i><span>ଭିଡିଓ ବାଛନ୍ତୁ</span></button>`
-            : `<button type="button" class="admin-mini-btn" onclick="selectMediaLibraryAsset(${rawIdx}, 'photo')"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>ଫଟୋ ଯୋଡ଼ନ୍ତୁ</span></button><button type="button" class="admin-mini-btn" onclick="selectMediaLibraryAsset(${rawIdx}, 'special-poster')"><i class="fa-regular fa-image" aria-hidden="true"></i><span>ଥମ୍ବନେଲ୍</span></button>`)}<button type="button" class="admin-mini-btn" onclick="deleteMediaLibraryAsset(${mediaId}, '${esc(name).replace(/'/g, "&#39;")}')"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ଡିଲିଟ୍</span></button>`
+            : `<button type="button" class="admin-mini-btn" onclick="selectMediaLibraryAsset(${rawIdx}, 'photo')"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>ଫଟୋ ଯୋଡ଼ନ୍ତୁ</span></button><button type="button" class="admin-mini-btn" onclick="selectMediaLibraryAsset(${rawIdx}, 'special-poster')"><i class="fa-regular fa-image" aria-hidden="true"></i><span>ଥମ୍ବନେଲ୍</span></button>`)}<button type="button" class="admin-mini-btn" onclick="deleteMediaLibraryAsset(${mediaId}).replace(/'/g, "&#39;")}')"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ଡିଲିଟ୍</span></button>`
           : "";
         return `
           <div class="admin-lib-item">
