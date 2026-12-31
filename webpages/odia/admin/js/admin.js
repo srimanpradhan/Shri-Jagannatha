@@ -2326,7 +2326,7 @@ function findMediaIdByUrl(targetUrl, expectedKind) {
   if (!cleanTarget || !Array.isArray(mediaLibrary)) return null;
   for (const m of mediaLibrary) {
     if (!m || typeof m !== "object") continue;
-    const rawUrl = m.url || m.fileUrl || m.mediaUrl || m.secureUrl || "";
+    const rawUrl = m.url || m.fileUrl || m.mediaUrl || m.secureUrl || m.filePath || "";
     if (safeAdminMediaUrl(rawUrl) !== cleanTarget) continue;
     const id = getNumericMediaId(m.id ?? m.mediaId);
     if (id === null) continue;
@@ -3014,7 +3014,7 @@ function selectMediaLibraryAsset(idx, role) {
   const m = mediaLibrary[idx];
   if (!m || typeof m !== "object") return;
   const id = getNumericMediaId(m.id ?? m.mediaId);
-  const url = safeAdminMediaUrl(m.url || m.fileUrl || m.mediaUrl || m.secureUrl || "");
+  const url = safeAdminMediaUrl(m.url || m.fileUrl || m.mediaUrl || m.secureUrl || m.filePath || "");
   const name = m.fileName || m.originalFilename || m.name || (url ? url.split("/").pop() : `ମିଡିଆ #${id}`);
   const kind = getMediaEntryKind(m);
   if (id === null || !url) {
@@ -3456,7 +3456,7 @@ function renderGalleryAdminPanel() {
     } else {
       libList.innerHTML = mediaLibrary.slice(0, 24).map((m, rawIdx) => {
         if (!m || typeof m !== "object") return "";
-        const rawUrl = m.url || m.fileUrl || m.mediaUrl || m.secureUrl || "";
+        const rawUrl = m.url || m.fileUrl || m.mediaUrl || m.secureUrl || m.filePath || "";
         const safeUrl = safeAdminMediaUrl(rawUrl);
         const mediaId = getNumericMediaId(m.id ?? m.mediaId);
         const name = m.fileName || m.originalFilename || m.name || (safeUrl ? safeUrl.split("/").pop() : "ମିଡିଆ");
