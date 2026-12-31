@@ -3499,7 +3499,7 @@ async function onSangeetAudioBatchUpload(inputEl) {
         const root = up.data && typeof up.data === "object" ? (up.data.data || up.data.media || up.data.file || up.data) : {};
         const mediaId = getNumericMediaId(root.id ?? root.mediaId);
         if (mediaId === null) throw new Error("Uploaded audio media ID missing");
-        const title = String(file.name || "ନୂଆ ଗୀତ").replace(/\\.[^.]+$/, "").replace(/[-_]+/g, " ").trim();
+        const title = String(file.name || "ନୂଆ ଗୀତ").replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").trim();
         const create = await api.createMusicSong({
           titleOr: title || "ନୂଆ ଗୀତ",
           artistOr: artist || null,
