@@ -6,6 +6,7 @@ let noticesList = [];
 let hundiRecords = [];
 let mahaprasadaInfoRecords = [];
 let mediaLibrary = [];
+let mediaLibraryVisibleCount = 24;
 let availableLanguages = [];
 
 const ODIA_DIGITS = ["୦","୧","୨","୩","୪","୫","୬","୭","୮","୯"];
@@ -3473,7 +3474,8 @@ function renderGalleryAdminPanel() {
     if (!mediaLibrary.length) {
       libList.innerHTML = `<div class="file-label" style="max-width:none;grid-column:1/-1;">${MSG_EMPTY}</div>`;
     } else {
-      libList.innerHTML = mediaLibrary.slice(0, 24).map((m, rawIdx) => {
+      const visibleMedia = mediaLibrary.slice(0, mediaLibraryVisibleCount);
+      libList.innerHTML = visibleMedia.map((m, rawIdx) => {
         if (!m || typeof m !== "object") return "";
         const rawUrl = m.url || m.fileUrl || m.mediaUrl || m.secureUrl || m.filePath || "";
         const safeUrl = safeAdminMediaUrl(rawUrl);
@@ -3491,7 +3493,7 @@ function renderGalleryAdminPanel() {
           : "";
         return `
           <div class="admin-lib-item">
-            <img src="${esc(thumb)}" alt="">
+            <img src="${esc(thumb)}" alt="" loading="lazy" decoding="async">
             <div class="admin-lib-meta">
               <span class="admin-lib-name">${esc(name)}</span>
               <span class="admin-lib-type">${isAudio ? "ଅଡିଓ" : (isVid ? "ଭିଡିଓ" : "ଫଟୋ")}${esc(idTag)}</span>
@@ -3500,8 +3502,16 @@ function renderGalleryAdminPanel() {
           </div>
         `;
       }).join("");
+      if (visibleMedia.length < mediaLibrary.length) {
+        libList.insertAdjacentHTML("beforeend", `<div class="file-label" style="max-width:none;grid-column:1/-1;text-align:center;"><span>ଦେଖାଯାଉଛି: ${toOdiaNum(visibleMedia.length)} / ${toOdiaNum(mediaLibrary.length)}</span><button type="button" class="admin-mini-btn" style="margin:8px auto 0;" onclick="showMoreMediaLibraryAssets()">ଆହୁରି ଫାଇଲ୍ ଦେଖନ୍ତୁ</button></div>`);
+      }
     }
   }
+}
+
+function showMoreMediaLibraryAssets() {
+  mediaLibraryVisibleCount = Math.min(mediaLibraryVisibleCount + 24, mediaLibrary.length);
+  renderGalleryAdminPanel();
 }
 
 /* ==========================================================================
