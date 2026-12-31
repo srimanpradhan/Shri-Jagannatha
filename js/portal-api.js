@@ -517,6 +517,7 @@
     unpublishGalleryItem: function (id) { return request("galleryAdmin", { method: "POST", suffix: encodeURIComponent(String(id)) + "/unpublish" }); },
     deleteGalleryItem: function (id) { return request("galleryAdmin", { method: "DELETE", suffix: encodeURIComponent(String(id)) }); },
     listMedia: function () { return request("mediaList"); },
+    deleteMedia: function (id) { return request("mediaList", { method: "DELETE", suffix: String(id) }); },
     listAdminMusicSongs: function () { return request("musicAdminSongs"); },
     createMusicSong: function (payload) { return request("musicAdminSongs", { method: "POST", json: payload, timeoutMs: 30000 }); },
     updateMusicSong: function (id, payload) { return request("musicAdminSongs", { method: "PUT", suffix: String(id), json: payload }); },
