@@ -3490,6 +3490,43 @@ function renderGalleryAdminPanel() {
  * - ଅଡିଓ / ଥମ୍ବନେଲ୍ ଅପଲୋଡ୍: ବିଦ୍ୟମାନ POST /api/media/upload
  * - ସେଭ୍ ହୋଇଥିବା ଗୀତ ତାଲିକା localStorage (sri_mandira_sangeet_v1) ରେ ସୁରକ୍ଷିତ ରହେ।
  * ========================================================================== */
+async function refreshSangeetBackendSongs() {
+  const listEl = document.getElementById("sangeetBackendSongsList");
+  const api = window.PortalAPI;
+  if (!listEl || !api || typeof api.listAdminMusicSongs !== "function" || !isAuthenticated) return;
+  const result = await api.listAdminMusicSongs();
+  if (!result || !result.ok || !Array.isArray(result.data)) {
+    listEl.textContent = "ସଙ୍ଗୀତ ତାଲିକା ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ।";
+    return;
+  }
+  const songs = result.data;
+  if (!songs.length) {
+    listEl.textContent = "ବ୍ୟାକଏଣ୍ଡରେ ଏଯାଏଁ କୌଣସି ଗୀତ ନାହିଁ।";
+    return;
+  }
+  listEl.innerHTML = songs.map(function (song) {
+    const title = esc(song.titleOr || "ଶୀର୍ଷକ ନାହିଁ");
+    const artist = esc(song.artistOr || "କଳାକାର ଉଲ୍ଲେଖ ନାହିଁ");
+    const status = String(song.status || "DRAFT").toUpperCase();
+    const action = status === "PUBLISHED"
+      ? `<button type="button" class="admin-mini-btn" onclick="toggleSangeetSongPublish(${Number(song.id)}, false)">ଡ୍ରାଫ୍ଟ କରନ୍ତୁ</button>`
+      : `<button type="button" class="admin-mini-btn" onclick="toggleSangeetSongPublish(${Number(song.id)}, true)">ପ୍ରକାଶ କରନ୍ତୁ</button>`;
+    return `<div class="admin-video-slot-item"><div class="admin-video-slot-meta"><strong>${title}</strong><span>${artist} · ${esc(status)}</span></div><div class="editor-actions">${action}</div></div>`;
+  }).join("");
+}
+
+async function toggleSangeetSongPublish(songId, publish) {
+  const api = window.PortalAPI;
+  if (!api) return;
+  const result = publish ? await api.publishMusicSong(songId) : await api.unpublishMusicSong(songId);
+  if (!result || !result.ok) {
+    notify((result && result.error) || "ଗୀତର ପ୍ରକାଶନ ସ୍ଥିତି ବଦଳାଇ ହୋଇପାରିଲା ନାହିଁ।");
+    return;
+  }
+  await refreshSangeetBackendSongs();
+  notify(publish ? "ଗୀତ ପ୍ରକାଶିତ ହୋଇଛି।" : "ଗୀତ Draft ହୋଇଛି।");
+}
+
 async function onSangeetAudioBatchUpload(inputEl) {
   const files = inputEl && inputEl.files ? Array.from(inputEl.files) : [];
   const artistEl = document.getElementById("sangeetBatchArtist");
@@ -3539,6 +3576,7 @@ async function onSangeetAudioBatchUpload(inputEl) {
   if (statusEl) statusEl.textContent = `${toOdiaNum(saved)}ଟି ଗୀତ Draft ଭାବେ ସେଭ୍; ${toOdiaNum(failed)}ଟି ବିଫଳ। ${toOdiaNum(uploaded)}ଟି audio upload ହୋଇଛି।`;
   if (saved) {
     markSectionClean("sangeet");
+    await refreshSangeetBackendSongs();
     notify("ଗୀତଗୁଡ଼ିକ Draft ଭାବେ ସେଭ୍ ହୋଇଛି। ପ୍ରକାଶ ପୂର୍ବରୁ ତଥ୍ୟ ଯାଞ୍ଚ କରନ୍ତୁ।");
   }
 }
