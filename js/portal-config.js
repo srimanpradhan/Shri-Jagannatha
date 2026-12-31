@@ -49,6 +49,7 @@
     galleryAdmin: "/api/gallery/admin",
     mediaList: "/api/media",
     mediaUpload: "/api/media/upload",
+    musicAdminSongs: "/api/music/admin/songs",
     login: "/login",
     logout: "/logout"
   });
