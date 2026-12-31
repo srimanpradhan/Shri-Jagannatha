@@ -566,11 +566,12 @@ body.garuda-maximized {
   transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
 }
 
-.garuda-suggestion-btn:hover {
+.garuda-suggestion-btn:hover,
+.garuda-suggestion-btn:focus-visible {
   background: var(--surface-gold-light, #FFF6DC);
   border-color: var(--border-gold-soft, #F0D996);
   color: var(--maroon, #7A1515);
-  transform: translateY(-1px);
+  transform: scale(0.97);
   box-shadow: var(--shadow-lift, 0 8px 20px rgba(122, 21, 21, 0.10));
 }
 
@@ -578,7 +579,7 @@ body.garuda-maximized {
   background: rgba(240, 217, 150, 0.45);
   border-color: var(--border-gold-soft, #F0D996);
   color: var(--maroon, #7A1515);
-  transform: translateY(0) scale(0.985);
+  transform: scale(0.97);
 }
 
 .garuda-suggestion-btn:focus-visible {
@@ -1092,14 +1093,15 @@ body.garuda-maximized {
   display: block;
 }
 
-.garuda-send-btn:not(:disabled):hover {
-  transform: translateY(-1px);
+.garuda-send-btn:not(:disabled):hover,
+.garuda-send-btn:not(:disabled):focus-visible {
+  transform: scale(0.97);
   box-shadow: var(--shadow-soft, 0 2px 10px rgba(31, 26, 28, 0.05));
   color: #FFFFFF;
 }
 
 .garuda-send-btn:not(:disabled):active {
-  transform: scale(0.95);
+  transform: scale(0.97);
 }
 
 .garuda-send-btn:disabled {

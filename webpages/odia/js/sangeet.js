@@ -402,13 +402,25 @@
     return [];
   }
 
+  function isRawFilenameLike(text) {
+    const clean = String(text || "").trim();
+    if (!clean) return false;
+    if (/\.(mp3|wav|ogg|m4a|aac|flac|webm)$/i.test(clean)) return true;
+    // Purely numeric / numeric-with-separators generated names (e.g. 876543245678, 1700000000_1234)
+    if (/^[\d_\-\s]{6,}$/.test(clean)) return true;
+    // Hex/hash strings >= 12 chars without spaces
+    if (/^[a-f0-9_-]{12,}$/i.test(clean) && /\d{4,}/.test(clean)) return true;
+    return false;
+  }
+
   function pickLocalizedText(mapOrObj, fallback, lang, defaultLabel) {
     if (mapOrObj && typeof mapOrObj === "object") {
       const val = mapOrObj[lang] || mapOrObj.or || mapOrObj.en || mapOrObj.hi;
-      if (val && String(val).trim()) return String(val).trim();
+      if (val && String(val).trim() && !isRawFilenameLike(val)) return String(val).trim();
     }
     const clean = String(fallback || "").trim();
-    return clean || defaultLabel;
+    if (clean && !isRawFilenameLike(clean)) return clean;
+    return defaultLabel;
   }
 
   function parseTimestamp(raw) {

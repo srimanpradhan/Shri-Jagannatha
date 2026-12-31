@@ -17,6 +17,7 @@ function escapeHtml(val) {
 }
 
 const liveNitiConfig = {
+  currentList: [],
   current: {
     badge: "ଚାଲୁଅଛି",
     badgeType: "live",
@@ -60,9 +61,9 @@ let darshanaState = {
 
 let hundiState = {
   date: "",
-  cash: 0,
-  gold: { grams: 0, mg: 0 },
-  silver: { grams: 0, mg: 0 },
+  cash: null,
+  gold: null,
+  silver: null,
   title: "",
   content: "",
   updatedAt: "",
@@ -144,6 +145,7 @@ function hasEndTimeValue(val) {
 }
 
 function clearSliderNitiCards() {
+  liveNitiConfig.currentList = [];
   liveNitiConfig.current.title = "";
   liveNitiConfig.current.startTimeLabel = "";
   liveNitiConfig.current.startedAtMs = null;
@@ -168,9 +170,12 @@ function toAsciiDigits(val) {
 }
 
 function parseClockTimeParts(rawTime) {
-  const clean = toAsciiDigits(rawTime).trim();
+  let clean = toAsciiDigits(rawTime).trim();
   if (!clean || /^[-—–:\s]+$/.test(clean)) return null;
-  const match = clean.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?$/i);
+  const isoMatch = clean.match(/T(\d{1,2}):(\d{2})(?::(\d{2}))?/i);
+  if (isoMatch) clean = `${isoMatch[1]}:${isoMatch[2]}${isoMatch[3] ? `:${isoMatch[3]}` : ""}`;
+  clean = clean.replace(/\bA\.?\s*M\.?\b/gi, "AM").replace(/\bP\.?\s*M\.?\b/gi, "PM");
+  const match = clean.match(/^(\d{1,2})[:.](\d{2})(?::(\d{2}))?\s*(AM|PM)?$/i);
   if (!match) return null;
   let hour = Number(match[1]);
   const minute = Number(match[2]);
@@ -221,6 +226,17 @@ function extractIsoDatePart(rawDate) {
   return "";
 }
 
+function readStoredNitiDateFallback() {
+  try {
+    const raw = localStorage.getItem(PORTAL_STORAGE_KEY);
+    if (!raw) return "";
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed.nitiDate === "string" ? parsed.nitiDate.trim() : "";
+  } catch (_) {
+    return "";
+  }
+}
+
 function extractNitiDateFromRaw(item, allRawItems) {
   if (item && item.raw) {
     const direct = item.raw.scheduleDate || item.raw.nitiDate || item.raw.date || item.raw.updatedAt || item.raw.createdAt;
@@ -232,7 +248,7 @@ function extractNitiDateFromRaw(item, allRawItems) {
       if (candidate && String(candidate).trim()) return String(candidate).trim();
     }
   }
-  return "";
+  return readStoredNitiDateFallback();
 }
 
 function resolveStartTimestampMs(liveItem, allRawItems) {
@@ -280,39 +296,47 @@ function applyNitiArrayToSlider(rawItems) {
     if (window.PortalAPI && window.PortalAPI.mapNitiItemFromApi) {
       return window.PortalAPI.mapNitiItemFromApi(item, idx);
     }
+    const rawStatus = String(item.status || "").trim();
+    const state = item.state || (rawStatus === "ଚାଲୁଅଛି" ? "live" : (rawStatus === "ସମ୍ପୂର୍ଣ୍ଣ" ? "done" : "upcoming"));
+    const normalizedState = state === "pending" ? "upcoming" : state;
     return {
       title: item.title || item.name || "",
-      status: item.status || "",
-      state: item.state || (item.status === "ଚାଲୁଅଛି" ? "live" : (item.status === "ଆଗାମୀ" ? "upcoming" : (item.status === "ସମ୍ପୂର୍ଣ୍ଣ" ? "done" : "pending"))),
+      status: normalizedState === "live" ? "ଚାଲୁଅଛି" : (normalizedState === "done" ? "ସମ୍ପୂର୍ଣ୍ଣ" : "ଆଗାମୀ"),
+      state: normalizedState,
       startTime: item.startTime || (item.startH ? `${item.startH}:${item.startM || "00"} ${item.startP || ""}`.trim() : ""),
       endTime: item.endTime || (item.endH ? `${item.endH}:${item.endM || "00"} ${item.endP || ""}`.trim() : ""),
       nitiType: item.nitiType || "DAILY",
       raw: item
     };
-  }).filter(Boolean);
+  }).filter(Boolean).map((n) => ({
+    ...n,
+    state: n.state === "pending" ? "upcoming" : n.state,
+    status: n.state === "live" ? "ଚାଲୁଅଛି" : (n.state === "done" ? "ସମ୍ପୂର୍ଣ୍ଣ" : "ଆଗାମୀ")
+  }));
 
-  // Treat an item as currently running (ଚାଲୁଅଛି) whenever backend marks it live/ongoing,
-  // matching niti.html even when a scheduled endTime is present.
-  const liveItem = mapped.find((n) => n.state === "live") || null;
-  const liveIdx = liveItem ? mapped.indexOf(liveItem) : -1;
+  // Allow up to 2 simultaneous live (ଚାଲୁଅଛି) Niti cards on the home slider
+  const liveItems = mapped.filter((n) => n.state === "live" && n.title).slice(0, 2);
+  const lastLiveIdx = liveItems.length ? mapped.indexOf(liveItems[liveItems.length - 1]) : -1;
   const nextItem =
-    mapped.find((n) => n !== liveItem && n.state === "upcoming") ||
-    mapped.find((n, i) => n !== liveItem && i > liveIdx && n.state === "pending") ||
-    mapped.find((n) => n !== liveItem && n.state === "pending") ||
+    mapped.find((n, i) => !liveItems.includes(n) && i > lastLiveIdx && n.state === "upcoming" && n.title) ||
+    mapped.find((n) => !liveItems.includes(n) && n.state === "upcoming" && n.title) ||
     null;
-  const specialItem = mapped.find((n) => /SPECIAL|OCCASIONAL/i.test(n.nitiType || "") && n !== liveItem && n.state !== "done" && !hasEndTimeValue(n.endTime)) || null;
 
-  if (liveItem && liveItem.title) {
-    liveNitiConfig.current.title = liveItem.title;
-    liveNitiConfig.current.badge = liveItem.status || "ଚାଲୁଅଛି";
-    liveNitiConfig.current.badgeType = "live";
-    // Show ONLY starting time on the current live niti card (never end time)
-    liveNitiConfig.current.startTimeLabel = liveItem.startTime
-      ? `ଆରମ୍ଭ ସମୟ: ${formatStartTime12h(liveItem.startTime)}`
-      : "ଆରମ୍ଭ ସମୟ: --:--";
-    liveNitiConfig.current.startedAtMs = resolveStartTimestampMs(liveItem, rawItems);
-    liveNitiConfig.current.baseElapsedMs = null;
-    liveNitiConfig.current.updatedAtMs = null;
+  liveNitiConfig.currentList = liveItems.map((item) => ({
+    title: item.title,
+    badge: "ଚାଲୁଅଛି",
+    badgeType: "live",
+    // Show ONLY starting time (AM/PM) on ongoing Niti cards (never end time)
+    startTimeLabel: item.startTime
+      ? `ଆରମ୍ଭ ସମୟ: ${formatStartTime12h(item.startTime)}`
+      : "",
+    startedAtMs: resolveStartTimestampMs(item, rawItems),
+    baseElapsedMs: null,
+    updatedAtMs: null
+  }));
+
+  if (liveNitiConfig.currentList.length > 0) {
+    Object.assign(liveNitiConfig.current, liveNitiConfig.currentList[0]);
   } else {
     liveNitiConfig.current.title = "";
     liveNitiConfig.current.startTimeLabel = "";
@@ -321,11 +345,11 @@ function applyNitiArrayToSlider(rawItems) {
     liveNitiConfig.current.updatedAtMs = null;
   }
 
+  // Restore original upcoming card design: show date (or "_" when unavailable) and status pill, never timing
   if (nextItem && nextItem.title) {
     liveNitiConfig.next.title = nextItem.title;
     liveNitiConfig.next.badge = "ଆଗାମୀ";
     liveNitiConfig.next.badgeType = "upcoming";
-    // Show ONLY date on the upcoming card (never scheduled time)
     const nextBackendDate = extractNitiDateFromRaw(nextItem, rawItems);
     liveNitiConfig.next.dateLabel = nextBackendDate
       ? formatNitiDateShort(nextBackendDate)
@@ -340,22 +364,11 @@ function applyNitiArrayToSlider(rawItems) {
     liveNitiConfig.next.statusText = "";
   }
 
-  if (specialItem && specialItem.title) {
-    liveNitiConfig.special.enabled = true;
-    liveNitiConfig.special.title = specialItem.title;
-    liveNitiConfig.special.badge = "ବିଶେଷ ନୀତି";
-    liveNitiConfig.special.badgeType = specialItem.state === "live" ? "live" : "upcoming";
-    const spcBackendDate = extractNitiDateFromRaw(specialItem, rawItems);
-    liveNitiConfig.special.dateLabel = spcBackendDate
-      ? formatNitiDateShort(spcBackendDate)
-      : "_";
-    liveNitiConfig.special.statusText = specialItem.status || "";
-  } else {
-    liveNitiConfig.special.enabled = false;
-    liveNitiConfig.special.title = "";
-    liveNitiConfig.special.dateLabel = "_";
-    liveNitiConfig.special.statusText = "";
-  }
+  // Home slider uses 4 slots: up to 2 live cards + 1 upcoming card + 1 complete card
+  liveNitiConfig.special.enabled = false;
+  liveNitiConfig.special.title = "";
+  liveNitiConfig.special.dateLabel = "";
+  liveNitiConfig.special.statusText = "";
 }
 
 function formatIsoDateForOdia(rawDate) {
@@ -467,20 +480,31 @@ async function refreshHundiFromBackend() {
       const filtered = api.filterByLanguage(res.data, activeLang);
       const latest = filtered[0];
       if (latest) {
-        const hasNumeric = Number(latest.cash) > 0 || Number(latest.gold?.grams) > 0 || Number(latest.silver?.grams) > 0;
+        const hasCashVal = latest.cash !== null && latest.cash !== undefined && latest.cash !== "" && Number.isFinite(Number(latest.cash));
+        const hasGoldVal = Boolean(latest.gold && ((latest.gold.grams !== null && latest.gold.grams !== undefined && latest.gold.grams !== "") || (latest.gold.mg !== null && latest.gold.mg !== undefined && latest.gold.mg !== "")));
+        const hasSilverVal = Boolean(latest.silver && ((latest.silver.grams !== null && latest.silver.grams !== undefined && latest.silver.grams !== "") || (latest.silver.mg !== null && latest.silver.mg !== undefined && latest.silver.mg !== "")));
+        const cashVal = hasCashVal ? Math.max(0, Number(latest.cash)) : null;
+        const goldVal = hasGoldVal ? normalizeWeight(latest.gold) : null;
+        const silverVal = hasSilverVal ? normalizeWeight(latest.silver) : null;
+        const hasPositiveNumeric = (cashVal !== null && cashVal > 0) ||
+          (goldVal !== null && (goldVal.grams > 0 || goldVal.mg > 0)) ||
+          (silverVal !== null && (silverVal.grams > 0 || silverVal.mg > 0));
+        const dateStr = (latest.date && String(latest.date).trim())
+          ? String(latest.date).trim()
+          : (latest.updatedAt ? String(latest.updatedAt).split("T")[0] : "");
         hundiState = {
-          date: latest.date || (latest.updatedAt ? String(latest.updatedAt).split("T")[0] : ""),
-          cash: Math.max(0, Number(latest.cash) || 0),
-          gold: normalizeWeight(latest.gold),
-          silver: normalizeWeight(latest.silver),
+          date: dateStr,
+          cash: cashVal,
+          gold: goldVal,
+          silver: silverVal,
           title: typeof latest.title === "string" ? latest.title.trim() : "",
           content: typeof latest.content === "string" ? latest.content.trim() : "",
           updatedAt: typeof latest.updatedAt === "string" ? latest.updatedAt : "",
-          hasData: hasNumeric || Boolean(latest.title || latest.content),
+          hasData: hasPositiveNumeric || Boolean(dateStr),
           loadedFromApi: true
         };
       } else {
-        hundiState = { date: "", cash: 0, gold: { grams: 0, mg: 0 }, silver: { grams: 0, mg: 0 }, title: "", content: "", updatedAt: "", hasData: false, loadedFromApi: true };
+        hundiState = { date: "", cash: null, gold: null, silver: null, title: "", content: "", updatedAt: "", hasData: false, loadedFromApi: true };
       }
     } else if (!backendSyncState.hundiLoaded) {
       backendSyncState.hundiFailed = true;
@@ -609,25 +633,30 @@ function buildHundiPopupHtml() {
       </div>
     `;
   }
-  const hasNumeric = hundiState.cash > 0 || hundiState.gold.grams > 0 || hundiState.gold.mg > 0 || hundiState.silver.grams > 0 || hundiState.silver.mg > 0;
-  if (!hasNumeric) {
-    const emptyMsg = backendSyncState.hundiFailed && !backendSyncState.hundiLoaded
-      ? "ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।"
-      : "ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।";
+  const emptyMsg = "ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।";
+  const hasCashPos = hundiState.cash !== null && hundiState.cash > 0;
+  const hasGoldPos = Boolean(hundiState.gold && (hundiState.gold.grams > 0 || hundiState.gold.mg > 0));
+  const hasSilverPos = Boolean(hundiState.silver && (hundiState.silver.grams > 0 || hundiState.silver.mg > 0));
+  const hasAnyPositive = hasCashPos || hasGoldPos || hasSilverPos;
+  const dateText = formatIsoDateForOdia(hundiState.date);
+
+  if (!hasAnyPositive) {
     return `
       <div class="hundi-hybrid-list">
-        <div class="hundi-hybrid-box hundi-hybrid-box--date">ତାରିଖ: _</div>
+        <div class="hundi-hybrid-box hundi-hybrid-box--date">ତାରିଖ: ${escapeHtml(dateText)}</div>
         <div class="hundi-hybrid-box hundi-hybrid-box--empty">${escapeHtml(emptyMsg)}</div>
       </div>
     `;
   }
-  const dateText = formatIsoDateForOdia(hundiState.date || hundiState.updatedAt);
+  const cashText = hundiState.cash === null ? emptyMsg : formatOdiaCash(hundiState.cash);
+  const goldText = hundiState.gold === null ? emptyMsg : formatOdiaWeight(hundiState.gold);
+  const silverText = hundiState.silver === null ? emptyMsg : formatOdiaWeight(hundiState.silver);
   return `
     <div class="hundi-hybrid-list">
       <div class="hundi-hybrid-box hundi-hybrid-box--date">ତାରିଖ: ${escapeHtml(dateText)}</div>
-      <div class="hundi-hybrid-box"><strong>ଟଙ୍କା:</strong> ${escapeHtml(formatOdiaCash(hundiState.cash))}</div>
-      <div class="hundi-hybrid-box"><strong>ସୁନା:</strong> ${escapeHtml(formatOdiaWeight(hundiState.gold))}</div>
-      <div class="hundi-hybrid-box"><strong>ରୂପା:</strong> ${escapeHtml(formatOdiaWeight(hundiState.silver))}</div>
+      <div class="hundi-hybrid-box"><strong>ଟଙ୍କା:</strong> ${escapeHtml(cashText)}</div>
+      <div class="hundi-hybrid-box"><strong>ସୁନା:</strong> ${escapeHtml(goldText)}</div>
+      <div class="hundi-hybrid-box"><strong>ରୂପା:</strong> ${escapeHtml(silverText)}</div>
     </div>
   `;
 }
@@ -753,15 +782,23 @@ function getCurrentElapsedText() {
   return "";
 }
 
+function getElapsedTextForStartMs(startMs) {
+  const num = Number(startMs);
+  if (!Number.isFinite(num) || num <= 0) return "";
+  const diff = Date.now() - num;
+  return diff >= 0 ? formatElapsed(diff) : "";
+}
+
 function renderNitiSlides() {
   const cards = [];
-  const cur = liveNitiConfig.current;
+  const liveList = Array.isArray(liveNitiConfig.currentList) && liveNitiConfig.currentList.length
+    ? liveNitiConfig.currentList.slice(0, 2)
+    : (liveNitiConfig.current && liveNitiConfig.current.title ? [liveNitiConfig.current] : []);
   const nxt = liveNitiConfig.next;
-  const spc = liveNitiConfig.special;
   const cmp = liveNitiConfig.complete;
   const arrowSvg = getCardArrowSvg();
 
-  if (!backendSyncState.nitiLoaded && backendSyncState.nitiLoading && !(cur && cur.title) && !(nxt && nxt.title)) {
+  if (!backendSyncState.nitiLoaded && backendSyncState.nitiLoading && !liveList.length && !(nxt && nxt.title)) {
     for (let i = 0; i < 2; i++) {
       cards.push(`
         <div class="niti-slide-card sj-skeleton-slide" aria-hidden="true">
@@ -783,13 +820,14 @@ function renderNitiSlides() {
     }
   }
 
-  if (cur && cur.title) {
-    const curBadgeClass = cur.badgeType === "upcoming" ? "niti-badge-upcoming" : "niti-badge-live";
-    const elapsedText = getCurrentElapsedText();
+  liveList.forEach((cur) => {
+    if (!cur || !cur.title) return;
+    const elapsedText = getElapsedTextForStartMs(cur.startedAtMs);
+    const hasStartLabel = Boolean(cur.startTimeLabel && String(cur.startTimeLabel).trim());
     cards.push(`
       <a href="${NITI_TARGET_PAGE}" class="niti-slide-card">
         <div class="niti-top-row">
-          <span class="${curBadgeClass}">${escapeHtml(cur.badge || "ଚାଲୁଅଛି")}</span>
+          <span class="niti-badge-live">${escapeHtml(cur.badge || "ଚାଲୁଅଛି")}</span>
         </div>
         <div class="niti-main-row">
           <div class="niti-title-wrap">
@@ -798,35 +836,14 @@ function renderNitiSlides() {
           </div>
           ${arrowSvg}
         </div>
+        ${(hasStartLabel || elapsedText) ? `
         <div class="niti-meta-row">
-          <span class="niti-meta-item"><i class="fa-regular fa-calendar"></i> ${escapeHtml(toOdiaNum(cur.startTimeLabel || ""))}</span>
-          ${elapsedText ? `<span class="niti-meta-item niti-live-timer" id="liveElapsedTimer"><i class="fa-regular fa-clock"></i> ${escapeHtml(elapsedText)}</span>` : ""}
-        </div>
+          ${hasStartLabel ? `<span class="niti-meta-item"><i class="fa-regular fa-clock"></i> ${escapeHtml(toOdiaNum(cur.startTimeLabel))}</span>` : ""}
+          ${elapsedText ? `<span class="niti-meta-item niti-live-timer" data-started-ms="${escapeHtml(String(cur.startedAtMs || ""))}"><i class="fa-solid fa-stopwatch"></i> ${escapeHtml(elapsedText)}</span>` : ""}
+        </div>` : ""}
       </a>
     `);
-  }
-
-  if (spc && spc.enabled && spc.title) {
-    const spcBadgeClass = spc.badgeType === "live" ? "niti-badge-live" : "niti-badge-upcoming";
-    cards.push(`
-      <a href="${NITI_TARGET_PAGE}" class="niti-slide-card">
-        <div class="niti-top-row">
-          <span class="${spcBadgeClass}">${escapeHtml(spc.badge || "ବିଶେଷ ନୀତି")}</span>
-        </div>
-        <div class="niti-main-row">
-          <div class="niti-title-wrap">
-            <h3 class="niti-title">${escapeHtml(spc.title)}</h3>
-            <div class="niti-title-line"></div>
-          </div>
-          ${arrowSvg}
-        </div>
-        <div class="niti-meta-row">
-          <span class="niti-meta-item"><i class="fa-regular fa-calendar"></i> ${escapeHtml(toOdiaNum(spc.dateLabel || "_"))}</span>
-          ${spc.statusText ? `<span class="niti-status-pill">${escapeHtml(spc.statusText)}</span>` : ""}
-        </div>
-      </a>
-    `);
-  }
+  });
 
   if (nxt && nxt.title) {
     const nxtBadgeClass = nxt.badgeType === "live" ? "niti-badge-live" : "niti-badge-upcoming";
@@ -863,7 +880,7 @@ function renderNitiSlides() {
     `);
   }
 
-  const isLoadingSlider = !backendSyncState.nitiLoaded && backendSyncState.nitiLoading && !(cur && cur.title) && !(nxt && nxt.title);
+  const isLoadingSlider = !backendSyncState.nitiLoaded && backendSyncState.nitiLoading && !liveList.length && !(nxt && nxt.title);
   if (isLoadingSlider) {
     nitiSlideTrack.setAttribute("aria-busy", "true");
   } else {
@@ -874,10 +891,14 @@ function renderNitiSlides() {
 }
 
 setInterval(() => {
-  const timerEl = document.getElementById("liveElapsedTimer");
-  if (timerEl) {
-    timerEl.innerHTML = `<i class="fa-regular fa-clock"></i> ${escapeHtml(getCurrentElapsedText())}`;
-  }
+  const timers = document.querySelectorAll(".niti-live-timer[data-started-ms]");
+  timers.forEach((timerEl) => {
+    const startMs = timerEl.getAttribute("data-started-ms");
+    const txt = getElapsedTextForStartMs(startMs);
+    if (txt) {
+      timerEl.innerHTML = `<i class="fa-solid fa-stopwatch"></i> ${escapeHtml(txt)}`;
+    }
+  });
 }, 1000);
 
 const LANGUAGE_OPTIONS = [
@@ -909,8 +930,22 @@ function renderLangOptions() {
   }).join("");
 }
 
+let lastLangTriggerEl = null;
+
+function restoreLangFocus() {
+  if (lastLangTriggerEl && typeof lastLangTriggerEl.focus === "function") {
+    try {
+      lastLangTriggerEl.focus();
+    } catch (_err) {
+      // Ignore focus restoration errors
+    }
+  }
+  lastLangTriggerEl = null;
+}
+
 function openLangModal() {
   if (!langModal) return;
+  lastLangTriggerEl = document.activeElement || document.getElementById("lang-btn");
   if (document.activeElement && typeof document.activeElement.blur === "function") {
     document.activeElement.blur();
   }
@@ -937,16 +972,27 @@ function closeLangModal(ev) {
   if (!langModal) return;
   if (!ev || ev.target.id === "langModal") {
     langModal.classList.remove("show");
+    restoreLangFocus();
   }
 }
 
 function applyLangModal() {
   const targetUrl = selectedLangUrl;
+  const currentFile = String(window.location.pathname || "").split("/").pop() || "home.html";
   if (langModal) langModal.classList.remove("show");
-  if (targetUrl) {
+  if (targetUrl && targetUrl !== currentFile) {
     window.location.href = targetUrl;
+    return;
   }
+  restoreLangFocus();
 }
+
+document.addEventListener("keydown", (ev) => {
+  if (ev.key === "Escape" && langModal && langModal.classList.contains("show")) {
+    langModal.classList.remove("show");
+    restoreLangFocus();
+  }
+});
 
 window.openLangModal = openLangModal;
 window.pickLangOption = pickLangOption;

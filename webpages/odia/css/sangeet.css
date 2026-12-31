@@ -1122,13 +1122,15 @@ body.sangeet-page .album-back-btn:focus-visible {
   align-items: center;
   justify-content: center;
   font-size: 17px;
-  transition: background 0.18s ease, color 0.18s ease;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
 }
 
 body.sangeet-page .player-icon-btn:hover,
+body.sangeet-page .player-icon-btn:active,
 body.sangeet-page .player-icon-btn:focus-visible {
   background: rgba(255, 212, 59, 0.14);
   color: var(--maroon);
+  transform: scale(0.97);
   outline: none;
 }
 

@@ -196,8 +196,9 @@ body {
 }
 
 .thumb-btn:hover,
+.thumb-btn:active,
 .thumb-btn:focus-visible {
-  transform: translateY(-1px);
+  transform: scale(0.97);
   outline: none;
 }
 

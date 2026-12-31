@@ -15,30 +15,66 @@ function escapeHtml(value) {
     .replace(/'/g, "&#39;");
 }
 
-function fmtTime(item) {
-  const isLive = item.status === "ଚାଲୁଅଛି" || item.status === "live" || item.state === "live";
-  if (item.startTime || item.endTime) {
-    return {
-      start: toOdiaNum((item.startTime && String(item.startTime).trim()) || "--:--"),
-      end: isLive ? "--:--" : toOdiaNum((item.endTime && String(item.endTime).trim()) || "--:--")
-    };
+function toAsciiDigits(val) {
+  return String(val ?? "").replace(/[୦-୯]/g, (ch) => {
+    const idx = ODIA_DIGITS.indexOf(ch);
+    return idx >= 0 ? String(idx) : ch;
+  });
+}
+
+function parseClockParts(rawTime) {
+  let clean = toAsciiDigits(rawTime).trim();
+  if (!clean || /^[-—–:\s]+$/.test(clean)) return null;
+  const isoMatch = clean.match(/T(\d{1,2}):(\d{2})(?::(\d{2}))?/i);
+  if (isoMatch) clean = `${isoMatch[1]}:${isoMatch[2]}`;
+  clean = clean.replace(/\bA\.?\s*M\.?\b/gi, "AM").replace(/\bP\.?\s*M\.?\b/gi, "PM");
+  const match = clean.match(/^(\d{1,2})[:.](\d{2})(?::(\d{2}))?\s*(AM|PM)?$/i);
+  if (!match) return null;
+  let hour = Number(match[1]);
+  const minute = Number(match[2]);
+  const meridiem = match[4] ? match[4].toUpperCase() : "";
+  if (!Number.isFinite(hour) || !Number.isFinite(minute) || minute > 59) return null;
+  if (meridiem) {
+    if (hour < 1 || hour > 12) return null;
+    if (meridiem === "AM") hour = hour === 12 ? 0 : hour;
+    else hour = hour === 12 ? 12 : hour + 12;
+  } else if (hour > 23) {
+    return null;
   }
-  const s = `${toOdiaNum(item.startH || "--")}:${toOdiaNum(item.startM || "--")} ${item.startP || ""}`.trim();
-  const e = isLive ? "--:--" : `${toOdiaNum(item.endH || "--")}:${toOdiaNum(item.endM || "--")} ${item.endP || ""}`.trim();
-  return { start: s || "--:--", end: e || "--:--" };
+  return { hour24: hour, minute };
+}
+
+function formatParts12h(parts) {
+  if (!parts) return "";
+  const period = parts.hour24 >= 12 ? "PM" : "AM";
+  const h12 = parts.hour24 % 12 || 12;
+  return `${String(h12).padStart(2, "0")}:${String(parts.minute).padStart(2, "0")} ${period}`;
+}
+
+function addMinutesToParts(parts, deltaMin) {
+  if (!parts) return null;
+  const total = ((parts.hour24 * 60 + parts.minute + deltaMin) % 1440 + 1440) % 1440;
+  return { hour24: Math.floor(total / 60), minute: total % 60 };
+}
+
+function resolveDisplayEndTime(item) {
+  if (item.endTime && String(item.endTime).trim()) return String(item.endTime).trim();
+  if (item.endH && String(item.endH).trim()) {
+    return `${item.endH}:${item.endM || "00"} ${item.endP || ""}`.trim();
+  }
+  // Fallback if an existing backend record only populated startTime
+  if (item.startTime && String(item.startTime).trim()) return String(item.startTime).trim();
+  return "";
 }
 
 function getStatusMeta(status) {
   if (status === "ଚାଲୁଅଛି" || status === "live") {
-    return { rowClass: "is-live", pillClass: "pill-live", pillLabel: "ଚାଲୁଅଛି", iconClass: "fa-solid fa-play" };
-  }
-  if (status === "ଆଗାମୀ" || status === "upcoming") {
-    return { rowClass: "", pillClass: "pill-upcoming", pillLabel: "ଆଗାମୀ", iconClass: "fa-regular fa-clock" };
+    return { rowClass: "is-live", state: "live", iconClass: "fa-solid fa-play" };
   }
   if (status === "ସମ୍ପୂର୍ଣ୍ଣ" || status === "done") {
-    return { rowClass: "is-done", pillClass: "pill-done", pillLabel: "ସମ୍ପୂର୍ଣ୍ଣ", iconClass: "fa-solid fa-check" };
+    return { rowClass: "is-done", state: "done", iconClass: "fa-solid fa-check" };
   }
-  return { rowClass: "", pillClass: "pill-pending", pillLabel: status || "ଅପେକ୍ଷାରତ", iconClass: "fa-solid fa-check" };
+  return { rowClass: "", state: "upcoming", iconClass: "fa-regular fa-clock" };
 }
 
 function formatScheduleDate(rawDate) {
@@ -163,10 +199,23 @@ function renderMahaTimeline(items) {
   if (timelineListEl) timelineListEl.removeAttribute("aria-busy");
 
   timelineListEl.innerHTML = currentItems.map((item, idx) => {
-    const meta = getStatusMeta(item.status);
+    const meta = getStatusMeta(item.state || item.status);
     const displayNo = toOdiaNum(item.no ?? (idx + 1));
     const rawTitle = (item.isCustom ? item.customTitle : item.title) || "ମହାପ୍ରସାଦ";
-    const times = fmtTime(item);
+    const endRaw = resolveDisplayEndTime(item);
+    const endParts = parseClockParts(endRaw);
+    const endFmt = endParts ? formatParts12h(endParts) : (endRaw && !/^[-—–:\s]+$/.test(endRaw) ? endRaw : "");
+    const availFmt = endParts ? formatParts12h(addMinutesToParts(endParts, 10)) : "";
+
+    let timeLinesHtml = "";
+    if (meta.state !== "upcoming" && endFmt) {
+      timeLinesHtml = `
+        <div class="niti-time-line">
+          <span>ସମାପନ ହୋଇଥିଲା ${escapeHtml(endFmt)}</span>
+          ${availFmt ? `<span>ଆନନ୍ଦ ବଜାରରେ ${escapeHtml(availFmt)} ମଧ୍ୟରେ ମହାପ୍ରସାଦ ଉପଲବ୍ଧ ହେବ।</span>` : ""}
+        </div>
+      `;
+    }
 
     return `
       <div class="timeline-row ${meta.rowClass}">
@@ -177,17 +226,12 @@ function renderMahaTimeline(items) {
         <div class="niti-item-box">
           <div class="niti-item-top">
             <h3 class="niti-item-title">${escapeHtml(rawTitle)}</h3>
-            <span class="niti-pill ${meta.pillClass}">${escapeHtml(meta.pillLabel)}</span>
           </div>
-
-          <div class="niti-time-line">
-            <span><i class="fa-regular fa-clock"></i> ଆରମ୍ଭ ସମୟ: ${escapeHtml(times.start)}</span>
-            <span><i class="fa-regular fa-hourglass-half"></i> ଶେଷ ସମୟ: ${escapeHtml(times.end)}</span>
-          </div>
+          ${timeLinesHtml}
         </div>
 
         <div class="right-mark-col">
-          <span class="right-status-icon"><i class="${meta.iconClass}"></i></span>
+          <span class="right-status-icon"><i class="${meta.iconClass}" aria-hidden="true"></i></span>
         </div>
       </div>
     `;

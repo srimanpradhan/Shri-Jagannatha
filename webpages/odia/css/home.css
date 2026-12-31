@@ -94,8 +94,11 @@ body::-webkit-scrollbar,
 }
 
 .left-section {
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  flex: 0 1 auto;
+  width: fit-content;
+  max-width: 100%;
   gap: 12px;
   min-width: 0;
   text-decoration: none;
@@ -853,10 +856,14 @@ body::-webkit-scrollbar,
   transition: transform 0.25s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.show-more-btn:hover {
+.show-more-btn:hover,
+.show-more-btn:active,
+.show-more-btn:focus-visible {
   background: var(--maroon);
   border-color: var(--maroon);
   color: #FFFFFF;
+  transform: scale(0.97);
+  outline: none;
 }
 
 .show-more-btn.expanded i {
@@ -1032,9 +1039,11 @@ body::-webkit-scrollbar,
 }
 
 .action-btn:hover,
+.action-btn:active,
 .action-btn:focus-visible {
   background: var(--maroon-deep);
   color: var(--gold-bright);
+  transform: scale(0.97);
   outline: none;
 }
 
@@ -1318,10 +1327,11 @@ body::-webkit-scrollbar,
 }
 
 .helpline-call-btn:hover,
+.helpline-call-btn:active,
 .helpline-call-btn:focus-visible {
   background: var(--maroon);
   color: #FFFFFF;
-  transform: scale(1.05);
+  transform: scale(0.97);
   outline: none;
 }
 
@@ -2166,9 +2176,12 @@ body::-webkit-scrollbar,
   }
 
   .golden-navbar .nav-brand-row .left-section {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex: 0 1 auto;
+    width: fit-content;
+    max-width: 100%;
     gap: 14px;
   }
 

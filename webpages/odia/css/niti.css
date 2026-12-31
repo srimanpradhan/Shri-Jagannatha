@@ -134,10 +134,11 @@ body {
 }
 
 .back-home-link:hover,
+.back-home-link:active,
 .back-home-link:focus-visible {
   background: var(--maroon);
   color: var(--gold-bright);
-  transform: translateY(-1px);
+  transform: scale(0.97);
   outline: none;
 }
 
@@ -285,39 +286,23 @@ body {
   width: 100%;
   background: var(--surface-white);
   border: 1px solid var(--border-hairline);
-  border-radius: 16px;
-  padding: 14px 16px;
+  border-radius: 14px;
+  padding: 12px 15px;
   text-align: left;
   font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
   color: var(--ink-primary);
-  cursor: pointer;
   box-shadow: var(--shadow-soft);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 10px;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  justify-content: center;
+  gap: 6px;
 }
 
 .timeline-row.is-live .niti-item-box {
-  border: 2px solid var(--live-green);
-  border-left: 6px solid var(--live-green);
+  border: 1.5px solid var(--live-green);
+  border-left: 5px solid var(--live-green);
   background: linear-gradient(120deg, #F3FCF6 0%, #FFFFFF 100%);
-  box-shadow: 0 8px 22px rgba(30, 142, 62, 0.14);
-}
-
-.niti-item-box:hover,
-.niti-item-box:focus-visible {
-  transform: translateY(-2px);
-  border-color: var(--gold);
-  box-shadow: var(--shadow-lift);
-  outline: none;
-}
-
-.timeline-row.is-live .niti-item-box:hover,
-.timeline-row.is-live .niti-item-box:focus-visible {
-  border-color: var(--live-green);
-  box-shadow: 0 10px 24px rgba(30, 142, 62, 0.18);
+  box-shadow: 0 4px 14px rgba(30, 142, 62, 0.10);
 }
 
 .niti-item-top {
@@ -386,6 +371,14 @@ body {
   gap: 6px;
   flex-wrap: wrap;
   overflow-wrap: break-word;
+}
+
+.niti-time-line .niti-live-status-line {
+  color: var(--live-green);
+}
+
+.niti-time-line .niti-live-status-line i {
+  font-size: 12.5px;
 }
 
 .right-mark-col {
@@ -575,13 +568,15 @@ body {
   font-weight: bold;
   font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.18s ease;
 }
 
 .modal-btn:hover,
+.modal-btn:active,
 .modal-btn:focus-visible {
   background: var(--maroon-deep);
   color: var(--gold-bright);
+  transform: scale(0.97);
   outline: none;
 }
 

@@ -15,37 +15,68 @@ function getStateMeta(state) {
     return {
       rowClass: "is-live",
       pillClass: "pill-live",
-      pillLabel: "ଚାଲୁଅଛି",
+      label: "ଚାଲୁଅଛି",
       iconClass: "fa-solid fa-play"
-    };
-  }
-  if (state === "upcoming") {
-    return {
-      rowClass: "",
-      pillClass: "pill-upcoming",
-      pillLabel: "ଆଗାମୀ",
-      iconClass: "fa-regular fa-clock"
     };
   }
   if (state === "done") {
     return {
       rowClass: "is-done",
       pillClass: "pill-done",
-      pillLabel: "ସମ୍ପୂର୍ଣ୍ଣ",
+      label: "ସମ୍ପୂର୍ଣ୍ଣ",
       iconClass: "fa-solid fa-check"
+    };
+  }
+  if (state === "pending") {
+    return {
+      rowClass: "",
+      pillClass: "pill-pending",
+      label: "ଅପେକ୍ଷାରତ",
+      iconClass: "fa-regular fa-clock"
     };
   }
   return {
     rowClass: "",
-    pillClass: "pill-pending",
-    pillLabel: "ଅପେକ୍ଷାରତ",
-    iconClass: "fa-solid fa-check"
+    pillClass: "pill-upcoming",
+    label: "ଆଗାମୀ",
+    iconClass: "fa-regular fa-clock"
   };
 }
 
 const ODIA_DIGITS = ["୦", "୧", "୨", "୩", "୪", "୫", "୬", "୭", "୮", "୯"];
 function toOdiaNum(val) {
   return String(val ?? "").replace(/\d/g, (d) => ODIA_DIGITS[Number(d)]);
+}
+
+function toAsciiDigits(val) {
+  return String(val ?? "").replace(/[୦-୯]/g, (ch) => {
+    const idx = ODIA_DIGITS.indexOf(ch);
+    return idx >= 0 ? String(idx) : ch;
+  });
+}
+
+function formatTime12h(rawTime) {
+  let clean = toAsciiDigits(rawTime).trim();
+  if (!clean || /^[-—–:\s]+$/.test(clean)) return "";
+  const isoMatch = clean.match(/T(\d{1,2}):(\d{2})(?::(\d{2}))?/i);
+  if (isoMatch) clean = `${isoMatch[1]}:${isoMatch[2]}`;
+  clean = clean.replace(/\bA\.?\s*M\.?\b/gi, "AM").replace(/\bP\.?\s*M\.?\b/gi, "PM");
+  const match = clean.match(/^(\d{1,2})[:.](\d{2})(?::(\d{2}))?\s*(AM|PM)?$/i);
+  if (!match) return clean;
+  let hour = Number(match[1]);
+  const minute = Number(match[2]);
+  const meridiem = match[4] ? match[4].toUpperCase() : "";
+  if (!Number.isFinite(hour) || !Number.isFinite(minute) || minute > 59) return clean;
+  if (meridiem) {
+    if (hour < 1 || hour > 12) return clean;
+    if (meridiem === "AM") hour = hour === 12 ? 0 : hour;
+    else hour = hour === 12 ? 12 : hour + 12;
+  } else if (hour > 23) {
+    return clean;
+  }
+  const period = hour >= 12 ? "PM" : "AM";
+  const h12 = hour % 12 || 12;
+  return `${String(h12).padStart(2, "0")}:${String(minute).padStart(2, "0")} ${period}`;
 }
 
 function formatScheduleDate(rawDate) {
@@ -137,10 +168,8 @@ function renderNitiLoadingSkeleton(count = 4) {
         <div class="niti-item-box sj-skeleton-card">
           <div class="niti-item-top">
             <span class="sj-skeleton-block sj-skeleton-title"></span>
-            <span class="sj-skeleton-block sj-skeleton-pill"></span>
           </div>
           <div class="niti-time-line">
-            <span class="sj-skeleton-block sj-skeleton-line"></span>
             <span class="sj-skeleton-block sj-skeleton-line is-short"></span>
           </div>
         </div>
@@ -175,32 +204,81 @@ function renderNitiTimeline(itemsOverride, emptyMessage) {
   currentItems = items;
   if (timelineListEl) timelineListEl.removeAttribute("aria-busy");
 
+  const rawStates = currentItems.map((item) => {
+    const s = String(item.state || "").toLowerCase();
+    if (s === "live") return "live";
+    if (s === "done") return "done";
+    if (s === "pending") return "pending";
+    return "upcoming";
+  });
+
+  // Ongoing Niti(s) -> first item after ongoing is ଆଗାମୀ, all subsequent waiting ones are ଅପେକ୍ଷାରତ
+  const lastLiveIdx = rawStates.lastIndexOf("live");
+  let designatedNextIdx = -1;
+  if (lastLiveIdx >= 0) {
+    for (let i = lastLiveIdx + 1; i < rawStates.length; i++) {
+      if (rawStates[i] !== "live" && rawStates[i] !== "done") {
+        designatedNextIdx = i;
+        break;
+      }
+    }
+  }
+  if (designatedNextIdx === -1) {
+    for (let i = 0; i < rawStates.length; i++) {
+      if (rawStates[i] === "upcoming") {
+        designatedNextIdx = i;
+        break;
+      }
+    }
+  }
+
   timelineListEl.innerHTML = currentItems.map((item, idx) => {
-    const meta = getStateMeta(item.state);
-    const isLive = item.state === "live";
+    const rawState = rawStates[idx];
+    let state = rawState;
+    if (rawState === "upcoming" || rawState === "pending") {
+      state = idx === designatedNextIdx ? "upcoming" : "pending";
+    }
+    const meta = getStateMeta(state);
     const safeTitle = escapeHtml(item.title || "");
-    const safeStart = escapeHtml((item.startTime && String(item.startTime).trim()) || "--:--");
-    const safeEnd = isLive ? "--:--" : escapeHtml((item.endTime && String(item.endTime).trim()) || "--:--");
+    const displayNo = toOdiaNum(item.no ?? (idx + 1));
+    const startFmt = formatTime12h(item.startTime);
+    const endFmt = formatTime12h(item.endTime);
+
+    let timeLinesHtml = "";
+    if (state === "live") {
+      // Ongoing Nitis: show start time (AM/PM) and "ଚାଲୁଅଛି" with matching icon, never end time
+      const liveParts = [];
+      if (startFmt) {
+        liveParts.push(`<span><i class="fa-regular fa-clock" aria-hidden="true"></i> ଆରମ୍ଭ ସମୟ: ${escapeHtml(startFmt)}</span>`);
+      }
+      liveParts.push(`<span class="niti-live-status-line"><i class="fa-solid fa-rotate" aria-hidden="true"></i> ଚାଲୁଅଛି</span>`);
+      timeLinesHtml = `<div class="niti-time-line">${liveParts.join("")}</div>`;
+    } else if (state === "done") {
+      const parts = [];
+      if (startFmt) parts.push(`<span><i class="fa-regular fa-clock" aria-hidden="true"></i> ଆରମ୍ଭ ସମୟ: ${escapeHtml(startFmt)}</span>`);
+      if (endFmt) parts.push(`<span><i class="fa-regular fa-hourglass-half" aria-hidden="true"></i> ସମାପନ ସମୟ: ${escapeHtml(endFmt)}</span>`);
+      if (parts.length) {
+        timeLinesHtml = `<div class="niti-time-line">${parts.join("")}</div>`;
+      }
+    }
+    // Upcoming and waiting Nitis: title + status pill only, no timing
+
     return `
       <div class="timeline-row ${meta.rowClass}">
         <div class="node-col">
-          <span class="step-badge">${idx + 1}</span>
+          <span class="step-badge">${escapeHtml(displayNo)}</span>
         </div>
 
         <div class="niti-item-box">
           <div class="niti-item-top">
             <h3 class="niti-item-title">${safeTitle}</h3>
-            <span class="niti-pill ${meta.pillClass}">${meta.pillLabel}</span>
+            <span class="niti-pill ${meta.pillClass}">${escapeHtml(meta.label)}</span>
           </div>
-
-          <div class="niti-time-line">
-            <span><i class="fa-regular fa-clock"></i> ଆରମ୍ଭ ସମୟ: ${safeStart}</span>
-            <span><i class="fa-regular fa-hourglass-half"></i> ଶେଷ ସମୟ: ${safeEnd}</span>
-          </div>
+          ${timeLinesHtml}
         </div>
 
         <div class="right-mark-col">
-          <span class="right-status-icon"><i class="${meta.iconClass}"></i></span>
+          <span class="right-status-icon"><i class="${meta.iconClass}" aria-hidden="true"></i></span>
         </div>
       </div>
     `;

@@ -265,12 +265,13 @@ body {
 .call-btn:focus-visible {
   background: var(--call-bg-press);
   color: var(--maroon-deep);
+  transform: scale(0.97);
   outline: none;
 }
 
 .call-btn:active {
   background: var(--call-bg-press);
-  transform: scale(0.96);
+  transform: scale(0.97);
 }
 
 .temple-footer {

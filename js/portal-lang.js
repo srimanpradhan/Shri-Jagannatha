@@ -22,9 +22,14 @@
       .replace(/'/g, "&#39;");
   }
 
+  var dynamicLangOptions = null;
+
   function getLanguageOptions() {
     if (Array.isArray(window.PORTAL_LANG_OPTIONS) && window.PORTAL_LANG_OPTIONS.length) {
       return window.PORTAL_LANG_OPTIONS;
+    }
+    if (Array.isArray(dynamicLangOptions) && dynamicLangOptions.length) {
+      return dynamicLangOptions;
     }
     var currentFile = getCurrentPageFile();
     return [
@@ -32,6 +37,36 @@
       { label: "हिन्दी", lang: "hi", url: "", available: false },
       { label: "English", lang: "en", url: "", available: false }
     ];
+  }
+
+  function refreshLanguagesFromBackend() {
+    var api = window.PortalAPI;
+    if (!api || typeof api.getLanguages !== "function") return;
+    api.getLanguages().then(function (res) {
+      if (!res || !res.ok || !Array.isArray(res.data) || !res.data.length) return;
+      var currentFile = getCurrentPageFile();
+      var langRegistry = (window.PORTAL_CONFIG && window.PORTAL_CONFIG.languages) || {};
+      var nextList = [];
+      res.data.forEach(function (item) {
+        if (!item || item.isActive === false || !item.languageCode) return;
+        var code = String(item.languageCode).trim().toLowerCase();
+        var localInfo = langRegistry[code];
+        var available = Boolean((localInfo && localInfo.available && code === "or") || code === "or");
+        nextList.push({
+          label: item.nativeName || item.languageName || code.toUpperCase(),
+          lang: code,
+          url: available ? currentFile : "",
+          available: available
+        });
+      });
+      if (nextList.length) {
+        dynamicLangOptions = nextList;
+        var modal = document.getElementById("langModal");
+        if (modal && modal.classList.contains("show")) renderLangOptions();
+      }
+    }).catch(function () {
+      // Keep built-in fallback language options
+    });
   }
 
   var activeLang = String(document.documentElement.getAttribute("lang") || "or").toLowerCase();
@@ -155,4 +190,10 @@
       }
     }
   });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", refreshLanguagesFromBackend);
+  } else {
+    refreshLanguagesFromBackend();
+  }
 })();

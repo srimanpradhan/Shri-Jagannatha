@@ -382,13 +382,13 @@
     if (s === "ଚାଲୁଅଛି" || upper === "LIVE" || upper === "ONGOING" || upper === "IN_PROGRESS" || upper === "RUNNING") {
       return { odia: "ଚାଲୁଅଛି", code: "live" };
     }
-    if (s === "ଆଗାମୀ" || upper === "UPCOMING" || upper === "NEXT" || upper === "SCHEDULED") {
-      return { odia: "ଆଗାମୀ", code: "upcoming" };
-    }
     if (s === "ସମ୍ପୂର୍ଣ୍ଣ" || upper === "COMPLETED" || upper === "DONE" || upper === "FINISHED") {
       return { odia: "ସମ୍ପୂର୍ଣ୍ଣ", code: "done" };
     }
-    return { odia: "ଅପେକ୍ଷାରତ", code: "pending" };
+    if (s === "ଅପେକ୍ଷାରତ" || upper === "PENDING" || upper === "WAITING") {
+      return { odia: "ଅପେକ୍ଷାରତ", code: "pending" };
+    }
+    return { odia: "ଆଗାମୀ", code: "upcoming" };
   }
 
   function mapNitiItemFromApi(item, idx) {
