@@ -2644,7 +2644,6 @@ async function onGalleryPhotoUpload(inputEl) {
         const up = await uploadGalleryAsset(file, "image");
         if (!up) continue;
         uploadedCount += 1;
-        await refreshMediaLibraryFromBackend();
 
         const resolvedMediaId = getNumericMediaId(up.mediaId ?? up.id) ?? findMediaIdByUrl(up.url, "PHOTO");
         const saved = await createPhotoRecordFromMedia(resolvedMediaId, up.url, derivePhotoTitleFromFile(up.name || file.name), up.name || file.name);
@@ -2653,11 +2652,16 @@ async function onGalleryPhotoUpload(inputEl) {
           saved.isPublished = false;
           galleryPhotos.unshift(saved);
           savedCount += 1;
+        } else if (resolvedMediaId !== null && window.PortalAPI && typeof window.PortalAPI.deleteMedia === "function") {
+          // Avoid leaving an unreferenced media file behind when the Gallery record cannot be created.
+          await window.PortalAPI.deleteMedia(resolvedMediaId);
         }
       } catch (fileError) {
         console.error("Gallery photo upload failed:", file.name, fileError);
       }
     }
+    // Refresh the library once per batch instead of issuing one extra list request per photo.
+    await refreshMediaLibraryFromBackend();
   } finally {
     galleryBusyKeys.delete("photo-upload");
     inputEl.value = "";
