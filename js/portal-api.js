@@ -141,7 +141,12 @@
           headers["X-XSRF-TOKEN"] = token;
         }
       } catch (_err) {
-        // Proceed; server will respond with 403 if CSRF is missing
+        return {
+          ok: false,
+          status: 0,
+          forbidden: true,
+          error: "Could not load a fresh CSRF token. Please retry the action."
+        };
       }
     }
 
