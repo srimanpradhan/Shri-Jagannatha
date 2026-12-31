@@ -516,7 +516,13 @@
     publishGalleryItem: function (id) { return request("galleryAdmin", { method: "POST", suffix: encodeURIComponent(String(id)) + "/publish" }); },
     unpublishGalleryItem: function (id) { return request("galleryAdmin", { method: "POST", suffix: encodeURIComponent(String(id)) + "/unpublish" }); },
     deleteGalleryItem: function (id) { return request("galleryAdmin", { method: "DELETE", suffix: encodeURIComponent(String(id)) }); },
-    listMedia: function () { return request("mediaList"); }
+    listMedia: function () { return request("mediaList"); },
+    listAdminMusicSongs: function () { return request("musicAdminSongs"); },
+    createMusicSong: function (payload) { return request("musicAdminSongs", { method: "POST", json: payload, timeoutMs: 30000 }); },
+    updateMusicSong: function (id, payload) { return request("musicAdminSongs", { method: "PUT", suffix: String(id), json: payload }); },
+    publishMusicSong: function (id) { return request("musicAdminSongs", { method: "POST", suffix: String(id) + "/publish" }); },
+    unpublishMusicSong: function (id) { return request("musicAdminSongs", { method: "POST", suffix: String(id) + "/unpublish" }); },
+    deleteMusicSong: function (id) { return request("musicAdminSongs", { method: "DELETE", suffix: String(id) }); }
   };
 
   /*
