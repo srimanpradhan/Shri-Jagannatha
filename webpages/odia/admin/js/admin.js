@@ -2235,6 +2235,15 @@ function isCloudinaryVideoUrlAdmin(url) {
   return /^https?:\/\/res\.cloudinary\.com\/[^/]+\/video\/upload\//i.test(url);
 }
 
+// Use lightweight Cloudinary derivatives for admin thumbnails; keep original URLs for full media.
+function cloudinaryImageThumbFromUrl(rawUrl, width) {
+  const safe = safeAdminMediaUrl(rawUrl);
+  if (!safe || !/^https?:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\//i.test(safe)) return safe;
+  if (/\/image\/upload\/(?:[^/]*,)*(?:w_|h_|c_)/i.test(safe)) return safe;
+  const targetWidth = Math.max(160, Math.min(800, Number(width) || 360));
+  return safe.replace("/image/upload/", "/image/upload/f_auto,q_auto,c_limit,w_" + targetWidth + "/");
+}
+
 function autoVideoThumbFromUrl(videoUrl) {
   const safe = safeAdminMediaUrl(videoUrl);
   if (!safe || !isCloudinaryVideoUrlAdmin(safe)) return "";
@@ -3368,7 +3377,7 @@ function renderGalleryAdminPanel() {
         return `
           <div class="admin-media-card">
             <div class="admin-media-thumb-wrap">
-              <img src="${esc(safeAdminMediaUrl(item.url))}" alt="ଗ୍ୟାଲେରୀ ଫଟୋ">
+              <img src="${esc(cloudinaryImageThumbFromUrl(item.url, 480))}" alt="ଗ୍ୟାଲେରୀ ଫଟୋ" loading="lazy" decoding="async">
             </div>
             <div class="admin-media-card-actions">
               <span class="niti-pill ${isPub ? "pill-live" : "pill-upcoming"}">${pubText}</span>
@@ -3465,53 +3474,68 @@ function renderGalleryAdminPanel() {
     }
   }
 
+  renderAdminMediaLibraryList();
+}
+
+function renderAdminMediaLibraryItem(m, rawIdx) {
+  if (!m || typeof m !== "object") return "";
+  const rawUrl = m.url || m.fileUrl || m.mediaUrl || m.secureUrl || m.filePath || "";
+  const safeUrl = safeAdminMediaUrl(rawUrl);
+  const mediaId = getNumericMediaId(m.id ?? m.mediaId);
+  const name = m.fileName || m.originalFilename || m.name || (safeUrl ? safeUrl.split("/").pop() : "ମିଡିଆ");
+  const kind = getMediaEntryKind(m);
+  const isVid = kind === "VIDEO";
+  const isAudio = kind === "AUDIO";
+  const thumb = isVid ? (autoVideoThumbFromUrl(safeUrl) || "../../../../images/srimandir.jpg") : (isAudio ? "../../../../images/srimandir.jpg" : (cloudinaryImageThumbFromUrl(safeUrl, 360) || "../../../../images/srimandir.jpg"));
+  const idTag = mediaId !== null ? ` #${toOdiaNum(mediaId)}` : "";
+  const actionsHtml = mediaId !== null
+    ? `${isAudio ? "" : (isVid
+      ? `<button type="button" class="admin-mini-btn" onclick="selectMediaLibraryAsset(${rawIdx}, 'special-video')"><i class="fa-solid fa-video" aria-hidden="true"></i><span>ଭିଡିଓ ବାଛନ୍ତୁ</span></button>`
+      : `<button type="button" class="admin-mini-btn" onclick="selectMediaLibraryAsset(${rawIdx}, 'photo')"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>ଫଟୋ ଯୋଡ଼ନ୍ତୁ</span></button><button type="button" class="admin-mini-btn" onclick="selectMediaLibraryAsset(${rawIdx}, 'special-poster')"><i class="fa-regular fa-image" aria-hidden="true"></i><span>ଥମ୍ବନେଲ୍</span></button>`)}<button type="button" class="admin-mini-btn" onclick="deleteMediaLibraryAsset(${mediaId})"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ଡିଲିଟ୍</span></button>`
+    : "";
+  return `
+    <div class="admin-lib-item">
+      <img src="${esc(thumb)}" alt="" loading="lazy" decoding="async">
+      <div class="admin-lib-meta">
+        <span class="admin-lib-name">${esc(name)}</span>
+        <span class="admin-lib-type">${isAudio ? "ଅଡିଓ" : (isVid ? "ଭିଡିଓ" : "ଫଟୋ")}${esc(idTag)}</span>
+        ${actionsHtml ? `<div class="editor-actions" style="margin-top:4px;gap:4px;flex-wrap:wrap;justify-content:flex-start;">${actionsHtml}</div>` : ""}
+      </div>
+    </div>
+  `;
+}
+
+function renderAdminMediaLibraryList() {
   const libList = document.getElementById("adminMediaLibraryList");
   const libCount = document.getElementById("adminMediaLibraryCount");
-  if (libCount) {
-    libCount.textContent = `ମୋଟ ଫାଇଲ୍: ${toOdiaNum(mediaLibrary.length)}`;
+  if (libCount) libCount.textContent = `ମୋଟ ଫାଇଲ୍: ${toOdiaNum(mediaLibrary.length)}`;
+  if (!libList) return;
+  if (!mediaLibrary.length) {
+    libList.innerHTML = `<div class="file-label" style="max-width:none;grid-column:1/-1;">${MSG_EMPTY}</div>`;
+    return;
   }
-  if (libList) {
-    if (!mediaLibrary.length) {
-      libList.innerHTML = `<div class="file-label" style="max-width:none;grid-column:1/-1;">${MSG_EMPTY}</div>`;
-    } else {
-      const visibleMedia = mediaLibrary.slice(0, mediaLibraryVisibleCount);
-      libList.innerHTML = visibleMedia.map((m, rawIdx) => {
-        if (!m || typeof m !== "object") return "";
-        const rawUrl = m.url || m.fileUrl || m.mediaUrl || m.secureUrl || m.filePath || "";
-        const safeUrl = safeAdminMediaUrl(rawUrl);
-        const mediaId = getNumericMediaId(m.id ?? m.mediaId);
-        const name = m.fileName || m.originalFilename || m.name || (safeUrl ? safeUrl.split("/").pop() : "ମିଡିଆ");
-        const kind = getMediaEntryKind(m);
-        const isVid = kind === "VIDEO";
-        const isAudio = kind === "AUDIO";
-        const thumb = isVid ? (autoVideoThumbFromUrl(safeUrl) || "../../../../images/srimandir.jpg") : (isAudio ? "../../../../images/srimandir.jpg" : (safeUrl || "../../../../images/srimandir.jpg"));
-        const idTag = mediaId !== null ? ` #${toOdiaNum(mediaId)}` : "";
-        const actionsHtml = mediaId !== null
-          ? `${isAudio ? "" : (isVid
-            ? `<button type="button" class="admin-mini-btn" onclick="selectMediaLibraryAsset(${rawIdx}, 'special-video')"><i class="fa-solid fa-video" aria-hidden="true"></i><span>ଭିଡିଓ ବାଛନ୍ତୁ</span></button>`
-            : `<button type="button" class="admin-mini-btn" onclick="selectMediaLibraryAsset(${rawIdx}, 'photo')"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>ଫଟୋ ଯୋଡ଼ନ୍ତୁ</span></button><button type="button" class="admin-mini-btn" onclick="selectMediaLibraryAsset(${rawIdx}, 'special-poster')"><i class="fa-regular fa-image" aria-hidden="true"></i><span>ଥମ୍ବନେଲ୍</span></button>`)}<button type="button" class="admin-mini-btn" onclick="deleteMediaLibraryAsset(${mediaId})"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ଡିଲିଟ୍</span></button>`
-          : "";
-        return `
-          <div class="admin-lib-item">
-            <img src="${esc(thumb)}" alt="" loading="lazy" decoding="async">
-            <div class="admin-lib-meta">
-              <span class="admin-lib-name">${esc(name)}</span>
-              <span class="admin-lib-type">${isAudio ? "ଅଡିଓ" : (isVid ? "ଭିଡିଓ" : "ଫଟୋ")}${esc(idTag)}</span>
-              ${actionsHtml ? `<div class="editor-actions" style="margin-top:4px;gap:4px;flex-wrap:wrap;justify-content:flex-start;">${actionsHtml}</div>` : ""}
-            </div>
-          </div>
-        `;
-      }).join("");
-      if (visibleMedia.length < mediaLibrary.length) {
-        libList.insertAdjacentHTML("beforeend", `<div class="file-label" style="max-width:none;grid-column:1/-1;text-align:center;"><span>ଦେଖାଯାଉଛି: ${toOdiaNum(visibleMedia.length)} / ${toOdiaNum(mediaLibrary.length)}</span><button type="button" class="admin-mini-btn" style="margin:8px auto 0;" onclick="showMoreMediaLibraryAssets()">ଆହୁରି ଫାଇଲ୍ ଦେଖନ୍ତୁ</button></div>`);
-      }
-    }
-  }
+  const visibleMedia = mediaLibrary.slice(0, mediaLibraryVisibleCount);
+  libList.innerHTML = visibleMedia.map(renderAdminMediaLibraryItem).join("");
+  renderAdminMediaLibraryLoadMore(libList, visibleMedia.length);
+}
+
+function renderAdminMediaLibraryLoadMore(libList, visibleCount) {
+  const oldFooter = libList.querySelector("#adminMediaLibraryLoadMore");
+  if (oldFooter) oldFooter.remove();
+  if (visibleCount >= mediaLibrary.length) return;
+  libList.insertAdjacentHTML("beforeend", `<div id="adminMediaLibraryLoadMore" class="file-label" style="max-width:none;grid-column:1/-1;text-align:center;"><span>ଦେଖାଯାଉଛି: ${toOdiaNum(visibleCount)} / ${toOdiaNum(mediaLibrary.length)}</span><button type="button" class="admin-mini-btn" style="margin:8px auto 0;" onclick="showMoreMediaLibraryAssets()">ଆହୁରି ଫାଇଲ୍ ଦେଖନ୍ତୁ</button></div>`);
 }
 
 function showMoreMediaLibraryAssets() {
+  const libList = document.getElementById("adminMediaLibraryList");
+  if (!libList || mediaLibraryVisibleCount >= mediaLibrary.length) return;
+  const previousCount = mediaLibraryVisibleCount;
   mediaLibraryVisibleCount = Math.min(mediaLibraryVisibleCount + 24, mediaLibrary.length);
-  renderGalleryAdminPanel();
+  const nextItems = mediaLibrary.slice(previousCount, mediaLibraryVisibleCount);
+  const oldFooter = libList.querySelector("#adminMediaLibraryLoadMore");
+  if (oldFooter) oldFooter.remove();
+  libList.insertAdjacentHTML("beforeend", nextItems.map((item, offset) => renderAdminMediaLibraryItem(item, previousCount + offset)).join(""));
+  renderAdminMediaLibraryLoadMore(libList, mediaLibraryVisibleCount);
 }
 
 /* ==========================================================================

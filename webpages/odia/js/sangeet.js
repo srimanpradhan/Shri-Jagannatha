@@ -459,6 +459,7 @@
 
       const altTitles = Array.from(new Set([
         ...toStringArray(raw.altTitles),
+        ...toStringArray(raw.alternateTitles),
         ...toStringArray(titlesMap),
         String(raw.title || "").trim(),
         String(raw.name || "").trim()
@@ -471,8 +472,11 @@
         ...toStringArray(raw.transliterations)
       ]));
 
-      // Single unified Artist/Singer field
-      const artist = String(raw.artist || raw.singer || raw.performer || "").trim();
+      // Backend MusicSongResponse exposes language-specific artist fields.
+      const localizedArtist = lang === "hi"
+        ? (raw.artistHi || raw.artistOr || raw.artistEn)
+        : (lang === "en" ? (raw.artistEn || raw.artistOr || raw.artistHi) : (raw.artistOr || raw.artistHi || raw.artistEn));
+      const artist = String(raw.artist || raw.singer || raw.performer || localizedArtist || "").trim();
       const albumIds = Array.from(new Set([
         ...toStringArray(raw.albumIds),
         ...(raw.albumId ? [String(raw.albumId).trim()] : [])
