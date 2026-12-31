@@ -2645,7 +2645,12 @@ async function onGalleryPhotoUpload(inputEl) {
         if (!up) continue;
         uploadedCount += 1;
 
-        const resolvedMediaId = getNumericMediaId(up.mediaId ?? up.id) ?? findMediaIdByUrl(up.url, "PHOTO");
+        let resolvedMediaId = getNumericMediaId(up.mediaId ?? up.id);
+        if (resolvedMediaId === null) {
+          // Only use a fresh library lookup when the upload response omitted its media ID.
+          await refreshMediaLibraryFromBackend();
+          resolvedMediaId = findMediaIdByUrl(up.url, "PHOTO");
+        }
         const saved = await createPhotoRecordFromMedia(resolvedMediaId, up.url, derivePhotoTitleFromFile(up.name || file.name), up.name || file.name);
         if (saved) {
           saved.status = "DRAFT";
