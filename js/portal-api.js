@@ -438,14 +438,29 @@
     return matched.length ? matched : list;
   }
 
-  function uploadMedia(file) {
-    var fd = new FormData();
-    fd.append("file", file);
-    return request("mediaUpload", {
-      method: "POST",
-      body: fd,
-      timeoutMs: 60000
-    });
+  async function uploadMedia(file) {
+    var attempts = 3;
+    var lastResult = null;
+    for (var attempt = 1; attempt <= attempts; attempt += 1) {
+      var fd = new FormData();
+      fd.append("file", file);
+      lastResult = await request("mediaUpload", {
+        method: "POST",
+        body: fd,
+        timeoutMs: 180000,
+        forceCsrf: attempt > 1
+      });
+      if (lastResult && lastResult.ok) return lastResult;
+      var retryable = lastResult && (
+        lastResult.status === 0 || lastResult.status === 408 ||
+        lastResult.status === 429 || lastResult.status >= 500
+      );
+      if (!retryable || attempt === attempts) return lastResult;
+      await new Promise(function (resolve) {
+        window.setTimeout(resolve, 1200 * attempt);
+      });
+    }
+    return lastResult;
   }
 
   window.PortalAPI = {
