@@ -459,6 +459,7 @@
 
       const altTitles = Array.from(new Set([
         ...toStringArray(raw.altTitles),
+        ...toStringArray(raw.alternateTitles),
         ...toStringArray(titlesMap),
         String(raw.title || "").trim(),
         String(raw.name || "").trim()
