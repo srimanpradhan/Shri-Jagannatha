@@ -75,27 +75,19 @@
 
   async function fetchCsrfToken(forceRefresh) {
     if (!forceRefresh && csrfTokenCache) return csrfTokenCache;
-    var cookieToken = extractCookie("XSRF-TOKEN");
-    if (!forceRefresh && cookieToken) {
-      csrfTokenCache = cookieToken;
-      return csrfTokenCache;
-    }
-    var res = await fetch(getUrl("login"), {
+    var res = await fetch(getUrl("csrf"), {
       method: "GET",
       credentials: getCredentialsMode(),
-      headers: { Accept: "text/html" },
+      headers: { Accept: "application/json" },
       cache: "no-store"
     });
-    var html = "";
-    try {
-      html = await res.text();
-    } catch (_err) {
-      html = "";
+    if (!res.ok) {
+      throw new Error("Could not load CSRF token (HTTP " + res.status + ").");
     }
-    var token = extractCsrfFromHtml(html) || extractCookie("XSRF-TOKEN");
-    if (token) {
-      csrfTokenCache = token;
-    }
+    var payload = await res.json();
+    var token = payload && typeof payload.token === "string" ? payload.token.trim() : "";
+    if (!token) throw new Error("CSRF token missing from /api/csrf.");
+    csrfTokenCache = token;
     return csrfTokenCache;
   }
 
