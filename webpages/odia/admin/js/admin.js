@@ -3514,7 +3514,7 @@ async function refreshSangeetBackendSongs() {
     const action = status === "PUBLISHED"
       ? `<button type="button" class="admin-mini-btn" onclick="toggleSangeetSongPublish(${Number(song.id)}, false)">ଡ୍ରାଫ୍ଟ କରନ୍ତୁ</button>`
       : `<button type="button" class="admin-mini-btn" onclick="toggleSangeetSongPublish(${Number(song.id)}, true)">ପ୍ରକାଶ କରନ୍ତୁ</button>`;
-    return `<div class="admin-video-slot-item"><div class="admin-video-slot-meta"><strong>${title}</strong><span>${artist} · ${esc(status)}</span></div><div class="editor-actions">${action}</div></div>`;
+    return `<div class="admin-video-slot-card" style="grid-template-columns:minmax(0,1fr);"><div class="admin-video-slot-body"><div class="admin-video-slot-head"><strong class="admin-video-slot-title">${title}</strong><span>${artist} · ${esc(status)}</span></div><div class="editor-actions">${action}</div></div></div>`;
   }).join("");
 }
 
