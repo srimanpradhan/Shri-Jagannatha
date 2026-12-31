@@ -2647,34 +2647,49 @@ async function onGalleryPhotoUpload(inputEl) {
 
   let uploadedCount = 0;
   let savedCount = 0;
+  let completedCount = 0;
+  let nextFileIndex = 0;
+  const workerCount = Math.min(3, files.length);
   try {
-    for (const file of files) {
-      if (statusEl) statusEl.textContent = `ଅପଲୋଡ୍ ହେଉଛି (${toOdiaNum(uploadedCount + 1)}/${toOdiaNum(files.length)})...`;
-      try {
-        const up = await uploadGalleryAsset(file, "image");
-        if (!up) continue;
-        uploadedCount += 1;
-
-        let resolvedMediaId = getNumericMediaId(up.mediaId ?? up.id);
-        if (resolvedMediaId === null) {
-          // Only use a fresh library lookup when the upload response omitted its media ID.
-          await refreshMediaLibraryFromBackend();
-          resolvedMediaId = findMediaIdByUrl(up.url, "PHOTO");
+    // Keep a small concurrency bound: each file remains an independent request,
+    // so the existing per-file request-size limit is preserved.
+    async function uploadNextGalleryPhoto() {
+      while (true) {
+        const fileIndex = nextFileIndex;
+        nextFileIndex += 1;
+        if (fileIndex >= files.length) return;
+        const file = files[fileIndex];
+        if (statusEl) statusEl.textContent = `ଅପଲୋଡ୍ ହେଉଛି (${toOdiaNum(completedCount + 1)}/${toOdiaNum(files.length)})...`;
+        try {
+          const up = await uploadGalleryAsset(file, "image");
+          if (up) {
+            uploadedCount += 1;
+            let resolvedMediaId = getNumericMediaId(up.mediaId ?? up.id);
+            if (resolvedMediaId === null) {
+              // Only use a fresh library lookup when the upload response omitted its media ID.
+              await refreshMediaLibraryFromBackend();
+              resolvedMediaId = findMediaIdByUrl(up.url, "PHOTO");
+            }
+            const saved = await createPhotoRecordFromMedia(resolvedMediaId, up.url, derivePhotoTitleFromFile(up.name || file.name), up.name || file.name);
+            if (saved) {
+              saved.status = "DRAFT";
+              saved.isPublished = false;
+              galleryPhotos.unshift(saved);
+              savedCount += 1;
+            } else if (resolvedMediaId !== null && window.PortalAPI && typeof window.PortalAPI.deleteMedia === "function") {
+              // Avoid leaving an unreferenced media file behind when the Gallery record cannot be created.
+              await window.PortalAPI.deleteMedia(resolvedMediaId);
+            }
+          }
+        } catch (fileError) {
+          console.error("Gallery photo upload failed:", file.name, fileError);
+        } finally {
+          completedCount += 1;
+          if (statusEl) statusEl.textContent = `ଅପଲୋଡ୍ ହେଉଛି (${toOdiaNum(completedCount)}/${toOdiaNum(files.length)})...`;
         }
-        const saved = await createPhotoRecordFromMedia(resolvedMediaId, up.url, derivePhotoTitleFromFile(up.name || file.name), up.name || file.name);
-        if (saved) {
-          saved.status = "DRAFT";
-          saved.isPublished = false;
-          galleryPhotos.unshift(saved);
-          savedCount += 1;
-        } else if (resolvedMediaId !== null && window.PortalAPI && typeof window.PortalAPI.deleteMedia === "function") {
-          // Avoid leaving an unreferenced media file behind when the Gallery record cannot be created.
-          await window.PortalAPI.deleteMedia(resolvedMediaId);
-        }
-      } catch (fileError) {
-        console.error("Gallery photo upload failed:", file.name, fileError);
       }
     }
+    await Promise.all(Array.from({ length: workerCount }, () => uploadNextGalleryPhoto()));
     // Refresh the library once per batch instead of issuing one extra list request per photo.
     await refreshMediaLibraryFromBackend();
   } finally {
