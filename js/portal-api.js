@@ -75,27 +75,19 @@
 
   async function fetchCsrfToken(forceRefresh) {
     if (!forceRefresh && csrfTokenCache) return csrfTokenCache;
-    var cookieToken = extractCookie("XSRF-TOKEN");
-    if (!forceRefresh && cookieToken) {
-      csrfTokenCache = cookieToken;
-      return csrfTokenCache;
-    }
-    var res = await fetch(getUrl("login"), {
+    var res = await fetch(getUrl("csrf"), {
       method: "GET",
       credentials: getCredentialsMode(),
-      headers: { Accept: "text/html" },
+      headers: { Accept: "application/json" },
       cache: "no-store"
     });
-    var html = "";
-    try {
-      html = await res.text();
-    } catch (_err) {
-      html = "";
+    if (!res.ok) {
+      throw new Error("Could not load CSRF token (HTTP " + res.status + ").");
     }
-    var token = extractCsrfFromHtml(html) || extractCookie("XSRF-TOKEN");
-    if (token) {
-      csrfTokenCache = token;
-    }
+    var payload = await res.json();
+    var token = payload && typeof payload.token === "string" ? payload.token.trim() : "";
+    if (!token) throw new Error("CSRF token missing from /api/csrf.");
+    csrfTokenCache = token;
     return csrfTokenCache;
   }
 
@@ -149,7 +141,12 @@
           headers["X-XSRF-TOKEN"] = token;
         }
       } catch (_err) {
-        // Proceed; server will respond with 403 if CSRF is missing
+        return {
+          ok: false,
+          status: 0,
+          forbidden: true,
+          error: "Could not load a fresh CSRF token. Please retry the action."
+        };
       }
     }
 
@@ -252,10 +249,10 @@
     try {
       csrfToken = await fetchCsrfToken(true);
     } catch (err) {
-      return { ok: false, error: "Could not load CSRF token from /login." };
+      return { ok: false, error: "Could not load CSRF token from /api/csrf." };
     }
     if (!csrfToken) {
-      return { ok: false, error: "CSRF token missing from /login page." };
+      return { ok: false, error: "CSRF token missing from /api/csrf." };
     }
 
     var form = new URLSearchParams();
@@ -446,14 +443,29 @@
     return matched.length ? matched : list;
   }
 
-  function uploadMedia(file) {
-    var fd = new FormData();
-    fd.append("file", file);
-    return request("mediaUpload", {
-      method: "POST",
-      body: fd,
-      timeoutMs: 60000
-    });
+  async function uploadMedia(file) {
+    var attempts = 3;
+    var lastResult = null;
+    for (var attempt = 1; attempt <= attempts; attempt += 1) {
+      var fd = new FormData();
+      fd.append("file", file);
+      lastResult = await request("mediaUpload", {
+        method: "POST",
+        body: fd,
+        timeoutMs: 180000,
+        forceCsrf: attempt > 1
+      });
+      if (lastResult && lastResult.ok) return lastResult;
+      var retryable = lastResult && (
+        lastResult.status === 0 || lastResult.status === 408 ||
+        lastResult.status === 429 || lastResult.status >= 500
+      );
+      if (!retryable || attempt === attempts) return lastResult;
+      await new Promise(function (resolve) {
+        window.setTimeout(resolve, 1200 * attempt);
+      });
+    }
+    return lastResult;
   }
 
   window.PortalAPI = {
@@ -509,7 +521,14 @@
     publishGalleryItem: function (id) { return request("galleryAdmin", { method: "POST", suffix: encodeURIComponent(String(id)) + "/publish" }); },
     unpublishGalleryItem: function (id) { return request("galleryAdmin", { method: "POST", suffix: encodeURIComponent(String(id)) + "/unpublish" }); },
     deleteGalleryItem: function (id) { return request("galleryAdmin", { method: "DELETE", suffix: encodeURIComponent(String(id)) }); },
-    listMedia: function () { return request("mediaList"); }
+    listMedia: function () { return request("mediaList"); },
+    deleteMedia: function (id) { return request("mediaList", { method: "DELETE", suffix: String(id) }); },
+    listAdminMusicSongs: function () { return request("musicAdminSongs"); },
+    createMusicSong: function (payload) { return request("musicAdminSongs", { method: "POST", json: payload, timeoutMs: 30000 }); },
+    updateMusicSong: function (id, payload) { return request("musicAdminSongs", { method: "PUT", suffix: String(id), json: payload }); },
+    publishMusicSong: function (id) { return request("musicAdminSongs", { method: "POST", suffix: String(id) + "/publish" }); },
+    unpublishMusicSong: function (id) { return request("musicAdminSongs", { method: "POST", suffix: String(id) + "/unpublish" }); },
+    deleteMusicSong: function (id) { return request("musicAdminSongs", { method: "DELETE", suffix: String(id) }); }
   };
 
   /*

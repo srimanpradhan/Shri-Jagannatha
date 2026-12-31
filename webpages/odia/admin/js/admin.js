@@ -1329,6 +1329,9 @@ function switchTab(name) {
   if (isAuthenticated && (currentTab === "niti" || currentTab === "mahaprasada")) {
     scrollAdminToLiveRow(currentTab);
   }
+  if (isAuthenticated && currentTab === "sangeet") {
+    refreshSangeetBackendSongs();
+  }
 }
 
 const LANGUAGE_OPTIONS = [
@@ -2309,13 +2312,15 @@ function getNumericMediaId(raw) {
 }
 
 function getMediaEntryKind(entry) {
+  if (!entry || typeof entry !== "object") return "";
+  const type = String(entry.fileType || entry.mimeType || "").toLowerCase();
+  const url = String(entry.url || entry.fileUrl || entry.mediaUrl || entry.secureUrl || entry.filePath || "").trim();
+  if (type.startsWith("audio/") || /\.(mp3|wav|ogg|m4a|aac|flac|aiff)(\?.*)?$/i.test(url)) return "AUDIO";
   const contract = window.PORTAL_GALLERY_CONTRACT;
   if (contract && typeof contract.detectMediaKind === "function") {
     return contract.detectMediaKind(entry);
   }
-  if (!entry || typeof entry !== "object") return "";
-  const url = String(entry.url || entry.fileUrl || entry.mediaUrl || entry.secureUrl || "").trim();
-  if (/\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(url) || isCloudinaryVideoUrlAdmin(url)) return "VIDEO";
+  if (type.startsWith("video/") || /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(url) || isCloudinaryVideoUrlAdmin(url)) return "VIDEO";
   return "PHOTO";
 }
 
@@ -2324,7 +2329,7 @@ function findMediaIdByUrl(targetUrl, expectedKind) {
   if (!cleanTarget || !Array.isArray(mediaLibrary)) return null;
   for (const m of mediaLibrary) {
     if (!m || typeof m !== "object") continue;
-    const rawUrl = m.url || m.fileUrl || m.mediaUrl || m.secureUrl || "";
+    const rawUrl = m.url || m.fileUrl || m.mediaUrl || m.secureUrl || m.filePath || "";
     if (safeAdminMediaUrl(rawUrl) !== cleanTarget) continue;
     const id = getNumericMediaId(m.id ?? m.mediaId);
     if (id === null) continue;
@@ -2548,10 +2553,17 @@ function switchGallerySubTab(nextTab) {
 function validateUploadMime(file, expectedPrefix) {
   if (!file) return false;
   const mime = String(file.type || "").toLowerCase();
-  if (mime.startsWith(expectedPrefix + "/")) return true;
-  if (expectedPrefix === "image" && /\.(jpe?g|png|webp|gif)$/i.test(file.name || "")) return true;
-  if (expectedPrefix === "video" && /\.(mp4|webm|mov|m4v)$/i.test(file.name || "")) return true;
-  if (expectedPrefix === "audio" && /\.(mp3|wav|ogg|m4a|aac|flac)$/i.test(file.name || "")) return true;
+  const name = String(file.name || "");
+  if (expectedPrefix === "image") {
+    return ["image/jpeg", "image/png"].includes(mime) || /\.(jpe?g|png)$/i.test(name);
+  }
+  if (expectedPrefix === "audio") {
+    const allowedMime = ["audio/mpeg", "audio/mp3", "audio/wav", "audio/x-wav", "audio/ogg", "audio/mp4", "audio/aac", "audio/flac", "audio/x-flac", "audio/aiff", "audio/x-aiff"];
+    return allowedMime.includes(mime) || /\.(mp3|wav|ogg|m4a|aac|flac|aiff)$/i.test(name);
+  }
+  if (expectedPrefix === "video") {
+    return ["video/mp4", "video/webm", "video/quicktime", "video/x-m4v"].includes(mime) || /\.(mp4|webm|mov|m4v)$/i.test(name);
+  }
   return false;
 }
 
@@ -2628,21 +2640,33 @@ async function onGalleryPhotoUpload(inputEl) {
   try {
     for (const file of files) {
       if (statusEl) statusEl.textContent = `ଅପଲୋଡ୍ ହେଉଛି (${toOdiaNum(uploadedCount + 1)}/${toOdiaNum(files.length)})...`;
-      const up = await uploadGalleryAsset(file, "image");
-      if (!up) continue;
-      uploadedCount += 1;
-      await refreshMediaLibraryFromBackend();
+      try {
+        const up = await uploadGalleryAsset(file, "image");
+        if (!up) continue;
+        uploadedCount += 1;
 
-      const resolvedMediaId = getNumericMediaId(up.mediaId ?? up.id) ?? findMediaIdByUrl(up.url, "PHOTO");
-      const saved = await createPhotoRecordFromMedia(resolvedMediaId, up.url, derivePhotoTitleFromFile(up.name || file.name), up.name || file.name);
-      if (saved) {
-        // Backend create always sets status to DRAFT
-        saved.status = "DRAFT";
-        saved.isPublished = false;
-        galleryPhotos.unshift(saved);
-        savedCount += 1;
+        let resolvedMediaId = getNumericMediaId(up.mediaId ?? up.id);
+        if (resolvedMediaId === null) {
+          // Only use a fresh library lookup when the upload response omitted its media ID.
+          await refreshMediaLibraryFromBackend();
+          resolvedMediaId = findMediaIdByUrl(up.url, "PHOTO");
+        }
+        const saved = await createPhotoRecordFromMedia(resolvedMediaId, up.url, derivePhotoTitleFromFile(up.name || file.name), up.name || file.name);
+        if (saved) {
+          saved.status = "DRAFT";
+          saved.isPublished = false;
+          galleryPhotos.unshift(saved);
+          savedCount += 1;
+        } else if (resolvedMediaId !== null && window.PortalAPI && typeof window.PortalAPI.deleteMedia === "function") {
+          // Avoid leaving an unreferenced media file behind when the Gallery record cannot be created.
+          await window.PortalAPI.deleteMedia(resolvedMediaId);
+        }
+      } catch (fileError) {
+        console.error("Gallery photo upload failed:", file.name, fileError);
       }
     }
+    // Refresh the library once per batch instead of issuing one extra list request per photo.
+    await refreshMediaLibraryFromBackend();
   } finally {
     galleryBusyKeys.delete("photo-upload");
     inputEl.value = "";
@@ -2650,7 +2674,9 @@ async function onGalleryPhotoUpload(inputEl) {
 
   if (statusEl) {
     statusEl.textContent = savedCount
-      ? MSG_DRAFT_OK
+      ? (savedCount === files.length
+          ? MSG_DRAFT_OK
+          : `${toOdiaNum(savedCount)}ଟି ଫଟୋ ସଫଳ; ${toOdiaNum(files.length - savedCount)}ଟି ବିଫଳ। ବିଫଳ ଫାଇଲ୍ ପୁଣି ବାଛି ଅପଲୋଡ୍ କରନ୍ତୁ।`)
       : (uploadedCount ? MSG_DRAFT_FAIL : "ଫଟୋ ଅପଲୋଡ୍ ବିଫଳ ହେଲା।");
   }
   if (savedCount) {
@@ -3007,7 +3033,7 @@ function selectMediaLibraryAsset(idx, role) {
   const m = mediaLibrary[idx];
   if (!m || typeof m !== "object") return;
   const id = getNumericMediaId(m.id ?? m.mediaId);
-  const url = safeAdminMediaUrl(m.url || m.fileUrl || m.mediaUrl || m.secureUrl || "");
+  const url = safeAdminMediaUrl(m.url || m.fileUrl || m.mediaUrl || m.secureUrl || m.filePath || "");
   const name = m.fileName || m.originalFilename || m.name || (url ? url.split("/").pop() : `ମିଡିଆ #${id}`);
   const kind = getMediaEntryKind(m);
   if (id === null || !url) {
@@ -3284,6 +3310,22 @@ function renderVideoThumbMarkup(url, manualThumbUrl) {
   return `<i class="fa-solid fa-clapperboard" aria-hidden="true"></i>`;
 }
 
+async function deleteMediaLibraryAsset(mediaId, fileName) {
+  const id = getNumericMediaId(mediaId);
+  if (id === null || !isAuthenticated) return;
+  if (!window.confirm(`“${fileName || "ମିଡିଆ ଫାଇଲ୍"}” କୁ ସ୍ଥାୟୀ ଭାବେ ଡିଲିଟ୍ କରିବେ? ବ୍ୟବହାରରେ ଥିଲେ ସର୍ଭର ଡିଲିଟ୍ ବନ୍ଦ କରିବ।`)) return;
+  const api = window.PortalAPI;
+  if (!api || typeof api.deleteMedia !== "function") return;
+  const result = await api.deleteMedia(id);
+  if (!result || !result.ok) {
+    notify((result && result.error) || "ମିଡିଆ ଡିଲିଟ୍ ହୋଇପାରିଲା ନାହିଁ।");
+    return;
+  }
+  await refreshMediaLibraryFromBackend();
+  renderGalleryAdminPanel();
+  notify("ମିଡିଆ ଫାଇଲ୍ ଡିଲିଟ୍ ହୋଇଛି।");
+}
+
 function renderGalleryAdminPanel() {
   const noticeEl = document.getElementById("galleryBackendNotice");
   if (noticeEl) {
@@ -3433,25 +3475,26 @@ function renderGalleryAdminPanel() {
     } else {
       libList.innerHTML = mediaLibrary.slice(0, 24).map((m, rawIdx) => {
         if (!m || typeof m !== "object") return "";
-        const rawUrl = m.url || m.fileUrl || m.mediaUrl || m.secureUrl || "";
+        const rawUrl = m.url || m.fileUrl || m.mediaUrl || m.secureUrl || m.filePath || "";
         const safeUrl = safeAdminMediaUrl(rawUrl);
         const mediaId = getNumericMediaId(m.id ?? m.mediaId);
         const name = m.fileName || m.originalFilename || m.name || (safeUrl ? safeUrl.split("/").pop() : "ମିଡିଆ");
         const kind = getMediaEntryKind(m);
         const isVid = kind === "VIDEO";
-        const thumb = isVid ? (autoVideoThumbFromUrl(safeUrl) || "../../../../images/srimandir.jpg") : (safeUrl || "../../../../images/srimandir.jpg");
+        const isAudio = kind === "AUDIO";
+        const thumb = isVid ? (autoVideoThumbFromUrl(safeUrl) || "../../../../images/srimandir.jpg") : (isAudio ? "../../../../images/srimandir.jpg" : (safeUrl || "../../../../images/srimandir.jpg"));
         const idTag = mediaId !== null ? ` #${toOdiaNum(mediaId)}` : "";
         const actionsHtml = mediaId !== null
-          ? (isVid
+          ? `${isAudio ? "" : (isVid
             ? `<button type="button" class="admin-mini-btn" onclick="selectMediaLibraryAsset(${rawIdx}, 'special-video')"><i class="fa-solid fa-video" aria-hidden="true"></i><span>ଭିଡିଓ ବାଛନ୍ତୁ</span></button>`
-            : `<button type="button" class="admin-mini-btn" onclick="selectMediaLibraryAsset(${rawIdx}, 'photo')"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>ଫଟୋ ଯୋଡ଼ନ୍ତୁ</span></button><button type="button" class="admin-mini-btn" onclick="selectMediaLibraryAsset(${rawIdx}, 'special-poster')"><i class="fa-regular fa-image" aria-hidden="true"></i><span>ଥମ୍ବନେଲ୍</span></button>`)
+            : `<button type="button" class="admin-mini-btn" onclick="selectMediaLibraryAsset(${rawIdx}, 'photo')"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>ଫଟୋ ଯୋଡ଼ନ୍ତୁ</span></button><button type="button" class="admin-mini-btn" onclick="selectMediaLibraryAsset(${rawIdx}, 'special-poster')"><i class="fa-regular fa-image" aria-hidden="true"></i><span>ଥମ୍ବନେଲ୍</span></button>`)}<button type="button" class="admin-mini-btn" onclick="deleteMediaLibraryAsset(${mediaId})"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ଡିଲିଟ୍</span></button>`
           : "";
         return `
           <div class="admin-lib-item">
             <img src="${esc(thumb)}" alt="">
             <div class="admin-lib-meta">
               <span class="admin-lib-name">${esc(name)}</span>
-              <span class="admin-lib-type">${isVid ? "ଭିଡିଓ" : "ଫଟୋ"}${esc(idTag)}</span>
+              <span class="admin-lib-type">${isAudio ? "ଅଡିଓ" : (isVid ? "ଭିଡିଓ" : "ଫଟୋ")}${esc(idTag)}</span>
               ${actionsHtml ? `<div class="editor-actions" style="margin-top:4px;gap:4px;flex-wrap:wrap;justify-content:flex-start;">${actionsHtml}</div>` : ""}
             </div>
           </div>
@@ -3466,6 +3509,106 @@ function renderGalleryAdminPanel() {
  * - ଅଡିଓ / ଥମ୍ବନେଲ୍ ଅପଲୋଡ୍: ବିଦ୍ୟମାନ POST /api/media/upload
  * - ସେଭ୍ ହୋଇଥିବା ଗୀତ ତାଲିକା localStorage (sri_mandira_sangeet_v1) ରେ ସୁରକ୍ଷିତ ରହେ।
  * ========================================================================== */
+async function refreshSangeetBackendSongs() {
+  const listEl = document.getElementById("sangeetBackendSongsList");
+  const api = window.PortalAPI;
+  if (!listEl || !api || typeof api.listAdminMusicSongs !== "function" || !isAuthenticated) return;
+  const result = await api.listAdminMusicSongs();
+  if (!result || !result.ok || !Array.isArray(result.data)) {
+    listEl.textContent = "ସଙ୍ଗୀତ ତାଲିକା ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ।";
+    return;
+  }
+  const songs = result.data;
+  if (!songs.length) {
+    listEl.textContent = "ବ୍ୟାକଏଣ୍ଡରେ ଏଯାଏଁ କୌଣସି ଗୀତ ନାହିଁ।";
+    return;
+  }
+  listEl.innerHTML = songs.map(function (song) {
+    const title = esc(song.titleOr || "ଶୀର୍ଷକ ନାହିଁ");
+    const artist = esc(song.artistOr || "କଳାକାର ଉଲ୍ଲେଖ ନାହିଁ");
+    const status = String(song.status || "DRAFT").toUpperCase();
+    const action = status === "PUBLISHED"
+      ? `<button type="button" class="admin-mini-btn" onclick="toggleSangeetSongPublish(${Number(song.id)}, false)">ଡ୍ରାଫ୍ଟ କରନ୍ତୁ</button>`
+      : `<button type="button" class="admin-mini-btn" onclick="toggleSangeetSongPublish(${Number(song.id)}, true)">ପ୍ରକାଶ କରନ୍ତୁ</button>`;
+    return `<div class="admin-video-slot-card" style="grid-template-columns:minmax(0,1fr);"><div class="admin-video-slot-body"><div class="admin-video-slot-head"><strong class="admin-video-slot-title">${title}</strong><span>${artist} · ${esc(status)}</span></div><div class="editor-actions">${action}</div></div></div>`;
+  }).join("");
+}
+
+async function toggleSangeetSongPublish(songId, publish) {
+  const api = window.PortalAPI;
+  if (!api) return;
+  const result = publish ? await api.publishMusicSong(songId) : await api.unpublishMusicSong(songId);
+  if (!result || !result.ok) {
+    notify((result && result.error) || "ଗୀତର ପ୍ରକାଶନ ସ୍ଥିତି ବଦଳାଇ ହୋଇପାରିଲା ନାହିଁ।");
+    return;
+  }
+  await refreshSangeetBackendSongs();
+  notify(publish ? "ଗୀତ ପ୍ରକାଶିତ ହୋଇଛି।" : "ଗୀତ Draft ହୋଇଛି।");
+}
+
+async function onSangeetAudioBatchUpload(inputEl) {
+  const files = inputEl && inputEl.files ? Array.from(inputEl.files) : [];
+  const artistEl = document.getElementById("sangeetBatchArtist");
+  const statusEl = document.getElementById("sangeetBatchUploadStatus");
+  const api = window.PortalAPI;
+  if (!files.length) return;
+  if (!isAuthenticated || !api || typeof api.createMusicSong !== "function") {
+    if (statusEl) statusEl.textContent = "ପ୍ରଥମେ ପ୍ରଶାସକ ଭାବେ ଲଗ୍‌ଇନ୍ କରନ୍ତୁ।";
+    return;
+  }
+  if (galleryBusyKeys.has("sangeet-audio-batch")) return;
+  galleryBusyKeys.add("sangeet-audio-batch");
+  let uploaded = 0;
+  let saved = 0;
+  let failed = 0;
+  const artist = artistEl ? artistEl.value.trim() : "";
+  try {
+    for (let i = 0; i < files.length; i += 1) {
+      const file = files[i];
+      if (statusEl) statusEl.textContent = `ଗୀତ ଅପଲୋଡ୍ ହେଉଛି (${toOdiaNum(i + 1)}/${toOdiaNum(files.length)})...`;
+      let uploadedMediaId = null;
+      try {
+        if (!validateUploadMime(file, "audio")) throw new Error("Unsupported audio format");
+        const up = await api.uploadMedia(file);
+        if (!up || !up.ok) throw new Error((up && up.error) || "Audio upload failed");
+        uploaded += 1;
+        const root = up.data && typeof up.data === "object" ? (up.data.data || up.data.media || up.data.file || up.data) : {};
+        const mediaId = getNumericMediaId(root.id ?? root.mediaId);
+        if (mediaId === null) throw new Error("Uploaded audio media ID missing");
+        uploadedMediaId = mediaId;
+        const title = String(file.name || "ନୂଆ ଗୀତ").replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").trim();
+        const create = await api.createMusicSong({
+          titleOr: title || "ନୂଆ ଗୀତ",
+          artistOr: artist || null,
+          audioMediaId: mediaId,
+          sortOrder: i
+        });
+        if (!create || !create.ok) throw new Error((create && create.error) || "Song record save failed");
+        saved += 1;
+      } catch (fileError) {
+        failed += 1;
+        if (uploadedMediaId !== null && api && typeof api.deleteMedia === "function") {
+          try {
+            await api.deleteMedia(uploadedMediaId);
+          } catch (cleanupError) {
+            console.warn("Could not clean up unlinked Sangeet audio:", uploadedMediaId, cleanupError);
+          }
+        }
+        console.error("Sangeet audio upload failed:", file.name, fileError);
+      }
+    }
+  } finally {
+    galleryBusyKeys.delete("sangeet-audio-batch");
+    inputEl.value = "";
+  }
+  if (statusEl) statusEl.textContent = `${toOdiaNum(saved)}ଟି ଗୀତ Draft ଭାବେ ସେଭ୍; ${toOdiaNum(failed)}ଟି ବିଫଳ। ${toOdiaNum(uploaded)}ଟି audio upload ହୋଇଛି।`;
+  if (saved) {
+    markSectionClean("sangeet");
+    await refreshSangeetBackendSongs();
+    notify("ଗୀତଗୁଡ଼ିକ Draft ଭାବେ ସେଭ୍ ହୋଇଛି। ପ୍ରକାଶ ପୂର୍ବରୁ ତଥ୍ୟ ଯାଞ୍ଚ କରନ୍ତୁ।");
+  }
+}
+
 function onSangeetNoOptionChange(idx, val) {
   const song = sangeetSongs[idx];
   if (!song) return;

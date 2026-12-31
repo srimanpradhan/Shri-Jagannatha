@@ -47,8 +47,10 @@
     mahaprasadaItemsAdmin: "/api/mahaprasada-items/admin",
     galleryPublished: "/api/gallery/published",
     galleryAdmin: "/api/gallery/admin",
+    csrf: "/api/csrf",
     mediaList: "/api/media",
     mediaUpload: "/api/media/upload",
+    musicAdminSongs: "/api/music/admin/songs",
     login: "/login",
     logout: "/logout"
   });
