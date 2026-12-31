@@ -2553,10 +2553,17 @@ function switchGallerySubTab(nextTab) {
 function validateUploadMime(file, expectedPrefix) {
   if (!file) return false;
   const mime = String(file.type || "").toLowerCase();
-  if (mime.startsWith(expectedPrefix + "/")) return true;
-  if (expectedPrefix === "image" && /\.(jpe?g|png|webp|gif)$/i.test(file.name || "")) return true;
-  if (expectedPrefix === "video" && /\.(mp4|webm|mov|m4v)$/i.test(file.name || "")) return true;
-  if (expectedPrefix === "audio" && /\.(mp3|wav|ogg|m4a|aac|flac)$/i.test(file.name || "")) return true;
+  const name = String(file.name || "");
+  if (expectedPrefix === "image") {
+    return ["image/jpeg", "image/png"].includes(mime) || /\.(jpe?g|png)$/i.test(name);
+  }
+  if (expectedPrefix === "audio") {
+    const allowedMime = ["audio/mpeg", "audio/mp3", "audio/wav", "audio/x-wav", "audio/ogg", "audio/mp4", "audio/aac", "audio/flac", "audio/x-flac", "audio/aiff", "audio/x-aiff"];
+    return allowedMime.includes(mime) || /\.(mp3|wav|ogg|m4a|aac|flac|aiff)$/i.test(name);
+  }
+  if (expectedPrefix === "video") {
+    return ["video/mp4", "video/webm", "video/quicktime", "video/x-m4v"].includes(mime) || /\.(mp4|webm|mov|m4v)$/i.test(name);
+  }
   return false;
 }
 
