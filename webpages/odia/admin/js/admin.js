@@ -1329,6 +1329,9 @@ function switchTab(name) {
   if (isAuthenticated && (currentTab === "niti" || currentTab === "mahaprasada")) {
     scrollAdminToLiveRow(currentTab);
   }
+  if (isAuthenticated && currentTab === "sangeet") {
+    refreshSangeetBackendSongs();
+  }
 }
 
 const LANGUAGE_OPTIONS = [
