@@ -376,6 +376,21 @@
     </section>
 
     <section id="panel-sangeet" class="panel" aria-label="ସଙ୍ଗୀତ ପରିଚାଳନା">
+      <div class="hundi-item-card" style="margin-bottom:14px;">
+        <div class="hundi-item-title"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i><span>ବ୍ୟାକଏଣ୍ଡ ସଙ୍ଗୀତ ଲାଇବ୍ରେରୀକୁ ଗୀତ ଅପଲୋଡ୍</span></div>
+        <p class="file-label" style="max-width:none;">MP3, WAV, OGG, M4A, AAC କିମ୍ବା FLAC ବାଛନ୍ତୁ। ପ୍ରତ୍ୟେକ ଫାଇଲ୍ 25 MB ମଧ୍ୟରେ ହେବା ଦରକାର। ଫାଇଲ୍ ନାମରୁ ଗୀତ ଶୀର୍ଷକ ତିଆରି ହେବ ଏବଂ ଗୀତ Draft ଭାବେ ସେଭ୍ ହେବ।</p>
+        <div class="grid-2">
+          <div class="field">
+            <label for="sangeetBatchArtist">ଗାୟକ / କଳାକାର (ସମସ୍ତ ଗୀତ ପାଇଁ ଇଚ୍ଛାଧୀନ)</label>
+            <input type="text" id="sangeetBatchArtist" maxlength="255" placeholder="କଳାକାରଙ୍କ ନାମ">
+          </div>
+          <div class="field">
+            <label for="sangeetBatchAudioInput">ଗୀତ ଫାଇଲ୍ (ଏକାଥରେ ଅନେକ)</label>
+            <input type="file" id="sangeetBatchAudioInput" accept=".mp3,.wav,.ogg,.m4a,.aac,.flac,audio/*" multiple onchange="onSangeetAudioBatchUpload(this)">
+          </div>
+        </div>
+        <p id="sangeetBatchUploadStatus" class="file-label" style="max-width:none;" aria-live="polite">ଏଯାଏଁ କୌଣସି ଗୀତ ଅପଲୋଡ୍ ହୋଇନାହିଁ।</p>
+      </div>
       <div class="timeline-card">
         <div id="sangeetTimelineList" class="timeline-list"></div>
       </div>
