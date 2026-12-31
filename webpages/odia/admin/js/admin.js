@@ -2309,13 +2309,15 @@ function getNumericMediaId(raw) {
 }
 
 function getMediaEntryKind(entry) {
+  if (!entry || typeof entry !== "object") return "";
+  const type = String(entry.fileType || entry.mimeType || "").toLowerCase();
+  const url = String(entry.url || entry.fileUrl || entry.mediaUrl || entry.secureUrl || entry.filePath || "").trim();
+  if (type.startsWith("audio/") || /\.(mp3|wav|ogg|m4a|aac|flac|aiff)(\?.*)?$/i.test(url)) return "AUDIO";
   const contract = window.PORTAL_GALLERY_CONTRACT;
   if (contract && typeof contract.detectMediaKind === "function") {
     return contract.detectMediaKind(entry);
   }
-  if (!entry || typeof entry !== "object") return "";
-  const url = String(entry.url || entry.fileUrl || entry.mediaUrl || entry.secureUrl || "").trim();
-  if (/\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(url) || isCloudinaryVideoUrlAdmin(url)) return "VIDEO";
+  if (type.startsWith("video/") || /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(url) || isCloudinaryVideoUrlAdmin(url)) return "VIDEO";
   return "PHOTO";
 }
 
@@ -3289,6 +3291,22 @@ function renderVideoThumbMarkup(url, manualThumbUrl) {
   return `<i class="fa-solid fa-clapperboard" aria-hidden="true"></i>`;
 }
 
+async function deleteMediaLibraryAsset(mediaId, fileName) {
+  const id = getNumericMediaId(mediaId);
+  if (id === null || !isAuthenticated) return;
+  if (!window.confirm(`“${fileName || "ମିଡିଆ ଫାଇଲ୍"}” କୁ ସ୍ଥାୟୀ ଭାବେ ଡିଲିଟ୍ କରିବେ? ବ୍ୟବହାରରେ ଥିଲେ ସର୍ଭର ଡିଲିଟ୍ ବନ୍ଦ କରିବ।`)) return;
+  const api = window.PortalAPI;
+  if (!api || typeof api.deleteMedia !== "function") return;
+  const result = await api.deleteMedia(id);
+  if (!result || !result.ok) {
+    notify((result && result.error) || "ମିଡିଆ ଡିଲିଟ୍ ହୋଇପାରିଲା ନାହିଁ।");
+    return;
+  }
+  await refreshMediaLibraryFromBackend();
+  renderGalleryAdminPanel();
+  notify("ମିଡିଆ ଫାଇଲ୍ ଡିଲିଟ୍ ହୋଇଛି।");
+}
+
 function renderGalleryAdminPanel() {
   const noticeEl = document.getElementById("galleryBackendNotice");
   if (noticeEl) {
@@ -3444,19 +3462,20 @@ function renderGalleryAdminPanel() {
         const name = m.fileName || m.originalFilename || m.name || (safeUrl ? safeUrl.split("/").pop() : "ମିଡିଆ");
         const kind = getMediaEntryKind(m);
         const isVid = kind === "VIDEO";
-        const thumb = isVid ? (autoVideoThumbFromUrl(safeUrl) || "../../../../images/srimandir.jpg") : (safeUrl || "../../../../images/srimandir.jpg");
+        const isAudio = kind === "AUDIO";
+        const thumb = isVid ? (autoVideoThumbFromUrl(safeUrl) || "../../../../images/srimandir.jpg") : (isAudio ? "../../../../images/srimandir.jpg" : (safeUrl || "../../../../images/srimandir.jpg"));
         const idTag = mediaId !== null ? ` #${toOdiaNum(mediaId)}` : "";
         const actionsHtml = mediaId !== null
-          ? (isVid
+          ? `${isAudio ? "" : (isVid
             ? `<button type="button" class="admin-mini-btn" onclick="selectMediaLibraryAsset(${rawIdx}, 'special-video')"><i class="fa-solid fa-video" aria-hidden="true"></i><span>ଭିଡିଓ ବାଛନ୍ତୁ</span></button>`
-            : `<button type="button" class="admin-mini-btn" onclick="selectMediaLibraryAsset(${rawIdx}, 'photo')"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>ଫଟୋ ଯୋଡ଼ନ୍ତୁ</span></button><button type="button" class="admin-mini-btn" onclick="selectMediaLibraryAsset(${rawIdx}, 'special-poster')"><i class="fa-regular fa-image" aria-hidden="true"></i><span>ଥମ୍ବନେଲ୍</span></button>`)
+            : `<button type="button" class="admin-mini-btn" onclick="selectMediaLibraryAsset(${rawIdx}, 'photo')"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>ଫଟୋ ଯୋଡ଼ନ୍ତୁ</span></button><button type="button" class="admin-mini-btn" onclick="selectMediaLibraryAsset(${rawIdx}, 'special-poster')"><i class="fa-regular fa-image" aria-hidden="true"></i><span>ଥମ୍ବନେଲ୍</span></button>`)}<button type="button" class="admin-mini-btn" onclick="deleteMediaLibraryAsset(${mediaId}, '${esc(name).replace(/'/g, "&#39;")}')"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ଡିଲିଟ୍</span></button>`
           : "";
         return `
           <div class="admin-lib-item">
             <img src="${esc(thumb)}" alt="">
             <div class="admin-lib-meta">
               <span class="admin-lib-name">${esc(name)}</span>
-              <span class="admin-lib-type">${isVid ? "ଭିଡିଓ" : "ଫଟୋ"}${esc(idTag)}</span>
+              <span class="admin-lib-type">${isAudio ? "ଅଡିଓ" : (isVid ? "ଭିଡିଓ" : "ଫଟୋ")}${esc(idTag)}</span>
               ${actionsHtml ? `<div class="editor-actions" style="margin-top:4px;gap:4px;flex-wrap:wrap;justify-content:flex-start;">${actionsHtml}</div>` : ""}
             </div>
           </div>
