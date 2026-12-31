@@ -2628,19 +2628,22 @@ async function onGalleryPhotoUpload(inputEl) {
   try {
     for (const file of files) {
       if (statusEl) statusEl.textContent = `ଅପଲୋଡ୍ ହେଉଛି (${toOdiaNum(uploadedCount + 1)}/${toOdiaNum(files.length)})...`;
-      const up = await uploadGalleryAsset(file, "image");
-      if (!up) continue;
-      uploadedCount += 1;
-      await refreshMediaLibraryFromBackend();
+      try {
+        const up = await uploadGalleryAsset(file, "image");
+        if (!up) continue;
+        uploadedCount += 1;
+        await refreshMediaLibraryFromBackend();
 
-      const resolvedMediaId = getNumericMediaId(up.mediaId ?? up.id) ?? findMediaIdByUrl(up.url, "PHOTO");
-      const saved = await createPhotoRecordFromMedia(resolvedMediaId, up.url, derivePhotoTitleFromFile(up.name || file.name), up.name || file.name);
-      if (saved) {
-        // Backend create always sets status to DRAFT
-        saved.status = "DRAFT";
-        saved.isPublished = false;
-        galleryPhotos.unshift(saved);
-        savedCount += 1;
+        const resolvedMediaId = getNumericMediaId(up.mediaId ?? up.id) ?? findMediaIdByUrl(up.url, "PHOTO");
+        const saved = await createPhotoRecordFromMedia(resolvedMediaId, up.url, derivePhotoTitleFromFile(up.name || file.name), up.name || file.name);
+        if (saved) {
+          saved.status = "DRAFT";
+          saved.isPublished = false;
+          galleryPhotos.unshift(saved);
+          savedCount += 1;
+        }
+      } catch (fileError) {
+        console.error("Gallery photo upload failed:", file.name, fileError);
       }
     }
   } finally {
@@ -3468,6 +3471,59 @@ function renderGalleryAdminPanel() {
  * - ଅଡିଓ / ଥମ୍ବନେଲ୍ ଅପଲୋଡ୍: ବିଦ୍ୟମାନ POST /api/media/upload
  * - ସେଭ୍ ହୋଇଥିବା ଗୀତ ତାଲିକା localStorage (sri_mandira_sangeet_v1) ରେ ସୁରକ୍ଷିତ ରହେ।
  * ========================================================================== */
+async function onSangeetAudioBatchUpload(inputEl) {
+  const files = inputEl && inputEl.files ? Array.from(inputEl.files) : [];
+  const artistEl = document.getElementById("sangeetBatchArtist");
+  const statusEl = document.getElementById("sangeetBatchUploadStatus");
+  const api = window.PortalAPI;
+  if (!files.length) return;
+  if (!isAuthenticated || !api || typeof api.createMusicSong !== "function") {
+    if (statusEl) statusEl.textContent = "ପ୍ରଥମେ ପ୍ରଶାସକ ଭାବେ ଲଗ୍‌ଇନ୍ କରନ୍ତୁ।";
+    return;
+  }
+  if (galleryBusyKeys.has("sangeet-audio-batch")) return;
+  galleryBusyKeys.add("sangeet-audio-batch");
+  let uploaded = 0;
+  let saved = 0;
+  let failed = 0;
+  const artist = artistEl ? artistEl.value.trim() : "";
+  try {
+    for (let i = 0; i < files.length; i += 1) {
+      const file = files[i];
+      if (statusEl) statusEl.textContent = `ଗୀତ ଅପଲୋଡ୍ ହେଉଛି (${toOdiaNum(i + 1)}/${toOdiaNum(files.length)})...`;
+      try {
+        if (!validateUploadMime(file, "audio")) throw new Error("Unsupported audio format");
+        const up = await api.uploadMedia(file);
+        if (!up || !up.ok) throw new Error((up && up.error) || "Audio upload failed");
+        uploaded += 1;
+        const root = up.data && typeof up.data === "object" ? (up.data.data || up.data.media || up.data.file || up.data) : {};
+        const mediaId = getNumericMediaId(root.id ?? root.mediaId);
+        if (mediaId === null) throw new Error("Uploaded audio media ID missing");
+        const title = String(file.name || "ନୂଆ ଗୀତ").replace(/\\.[^.]+$/, "").replace(/[-_]+/g, " ").trim();
+        const create = await api.createMusicSong({
+          titleOr: title || "ନୂଆ ଗୀତ",
+          artistOr: artist || null,
+          audioMediaId: mediaId,
+          sortOrder: i
+        });
+        if (!create || !create.ok) throw new Error((create && create.error) || "Song record save failed");
+        saved += 1;
+      } catch (fileError) {
+        failed += 1;
+        console.error("Sangeet audio upload failed:", file.name, fileError);
+      }
+    }
+  } finally {
+    galleryBusyKeys.delete("sangeet-audio-batch");
+    inputEl.value = "";
+  }
+  if (statusEl) statusEl.textContent = `${toOdiaNum(saved)}ଟି ଗୀତ Draft ଭାବେ ସେଭ୍; ${toOdiaNum(failed)}ଟି ବିଫଳ। ${toOdiaNum(uploaded)}ଟି audio upload ହୋଇଛି।`;
+  if (saved) {
+    markSectionClean("sangeet");
+    notify("ଗୀତଗୁଡ଼ିକ Draft ଭାବେ ସେଭ୍ ହୋଇଛି। ପ୍ରକାଶ ପୂର୍ବରୁ ତଥ୍ୟ ଯାଞ୍ଚ କରନ୍ତୁ।");
+  }
+}
+
 function onSangeetNoOptionChange(idx, val) {
   const song = sangeetSongs[idx];
   if (!song) return;
