@@ -244,10 +244,10 @@
     try {
       csrfToken = await fetchCsrfToken(true);
     } catch (err) {
-      return { ok: false, error: "Could not load CSRF token from /login." };
+      return { ok: false, error: "Could not load CSRF token from /api/csrf." };
     }
     if (!csrfToken) {
-      return { ok: false, error: "CSRF token missing from /login page." };
+      return { ok: false, error: "CSRF token missing from /api/csrf." };
     }
 
     var form = new URLSearchParams();
