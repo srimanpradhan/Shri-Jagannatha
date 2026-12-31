@@ -50,6 +50,7 @@
     csrf: "/api/csrf",
     mediaList: "/api/media",
     mediaUpload: "/api/media/upload",
+    sangeetPublished: "/api/music/songs",
     musicAdminSongs: "/api/music/admin/songs",
     login: "/login",
     logout: "/logout"
