@@ -2650,7 +2650,9 @@ async function onGalleryPhotoUpload(inputEl) {
 
   if (statusEl) {
     statusEl.textContent = savedCount
-      ? MSG_DRAFT_OK
+      ? (savedCount === files.length
+          ? MSG_DRAFT_OK
+          : `${toOdiaNum(savedCount)}ଟି ଫଟୋ ସଫଳ; ${toOdiaNum(files.length - savedCount)}ଟି ବିଫଳ। ବିଫଳ ଫାଇଲ୍ ପୁଣି ବାଛି ଅପଲୋଡ୍ କରନ୍ତୁ।`)
       : (uploadedCount ? MSG_DRAFT_FAIL : "ଫଟୋ ଅପଲୋଡ୍ ବିଫଳ ହେଲା।");
   }
   if (savedCount) {
