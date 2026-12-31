@@ -2235,6 +2235,15 @@ function isCloudinaryVideoUrlAdmin(url) {
   return /^https?:\/\/res\.cloudinary\.com\/[^/]+\/video\/upload\//i.test(url);
 }
 
+// Use lightweight Cloudinary derivatives for admin thumbnails; keep original URLs for full media.
+function cloudinaryImageThumbFromUrl(rawUrl, width) {
+  const safe = safeAdminMediaUrl(rawUrl);
+  if (!safe || !/^https?:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\//i.test(safe)) return safe;
+  if (/\/image\/upload\/(?:[^/]*,)*(?:w_|h_|c_)/i.test(safe)) return safe;
+  const targetWidth = Math.max(160, Math.min(800, Number(width) || 360));
+  return safe.replace("/image/upload/", "/image/upload/f_auto,q_auto,c_limit,w_" + targetWidth + "/");
+}
+
 function autoVideoThumbFromUrl(videoUrl) {
   const safe = safeAdminMediaUrl(videoUrl);
   if (!safe || !isCloudinaryVideoUrlAdmin(safe)) return "";
@@ -3368,7 +3377,7 @@ function renderGalleryAdminPanel() {
         return `
           <div class="admin-media-card">
             <div class="admin-media-thumb-wrap">
-              <img src="${esc(safeAdminMediaUrl(item.url))}" alt="ଗ୍ୟାଲେରୀ ଫଟୋ">
+              <img src="${esc(cloudinaryImageThumbFromUrl(item.url, 480))}" alt="ଗ୍ୟାଲେରୀ ଫଟୋ" loading="lazy" decoding="async">
             </div>
             <div class="admin-media-card-actions">
               <span class="niti-pill ${isPub ? "pill-live" : "pill-upcoming"}">${pubText}</span>
@@ -3477,7 +3486,7 @@ function renderAdminMediaLibraryItem(m, rawIdx) {
   const kind = getMediaEntryKind(m);
   const isVid = kind === "VIDEO";
   const isAudio = kind === "AUDIO";
-  const thumb = isVid ? (autoVideoThumbFromUrl(safeUrl) || "../../../../images/srimandir.jpg") : (isAudio ? "../../../../images/srimandir.jpg" : (safeUrl || "../../../../images/srimandir.jpg"));
+  const thumb = isVid ? (autoVideoThumbFromUrl(safeUrl) || "../../../../images/srimandir.jpg") : (isAudio ? "../../../../images/srimandir.jpg" : (cloudinaryImageThumbFromUrl(safeUrl, 360) || "../../../../images/srimandir.jpg"));
   const idTag = mediaId !== null ? ` #${toOdiaNum(mediaId)}` : "";
   const actionsHtml = mediaId !== null
     ? `${isAudio ? "" : (isVid
