@@ -3550,6 +3550,7 @@ async function onSangeetAudioBatchUpload(inputEl) {
     for (let i = 0; i < files.length; i += 1) {
       const file = files[i];
       if (statusEl) statusEl.textContent = `ଗୀତ ଅପଲୋଡ୍ ହେଉଛି (${toOdiaNum(i + 1)}/${toOdiaNum(files.length)})...`;
+      let uploadedMediaId = null;
       try {
         if (!validateUploadMime(file, "audio")) throw new Error("Unsupported audio format");
         const up = await api.uploadMedia(file);
@@ -3558,6 +3559,7 @@ async function onSangeetAudioBatchUpload(inputEl) {
         const root = up.data && typeof up.data === "object" ? (up.data.data || up.data.media || up.data.file || up.data) : {};
         const mediaId = getNumericMediaId(root.id ?? root.mediaId);
         if (mediaId === null) throw new Error("Uploaded audio media ID missing");
+        uploadedMediaId = mediaId;
         const title = String(file.name || "ନୂଆ ଗୀତ").replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").trim();
         const create = await api.createMusicSong({
           titleOr: title || "ନୂଆ ଗୀତ",
@@ -3569,6 +3571,13 @@ async function onSangeetAudioBatchUpload(inputEl) {
         saved += 1;
       } catch (fileError) {
         failed += 1;
+        if (uploadedMediaId !== null && api && typeof api.deleteMedia === "function") {
+          try {
+            await api.deleteMedia(uploadedMediaId);
+          } catch (cleanupError) {
+            console.warn("Could not clean up unlinked Sangeet audio:", uploadedMediaId, cleanupError);
+          }
+        }
         console.error("Sangeet audio upload failed:", file.name, fileError);
       }
     }
