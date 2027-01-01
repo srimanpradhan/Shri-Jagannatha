@@ -1966,10 +1966,37 @@ html, body {
   border-top: 1px dashed var(--border-hairline);
 }
 
-.sangeet-song-icon {
-  width: 40px;
-  height: 40px;
-  font-size: 16px;
+.sangeet-song-thumb {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 11px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #5d0e0e, var(--maroon));
+  color: var(--gold-bright, #ffd43b);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.sangeet-song-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sangeet-song-card-toggle .sangeet-song-title,
+.sangeet-song-card-toggle .sangeet-song-artist {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sangeet-song-card-toggle .niti-pill {
+  flex-shrink: 0;
 }
 
 .admin-special-actions-field {
@@ -2868,14 +2895,14 @@ body:not(.is-homepage) :is(#panel-niti, #panel-mahaprasada, #panel-sangeet) .nit
 .sangeet-song-title {
   margin: 0;
   color: var(--maroon);
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: bold;
   line-height: 1.3;
   overflow-wrap: break-word;
 }
 
 .sangeet-song-artist {
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--ink-secondary);
   line-height: 1.3;
   overflow-wrap: break-word;
