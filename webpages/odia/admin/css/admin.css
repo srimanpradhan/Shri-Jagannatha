@@ -361,7 +361,7 @@ html, body {
 .home-summary-card:hover,
 .home-summary-card:focus-visible {
   transform: translateY(-2px);
-  border-color: var(--maroon);
+  border-color: var(--gold-bright);
   box-shadow: var(--shadow-lift);
   outline: none;
 }
@@ -490,7 +490,7 @@ html, body {
 }
 
 .niti-item-box.is-editing {
-  border-color: var(--maroon);
+  border-color: var(--gold-bright);
   box-shadow: 0 10px 24px rgba(122, 21, 21, 0.14);
   cursor: default;
 }
@@ -1025,7 +1025,7 @@ html, body {
 
 .lang-option-btn.selected {
   background: var(--surface-gold-light);
-  border-color: var(--maroon);
+  border-color: var(--gold-bright);
   color: var(--maroon);
 }
 
@@ -1337,7 +1337,8 @@ html, body {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .hm-picker select:last-child {
+  .hm-picker select:last-child,
+  .hm-picker > .sj-picker-wrap:last-child {
     grid-column: 1 / -1;
   }
 }
@@ -1543,7 +1544,7 @@ html, body {
 .show-more-btn:active,
 .show-more-btn:focus-visible {
   background: var(--maroon);
-  border-color: var(--maroon);
+  border-color: var(--gold-bright);
   color: #FFFFFF;
   transform: scale(0.97);
   outline: none;
@@ -1838,7 +1839,7 @@ html, body {
 }
 
 .admin-video-square-btn.is-active {
-  border: 2px solid var(--maroon);
+  border: 2px solid var(--gold-bright);
   background: var(--surface-gold-light);
   box-shadow: 0 6px 16px rgba(122, 21, 21, 0.14);
 }
@@ -1882,7 +1883,7 @@ html, body {
 .admin-video-editor-panel {
   margin-top: 12px;
   background: var(--surface-white);
-  border: 1.5px solid var(--maroon);
+  border: 1.5px solid var(--gold-bright);
   border-radius: 14px;
   padding: 14px;
   box-shadow: 0 8px 20px rgba(122, 21, 21, 0.10);
@@ -1930,7 +1931,7 @@ html, body {
 }
 
 .sangeet-song-card.is-compact.is-open {
-  border-color: var(--maroon);
+  border-color: var(--gold-bright);
   background: var(--surface-white);
   box-shadow: 0 8px 20px rgba(122, 21, 21, 0.10);
   gap: 10px;
@@ -1964,6 +1965,21 @@ html, body {
   gap: 10px;
   padding-top: 10px;
   border-top: 1px dashed var(--border-hairline);
+}
+
+@media (max-width: 560px) {
+  .sangeet-song-expand-body .editor-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: fit-content;
+    margin-left: auto;
+    gap: 8px;
+  }
+
+  .sangeet-song-expand-body .editor-actions .action-btn {
+    justify-content: center;
+    white-space: nowrap;
+  }
 }
 
 .sangeet-song-thumb {
@@ -2411,7 +2427,7 @@ body.admin-logged-out .page-shell {
 .auth-input-wrap input:focus {
   outline: none;
   background: var(--surface-white);
-  border-color: var(--maroon);
+  border-color: var(--gold-bright);
   box-shadow: 0 0 0 3px rgba(255, 212, 59, 0.30);
 }
 
@@ -2776,7 +2792,7 @@ body:not(.is-homepage) :is(#panel-niti, #panel-mahaprasada, #panel-sangeet) .nit
 body:not(.is-homepage) :is(#panel-niti, #panel-mahaprasada, #panel-sangeet) .niti-item-box.is-open:is(:hover, :active, :focus-visible) {
   transform: none !important;
   background: var(--surface-white) !important;
-  border-color: var(--maroon) !important;
+  border-color: var(--gold-bright) !important;
   box-shadow: 0 10px 24px rgba(122, 21, 21, 0.14) !important;
   cursor: default !important;
   transition: none !important;

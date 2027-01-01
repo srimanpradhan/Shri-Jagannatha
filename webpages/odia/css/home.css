@@ -860,7 +860,7 @@ body::-webkit-scrollbar,
 .show-more-btn:active,
 .show-more-btn:focus-visible {
   background: var(--maroon);
-  border-color: var(--maroon);
+  border-color: var(--gold-bright);
   color: #FFFFFF;
   transform: scale(0.97);
   outline: none;
@@ -993,7 +993,7 @@ body::-webkit-scrollbar,
 
 .lang-option-btn.selected {
   background: var(--surface-gold-light);
-  border-color: var(--maroon);
+  border-color: var(--gold-bright);
   color: var(--maroon);
 }
 

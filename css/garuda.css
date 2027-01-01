@@ -874,7 +874,7 @@ body.garuda-maximized {
 
 .garuda-retry-btn:hover {
   background: var(--maroon, #7A1515);
-  border-color: var(--maroon, #7A1515);
+  border-color: var(--gold-bright, #FFD43B);
   color: #FFFFFF;
 }
 

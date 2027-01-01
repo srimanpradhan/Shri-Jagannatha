@@ -1091,7 +1091,7 @@ async function loadAllFromBackend(prefetchedNoticesRes) {
   const restoredAny = restoreBackendDraftsAfterLoad();
   switchTab(getDeclaredAdminPage() || currentTab);
   if (restoredAny) {
-    notify("ଅସେଭ୍ ହୋଇଥିବା ଡ୍ରାଫ୍ଟ ପୁନରୁଦ୍ଧାର ହେଲା।");
+    notify("ସେଭ୍ ହୋଇନଥିବା ଡ୍ରାଫ୍ଟ ପୁନରୁଦ୍ଧାର ହେଲା।");
   }
 }
 
@@ -2748,10 +2748,16 @@ function renderSections() {
   if (navLangEl) navLangEl.textContent = "ଭାଷା";
   renderDarshanaSection();
 
+  const hasNoticePhoto = Boolean(state.notice && state.notice.photo);
+  const noticeClearBtn = document.getElementById("noticeClearPhotoBtn");
+  if (noticeClearBtn) {
+    noticeClearBtn.style.display = hasNoticePhoto ? "inline-flex" : "none";
+  }
+
   const noticeUnpubBtn = document.getElementById("noticeUnpublishBtn");
   if (noticeUnpubBtn) {
     const canUnpublishNotice = Boolean(
-      state.notice &&
+      hasNoticePhoto &&
       state.notice.id !== null &&
       state.notice.id !== undefined &&
       state.notice.isPublished !== false
@@ -5019,7 +5025,11 @@ async function submitSangeetDraftBox(draftId, shouldPublish, options) {
   let ok = false;
   try {
     const up = await api.uploadMedia(draft.audioFile);
-    if (!up || !up.ok) throw new Error((up && up.error) || "Audio upload failed");
+    if (!up || !up.ok) {
+      const upErr = new Error((up && up.error) || "Audio upload failed");
+      upErr.status = up && up.status ? up.status : 0;
+      throw upErr;
+    }
     const root = up.data && typeof up.data === "object" ? (up.data.data || up.data.media || up.data.file || up.data) : {};
     const mediaId = getNumericMediaId(root.id ?? root.mediaId);
     if (mediaId === null) throw new Error("Uploaded audio media ID missing");
@@ -5031,6 +5041,8 @@ async function submitSangeetDraftBox(draftId, shouldPublish, options) {
         const tRoot = thumbUp.data && typeof thumbUp.data === "object" ? (thumbUp.data.data || thumbUp.data.media || thumbUp.data.file || thumbUp.data) : {};
         const tId = getNumericMediaId(tRoot.id ?? tRoot.mediaId);
         if (tId !== null) uploadedThumbId = tId;
+      } else {
+        console.warn("Sangeet thumbnail upload failed:", thumbUp && thumbUp.error);
       }
     }
 
@@ -5044,12 +5056,21 @@ async function submitSangeetDraftBox(draftId, shouldPublish, options) {
     if (uploadedThumbId !== null) payload.thumbnailMediaId = uploadedThumbId;
 
     const created = await api.createMusicSong(payload);
-    if (!created || !created.ok) throw new Error((created && created.error) || "Song save failed");
+    if (!created || !created.ok) {
+      const createErr = new Error((created && created.error) || "Song save failed");
+      createErr.status = created && created.status ? created.status : 0;
+      throw createErr;
+    }
 
     const cRoot = created.data && typeof created.data === "object" ? (created.data.data || created.data) : {};
     const newSongId = getNumericMediaId(cRoot.id ?? cRoot.songId);
     if (shouldPublish && newSongId !== null && typeof api.publishMusicSong === "function") {
-      await api.publishMusicSong(newSongId);
+      const pubRes = await api.publishMusicSong(newSongId);
+      if (!pubRes || !pubRes.ok) {
+        const pubErr = new Error((pubRes && pubRes.error) || "Song publish failed");
+        pubErr.status = pubRes && pubRes.status ? pubRes.status : 0;
+        throw pubErr;
+      }
     }
     ok = true;
   } catch (err) {
@@ -5061,7 +5082,16 @@ async function submitSangeetDraftBox(draftId, shouldPublish, options) {
     }
     console.error("Sangeet draft submit failed:", err);
     draft.busy = false;
-    draft.statusText = "ଗୀତ ସେଭ୍ ବିଫଳ ହେଲା। ପୁନଃ ଚେଷ୍ଟା କରନ୍ତୁ।";
+    const errStatus = err && err.status ? Number(err.status) : 0;
+    if (errStatus === 401) {
+      draft.statusText = "ଦୟାକରି ପୁନଃ ଲଗ୍‌ଇନ୍ କରନ୍ତୁ।";
+    } else if (errStatus === 413) {
+      draft.statusText = "ଫାଇଲ୍ ସାଇଜ୍ ବହୁତ ବଡ଼ ଅଛି।";
+    } else if (errStatus >= 500) {
+      draft.statusText = "ସର୍ଭର ତ୍ରୁଟି ଯୋଗୁଁ ଗୀତ ସେଭ୍ ହୋଇପାରିଲା ନାହିଁ।";
+    } else {
+      draft.statusText = "ଗୀତ ସେଭ୍ ବିଫଳ ହେଲା। ପୁନଃ ଚେଷ୍ଟା କରନ୍ତୁ।";
+    }
     renderSangeetDraftBoxes();
     if (!opts.silent) notify(shouldPublish ? MSG_SAVE_FAIL : MSG_DRAFT_FAIL);
     return false;

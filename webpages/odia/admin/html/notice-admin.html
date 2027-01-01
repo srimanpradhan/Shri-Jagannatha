@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>ସୂଚନା - ପ୍ରଶାସନିକ ପରିଚାଳନା</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="../css/admin.css?v=49">
+  <link rel="stylesheet" href="../css/admin.css?v=50">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="preconnect" href="https://shri-jagannatha-backend.onrender.com" crossorigin>
   <script>document.documentElement.setAttribute("data-sj-dom-state","loading");</script>
-  <link rel="stylesheet" href="../../../../css/common.css?v=46">
+  <link rel="stylesheet" href="../../../../css/common.css?v=47">
 </head>
 <body class="has-two-level-nav admin-in-section" data-admin-page="notice">
   <header class="top-header-bar admin-section-bar" id="adminSectionHeader">
@@ -38,7 +38,7 @@
               <i class="fa fa-upload"></i> ସୂଚନା ଫଟୋ ବାଛନ୍ତୁ
               <input type="file" accept="image/*" id="noticePhotoInput" onchange="onNoticePhoto(this)">
             </label>
-            <button type="button" class="action-btn soft btn-delete-hover" onclick="clearNoticePhoto()"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ହଟାନ୍ତୁ</span></button>
+            <button type="button" class="action-btn soft btn-delete-hover" id="noticeClearPhotoBtn" onclick="clearNoticePhoto()" style="display:none;"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ହଟାନ୍ତୁ</span></button>
             <button type="button" class="action-btn btn-unpublish-red" id="noticeUnpublishBtn" onclick="unpublishNotice()" style="display:none;"><i class="fa-regular fa-eye-slash" aria-hidden="true"></i><span>ଅପ୍ରକାଶ କରନ୍ତୁ</span></button>
           </div>
           <div id="noticePhotoPreviewWrap"></div>
@@ -110,10 +110,11 @@
     </div>
   </footer>
 
-  <script src="../js/admin.js?v=40"></script>
+  <script src="../js/admin.js?v=41"></script>
   <script src="../../../../js/portal-config.js?v=6" defer></script>
   <script src="../../../../js/portal-api.js?v=13" defer></script>
   <script src="../../../../js/portal-nav.js?v=2" defer></script>
+  <script src="../../../../js/custom-pickers.js?v=1" defer></script>
   <script src="../../../../js/portal-skeleton.js?v=4" defer></script>
 </body>
 </html>
