@@ -478,12 +478,17 @@ body {
 
 @media (max-width: 380px) {
   .page-header-card {
-    flex-wrap: wrap;
-    gap: 12px;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 10px;
   }
 
   .booking-btn {
+    flex-shrink: 0;
     margin-left: auto;
+    padding: 7px 10px;
+    font-size: 12.5px;
+    white-space: nowrap;
   }
 
   .nibasa-card {

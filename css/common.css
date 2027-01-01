@@ -2790,16 +2790,32 @@ body:not(.is-homepage) .toast {
     padding-right: max(14px, env(safe-area-inset-right));
   }
 
-  /* Match mahaprasada.html header card stacking with niti.html & admin.html */
-  body:not(.is-homepage) .page-head-card {
+  /* Match mahaprasada.html header card stacking with niti.html (back-link above title); keep admin action buttons horizontally on the right */
+  body:not(.is-homepage) .page-head-card:not(:has(.page-head-actions)) {
     flex-direction: column;
     align-items: flex-start;
     padding: 15px 14px;
   }
 
-  body:not(.is-homepage) .page-head-card .page-title-group {
+  body:not(.is-homepage) .page-head-card:has(.page-head-actions) {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 10px;
+    padding: 15px 14px;
+  }
+
+  body:not(.is-homepage) .page-head-card:not(:has(.page-head-actions)) .page-title-group {
     text-align: left;
     width: 100%;
+    min-width: 0;
+  }
+
+  body:not(.is-homepage) .page-head-card:has(.page-head-actions) .page-title-group {
+    text-align: left;
+    flex: 1 1 auto;
+    width: auto;
     min-width: 0;
   }
 

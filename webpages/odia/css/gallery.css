@@ -804,14 +804,15 @@ body.gallery-page .page-wrapper {
 /* Very narrow devices (<= 340px): stack both Photos and Videos badge cleanly underneath */
 @media (max-width: 340px) {
   .page-header-card {
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: nowrap;
     align-items: flex-start;
     gap: 10px;
   }
 
   .page-header-text {
-    width: 100%;
-    flex: 0 0 auto;
+    min-width: 0;
+    flex: 1 1 auto;
   }
 }
 
