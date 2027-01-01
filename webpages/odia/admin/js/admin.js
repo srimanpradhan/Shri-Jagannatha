@@ -89,6 +89,7 @@ let specialDraft = createEmptySpecialDraft();
 let editingSpecialIndex = -1;
 let sangeetBackendSongs = [];
 let sangeetBackendLoaded = false;
+let sangeetDraftBoxes = [];
 
 function isRawFilenameLike(text) {
   const s = String(text || "").trim();
@@ -1274,41 +1275,21 @@ async function saveAll(publishFlag = true) {
   }
 
   if (tab === "sangeet") {
-    if (!sangeetSongs.length) {
-      notify(shouldPublish ? MSG_SAVE_FAIL : MSG_DRAFT_FAIL);
-      return;
-    }
-    if (!shouldPublish) {
-      try {
-        sangeetSongs.forEach((song) => {
-          if (song) song.isPublished = false;
-        });
-        markSectionDirty("sangeet");
-        saveAdminDraft();
-        notify(MSG_DRAFT_OK);
-      } catch (_err) {
-        notify(MSG_DRAFT_FAIL);
-      }
-      renderSangeetAdminPanel();
-      renderHomeOverview();
+    const readyDrafts = sangeetDraftBoxes.filter((d) => d && !d.busy && String(d.title || "").trim() && d.audioFile);
+    if (!readyDrafts.length) {
+      notify(sangeetDraftBoxes.length ? "ଦୟାକରି ଗୀତର ନାମ ଓ ଗୀତ ଫାଇଲ୍ ଦିଅନ୍ତୁ।" : "ପ୍ରଥମେ ‘ସଙ୍ଗୀତ ଯୋଡ଼ନ୍ତୁ’ ବଟନ୍ ଦବାଇ ନୂଆ ଗୀତ ଯୋଡ଼ନ୍ତୁ।");
       return;
     }
     let savedCount = 0;
-    for (let i = 0; i < sangeetSongs.length; i++) {
-      const song = sangeetSongs[i];
-      const hasTitle = Boolean(String(song && song.title || "").trim());
-      const hasAudio = Boolean(safeAdminMediaUrl(song && song.audioUrl || ""));
-      if (!hasTitle || !hasAudio) continue;
-      const ok = saveSangeetItem(null, i, true, { silent: true, keepOpen: true });
+    for (const draft of readyDrafts) {
+      const ok = await submitSangeetDraftBox(draft.id, shouldPublish, { silent: true });
       if (ok) savedCount += 1;
     }
     if (savedCount > 0) {
-      activeEdit = { listKey: null, index: null };
-      renderSangeetAdminPanel();
-      renderHomeOverview();
-      notify(MSG_SAVE_OK);
+      await refreshSangeetBackendSongs();
+      notify(shouldPublish ? MSG_SAVE_OK : MSG_DRAFT_OK);
     } else {
-      notify(MSG_SAVE_FAIL);
+      notify(shouldPublish ? MSG_SAVE_FAIL : MSG_DRAFT_FAIL);
     }
     return;
   }
@@ -1570,7 +1551,10 @@ function updateHeaderChrome() {
     addBtn.innerHTML = `<i class="fa-solid fa-plus" aria-hidden="true"></i><span>ମହାପ୍ରସାଦ ଯୋଡ଼ନ୍ତୁ</span>`;
   } else if (currentTab === "gallery" && activeGallerySubTab === "videos") {
     addBtn.style.display = isAuthenticated ? "inline-flex" : "none";
-    addBtn.innerHTML = `<i class="fa-solid fa-plus" aria-hidden="true"></i><span>ଯୋଡ଼ନ୍ତୁ</span>`;
+    addBtn.innerHTML = `<i class="fa-solid fa-plus" aria-hidden="true"></i><span>ଭିଡିଓ ଯୋଡ଼ନ୍ତୁ</span>`;
+  } else if (currentTab === "sangeet") {
+    addBtn.style.display = isAuthenticated ? "inline-flex" : "none";
+    addBtn.innerHTML = `<i class="fa-solid fa-plus" aria-hidden="true"></i><span>ସଙ୍ଗୀତ ଯୋଡ଼ନ୍ତୁ</span>`;
   } else {
     addBtn.style.display = "none";
   }
@@ -1772,6 +1756,10 @@ function closeBoxEdit(ev, listKey, _idx) {
 function openAddItemModal() {
   if (currentTab === "gallery" && activeGallerySubTab === "videos") {
     addNewSpecialVideoCard();
+    return;
+  }
+  if (currentTab === "sangeet") {
+    addNewSangeetDraftBox();
     return;
   }
   if (currentTab === "mahaprasada") {
@@ -4677,7 +4665,213 @@ function deleteSangeetSong(ev, idx) {
   notify("ଗୀତ ହଟାଗଲା।");
 }
 
+function addNewSangeetDraftBox() {
+  if (!isAuthenticated) {
+    handleApiFailure({ unauthenticated: true }, "ସଙ୍ଗୀତ ଯୋଡ଼ନ୍ତୁ");
+    return;
+  }
+  const draft = {
+    id: `sd-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+    title: "",
+    artist: "",
+    audioFile: null,
+    thumbFile: null,
+    busy: false,
+    statusText: ""
+  };
+  sangeetDraftBoxes.unshift(draft);
+  renderSangeetDraftBoxes();
+  const titleEl = document.getElementById(`sangeetDraftTitle-${draft.id}`);
+  if (titleEl && typeof titleEl.focus === "function") {
+    try {
+      titleEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    } catch (_) {}
+    setTimeout(() => { try { titleEl.focus(); } catch (_) {} }, 120);
+  }
+}
+
+function closeSangeetDraftBox(draftId) {
+  sangeetDraftBoxes = sangeetDraftBoxes.filter((d) => d && d.id !== draftId);
+  renderSangeetDraftBoxes();
+}
+
+function onSangeetDraftFieldChange(draftId, field, val) {
+  const draft = sangeetDraftBoxes.find((d) => d && d.id === draftId);
+  if (!draft) return;
+  draft[field] = String(val ?? "");
+}
+
+function onSangeetDraftFileChange(draftId, field, inputEl) {
+  const draft = sangeetDraftBoxes.find((d) => d && d.id === draftId);
+  if (!draft) return;
+  const file = inputEl && inputEl.files && inputEl.files[0] ? inputEl.files[0] : null;
+  if (field === "audioFile" && file && !validateUploadMime(file, "audio")) {
+    draft.audioFile = null;
+    draft.statusText = "ଦୟାକରି ବୈଧ ଅଡିଓ ଫାଇଲ୍ ବାଛନ୍ତୁ (MP3, WAV, OGG, M4A, AAC, FLAC)।";
+    inputEl.value = "";
+    renderSangeetDraftBoxes();
+    return;
+  }
+  if (field === "thumbFile" && file && !validateUploadMime(file, "image")) {
+    draft.thumbFile = null;
+    draft.statusText = "ଦୟାକରି ବୈଧ ଫଟୋ ଫାଇଲ୍ ବାଛନ୍ତୁ (JPG/PNG)।";
+    inputEl.value = "";
+    renderSangeetDraftBoxes();
+    return;
+  }
+  draft[field] = file;
+  draft.statusText = "";
+  const labelEl = document.getElementById(`sangeetDraftFileLabel-${field}-${draftId}`);
+  if (labelEl) {
+    labelEl.textContent = file ? file.name : (field === "audioFile" ? "କୌଣସି ଫାଇଲ୍ ବଛାଯାଇନାହିଁ" : "ଇଚ୍ଛାଧୀନ");
+  }
+}
+
+async function submitSangeetDraftBox(draftId, shouldPublish, options) {
+  const opts = options || {};
+  const draft = sangeetDraftBoxes.find((d) => d && d.id === draftId);
+  const api = window.PortalAPI;
+  if (!draft) return false;
+  if (draft.busy) return false;
+  if (!isAuthenticated || !api || typeof api.createMusicSong !== "function") {
+    notify("ପ୍ରଥମେ ପ୍ରଶାସକ ଭାବେ ଲଗ୍‌ଇନ୍ କରନ୍ତୁ।");
+    return false;
+  }
+  const cleanTitle = String(draft.title || "").trim();
+  const cleanArtist = String(draft.artist || "").trim();
+  if (!cleanTitle) {
+    draft.statusText = "ଦୟାକରି ଗୀତର ନାମ ଲେଖନ୍ତୁ।";
+    renderSangeetDraftBoxes();
+    if (!opts.silent) notify("ଦୟାକରି ଗୀତର ନାମ ଲେଖନ୍ତୁ।");
+    return false;
+  }
+  if (!draft.audioFile) {
+    draft.statusText = "ଦୟାକରି ଏକ ଅଡିଓ ଫାଇଲ୍ ବାଛନ୍ତୁ।";
+    renderSangeetDraftBoxes();
+    if (!opts.silent) notify("ଦୟାକରି ଏକ ଅଡିଓ ଫାଇଲ୍ ବାଛନ୍ତୁ।");
+    return false;
+  }
+
+  draft.busy = true;
+  draft.statusText = shouldPublish ? "ଗୀତ ଅପଲୋଡ୍ ଓ ପ୍ରକାଶ ହେଉଛି..." : "ଗୀତ ଡ୍ରାଫ୍ଟ ଭାବେ ଅପଲୋଡ୍ ହେଉଛି...";
+  renderSangeetDraftBoxes();
+
+  let uploadedMediaId = null;
+  let uploadedThumbId = null;
+  let ok = false;
+  try {
+    const up = await api.uploadMedia(draft.audioFile);
+    if (!up || !up.ok) throw new Error((up && up.error) || "Audio upload failed");
+    const root = up.data && typeof up.data === "object" ? (up.data.data || up.data.media || up.data.file || up.data) : {};
+    const mediaId = getNumericMediaId(root.id ?? root.mediaId);
+    if (mediaId === null) throw new Error("Uploaded audio media ID missing");
+    uploadedMediaId = mediaId;
+
+    if (draft.thumbFile) {
+      const thumbUp = await api.uploadMedia(draft.thumbFile);
+      if (thumbUp && thumbUp.ok) {
+        const tRoot = thumbUp.data && typeof thumbUp.data === "object" ? (thumbUp.data.data || thumbUp.data.media || thumbUp.data.file || thumbUp.data) : {};
+        const tId = getNumericMediaId(tRoot.id ?? tRoot.mediaId);
+        if (tId !== null) uploadedThumbId = tId;
+      }
+    }
+
+    const nextOrder = Array.isArray(sangeetBackendSongs) ? sangeetBackendSongs.length : 0;
+    const payload = {
+      titleOr: cleanTitle,
+      artistOr: cleanArtist || null,
+      audioMediaId: mediaId,
+      sortOrder: nextOrder
+    };
+    if (uploadedThumbId !== null) payload.thumbnailMediaId = uploadedThumbId;
+
+    const created = await api.createMusicSong(payload);
+    if (!created || !created.ok) throw new Error((created && created.error) || "Song save failed");
+
+    const cRoot = created.data && typeof created.data === "object" ? (created.data.data || created.data) : {};
+    const newSongId = getNumericMediaId(cRoot.id ?? cRoot.songId);
+    if (shouldPublish && newSongId !== null && typeof api.publishMusicSong === "function") {
+      await api.publishMusicSong(newSongId);
+    }
+    ok = true;
+  } catch (err) {
+    if (uploadedMediaId !== null && api && typeof api.deleteMedia === "function") {
+      try { await api.deleteMedia(uploadedMediaId); } catch (_) {}
+    }
+    if (uploadedThumbId !== null && api && typeof api.deleteMedia === "function") {
+      try { await api.deleteMedia(uploadedThumbId); } catch (_) {}
+    }
+    console.error("Sangeet draft submit failed:", err);
+    draft.busy = false;
+    draft.statusText = "ଗୀତ ସେଭ୍ ବିଫଳ ହେଲା। ପୁନଃ ଚେଷ୍ଟା କରନ୍ତୁ।";
+    renderSangeetDraftBoxes();
+    if (!opts.silent) notify(shouldPublish ? MSG_SAVE_FAIL : MSG_DRAFT_FAIL);
+    return false;
+  }
+
+  if (ok) {
+    sangeetDraftBoxes = sangeetDraftBoxes.filter((d) => d && d.id !== draftId);
+    renderSangeetDraftBoxes();
+    if (!opts.silent) {
+      await refreshSangeetBackendSongs();
+      notify(shouldPublish ? MSG_SAVE_OK : MSG_DRAFT_OK);
+    }
+  }
+  return ok;
+}
+
+function renderSangeetDraftBoxes() {
+  const wrap = document.getElementById("sangeetNewDraftList");
+  if (!wrap) return;
+  if (!sangeetDraftBoxes.length) {
+    wrap.hidden = true;
+    wrap.innerHTML = "";
+    return;
+  }
+  wrap.hidden = false;
+  wrap.innerHTML = sangeetDraftBoxes.map((draft, i) => {
+    const audioName = draft.audioFile ? draft.audioFile.name : "କୌଣସି ଫାଇଲ୍ ବଛାଯାଇନାହିଁ";
+    const thumbName = draft.thumbFile ? draft.thumbFile.name : "ଇଚ୍ଛାଧୀନ";
+    const disabledAttr = draft.busy ? " disabled" : "";
+    return `
+      <div class="hundi-item-card sangeet-draft-card">
+        <div class="sangeet-song-card-top" style="justify-content:space-between;margin-bottom:8px;">
+          <div class="hundi-item-title" style="margin:0;"><i class="fa-solid fa-music" aria-hidden="true"></i><span>ନୂଆ ଗୀତ #${toOdiaNum(i + 1)}</span></div>
+          <span class="niti-pill pill-upcoming">ନୂଆ</span>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="sangeetDraftTitle-${esc(draft.id)}">ଗୀତର ନାମ</label>
+            <input type="text" id="sangeetDraftTitle-${esc(draft.id)}" maxlength="255" placeholder="ଗୀତର ନାମ ଲେଖନ୍ତୁ" value="${esc(draft.title)}" oninput="onSangeetDraftFieldChange('${esc(draft.id)}', 'title', this.value)"${disabledAttr}>
+          </div>
+          <div class="field">
+            <label for="sangeetDraftArtist-${esc(draft.id)}">ଆଲବମ୍ / ଗାୟକ</label>
+            <input type="text" id="sangeetDraftArtist-${esc(draft.id)}" maxlength="255" placeholder="ଆଲବମ୍ କିମ୍ବା ଗାୟକଙ୍କ ନାମ" value="${esc(draft.artist)}" oninput="onSangeetDraftFieldChange('${esc(draft.id)}', 'artist', this.value)"${disabledAttr}>
+          </div>
+          <div class="field">
+            <label for="sangeetDraftThumb-${esc(draft.id)}">ଗୀତ ଥମ୍ବନେଲ୍ (ଇଚ୍ଛାଧୀନ)</label>
+            <input type="file" id="sangeetDraftThumb-${esc(draft.id)}" accept=".jpg,.jpeg,.png,image/jpeg,image/png" onchange="onSangeetDraftFileChange('${esc(draft.id)}', 'thumbFile', this)"${disabledAttr}>
+            <span class="file-label" id="sangeetDraftFileLabel-thumbFile-${esc(draft.id)}" style="max-width:none;">${esc(thumbName)}</span>
+          </div>
+          <div class="field">
+            <label for="sangeetDraftAudio-${esc(draft.id)}">ଗୀତ ଫାଇଲ୍</label>
+            <input type="file" id="sangeetDraftAudio-${esc(draft.id)}" accept=".mp3,.wav,.ogg,.m4a,.aac,.flac,audio/*" onchange="onSangeetDraftFileChange('${esc(draft.id)}', 'audioFile', this)"${disabledAttr}>
+            <span class="file-label" id="sangeetDraftFileLabel-audioFile-${esc(draft.id)}" style="max-width:none;">${esc(audioName)}</span>
+          </div>
+        </div>
+        ${draft.statusText ? `<p class="file-label" style="max-width:none;margin:6px 0 0;" aria-live="polite">${esc(draft.statusText)}</p>` : ""}
+        <div class="editor-actions" style="margin-top:10px;">
+          <button type="button" class="action-btn soft btn-delete-hover" onclick="closeSangeetDraftBox('${esc(draft.id)}')"${disabledAttr}><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ବନ୍ଦ</span></button>
+          <button type="button" class="action-btn soft" onclick="submitSangeetDraftBox('${esc(draft.id)}', false)"${disabledAttr}><i class="fa-regular fa-file-lines" aria-hidden="true"></i><span>ଡ୍ରାଫ୍ଟ</span></button>
+          <button type="button" class="action-btn btn-save-green" onclick="submitSangeetDraftBox('${esc(draft.id)}', true)"${disabledAttr}><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span>ସେଭ୍</span></button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
 function renderSangeetAdminPanel() {
+  renderSangeetDraftBoxes();
   if (isAuthenticated && currentTab === "sangeet") {
     refreshSangeetBackendSongs();
   }

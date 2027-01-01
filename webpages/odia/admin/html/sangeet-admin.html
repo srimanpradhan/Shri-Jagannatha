@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>ସଙ୍ଗୀତ - ପ୍ରଶାସନିକ ପରିଚାଳନା</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="../css/admin.css?v=45">
+  <link rel="stylesheet" href="../css/admin.css?v=46">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="preconnect" href="https://shri-jagannatha-backend.onrender.com" crossorigin>
   <script>document.documentElement.setAttribute("data-sj-dom-state","loading");</script>
@@ -27,34 +27,14 @@
       </div>
       <div class="page-head-actions">
         <button type="button" class="action-btn soft" id="adminLogoutBtn" onclick="handleAdminLogout()" style="display:none;"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span>ଲଗ୍‌ଆଉଟ୍</span></button>
+        <button type="button" class="add-niti-btn" id="topAddBtn" onclick="openAddItemModal()" style="display:none;"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>ସଙ୍ଗୀତ ଯୋଡ଼ନ୍ତୁ</span></button>
       </div>
     </section>
 
     <section id="panel-sangeet" class="panel active" aria-label="ସଙ୍ଗୀତ ପରିଚାଳନା">
       <div class="timeline-card">
-        <div class="hundi-item-card" style="margin-bottom:14px;">
-          <div class="hundi-item-title"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i><span>ସଙ୍ଗୀତ ଅପଲୋଡ୍ କରନ୍ତୁ</span></div>
-          <p class="file-label" style="max-width:none;">MP3, WAV, OGG, M4A, AAC କିମ୍ବା FLAC ବାଛନ୍ତୁ। ଫାଇଲ୍ 25 MB ମଧ୍ୟରେ ହେବା ଦରକାର। ଗୀତଟି ପ୍ରଥମେ ଡ୍ରାଫ୍ଟ ଭାବେ ସେଭ୍ ହେବ।</p>
-          <div class="grid-2">
-            <div class="field">
-              <label for="sangeetSongTitle">ଗୀତର ନାମ</label>
-              <input type="text" id="sangeetSongTitle" maxlength="255" placeholder="ଗୀତର ନାମ ଲେଖନ୍ତୁ">
-            </div>
-            <div class="field">
-              <label for="sangeetBatchArtist">ଆଲବମ୍ / ଗାୟକ</label>
-              <input type="text" id="sangeetBatchArtist" maxlength="255" placeholder="ଆଲବମ୍ କିମ୍ବା ଗାୟକଙ୍କ ନାମ">
-            </div>
-            <div class="field">
-              <label for="sangeetSongThumb">ଗୀତ ଥମ୍ବନେଲ୍ (ଇଚ୍ଛାଧୀନ)</label>
-              <input type="file" id="sangeetSongThumb" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
-            </div>
-            <div class="field">
-              <label for="sangeetBatchAudioInput">ଗୀତ ଫାଇଲ୍</label>
-              <input type="file" id="sangeetBatchAudioInput" accept=".mp3,.wav,.ogg,.m4a,.aac,.flac,audio/*" onchange="onSangeetAudioBatchUpload(this)">
-            </div>
-          </div>
-          <p id="sangeetBatchUploadStatus" class="file-label" style="max-width:none;" aria-live="polite">ଏଯାଏଁ କୌଣସି ଗୀତ ଅପଲୋଡ୍ ହୋଇନାହିଁ।</p>
-        </div>
+        <p class="admin-hint-text" style="margin-bottom:12px;">ନୂଆ ଗୀତ ଯୋଡ଼ିବା ପାଇଁ ଉପର ଡାହାଣ ପଟେ ଥିବା “ସଙ୍ଗୀତ ଯୋଡ଼ନ୍ତୁ” ବଟନ୍ ଦବାନ୍ତୁ। (MP3, WAV, OGG, M4A, AAC କିମ୍ବା FLAC — 25 MB ମଧ୍ୟରେ)</p>
+        <div id="sangeetNewDraftList" class="admin-video-slot-list" style="margin-bottom:14px;" hidden></div>
         <div id="sangeetBackendSongsList" class="admin-video-slot-list"></div>
       </div>
     </section>
@@ -123,7 +103,7 @@
     </div>
   </footer>
 
-  <script src="../js/admin.js?v=35"></script>
+  <script src="../js/admin.js?v=36"></script>
   <script src="../../../../js/portal-config.js?v=6" defer></script>
   <script src="../../../../js/portal-api.js?v=13" defer></script>
   <script src="../../../../js/portal-nav.js?v=2" defer></script>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>ଗ୍ୟାଲେରୀ - ପ୍ରଶାସନିକ ପରିଚାଳନା</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="../css/admin.css?v=45">
+  <link rel="stylesheet" href="../css/admin.css?v=46">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="preconnect" href="https://shri-jagannatha-backend.onrender.com" crossorigin>
   <script>document.documentElement.setAttribute("data-sj-dom-state","loading");</script>
@@ -26,8 +26,8 @@
         <p class="list-sub-text" id="pageSubheading">ଫଟୋ ଓ ଭିଡିଓର ପରିଚାଳନା ।</p>
       </div>
       <div class="page-head-actions">
-        <button type="button" class="add-niti-btn" id="topAddBtn" onclick="openAddItemModal()" style="display:none;"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>ଯୋଡ଼ନ୍ତୁ</span></button>
         <button type="button" class="action-btn soft" id="adminLogoutBtn" onclick="handleAdminLogout()" style="display:none;"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span>ଲଗ୍‌ଆଉଟ୍</span></button>
+        <button type="button" class="add-niti-btn" id="topAddBtn" onclick="openAddItemModal()" style="display:none;"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>ଭିଡିଓ ଯୋଡ଼ନ୍ତୁ</span></button>
       </div>
     </section>
 
@@ -57,7 +57,7 @@
         </div>
 
         <div id="gallerySubVideos" class="admin-gsubpanel" hidden>
-          <p class="admin-hint-text">ପ୍ରତିଟି ଭିଡିଓ ପାଇଁ ରେକର୍ଡିଂ/ଘଟଣା ତାରିଖ ଦିଅନ୍ତୁ। ନୂଆ ବିଶେଷ ଭିଡିଓ ଯୋଡ଼ିବା ପାଇଁ ଉପର ଡାହାଣ ପଟେ ଥିବା “ଯୋଡ଼ନ୍ତୁ” ବଟନ୍ ଦବାନ୍ତୁ।</p>
+          <p class="admin-hint-text">ପ୍ରତିଟି ଭିଡିଓ ପାଇଁ ରେକର୍ଡିଂ/ଘଟଣା ତାରିଖ ଦିଅନ୍ତୁ। ନୂଆ ବିଶେଷ ଭିଡିଓ ଯୋଡ଼ିବା ପାଇଁ ଉପର ଡାହାଣ ପଟେ ଥିବା “ଭିଡିଓ ଯୋଡ଼ନ୍ତୁ” ବଟନ୍ ଦବାନ୍ତୁ।</p>
           <h3 class="admin-video-section-heading"><i class="fa-solid fa-clapperboard" aria-hidden="true"></i><span>ଦୈନିକ ଭିଡିଓ</span></h3>
           <div id="adminDailyVideosList" class="admin-video-slot-list"></div>
 
@@ -140,7 +140,7 @@
     </div>
   </footer>
 
-  <script src="../js/admin.js?v=35"></script>
+  <script src="../js/admin.js?v=36"></script>
   <script src="../../../../js/portal-config.js?v=6" defer></script>
   <script src="../../../../js/portal-api.js?v=13" defer></script>
   <script src="../../../../js/portal-nav.js?v=2" defer></script>

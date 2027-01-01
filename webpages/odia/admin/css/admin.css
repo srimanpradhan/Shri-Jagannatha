@@ -2461,8 +2461,9 @@ body:not(.is-homepage) .page-head-card .page-title::after {
 
 .page-head-actions {
   display: inline-flex;
+  flex-direction: row-reverse;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: flex-start;
   gap: 8px;
   flex-wrap: nowrap;
   flex-shrink: 0;
@@ -2733,8 +2734,8 @@ body:not(.is-homepage) :is(#panel-niti, #panel-mahaprasada, #panel-sangeet) .nit
   .page-head-actions {
     width: auto;
     max-width: 58%;
-    justify-content: flex-end;
-    align-items: flex-end;
+    justify-content: flex-start;
+    align-items: center;
     flex-wrap: nowrap;
     gap: 6px;
   }
