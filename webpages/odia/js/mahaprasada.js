@@ -235,9 +235,7 @@ function renderMahaTimeline(items) {
     const pillClass = state === "live" ? "pill-live" : (state === "done" ? "pill-done" : (state === "pending" ? "pill-pending" : "pill-upcoming"));
     const pillLabel = state === "live" ? "ଚାଲୁଅଛି" : (state === "done" ? "ସମ୍ପୂର୍ଣ୍ଣ" : (state === "pending" ? "ଅପେକ୍ଷାରତ" : "ଆଗାମୀ"));
     const displayNo = toOdiaNum(item.no ?? (idx + 1));
-    const badgeHtml = state === "done"
-      ? `<i class="fa-solid fa-check" aria-hidden="true"></i>`
-      : escapeHtml(displayNo);
+    const badgeHtml = escapeHtml(displayNo);
     const rawTitle = (item.isCustom ? item.customTitle : item.title) || "ମହାପ୍ରସାଦ";
 
     // Two separate admin-editable times:

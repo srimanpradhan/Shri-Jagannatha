@@ -246,9 +246,50 @@ function cloneValue(val) {
 }
 
 function renumberCascade(list, fromIdx = 0, startNo = 1) {
+  if (!Array.isArray(list)) return;
+  const start = Math.max(0, Number(fromIdx) || 0);
   let no = Math.max(1, Number(startNo) || 1);
-  for (let i = 0; i < list.length; i++) {
-    list[i].no = i < fromIdx ? (i + 1) : (no++);
+  for (let i = start; i < list.length; i++) {
+    list[i].no = no++;
+  }
+}
+
+function updateTimelineBadgesInPlace(listKey, fromIdx = 0) {
+  const list = state[listKey];
+  if (!Array.isArray(list)) return;
+  const containerId = listKey === "mahaprasada" ? "mahaprasadaTimelineList" : "nitiTimelineList";
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  for (let i = Math.max(0, fromIdx); i < list.length; i++) {
+    const badge = container.querySelector(`.timeline-row[data-row-idx="${i}"] .step-badge`);
+    if (badge) {
+      badge.textContent = toOdiaNum(list[i].no ?? (i + 1));
+    }
+  }
+}
+
+async function syncShiftedTimelineOrdersToBackend(listKey, fromIdx = 0, skipBackendId = null) {
+  const api = window.PortalAPI;
+  const list = state[listKey];
+  if (!api || !isAuthenticated || !Array.isArray(list)) return;
+  const updates = [];
+  for (let i = Math.max(0, fromIdx); i < list.length; i++) {
+    const item = list[i];
+    if (!item || item.backendId === null || item.backendId === undefined) continue;
+    if (skipBackendId !== null && String(item.backendId) === String(skipBackendId)) continue;
+    if (item._syncedNo === item.no) continue;
+    const payload = buildTimelinePayload(listKey, item, item.isPublished !== false);
+    const req = listKey === "niti"
+      ? api.updateNitiItem(item.backendId, payload)
+      : api.updateMahaprasadaItem(item.backendId, payload);
+    updates.push(
+      req.then((r) => {
+        if (r && r.ok) item._syncedNo = item.no;
+      }).catch(() => {})
+    );
+  }
+  if (updates.length) {
+    await Promise.all(updates);
   }
 }
 
@@ -876,10 +917,12 @@ function adaptAdminTimelineItem(item, idx, prefix) {
   const nowParts = getCurrentTimeParts();
   const startParts = parseAdminTimeParts(rawStart, nowParts.hour, nowParts.minute, nowParts.period);
   const endParts = parseAdminTimeParts(rawEnd, nowParts.hour, nowParts.minute, nowParts.period);
+  const resolvedNo = (mapped && mapped.no) || (idx + 1);
   return {
     id: item.id !== undefined && item.id !== null ? item.id : `${prefix}-${idx + 1}`,
     backendId: item.id !== undefined && item.id !== null ? item.id : null,
-    no: (mapped && mapped.no) || (idx + 1),
+    no: resolvedNo,
+    _syncedNo: resolvedNo,
     customNoMode: false,
     title: rawTitle,
     customTitle: rawTitle,
@@ -1413,6 +1456,10 @@ async function saveTimelineItemToBackend(listKey, idx, publishFlag, options) {
 
   // Permanently append saved name to dropdown catalog in fixed serial order
   registerSavedName(listKey, itemTitle);
+  row._syncedNo = row.no;
+
+  // Sync any sibling rows whose serial numbers shifted automatically
+  syncShiftedTimelineOrdersToBackend(listKey, 0, row.backendId);
 
   if (!opts.keepOpen) {
     activeEdit = { listKey: null, index: null };
@@ -1456,6 +1503,10 @@ async function deleteTimelineItem(ev, listKey, idx) {
   if (!api || !row) return;
   if (row.backendId === null || row.backendId === undefined) {
     state[listKey].splice(idx, 1);
+    const renumFrom = Math.min(idx, state[listKey].length);
+    const startNo = renumFrom === 0 ? 1 : ((Number(state[listKey][renumFrom - 1].no) || renumFrom) + 1);
+    renumberCascade(state[listKey], renumFrom, startNo);
+    syncShiftedTimelineOrdersToBackend(listKey, renumFrom);
     activeEdit = { listKey: null, index: null };
     if (!hasUnsavedRows(state[listKey])) {
       markSectionClean(listKey);
@@ -1475,8 +1526,12 @@ async function deleteTimelineItem(ev, listKey, idx) {
     handleApiFailure(res, `${entityLabel} ହଟାଇବା`);
     return;
   }
-  // Remove ONLY this row in-place; preserve original serial positions of all other rows
+  // Remove row and automatically renumber all subsequent rows seamlessly
   state[listKey].splice(idx, 1);
+  const renumFrom = Math.min(idx, state[listKey].length);
+  const startNo = renumFrom === 0 ? 1 : ((Number(state[listKey][renumFrom - 1].no) || renumFrom) + 1);
+  renumberCascade(state[listKey], renumFrom, startNo);
+  syncShiftedTimelineOrdersToBackend(listKey, renumFrom);
   activeEdit = { listKey: null, index: null };
   if (!hasUnsavedRows(state[listKey])) {
     markSectionClean(listKey);
@@ -1831,9 +1886,13 @@ function confirmAddItem() {
     isPublished: false
   };
 
-  // Preserve original serial positions of all saved rows; insert sorted by serial position
+  // Insert at requested position and automatically cascade serial numbers sequentially
   list.splice(insertIdx, 0, newItem);
-  list.sort((a, b) => (Number(a.no) || 0) - (Number(b.no) || 0));
+  if (insertIdx === 0 || (chosenPos <= list.length)) {
+    renumberCascade(list, insertIdx, chosenPos);
+  } else {
+    list.sort((a, b) => (Number(a.no) || 0) - (Number(b.no) || 0));
+  }
   const nextIdx = list.indexOf(newItem);
   activeEdit = { listKey, index: nextIdx >= 0 ? nextIdx : insertIdx };
   persist();
@@ -1845,37 +1904,56 @@ function onNumberOptionChange(listKey, idx, val) {
   const list = state[listKey];
   const row = list[idx];
   if (!row) return;
-  const savedY = window.scrollY;
+  const containerId = listKey === "mahaprasada" ? "mahaprasadaTimelineList" : "nitiTimelineList";
+  const rowEl = document.querySelector(`#${containerId} .timeline-row[data-row-idx="${idx}"]`);
+  const numField = rowEl ? rowEl.querySelector(".admin-editor-box .grid-3 .field") : null;
+
   if (val === "__CUSTOM_NO__") {
     row.customNoMode = true;
     persist();
-    renderTimeline(listKey);
-    window.scrollTo({ top: savedY, behavior: "instant" });
-    const containerId = listKey === "mahaprasada" ? "mahaprasadaTimelineList" : "nitiTimelineList";
-    const inp = document.querySelector(`#${containerId} .timeline-row[data-row-idx="${idx}"] input[type="number"]`);
-    if (inp && typeof inp.focus === "function") inp.focus({ preventScroll: true });
+    // Toggle custom input directly in-place — NEVER tear down DOM so mobile browser never scrolls to top!
+    if (numField) {
+      let inp = numField.querySelector('input[type="number"]');
+      if (!inp) {
+        inp = document.createElement("input");
+        inp.type = "number";
+        inp.min = "1";
+        inp.inputMode = "numeric";
+        inp.placeholder = "ନମ୍ବର ଲେଖନ୍ତୁ";
+        inp.value = String(row.no ?? (idx + 1));
+        inp.setAttribute("oninput", `onCustomNumberInput('${listKey}', ${idx}, this.value)`);
+        inp.style.marginTop = "6px";
+        numField.appendChild(inp);
+      }
+      if (typeof inp.focus === "function") {
+        setTimeout(() => inp.focus({ preventScroll: true }), 0);
+      }
+    }
     return;
   }
+
   row.customNoMode = false;
-  row.no = Math.max(1, parseInt(val, 10) || 1);
+  const targetNo = Math.max(1, parseInt(val, 10) || 1);
+  renumberCascade(list, idx, targetNo);
+  if (numField) {
+    const oldInp = numField.querySelector('input[type="number"]');
+    if (oldInp) oldInp.remove();
+  }
+  updateTimelineBadgesInPlace(listKey, idx);
   persist();
-  renderTimeline(listKey);
-  window.scrollTo({ top: savedY, behavior: "instant" });
+  syncShiftedTimelineOrdersToBackend(listKey, idx);
 }
 
 function onCustomNumberInput(listKey, idx, val) {
-  const row = state[listKey][idx];
+  const list = state[listKey];
+  const row = list[idx];
   if (!row) return;
   const num = parseInt(val, 10);
   if (Number.isNaN(num) || num < 1) return;
-  row.no = num;
+  // Cascade automatically from this row onward and update all badge numbers in-place (zero scroll jump, zero focus loss!)
+  renumberCascade(list, idx, num);
+  updateTimelineBadgesInPlace(listKey, idx);
   persist();
-  // Update only the badge text in-place so the input never loses focus or scrolls to top
-  const containerId = listKey === "mahaprasada" ? "mahaprasadaTimelineList" : "nitiTimelineList";
-  const badge = document.querySelector(`#${containerId} .timeline-row[data-row-idx="${idx}"] .step-badge`);
-  if (badge && row.status !== "ସମ୍ପୂର୍ଣ୍ଣ") {
-    badge.textContent = toOdiaNum(num);
-  }
 }
 
 function onStatusSelect(listKey, idx, val) {
@@ -2526,9 +2604,7 @@ function renderTimeline(listKey) {
           </div>
         `);
 
-    const badgeContent = statusLabel === "ସମ୍ପୂର୍ଣ୍ଣ"
-      ? `<i class="fa-solid fa-check" aria-hidden="true"></i>`
-      : esc(toOdiaNum(displayNo));
+    const badgeContent = esc(toOdiaNum(displayNo));
 
     return `
       <div class="timeline-row ${meta.rowClass}" data-row-idx="${idx}">
