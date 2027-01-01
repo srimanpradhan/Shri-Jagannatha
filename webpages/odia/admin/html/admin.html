@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>ପ୍ରଶାସନିକ ପରିଚାଳନା ଫଳକ</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="../css/admin.css?v=21">
+  <link rel="stylesheet" href="../css/admin.css?v=23">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="preconnect" href="https://shri-jagannatha-backend.onrender.com" crossorigin>
   <script>document.documentElement.setAttribute("data-sj-dom-state","loading");</script>
   <link rel="stylesheet" href="../../../../css/common.css?v=43">
 </head>
-<body class="has-two-level-nav admin-logged-out">
+<body class="has-two-level-nav admin-logged-out" data-admin-page="home">
   <nav class="golden-navbar" aria-label="ପ୍ରଶାସନିକ ନେଭିଗେସନ୍">
     <div class="nav-brand-row">
       <a href="../../html/home.html" class="left-section" aria-label="ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ — ମୁଖ୍ୟ ପୃଷ୍ଠା">
@@ -31,7 +31,7 @@
 
     <div class="nav-menu-row">
       <ul class="right-section">
-        <li class="nav-item" data-nav-key="home"><button type="button" class="nav-tab-btn" data-tab="home" onclick="switchTab('home')"><i class="fa-solid fa-house" aria-hidden="true"></i><span>ମୁଖ୍ୟ ପୃଷ୍ଠା</span></button></li>
+        <li class="nav-item" data-nav-key="home"><button type="button" class="nav-tab-btn active" data-tab="home" onclick="switchTab('home')"><i class="fa-solid fa-house" aria-hidden="true"></i><span>ମୁଖ୍ୟ ପୃଷ୍ଠା</span></button></li>
         <li class="nav-item" data-nav-key="niti"><button type="button" class="nav-tab-btn" data-tab="niti" onclick="switchTab('niti')"><i class="fa-solid fa-bell" aria-hidden="true"></i><span>ଆଜିର ନୀତି</span></button></li>
         <li class="nav-item" data-nav-key="mahaprasada"><button type="button" class="nav-tab-btn" data-tab="mahaprasada" onclick="switchTab('mahaprasada')"><i class="fa-solid fa-utensils" aria-hidden="true"></i><span>ମହାପ୍ରସାଦ</span></button></li>
         <li class="nav-item" data-nav-key="darshana"><button type="button" class="nav-tab-btn" data-tab="darshana" onclick="switchTab('darshana')"><i class="fa-solid fa-gopuram" aria-hidden="true"></i><span>ଦର୍ଶନ</span></button></li>
@@ -46,18 +46,12 @@
 
   <main class="page-shell">
     <section class="page-head-card">
-      <button type="button" class="back-home-btn" id="backHomeBtn" onclick="switchTab('home')" style="display:none;">
-        <i class="fa-solid fa-arrow-left"></i>
-        <span>ମୁଖ୍ୟ ପୃଷ୍ଠା</span>
-      </button>
-
       <div class="page-title-group">
         <h1 class="page-title" id="pageHeading">ପ୍ରଶାସନିକ ପରିଚାଳନା ଫଳକ</h1>
         <p class="list-sub-text" id="pageSubheading">ଶ୍ରୀ ଜଗନ୍ନାଥ ଧାମ ୱେବସାଇଟ ର ପରିଚାଳନା ପାଇଁ ଏକ ବ୍ୟବସ୍ଥିତ ଓ ସୁଗମ କେନ୍ଦ୍ର ।</p>
       </div>
 
       <div class="page-head-actions">
-        <button type="button" class="add-niti-btn" id="topAddBtn" onclick="openAddItemModal()" style="display:none;"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>ନୀତି ଯୋଡ଼ନ୍ତୁ</span></button>
         <button type="button" class="action-btn soft" id="adminLogoutBtn" onclick="handleAdminLogout()" style="display:none;"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span>ଲଗ୍‌ଆଉଟ୍</span></button>
       </div>
     </section>
@@ -136,209 +130,6 @@
         </div>
       </div>
     </section>
-
-    <section id="panel-niti" class="panel">
-      <div class="timeline-card" aria-label="ନୀତିକାନ୍ତି ତାଲିକା">
-        <div class="schedule-date-bar">
-          <div class="field">
-            <label for="nitiScheduleDate">ନୀତି ତାରିଖ</label>
-            <input type="date" id="nitiScheduleDate" onchange="onScheduleDateChange('niti', this.value)">
-          </div>
-          <div class="schedule-date-actions">
-            <span class="schedule-date-preview" id="nitiScheduleDatePreview"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <span>ତାରିଖ: _</span></span>
-            <button type="button" class="action-btn soft btn-delete-hover" onclick="clearScheduleDate('niti')"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ହଟାନ୍ତୁ</span></button>
-          </div>
-        </div>
-        <div class="timeline-list" id="nitiTimelineList" aria-busy="true">
-          <div class="timeline-row sj-skeleton-row" aria-hidden="true"><div class="node-col"><span class="sj-skeleton-block sj-skeleton-circle"></span></div><div class="niti-item-box sj-skeleton-card"><div class="niti-item-top"><span class="sj-skeleton-block sj-skeleton-title"></span><span class="sj-skeleton-block sj-skeleton-pill"></span></div><div class="niti-time-line"><span class="sj-skeleton-block sj-skeleton-line"></span><span class="sj-skeleton-block sj-skeleton-line is-short"></span></div></div><div class="right-mark-col"><span class="sj-skeleton-block sj-skeleton-circle is-sm"></span></div></div>
-          <div class="timeline-row sj-skeleton-row" aria-hidden="true"><div class="node-col"><span class="sj-skeleton-block sj-skeleton-circle"></span></div><div class="niti-item-box sj-skeleton-card"><div class="niti-item-top"><span class="sj-skeleton-block sj-skeleton-title"></span><span class="sj-skeleton-block sj-skeleton-pill"></span></div><div class="niti-time-line"><span class="sj-skeleton-block sj-skeleton-line"></span><span class="sj-skeleton-block sj-skeleton-line is-short"></span></div></div><div class="right-mark-col"><span class="sj-skeleton-block sj-skeleton-circle is-sm"></span></div></div>
-          <div class="timeline-row sj-skeleton-row" aria-hidden="true"><div class="node-col"><span class="sj-skeleton-block sj-skeleton-circle"></span></div><div class="niti-item-box sj-skeleton-card"><div class="niti-item-top"><span class="sj-skeleton-block sj-skeleton-title"></span><span class="sj-skeleton-block sj-skeleton-pill"></span></div><div class="niti-time-line"><span class="sj-skeleton-block sj-skeleton-line"></span><span class="sj-skeleton-block sj-skeleton-line is-short"></span></div></div><div class="right-mark-col"><span class="sj-skeleton-block sj-skeleton-circle is-sm"></span></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="panel-mahaprasada" class="panel">
-      <div class="timeline-card" aria-label="ମହାପ୍ରସାଦ ତାଲିକା">
-        <div class="schedule-date-bar">
-          <div class="field">
-            <label for="mahaScheduleDate">ମହାପ୍ରସାଦ ତାରିଖ</label>
-            <input type="date" id="mahaScheduleDate" onchange="onScheduleDateChange('mahaprasada', this.value)">
-          </div>
-          <div class="schedule-date-actions">
-            <span class="schedule-date-preview" id="mahaScheduleDatePreview"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <span>ତାରିଖ: _</span></span>
-            <button type="button" class="action-btn soft btn-delete-hover" onclick="clearScheduleDate('mahaprasada')"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ହଟାନ୍ତୁ</span></button>
-          </div>
-        </div>
-        <div class="timeline-list" id="mahaprasadaTimelineList" aria-busy="true">
-          <div class="timeline-row sj-skeleton-row" aria-hidden="true"><div class="node-col"><span class="sj-skeleton-block sj-skeleton-circle"></span></div><div class="niti-item-box sj-skeleton-card"><div class="niti-item-top"><span class="sj-skeleton-block sj-skeleton-title"></span><span class="sj-skeleton-block sj-skeleton-pill"></span></div><div class="niti-time-line"><span class="sj-skeleton-block sj-skeleton-line"></span><span class="sj-skeleton-block sj-skeleton-line is-short"></span></div></div><div class="right-mark-col"><span class="sj-skeleton-block sj-skeleton-circle is-sm"></span></div></div>
-          <div class="timeline-row sj-skeleton-row" aria-hidden="true"><div class="node-col"><span class="sj-skeleton-block sj-skeleton-circle"></span></div><div class="niti-item-box sj-skeleton-card"><div class="niti-item-top"><span class="sj-skeleton-block sj-skeleton-title"></span><span class="sj-skeleton-block sj-skeleton-pill"></span></div><div class="niti-time-line"><span class="sj-skeleton-block sj-skeleton-line"></span><span class="sj-skeleton-block sj-skeleton-line is-short"></span></div></div><div class="right-mark-col"><span class="sj-skeleton-block sj-skeleton-circle is-sm"></span></div></div>
-          <div class="timeline-row sj-skeleton-row" aria-hidden="true"><div class="node-col"><span class="sj-skeleton-block sj-skeleton-circle"></span></div><div class="niti-item-box sj-skeleton-card"><div class="niti-item-top"><span class="sj-skeleton-block sj-skeleton-title"></span><span class="sj-skeleton-block sj-skeleton-pill"></span></div><div class="niti-time-line"><span class="sj-skeleton-block sj-skeleton-line"></span><span class="sj-skeleton-block sj-skeleton-line is-short"></span></div></div><div class="right-mark-col"><span class="sj-skeleton-block sj-skeleton-circle is-sm"></span></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="panel-darshana" class="panel">
-      <div class="timeline-card">
-        <div class="grid-2">
-          <div class="field">
-            <label>ଦର୍ଶନ ସ୍ଥିତି</label>
-            <select id="dsStatus" onchange="onDarshanaStatusChange(this.value)">
-              <option value="open">ଚାଲୁଅଛି</option>
-              <option value="closed">ବନ୍ଦ ଅଛି</option>
-            </select>
-          </div>
-          <div class="field" id="dsTypeField">
-            <label>ଦର୍ଶନ ପ୍ରକାର</label>
-            <select id="dsType" onchange="onDarshanaTypeChange(this.value)">
-              <option value="SAHANAMELA">ସାହାଣ ମେଳା ଦର୍ଶନ</option>
-              <option value="BAHARA_KATHA">ବାହାର କାଠ</option>
-              <option value="BHITARA_KATHA">ଭିତର କାଠ</option>
-            </select>
-          </div>
-        </div>
-        <div class="darshana-preview-box" id="dsPreviewBox"></div>
-      </div>
-    </section>
-
-    <section id="panel-notice" class="panel">
-      <div class="timeline-card">
-        <div class="single-photo-stage">
-          <div class="photo-row">
-            <label class="upload-btn">
-              <i class="fa fa-upload"></i> ସୂଚନା ଫଟୋ ବାଛନ୍ତୁ
-              <input type="file" accept="image/*" id="noticePhotoInput" onchange="onNoticePhoto(this)">
-            </label>
-            <button type="button" class="action-btn soft btn-delete-hover" onclick="clearNoticePhoto()"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ହଟାନ୍ତୁ</span></button>
-            <button type="button" class="action-btn btn-unpublish-red" id="noticeUnpublishBtn" onclick="unpublishNotice()" style="display:none;"><i class="fa-regular fa-eye-slash" aria-hidden="true"></i><span>ଅପ୍ରକାଶ କରନ୍ତୁ</span></button>
-          </div>
-          <div id="noticePhotoPreviewWrap"></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="panel-hundi" class="panel">
-      <div class="timeline-card">
-        <div class="field">
-          <label>ତାରିଖ</label>
-          <input type="date" id="hundiDate" onchange="onHundiDateChange(this.value)">
-        </div>
-
-        <div class="hundi-item-card">
-          <div class="hundi-item-title"><i class="fa-solid fa-indian-rupee-sign"></i><span>ଟଙ୍କା</span></div>
-          <div class="field">
-            <label>ପରିମାଣ (₹)</label>
-            <input type="number" min="0" step="1" id="hundiCash" placeholder="ଟଙ୍କା ଲେଖନ୍ତୁ" oninput="onHundiCashInput(this.value)">
-          </div>
-        </div>
-
-        <div class="hundi-item-card">
-          <div class="hundi-item-title"><i class="fa-solid fa-coins"></i><span>ସୁନା</span></div>
-          <div class="hundi-weight-grid">
-            <div class="field">
-              <label>ଗ୍ରାମ</label>
-              <input type="number" min="0" step="1" id="goldGrams" placeholder="ଗ୍ରାମ" oninput="onHundiWeightInput('gold', 'grams', this.value)">
-            </div>
-            <div class="field">
-              <label>ମିଲିଗ୍ରାମ</label>
-              <input type="number" min="0" max="999" step="1" id="goldMg" placeholder="ମିଲିଗ୍ରାମ" oninput="onHundiWeightInput('gold', 'mg', this.value)">
-            </div>
-          </div>
-        </div>
-
-        <div class="hundi-item-card">
-          <div class="hundi-item-title"><i class="fa-solid fa-ring"></i><span>ରୂପା</span></div>
-          <div class="hundi-weight-grid">
-            <div class="field">
-              <label>ଗ୍ରାମ</label>
-              <input type="number" min="0" step="1" id="silverGrams" placeholder="ଗ୍ରାମ" oninput="onHundiWeightInput('silver', 'grams', this.value)">
-            </div>
-            <div class="field">
-              <label>ମିଲିଗ୍ରାମ</label>
-              <input type="number" min="0" max="999" step="1" id="silverMg" placeholder="ମିଲିଗ୍ରାମ" oninput="onHundiWeightInput('silver', 'mg', this.value)">
-            </div>
-          </div>
-        </div>
-
-        <div class="darshana-preview-box" id="hundiPreviewBox"></div>
-      </div>
-    </section>
-
-    <section id="panel-gallery" class="panel" aria-label="ଗ୍ୟାଲେରୀ ପରିଚାଳନା">
-      <div class="timeline-card">
-        <div id="galleryBackendNotice" class="admin-info-banner" role="status" hidden></div>
-
-        <div class="tab-switch-card" role="tablist" aria-label="ଗ୍ୟାଲେରୀ ଉପ-ବିଭାଗ">
-          <button type="button" class="tab-btn active" data-gsubtab="photos" role="tab" aria-selected="true" onclick="switchGallerySubTab('photos')">
-            <i class="fa-regular fa-image" aria-hidden="true"></i><span>ଫଟୋ</span>
-          </button>
-          <button type="button" class="tab-btn" data-gsubtab="videos" role="tab" aria-selected="false" onclick="switchGallerySubTab('videos')">
-            <i class="fa-solid fa-clapperboard" aria-hidden="true"></i><span>ଭିଡିଓ</span>
-          </button>
-        </div>
-
-        <div id="gallerySubPhotos" class="admin-gsubpanel">
-          <div class="photo-row admin-gallery-toolbar">
-            <label class="upload-btn">
-              <i class="fa fa-upload" aria-hidden="true"></i> ଫଟୋ ଅପଲୋଡ୍ କରନ୍ତୁ
-              <input type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple id="galleryPhotoUploadInput" onchange="onGalleryPhotoUpload(this)">
-            </label>
-            <span class="file-label" id="galleryPhotoStatus" style="max-width:none;"></span>
-          </div>
-          <div id="adminGalleryPhotosGrid" class="admin-media-grid"></div>
-          <div id="adminGalleryPhotosLoadMore" class="admin-show-more-wrap" hidden></div>
-        </div>
-
-        <div id="gallerySubVideos" class="admin-gsubpanel" hidden>
-          <p class="admin-hint-text">ପ୍ରତିଟି ଭିଡିଓ ପାଇଁ ରେକର୍ଡିଂ/ଘଟଣା ତାରିଖ ଦିଅନ୍ତୁ। ନୂଆ ବିଶେଷ ଭିଡିଓ ଯୋଡ଼ିବା ପାଇଁ ଉପର ଡାହାଣ ପଟେ ଥିବା “ଯୋଡ଼ନ୍ତୁ” ବଟନ୍ ଦବାନ୍ତୁ।</p>
-          <h3 class="admin-video-section-heading"><i class="fa-solid fa-clapperboard" aria-hidden="true"></i><span>ଦୈନିକ ଭିଡିଓ</span></h3>
-          <div id="adminDailyVideosList" class="admin-video-slot-list"></div>
-
-          <h3 class="admin-video-section-heading" style="margin-top:20px;"><i class="fa-solid fa-star" aria-hidden="true"></i><span>ବିଶେଷ ଭିଡିଓ</span></h3>
-          <div id="adminSpecialVideosList" class="admin-video-slot-list"></div>
-          <div id="adminSpecialVideosLoadMore" class="admin-show-more-wrap" hidden></div>
-        </div>
-
-        <div class="admin-media-library-box">
-          <div class="admin-media-library-head">
-            <h3 class="hundi-item-title" style="margin:0;"><i class="fa-solid fa-cloud" aria-hidden="true"></i><span>ବ୍ୟାକଏଣ୍ଡ ମିଡିଆ ଲାଇବ୍ରେରୀ</span></h3>
-            <span class="file-label" id="adminMediaLibraryCount" style="max-width:none;"></span>
-          </div>
-          <div id="adminMediaLibraryList" class="admin-media-library-list"></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="panel-sangeet" class="panel" aria-label="ସଙ୍ଗୀତ ପରିଚାଳନା">
-      <div class="timeline-card">
-        <div class="hundi-item-card" style="margin-bottom:14px;">
-          <div class="hundi-item-title"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i><span>ସଙ୍ଗୀତ ଅପଲୋଡ୍ କରନ୍ତୁ</span></div>
-          <p class="file-label" style="max-width:none;">MP3, WAV, OGG, M4A, AAC କିମ୍ବା FLAC ବାଛନ୍ତୁ। ପ୍ରତ୍ୟେକ ଫାଇଲ୍ 25 MB ମଧ୍ୟରେ ହେବା ଦରକାର। ଗୀତଗୁଡ଼ିକ ପ୍ରଥମେ ଡ୍ରାଫ୍ଟ ଭାବେ ସେଭ୍ ହେବ।</p>
-          <div class="grid-2">
-            <div class="field">
-              <label for="sangeetBatchArtist">ଗାୟକ / କଳାକାର (ଇଚ୍ଛାଧୀନ)</label>
-              <input type="text" id="sangeetBatchArtist" maxlength="255" placeholder="କଳାକାରଙ୍କ ନାମ">
-            </div>
-            <div class="field">
-              <label for="sangeetBatchAudioInput">ଗୀତ ଫାଇଲ୍ (ଏକାଥରେ ଅନେକ)</label>
-              <input type="file" id="sangeetBatchAudioInput" accept=".mp3,.wav,.ogg,.m4a,.aac,.flac,audio/*" multiple onchange="onSangeetAudioBatchUpload(this)">
-            </div>
-          </div>
-          <p id="sangeetBatchUploadStatus" class="file-label" style="max-width:none;" aria-live="polite">ଏଯାଏଁ କୌଣସି ଗୀତ ଅପଲୋଡ୍ ହୋଇନାହିଁ।</p>
-        </div>
-        <div id="sangeetBackendSongsList" class="admin-video-slot-list"></div>
-      </div>
-    </section>
-
-    <div class="save-only-wrap">
-      <button type="button" class="main-draft-btn" onclick="saveAll(false)">
-        <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
-        <span>ଡ୍ରାଫ୍ଟ</span>
-      </button>
-      <button type="button" class="main-save-btn btn-save-green" onclick="saveAll(true)">
-        <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>
-        <span>ସେଭ୍</span>
-      </button>
-    </div>
   </main>
 
   <div class="modal-backdrop" id="langModal" role="dialog" aria-modal="true" aria-labelledby="langModalTitle" onclick="closeLangModal(event)">
@@ -363,26 +154,6 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="action-btn" onclick="applyLangModal()">ଠିକ୍ ଅଛି</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="addNitiModal" onclick="closeAddModal(event)">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <div class="modal-header">
-        <h3 class="modal-title">କେଉଁ ନମ୍ବରରେ ଯୋଡ଼ିବେ?</h3>
-        <button type="button" class="modal-close" onclick="closeAddModal()">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div class="field">
-          <label>ନମ୍ବର</label>
-          <select id="insertPositionSelect" onchange="onModalPosSelect(this.value)"></select>
-          <input type="number" id="insertCustomPosInput" min="1" placeholder="କଷ୍ଟମ୍ ନମ୍ବର ଲେଖନ୍ତୁ" style="display:none;" oninput="onModalCustomPosInput(this.value)">
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="action-btn soft" onclick="closeAddModal()"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ବାତିଲ୍</span></button>
-        <button type="button" class="action-btn" onclick="confirmAddItem()"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>ଯୋଡ଼ନ୍ତୁ</span></button>
       </div>
     </div>
   </div>
@@ -413,9 +184,9 @@
     </div>
   </footer>
 
-  <script src="../js/admin.js?v=31"></script>
+  <script src="../js/admin.js?v=34"></script>
   <script src="../../../../js/portal-config.js?v=5" defer></script>
-  <script src="../../../../js/portal-api.js?v=12" defer></script>
+  <script src="../../../../js/portal-api.js?v=13" defer></script>
   <script src="../../../../js/portal-nav.js?v=2" defer></script>
   <script src="../../../../js/portal-skeleton.js?v=4" defer></script>
 </body>

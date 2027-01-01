@@ -263,10 +263,14 @@ function renderNitiTimeline(itemsOverride, emptyMessage) {
     }
     // Upcoming and waiting Nitis: title + status pill only, no timing
 
+    const badgeHtml = state === "done"
+      ? `<i class="fa-solid fa-check" aria-hidden="true"></i>`
+      : escapeHtml(displayNo);
+
     return `
       <div class="timeline-row ${meta.rowClass}">
         <div class="node-col">
-          <span class="step-badge">${escapeHtml(displayNo)}</span>
+          <span class="step-badge">${badgeHtml}</span>
         </div>
 
         <div class="niti-item-box">

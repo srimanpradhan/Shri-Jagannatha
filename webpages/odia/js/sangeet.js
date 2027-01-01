@@ -573,6 +573,36 @@
       });
     });
 
+    // Auto-group songs by singer/artist/album name into folders when no explicit album links them
+    let autoAlbumIdx = 0;
+    songsById.forEach((song) => {
+      if (song.albumIds.length > 0 || !song.artist) return;
+      const artistName = String(song.artist).trim();
+      if (!artistName) return;
+      const artistKey = `artist:${artistName.toLowerCase()}`;
+      let folder = albumsById.get(artistKey);
+      if (!folder) {
+        autoAlbumIdx += 1;
+        folder = {
+          id: artistKey,
+          name: artistName,
+          names: { [lang]: artistName },
+          aliases: [artistName],
+          coverUrl: `../../../images/album${autoAlbumIdx}.jpg`,
+          songIds: [],
+          addedTimestamp: song.addedTimestamp,
+          playCount: null
+        };
+        albumsById.set(artistKey, folder);
+      }
+      if (!folder.songIds.includes(song.id)) {
+        folder.songIds.push(song.id);
+      }
+      if (!song.albumIds.includes(artistKey)) {
+        song.albumIds.push(artistKey);
+      }
+    });
+
     albumsById.forEach((album) => {
       let maxTs = album.addedTimestamp;
       let totalPlays = album.playCount;

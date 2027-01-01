@@ -307,14 +307,16 @@ body {
 
 .niti-item-top {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 
 .niti-item-title {
   margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
   font-size: 18.5px;
   font-weight: bold;
   color: var(--ink-primary);
@@ -337,6 +339,9 @@ body {
   font-weight: bold;
   color: #FFFFFF;
   white-space: nowrap;
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  align-self: flex-start;
 }
 
 .pill-done {

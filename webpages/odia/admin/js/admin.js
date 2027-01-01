@@ -8,6 +8,18 @@ let mahaprasadaInfoRecords = [];
 let mediaLibrary = [];
 let mediaLibraryVisibleCount = 24;
 let availableLanguages = [];
+let sangeetBackendLoading = false;
+const ADMIN_SESSION_FLAG_KEY = "sj_admin_session_active";
+
+function markAdminSessionActive() {
+  try { sessionStorage.setItem(ADMIN_SESSION_FLAG_KEY, "1"); } catch (_) {}
+}
+function hadAdminSessionActive() {
+  try { return sessionStorage.getItem(ADMIN_SESSION_FLAG_KEY) === "1"; } catch (_) { return false; }
+}
+function clearAdminSessionActive() {
+  try { sessionStorage.removeItem(ADMIN_SESSION_FLAG_KEY); } catch (_) {}
+}
 
 const ODIA_DIGITS = ["୦","୧","୨","୩","୪","୫","୬","୭","୮","୯"];
 function toOdiaNum(val) {
@@ -207,26 +219,16 @@ const STATUSES = ["ଚାଲୁଅଛି", "ସମ୍ପୂର୍ଣ୍ଣ", "�
 const HOURS = ["01","02","03","04","05","06","07","08","09","10","11","12"];
 const MINUTES = Array.from({ length: 60 }, (_, i) => String(i).padStart(2, "0"));
 
-const NITI_CATALOG = [
-  { title: "ଦ୍ୱାରଫିଟା", startH: "04", startM: "30", startP: "AM", endH: "05", endM: "30", endP: "AM", info: "ଶ୍ରୀମନ୍ଦିରର ମୁଖ୍ୟ ଦ୍ୱାର ଖୋଲାଯାଏ। ପୁଜାରୀମାନେ ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କ ଦର୍ଶନ ପାଇଁ ଦ୍ୱାର ଖୋଲନ୍ତି।" },
-  { title: "ମଙ୍ଗଳ ଆଳତି", startH: "05", startM: "30", startP: "AM", endH: "06", endM: "00", endP: "AM", info: "ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କ ମଙ୍ଗଳ ଆଳତି କରାଯାଏ।" },
-  { title: "ମଇଲମ", startH: "06", startM: "00", startP: "AM", endH: "06", endM: "30", endP: "AM", info: "ମଙ୍ଗଳ ଆଳତି ପରେ ଭଗବାନଙ୍କର ଶୃଙ୍ଗାର ଓ ବେଶ ପ୍ରସ୍ତୁତି ହୁଏ।" },
-  { title: "ଅବକାଶ", startH: "06", startM: "30", startP: "AM", endH: "07", endM: "00", endP: "AM", info: "ଭଗବାନ ଶ୍ରୀଜଗନ୍ନାଥ, ବଳଭଦ୍ର ଓ ସୁଭଦ୍ରାଙ୍କୁ ସ୍ନାନ ଓ ଦିନଚର୍ଯ୍ୟା ସେବା ସମ୍ପନ୍ନ ହୁଏ।" },
-  { title: "ବେଶ ଲାଗି", startH: "07", startM: "15", startP: "AM", endH: "07", endM: "30", endP: "AM", info: "ଭଗବାନଙ୍କୁ ବସ୍ତ୍ର, ଫୁଲମାଳା ଓ ଅଳଙ୍କାର ଲାଗି କରାଯାଏ।" },
-  { title: "ରୋଷ ହୋମ", startH: "07", startM: "30", startP: "AM", endH: "07", endM: "40", endP: "AM", info: "ମନ୍ଦିର ରୋଷଶାଳାରେ ପବିତ୍ର ହୋମ ନୀତି ହୁଏ।" },
-  { title: "ସୂର୍ଯ୍ୟ ପୂଜା", startH: "07", startM: "40", startP: "AM", endH: "07", endM: "50", endP: "AM", info: "ସୂର୍ଯ୍ୟଦେବଙ୍କ ପୂଜା କରାଯାଏ।" },
-  { title: "ଦ୍ୱାରପାଳ ପୂଜା", startH: "07", startM: "50", startP: "AM", endH: "08", endM: "00", endP: "AM", info: "ଦ୍ୱାରପାଳମାନଙ୍କ ପୂଜା ସମ୍ପନ୍ନ ହୁଏ।" },
-  { title: "ଗୋପାଳ ବଲ୍ଲଭ", startH: "08", startM: "00", startP: "AM", endH: "09", endM: "00", endP: "AM", info: "ପ୍ରଭାତକାଳୀନ ଭୋଗ ଅର୍ପଣ କରାଯାଏ।" },
-  { title: "ସକାଳ ଧୂପ", startH: "09", startM: "00", startP: "AM", endH: "10", endM: "00", endP: "AM", info: "ଦିନର ମୁଖ୍ୟ ସକାଳ ଭୋଗ ସେବା।" },
-  { title: "ଭୋଗ ମଣ୍ଡପ", startH: "11", startM: "00", startP: "AM", endH: "12", endM: "00", endP: "PM", info: "ଭୋଗମଣ୍ଡପରେ ଭୋଗ ଅର୍ପଣ ହୁଏ।" },
-  { title: "ମଧ୍ୟାହ୍ନ ଧୂପ", startH: "12", startM: "00", startP: "PM", endH: "06", endM: "00", endP: "PM", info: "ମଧ୍ୟାହ୍ନ ଭୋଗ ସେବା ଅନୁଷ୍ଠିତ ହୁଏ।" },
-  { title: "ସନ୍ଧ୍ୟା ଆଳତି", startH: "06", startM: "00", startP: "PM", endH: "06", endM: "30", endP: "PM", info: "ସନ୍ଧ୍ୟା ଆଳତି କରାଯାଏ।" },
-  { title: "ସନ୍ଧ୍ୟା ଧୂପ", startH: "06", startM: "30", startP: "PM", endH: "08", endM: "00", endP: "PM", info: "ସନ୍ଧ୍ୟା ଭୋଗ ଅର୍ପଣ କରାଯାଏ।" },
-  { title: "ମଇଲମ ଓ ଚନ୍ଦନ ଲାଗି", startH: "08", startM: "00", startP: "PM", endH: "09", endM: "00", endP: "PM", info: "ଚନ୍ଦନ ଲେପ ଲାଗି ହୁଏ।" },
-  { title: "ବଡ଼ ସିଂହାର ବେଶ", startH: "09", startM: "00", startP: "PM", endH: "10", endM: "30", endP: "PM", info: "ବଡ଼ ସିଂହାର ବେଶ ଓ ଶୃଙ୍ଗାର ହୁଏ।" },
-  { title: "ବଡ଼ ସିଂହାର ଧୂପ", startH: "10", startM: "30", startP: "PM", endH: "11", endM: "00", endP: "PM", info: "ରାତ୍ରି ଭୋଗ ସେବା।" },
-  { title: "ଖଟସେଜ ଲାଗି ଓ ପହୁଡ଼", startH: "11", startM: "00", startP: "PM", endH: "11", endM: "30", endP: "PM", info: "ଖଟସେଜ ଲାଗି ଓ ପହୁଡ଼ ନୀତି।" }
-];
+function getCurrentTimeParts() {
+  const now = new Date();
+  let h = now.getHours();
+  const m = String(now.getMinutes()).padStart(2, "0");
+  const p = h >= 12 ? "PM" : "AM";
+  h = h % 12 || 12;
+  return { hour: String(h).padStart(2, "0"), minute: m, period: p };
+}
+
+const NITI_CATALOG = [];
 
 const MAHAPRASADA_CATALOG = [
   { title: "ସକାଳ ଧୂପ ପୂଜା", startH: "01", startM: "05", startP: "PM", endH: "01", endM: "15", endP: "PM", info: "ସକାଳ ଧୂପ ପୂଜା ଓ ମହାପ୍ରସାଦ ସେବା।" },
@@ -314,15 +316,35 @@ function applyAutoStatuses(list, changedIdx, chosenStatus, listKey) {
       ? "ସମ୍ପୂର୍ଣ୍ଣ"
       : (chosenStatus === "ଅପେକ୍ଷାରତ" ? "ଅପେକ୍ଷାରତ" : "ଆଗାମୀ"));
   row.status = normalized;
-  if (normalized === "ଚାଲୁଅଛି" && listKey !== "mahaprasada") {
-    row.endTime = "";
+  if (normalized === "ଚାଲୁଅଛି") {
+    if (!row.startH || row.startH === "--") {
+      const now = getCurrentTimeParts();
+      row.startH = now.hour;
+      row.startM = now.minute;
+      row.startP = now.period;
+    }
+    if (listKey !== "mahaprasada") {
+      row.endTime = "";
+    }
+  } else if (normalized === "ସମ୍ପୂର୍ଣ୍ଣ") {
+    const now = getCurrentTimeParts();
+    if (!row.endH || row.endH === "--") {
+      row.endH = now.hour;
+      row.endM = now.minute;
+      row.endP = now.period;
+    }
+    if (!row.startH || row.startH === "--") {
+      row.startH = now.hour;
+      row.startM = now.minute;
+      row.startP = now.period;
+    }
   } else if (normalized === "ଆଗାମୀ" || normalized === "ଅପେକ୍ଷାରତ") {
     row.startTime = "";
     row.endTime = "";
   }
 }
 
-const SAVED_NAMES_STORAGE_KEY = "sri_mandira_saved_names_v1";
+const SAVED_NAMES_STORAGE_KEY = "sri_mandira_saved_names_v2";
 
 function loadSavedNamesStore() {
   const base = {
@@ -457,7 +479,7 @@ function saveAdminDraft() {
 function applyPreBootDraft() {
   const draft = readAdminDraftStorage();
   if (!draft) return;
-  if (draft.currentTab && VALID_ADMIN_TABS.includes(draft.currentTab)) {
+  if (!getDeclaredAdminPage() && draft.currentTab && VALID_ADMIN_TABS.includes(draft.currentTab)) {
     currentTab = draft.currentTab;
   }
   if (draft.dirtySections && typeof draft.dirtySections === "object") {
@@ -517,7 +539,7 @@ function restoreBackendDraftsAfterLoad() {
     editingSpecialIndex = typeof draft.galleryDraft.editingSpecialIndex === "number" ? draft.galleryDraft.editingSpecialIndex : -1;
     restored = true;
   }
-  if (draft.currentTab && VALID_ADMIN_TABS.includes(draft.currentTab)) {
+  if (!getDeclaredAdminPage() && draft.currentTab && VALID_ADMIN_TABS.includes(draft.currentTab)) {
     currentTab = draft.currentTab;
   }
   if (draft.activeEdit && draft.activeEdit.listKey && Number.isInteger(draft.activeEdit.index)) {
@@ -535,8 +557,24 @@ function loadState() {
   return cloneValue(DEFAULT_STATE);
 }
 
+const ADMIN_SECTION_PAGES = {
+  home: "admin.html",
+  niti: "niti-admin.html",
+  mahaprasada: "mahaprasada-admin.html",
+  darshana: "darshana-admin.html",
+  notice: "notice-admin.html",
+  hundi: "hundi-admin.html",
+  gallery: "gallery-admin.html",
+  sangeet: "sangeet-admin.html"
+};
+
+function getDeclaredAdminPage() {
+  const pageAttr = document.body && document.body.dataset ? String(document.body.dataset.adminPage || "").trim() : "";
+  return VALID_ADMIN_TABS.includes(pageAttr) ? pageAttr : "";
+}
+
 let state = loadState();
-let currentTab = "home";
+let currentTab = getDeclaredAdminPage() || "home";
 let activeEdit = { listKey: null, index: null };
 let modalListKey = "niti";
 let modalChosenPos = 1;
@@ -551,6 +589,7 @@ function persist() {
 
 function notify(msg) {
   const el = document.getElementById("toast");
+  if (!el) return;
   el.textContent = msg;
   el.classList.add("show");
   clearTimeout(toastTimer);
@@ -603,6 +642,13 @@ function setAuthUi(loggedIn, message, tone) {
 
   if (document.body && document.body.classList) {
     document.body.classList.toggle("admin-logged-out", !isAuthenticated);
+    if (!isAuthenticated) {
+      document.body.classList.remove("admin-in-section");
+    }
+  }
+  if (!isAuthenticated) {
+    const sectionHeader = document.getElementById("adminSectionHeader");
+    if (sectionHeader) sectionHeader.hidden = true;
   }
 
   if (msgEl) {
@@ -640,6 +686,7 @@ function setLoginBtnBusy(busy) {
 
 function handleApiFailure(res, contextLabel) {
   if (res && res.unauthenticated) {
+    clearAdminSessionActive();
     setAuthUi(false, "ସେସନ୍ ସମାପ୍ତ ହୋଇଛି। ଦୟାକରି ପୁଣି ଲଗ୍‌ଇନ୍ କରନ୍ତୁ।", "error");
     notify("ସେସନ୍ ସମାପ୍ତ ହୋଇଛି। ଦୟାକରି ପୁଣି ଲଗ୍‌ଇନ୍ କରନ୍ତୁ।");
     return true;
@@ -697,14 +744,16 @@ async function handleAdminLogin() {
 
   if (passEl) passEl.value = "";
   resetPasswordVisibility();
+  markAdminSessionActive();
   setAuthUi(true, "");
-  await loadAllFromBackend();
+  await loadAllFromBackend(res.noticesRes);
   notify("ଲଗ୍‌ଇନ୍ ସଫଳ ହେଲା");
 }
 
 async function handleAdminLogout() {
   const api = window.PortalAPI;
   if (api) await api.logout();
+  clearAdminSessionActive();
   state = cloneValue(DEFAULT_STATE);
   noticesList = [];
   hundiRecords = [];
@@ -730,6 +779,11 @@ async function handleAdminLogout() {
   }
   backendSynced = false;
   resetPasswordVisibility();
+  const declaredPage = getDeclaredAdminPage();
+  if (declaredPage && declaredPage !== "home") {
+    window.location.replace("admin.html");
+    return;
+  }
   setAuthUi(false, "ଆପଣ ସଫଳତାର ସହ ଲଗ୍‌ଆଉଟ୍ ହୋଇଛନ୍ତି।", "success");
   notify("ଲଗ୍‌ଆଉଟ୍ ହୋଇଗଲା");
 }
@@ -764,8 +818,8 @@ function buildTimelinePayload(listKey, row, publishOverride) {
     finalStart = "";
     finalEnd = "";
   } else if (isMaha) {
-    finalStart = "";
     finalEnd = row.endTime || formattedEnd;
+    finalStart = row.startTime || formattedStart;
   } else {
     finalStart = row.startTime || formattedStart;
     finalEnd = isLive ? "" : (row.endTime || formattedEnd);
@@ -819,9 +873,9 @@ function adaptAdminTimelineItem(item, idx, prefix) {
   const rawTitle = (mapped && mapped.title) || item.title || "";
   const rawStart = (mapped && mapped.startTime) || item.startTime || "";
   const rawEnd = (mapped && mapped.endTime) || item.endTime || "";
-  const mahaEffectiveEnd = rawEnd || (isMaha ? rawStart : "");
-  const startParts = parseAdminTimeParts(rawStart, "05", "00", "AM");
-  const endParts = parseAdminTimeParts(isMaha ? mahaEffectiveEnd : rawEnd, "06", "00", "AM");
+  const nowParts = getCurrentTimeParts();
+  const startParts = parseAdminTimeParts(rawStart, nowParts.hour, nowParts.minute, nowParts.period);
+  const endParts = parseAdminTimeParts(rawEnd, nowParts.hour, nowParts.minute, nowParts.period);
   return {
     id: item.id !== undefined && item.id !== null ? item.id : `${prefix}-${idx + 1}`,
     backendId: item.id !== undefined && item.id !== null ? item.id : null,
@@ -837,8 +891,8 @@ function adaptAdminTimelineItem(item, idx, prefix) {
     endH: endParts.hour,
     endM: endParts.minute,
     endP: endParts.period,
-    startTime: isUpcoming || isMaha ? "" : rawStart,
-    endTime: isUpcoming || (!isMaha && isLive) ? "" : (isMaha ? mahaEffectiveEnd : rawEnd),
+    startTime: isUpcoming ? "" : rawStart,
+    endTime: isUpcoming || (!isMaha && isLive) ? "" : rawEnd,
     nitiType: item.nitiType || "DAILY",
     photo: "",
     photoName: "",
@@ -848,43 +902,69 @@ function adaptAdminTimelineItem(item, idx, prefix) {
   };
 }
 
-async function loadAllFromBackend() {
+async function loadAllFromBackend(prefetchedNoticesRes) {
   const api = window.PortalAPI;
   if (!api) return;
+
+  const pageKey = getDeclaredAdminPage() || currentTab || "home";
+  const needDarshan = pageKey === "home" || pageKey === "darshana";
+  const needNiti = pageKey === "home" || pageKey === "niti";
+  const needMahaInfo = pageKey === "mahaprasada";
+  const needMahaItems = pageKey === "home" || pageKey === "mahaprasada";
+  const needHundi = pageKey === "home" || pageKey === "hundi";
+  const needNotices = (pageKey === "home" || pageKey === "notice") && !prefetchedNoticesRes;
+  const needMedia = pageKey === "gallery";
+  const needGallery = pageKey === "home" || pageKey === "gallery";
+  const needSangeet = pageKey === "home" || pageKey === "sangeet";
 
   isBackendLoading = true;
   if (!backendSynced) renderAll();
 
-  let darshanRes, nitiRes, mahaInfoRes, mahaItemsRes, hundiRes, noticesRes, mediaRes, langRes;
+  let darshanRes = null, nitiRes = null, mahaInfoRes = null, mahaItemsRes = null;
+  let hundiRes = null, noticesRes = prefetchedNoticesRes || null, mediaRes = null, sangeetRes = null;
   try {
-    [darshanRes, nitiRes, mahaInfoRes, mahaItemsRes, hundiRes, noticesRes, mediaRes, langRes] = await Promise.all([
-      api.getDarshanStatus(),
-      api.listAdminNitiItems(),
-      api.listAdminMahaprasada(),
-      api.listAdminMahaprasadaItems(),
-      api.listAdminHundi(),
-      api.listNotices(),
-      api.listMedia(),
-      api.getLanguages()
+    const tasks = await Promise.all([
+      needDarshan ? api.getDarshanStatus() : Promise.resolve(null),
+      needNiti ? api.listAdminNitiItems() : Promise.resolve(null),
+      needMahaInfo ? api.listAdminMahaprasada() : Promise.resolve(null),
+      needMahaItems ? api.listAdminMahaprasadaItems() : Promise.resolve(null),
+      needHundi ? api.listAdminHundi() : Promise.resolve(null),
+      needNotices ? api.listNotices() : Promise.resolve(prefetchedNoticesRes || null),
+      needMedia ? api.listMedia() : Promise.resolve(null),
+      needSangeet && typeof api.listAdminMusicSongs === "function" ? api.listAdminMusicSongs() : Promise.resolve(null)
     ]);
+    [darshanRes, nitiRes, mahaInfoRes, mahaItemsRes, hundiRes, noticesRes, mediaRes, sangeetRes] = tasks;
   } finally {
     isBackendLoading = false;
   }
 
-  if ([nitiRes, mahaInfoRes, mahaItemsRes, hundiRes, noticesRes, mediaRes].some((r) => r && r.unauthenticated)) {
-    setAuthUi(false, "ପ୍ରଶାସନିକ ତଥ୍ୟ ଦେଖିବା ପାଇଁ ଦୟାକରି ଲଗ୍‌ଇନ୍ କରନ୍ତୁ।");
+  const adminResponses = [nitiRes, mahaInfoRes, mahaItemsRes, hundiRes, noticesRes, mediaRes, sangeetRes].filter(Boolean);
+  if (adminResponses.some((r) => r && r.unauthenticated)) {
+    const hadSession = hadAdminSessionActive();
+    clearAdminSessionActive();
+    const declaredPage = getDeclaredAdminPage();
+    if (declaredPage && declaredPage !== "home") {
+      window.location.replace("admin.html");
+      return;
+    }
+    setAuthUi(
+      false,
+      hadSession ? "ସେସନ୍ ସମାପ୍ତ ହୋଇଛି। ଦୟାକରି ପୁଣି ଲଗ୍‌ଇନ୍ କରନ୍ତୁ।" : "ପ୍ରଶାସନିକ ତଥ୍ୟ ଦେଖିବା ପାଇଁ ଦୟାକରି ଲଗ୍‌ଇନ୍ କରନ୍ତୁ।",
+      hadSession ? "error" : "info"
+    );
     return;
   }
 
-  if ([nitiRes, mahaInfoRes, mahaItemsRes, hundiRes, noticesRes, mediaRes].some((r) => r && r.forbidden)) {
-    setAuthUi(false, "ଏହି ଖାତାରେ ADMIN ଅଧିକାର ନାହିଁ (403 Forbidden)।");
+  if (adminResponses.some((r) => r && r.forbidden)) {
+    setAuthUi(false, "ଏହି ଖାତାରେ ADMIN ଅଧିକାର ନାହିଁ (403 Forbidden)।", "error");
     return;
   }
 
+  markAdminSessionActive();
   setAuthUi(true, "");
   backendSynced = true;
 
-  if (darshanRes.ok && darshanRes.data) {
+  if (darshanRes && darshanRes.ok && darshanRes.data) {
     const d = api.mapDarshanFromApi(darshanRes.data);
     if (d) {
       state.darshana = {
@@ -896,21 +976,21 @@ async function loadAllFromBackend() {
     }
   }
 
-  if (nitiRes.ok && Array.isArray(nitiRes.data)) {
+  if (nitiRes && nitiRes.ok && Array.isArray(nitiRes.data)) {
     state.niti = nitiRes.data.map((item, idx) => adaptAdminTimelineItem(item, idx, "n"));
     registerSavedNamesFromList("niti", state.niti);
   }
 
-  if (mahaInfoRes.ok && Array.isArray(mahaInfoRes.data)) {
+  if (mahaInfoRes && mahaInfoRes.ok && Array.isArray(mahaInfoRes.data)) {
     mahaprasadaInfoRecords = mahaInfoRes.data;
   }
 
-  if (mahaItemsRes.ok && Array.isArray(mahaItemsRes.data)) {
+  if (mahaItemsRes && mahaItemsRes.ok && Array.isArray(mahaItemsRes.data)) {
     state.mahaprasada = mahaItemsRes.data.map((item, idx) => adaptAdminTimelineItem(item, idx, "m"));
     registerSavedNamesFromList("mahaprasada", state.mahaprasada);
   }
 
-  if (hundiRes.ok && Array.isArray(hundiRes.data)) {
+  if (hundiRes && hundiRes.ok && Array.isArray(hundiRes.data)) {
     hundiRecords = hundiRes.data;
     const firstHundi = hundiRecords[0];
     if (firstHundi) {
@@ -934,7 +1014,7 @@ async function loadAllFromBackend() {
     }
   }
 
-  if (noticesRes.ok && Array.isArray(noticesRes.data)) {
+  if (noticesRes && noticesRes.ok && Array.isArray(noticesRes.data)) {
     noticesList = noticesRes.data;
     const firstNotice = noticesList[0];
     if (firstNotice) {
@@ -949,17 +1029,20 @@ async function loadAllFromBackend() {
     }
   }
 
-  if (mediaRes.ok && Array.isArray(mediaRes.data)) {
+  if (mediaRes && mediaRes.ok && Array.isArray(mediaRes.data)) {
     mediaLibrary = mediaRes.data;
   }
 
-  if (langRes.ok && Array.isArray(langRes.data)) {
-    availableLanguages = langRes.data;
+  if (sangeetRes && sangeetRes.ok && Array.isArray(sangeetRes.data)) {
+    sangeetBackendSongs = sangeetRes.data;
+    sangeetBackendLoaded = true;
   }
 
-  await loadGalleryMetadataIfConfigured();
+  if (needGallery) {
+    await loadGalleryMetadataIfConfigured();
+  }
   const restoredAny = restoreBackendDraftsAfterLoad();
-  switchTab(currentTab);
+  switchTab(getDeclaredAdminPage() || currentTab);
   if (restoredAny) {
     notify("ଅସେଭ୍ ହୋଇଥିବା ଡ୍ରାଫ୍ଟ ପୁନରୁଦ୍ଧାର ହେଲା।");
   }
@@ -1408,11 +1491,19 @@ async function deleteTimelineItem(ev, listKey, idx) {
 
 function updateHeaderChrome() {
   const meta = SECTION_META[currentTab] || SECTION_META.home;
-  document.getElementById("pageHeading").textContent = meta.title;
-  document.getElementById("pageSubheading").textContent = meta.subheading;
+  const headingEl = document.getElementById("pageHeading");
+  const subEl = document.getElementById("pageSubheading");
+  if (headingEl) headingEl.textContent = meta.title;
+  if (subEl) subEl.textContent = meta.subheading;
 
-  const backBtn = document.getElementById("backHomeBtn");
-  backBtn.style.display = currentTab === "home" ? "none" : "inline-flex";
+  const inSection = isAuthenticated && currentTab !== "home";
+  if (document.body && document.body.classList) {
+    document.body.classList.toggle("admin-in-section", inSection);
+  }
+  const sectionHeader = document.getElementById("adminSectionHeader");
+  const sectionTitleEl = document.getElementById("adminHeaderTitle");
+  if (sectionHeader) sectionHeader.hidden = !inSection;
+  if (sectionTitleEl) sectionTitleEl.textContent = meta.title;
 
   const addBtn = document.getElementById("topAddBtn");
   if (!addBtn) return;
@@ -1446,11 +1537,18 @@ function scrollAdminToLiveRow(listKey) {
 }
 
 function switchTab(name) {
+  const targetTab = VALID_ADMIN_TABS.includes(name) ? name : "home";
+  const declaredPage = getDeclaredAdminPage();
+  if (declaredPage && targetTab !== declaredPage && ADMIN_SECTION_PAGES[targetTab]) {
+    saveAdminDraft();
+    window.location.href = ADMIN_SECTION_PAGES[targetTab];
+    return;
+  }
   const prevTab = currentTab;
-  if (prevTab && prevTab !== name) {
+  if (prevTab && prevTab !== targetTab) {
     saveAdminDraft();
   }
-  currentTab = VALID_ADMIN_TABS.includes(name) ? name : "home";
+  currentTab = declaredPage || targetTab;
   document.querySelectorAll(".nav-tab-btn").forEach((b) => {
     b.classList.toggle("active", b.dataset.tab === currentTab);
     b.blur();
@@ -1709,6 +1807,7 @@ function confirmAddItem() {
     return;
   }
 
+  const nowParts = getCurrentTimeParts();
   const newItem = {
     id: `${listKey}-${Date.now()}`,
     backendId: null,
@@ -1718,12 +1817,12 @@ function confirmAddItem() {
     customTitle: "",
     isCustom: false,
     status: "ଆଗାମୀ",
-    startH: "05",
-    startM: "00",
-    startP: "AM",
-    endH: "06",
-    endM: "00",
-    endP: "AM",
+    startH: nowParts.hour,
+    startM: nowParts.minute,
+    startP: nowParts.period,
+    endH: nowParts.hour,
+    endM: nowParts.minute,
+    endP: nowParts.period,
     startTime: "",
     endTime: "",
     photo: "",
@@ -1746,16 +1845,22 @@ function onNumberOptionChange(listKey, idx, val) {
   const list = state[listKey];
   const row = list[idx];
   if (!row) return;
+  const savedY = window.scrollY;
   if (val === "__CUSTOM_NO__") {
     row.customNoMode = true;
     persist();
     renderTimeline(listKey);
+    window.scrollTo({ top: savedY, behavior: "instant" });
+    const containerId = listKey === "mahaprasada" ? "mahaprasadaTimelineList" : "nitiTimelineList";
+    const inp = document.querySelector(`#${containerId} .timeline-row[data-row-idx="${idx}"] input[type="number"]`);
+    if (inp && typeof inp.focus === "function") inp.focus({ preventScroll: true });
     return;
   }
   row.customNoMode = false;
   row.no = Math.max(1, parseInt(val, 10) || 1);
   persist();
   renderTimeline(listKey);
+  window.scrollTo({ top: savedY, behavior: "instant" });
 }
 
 function onCustomNumberInput(listKey, idx, val) {
@@ -1765,7 +1870,12 @@ function onCustomNumberInput(listKey, idx, val) {
   if (Number.isNaN(num) || num < 1) return;
   row.no = num;
   persist();
-  renderTimeline(listKey);
+  // Update only the badge text in-place so the input never loses focus or scrolls to top
+  const containerId = listKey === "mahaprasada" ? "mahaprasadaTimelineList" : "nitiTimelineList";
+  const badge = document.querySelector(`#${containerId} .timeline-row[data-row-idx="${idx}"] .step-badge`);
+  if (badge && row.status !== "ସମ୍ପୂର୍ଣ୍ଣ") {
+    badge.textContent = toOdiaNum(num);
+  }
 }
 
 function onStatusSelect(listKey, idx, val) {
@@ -1959,16 +2069,23 @@ function onHundiMetaChange(key, val) {
 }
 
 function renderDarshanaSection() {
+  const dsStatusEl = document.getElementById("dsStatus");
+  const dsTypeEl = document.getElementById("dsType");
+  const dsTypeFieldEl = document.getElementById("dsTypeField");
+  const dsPreviewEl = document.getElementById("dsPreviewBox");
+  if (!dsStatusEl && !dsTypeEl && !dsTypeFieldEl && !dsPreviewEl) return;
   const isClosed = state.darshana.status === "closed";
-  document.getElementById("dsStatus").value = state.darshana.status;
-  document.getElementById("dsType").value = normalizeAdminDarshanType(state.darshana.type);
-  document.getElementById("dsTypeField").style.display = isClosed ? "none" : "block";
+  if (dsStatusEl) dsStatusEl.value = state.darshana.status;
+  if (dsTypeEl) dsTypeEl.value = normalizeAdminDarshanType(state.darshana.type);
+  if (dsTypeFieldEl) dsTypeFieldEl.style.display = isClosed ? "none" : "block";
   const typeLabel = (window.PortalAPI && window.PortalAPI.mapDarshanLabel)
     ? window.PortalAPI.mapDarshanLabel(state.darshana.type)
     : state.darshana.type;
-  document.getElementById("dsPreviewBox").textContent = isClosed
-    ? "ବନ୍ଦ ଅଛି"
-    : `ଚାଲୁଅଛି • ${typeLabel}`;
+  if (dsPreviewEl) {
+    dsPreviewEl.textContent = isClosed
+      ? "ବନ୍ଦ ଅଛି"
+      : `ଚାଲୁଅଛି • ${typeLabel}`;
+  }
 }
 
 function formatOdiaCash(amount) {
@@ -2082,8 +2199,17 @@ function clearScheduleDate(listKey) {
 }
 
 function renderHundiSection() {
+  const dateEl = document.getElementById("hundiDate");
+  const cashEl = document.getElementById("hundiCash");
+  const gGEl = document.getElementById("goldGrams");
+  const gMEl = document.getElementById("goldMg");
+  const sGEl = document.getElementById("silverGrams");
+  const sMEl = document.getElementById("silverMg");
+  const previewEl = document.getElementById("hundiPreviewBox");
+  if (!dateEl && !cashEl && !previewEl) return;
+
   const h = state.hundi || DEFAULT_STATE.hundi;
-  document.getElementById("hundiDate").value = h.date || "";
+  if (dateEl) dateEl.value = h.date || "";
   const titleEl = document.getElementById("hundiTitle");
   const contentEl = document.getElementById("hundiContent");
   if (titleEl) titleEl.value = h.title || "";
@@ -2094,16 +2220,17 @@ function renderHundiSection() {
   const sG = parseNullableNonNegInt(h.silver?.grams);
   const sM = parseNullableNonNegInt(h.silver?.mg, 999);
 
-  document.getElementById("hundiCash").value = cashVal === null ? "" : cashVal;
-  document.getElementById("goldGrams").value = gG === null ? "" : gG;
-  document.getElementById("goldMg").value = gM === null ? "" : gM;
-  document.getElementById("silverGrams").value = sG === null ? "" : sG;
-  document.getElementById("silverMg").value = sM === null ? "" : sM;
+  if (cashEl) cashEl.value = cashVal === null ? "" : cashVal;
+  if (gGEl) gGEl.value = gG === null ? "" : gG;
+  if (gMEl) gMEl.value = gM === null ? "" : gM;
+  if (sGEl) sGEl.value = sG === null ? "" : sG;
+  if (sMEl) sMEl.value = sM === null ? "" : sM;
 
   const dateLabel = formatHundiDateDDMMYYYY(h.date);
   const hasAnyPositive = hasPositiveHundiData(h);
-  document.getElementById("hundiPreviewBox").innerHTML = hasAnyPositive
-    ? `
+  if (previewEl) {
+    previewEl.innerHTML = hasAnyPositive
+      ? `
       <div>ତାରିଖ: ${esc(dateLabel)}</div>
       <div class="hundi-summary-lines">
         <div>ଟଙ୍କା: ${esc(cashVal !== null ? formatOdiaCash(cashVal) : MSG_EMPTY)}</div>
@@ -2111,10 +2238,11 @@ function renderHundiSection() {
         <div>ରୂପା: ${esc((sG !== null || sM !== null) ? formatOdiaWeight(h.silver) : MSG_EMPTY)}</div>
       </div>
     `
-    : `
+      : `
       <div>ତାରିଖ: ${esc(dateLabel)}</div>
       <div class="hundi-summary-lines"><div>${esc(MSG_EMPTY)}</div></div>
     `;
+  }
 }
 
 function opts(list, sel, odiaDigits = false) {
@@ -2154,7 +2282,8 @@ function fmtTime(h, m, p) {
 
 function renderHomeOverview() {
   const grid = document.getElementById("homeOverviewGrid");
-  if (isBackendLoading && !backendSynced && grid) {
+  if (!grid) return;
+  if (isBackendLoading && !backendSynced) {
     grid.setAttribute("aria-busy", "true");
     grid.innerHTML = Array.from({ length: 6 }).map(() => `
       <div class="home-summary-card sj-skeleton-summary" aria-hidden="true">
@@ -2167,7 +2296,7 @@ function renderHomeOverview() {
     `).join("");
     return;
   }
-  if (grid) grid.removeAttribute("aria-busy");
+  grid.removeAttribute("aria-busy");
 
   const liveNiti = state.niti.find((n) => n.status === "ଚାଲୁଅଛି") || state.niti[0];
   const liveMaha = state.mahaprasada.find((m) => m.status === "ଚାଲୁଅଛି") || state.mahaprasada[0];
@@ -2292,9 +2421,10 @@ function renderTimeline(listKey) {
   const isMaha = listKey === "mahaprasada";
   const containerId = isMaha ? "mahaprasadaTimelineList" : "nitiTimelineList";
   const timelineListEl = document.getElementById(containerId);
+  if (!timelineListEl) return;
   const labelFallback = isMaha ? "ମହାପ୍ରସାଦ" : "ନୀତି";
 
-  if (isBackendLoading && !backendSynced && !list.length && timelineListEl) {
+  if (isBackendLoading && !backendSynced && !list.length) {
     timelineListEl.setAttribute("aria-busy", "true");
     timelineListEl.innerHTML = Array.from({ length: 3 }).map(() => `
       <div class="timeline-row sj-skeleton-row" aria-hidden="true">
@@ -2318,9 +2448,9 @@ function renderTimeline(listKey) {
     `).join("");
     return;
   }
-  if (timelineListEl) timelineListEl.removeAttribute("aria-busy");
+  timelineListEl.removeAttribute("aria-busy");
 
-  if (!list.length && timelineListEl) {
+  if (!list.length) {
     timelineListEl.innerHTML = `<div class="file-label" style="max-width:none;text-align:center;padding:18px 10px;">${MSG_EMPTY}</div>`;
     return;
   }
@@ -2342,7 +2472,8 @@ function renderTimeline(listKey) {
     const timeSummaryHtml = isUpcoming
       ? `<span class="file-label" style="max-width:none;">${isUnsaved ? "ସେଭ୍ ହୋଇନାହିଁ" : pubLabel}</span>`
       : isMaha
-        ? `<span><i class="fa-regular fa-clock"></i> ସମାପନ ସମୟ: ${esc(endStr)}</span>
+        ? `<span>ସମାପନ ହୋଇଥିଲା ${esc(endStr)}</span>
+           <span>ଆନନ୍ଦ ବଜାରରେ ${esc(startStr)} ମଧ୍ୟରେ ମହାପ୍ରସାଦ ଉପଲବ୍ଧ ହେବ।</span>
            <span class="file-label" style="max-width:none;">${isUnsaved ? "ସେଭ୍ ହୋଇନାହିଁ" : pubLabel}</span>`
         : isLive
           ? `<span><i class="fa-regular fa-clock"></i> ଆରମ୍ଭ ସମୟ: ${esc(startStr)}</span>
@@ -2353,12 +2484,22 @@ function renderTimeline(listKey) {
 
     const timeEditorHtml = isMaha
       ? (isUpcoming ? "" : `
-          <div class="field">
-            <label>ସମାପନ ସମୟ (୧୨ ଘଣ୍ଟିଆ)</label>
-            <div class="hm-picker">
-              <select onchange="onFieldChange('${listKey}', ${idx}, 'endH', this.value)">${opts(HOURS, item.endH, true)}</select>
-              <select onchange="onFieldChange('${listKey}', ${idx}, 'endM', this.value)">${opts(MINUTES, item.endM, true)}</select>
-              <select onchange="onFieldChange('${listKey}', ${idx}, 'endP', this.value)">${opts(["AM", "PM"], item.endP)}</select>
+          <div class="grid-2">
+            <div class="field">
+              <label>ନୀତି ସମାପନ ସମୟ (୧୨ ଘଣ୍ଟିଆ)</label>
+              <div class="hm-picker">
+                <select onchange="onFieldChange('${listKey}', ${idx}, 'endH', this.value)">${opts(HOURS, item.endH, true)}</select>
+                <select onchange="onFieldChange('${listKey}', ${idx}, 'endM', this.value)">${opts(MINUTES, item.endM, true)}</select>
+                <select onchange="onFieldChange('${listKey}', ${idx}, 'endP', this.value)">${opts(["AM", "PM"], item.endP)}</select>
+              </div>
+            </div>
+            <div class="field">
+              <label>ଆନନ୍ଦ ବଜାରରେ ଉପଲବ୍ଧ ସମୟ (୧୨ ଘଣ୍ଟିଆ)</label>
+              <div class="hm-picker">
+                <select onchange="onFieldChange('${listKey}', ${idx}, 'startH', this.value)">${opts(HOURS, item.startH, true)}</select>
+                <select onchange="onFieldChange('${listKey}', ${idx}, 'startM', this.value)">${opts(MINUTES, item.startM, true)}</select>
+                <select onchange="onFieldChange('${listKey}', ${idx}, 'startP', this.value)">${opts(["AM", "PM"], item.startP)}</select>
+              </div>
             </div>
           </div>
         `)
@@ -2385,10 +2526,14 @@ function renderTimeline(listKey) {
           </div>
         `);
 
+    const badgeContent = statusLabel === "ସମ୍ପୂର୍ଣ୍ଣ"
+      ? `<i class="fa-solid fa-check" aria-hidden="true"></i>`
+      : esc(toOdiaNum(displayNo));
+
     return `
-      <div class="timeline-row ${meta.rowClass}">
+      <div class="timeline-row ${meta.rowClass}" data-row-idx="${idx}">
         <div class="node-col">
-          <span class="step-badge">${esc(toOdiaNum(displayNo))}</span>
+          <span class="step-badge">${badgeContent}</span>
         </div>
 
         <div class="niti-item-box ${isEditing ? "is-editing is-open" : ""}" onclick="openBoxForEdit('${listKey}', ${idx})">
@@ -2431,7 +2576,7 @@ function renderTimeline(listKey) {
               ${timeEditorHtml}
 
               <div class="editor-actions">
-                <button type="button" class="action-btn soft" onclick="closeBoxEdit(event, '${listKey}', ${idx})"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ବନ୍ଦ</span></button>
+                <button type="button" class="action-btn soft btn-delete-hover" onclick="closeBoxEdit(event, '${listKey}', ${idx})"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ବନ୍ଦ</span></button>
                 ${item.isPublished !== false && !isUnsaved ? `<button type="button" class="action-btn btn-unpublish-red" onclick="toggleTimelinePublish(event, '${listKey}', ${idx})"><i class="fa-regular fa-eye-slash" aria-hidden="true"></i><span>ଅପ୍ରକାଶ କରନ୍ତୁ</span></button>` : ""}
                 <button type="button" class="action-btn soft btn-delete-hover" onclick="deleteTimelineItem(event, '${listKey}', ${idx})"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ଡିଲିଟ୍</span></button>
                 <button type="button" class="action-btn soft" onclick="saveTimelineItemToBackend('${listKey}', ${idx}, false)"><i class="fa-regular fa-file-lines" aria-hidden="true"></i><span>ଡ୍ରାଫ୍ଟ</span></button>
@@ -2450,7 +2595,8 @@ function renderTimeline(listKey) {
 }
 
 function renderSections() {
-  document.getElementById("navLangLabel").textContent = "ଭାଷା";
+  const navLangEl = document.getElementById("navLangLabel");
+  if (navLangEl) navLangEl.textContent = "ଭାଷା";
   renderDarshanaSection();
 
   const noticeUnpubBtn = document.getElementById("noticeUnpublishBtn");
@@ -4100,7 +4246,14 @@ async function refreshSangeetBackendSongs() {
   const listEl = document.getElementById("sangeetBackendSongsList");
   const api = window.PortalAPI;
   if (!listEl || !api || typeof api.listAdminMusicSongs !== "function" || !isAuthenticated) return;
-  const result = await api.listAdminMusicSongs();
+  if (sangeetBackendLoading) return;
+  sangeetBackendLoading = true;
+  let result;
+  try {
+    result = await api.listAdminMusicSongs();
+  } finally {
+    sangeetBackendLoading = false;
+  }
   if (!result || !result.ok || !Array.isArray(result.data)) {
     listEl.innerHTML = `<div class="file-label" style="max-width:none;text-align:center;padding:16px;">ସଙ୍ଗୀତ ତାଲିକା ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ।</div>`;
     return;
@@ -4173,65 +4326,85 @@ async function deleteSangeetBackendSong(songId) {
 }
 
 async function onSangeetAudioBatchUpload(inputEl) {
-  const files = inputEl && inputEl.files ? Array.from(inputEl.files) : [];
-  const artistEl = document.getElementById("sangeetBatchArtist");
+  const file = inputEl && inputEl.files && inputEl.files[0] ? inputEl.files[0] : null;
+  const titleEl = document.getElementById("sangeetSongTitle");
+  const albumEl = document.getElementById("sangeetBatchArtist");
+  const thumbEl = document.getElementById("sangeetSongThumb");
   const statusEl = document.getElementById("sangeetBatchUploadStatus");
   const api = window.PortalAPI;
-  if (!files.length) return;
+  if (!file) return;
   if (!isAuthenticated || !api || typeof api.createMusicSong !== "function") {
     if (statusEl) statusEl.textContent = "ପ୍ରଥମେ ପ୍ରଶାସକ ଭାବେ ଲଗ୍‌ଇନ୍ କରନ୍ତୁ।";
     return;
   }
   if (galleryBusyKeys.has("sangeet-audio-batch")) return;
   galleryBusyKeys.add("sangeet-audio-batch");
-  let uploaded = 0;
-  let saved = 0;
-  let failed = 0;
-  const artist = artistEl ? artistEl.value.trim() : "";
+  const customTitle = titleEl ? titleEl.value.trim() : "";
+  const albumOrArtist = albumEl ? albumEl.value.trim() : "";
+  const thumbFile = thumbEl && thumbEl.files && thumbEl.files[0] ? thumbEl.files[0] : null;
+  let uploadedMediaId = null;
+  let uploadedThumbId = null;
+  let saved = false;
   try {
-    for (let i = 0; i < files.length; i += 1) {
-      const file = files[i];
-      if (statusEl) statusEl.textContent = `ଗୀତ ଅପଲୋଡ୍ ହେଉଛି (${toOdiaNum(i + 1)}/${toOdiaNum(files.length)})...`;
-      let uploadedMediaId = null;
-      try {
-        if (!validateUploadMime(file, "audio")) throw new Error("Unsupported audio format");
-        const up = await api.uploadMedia(file);
-        if (!up || !up.ok) throw new Error((up && up.error) || "Audio upload failed");
-        uploaded += 1;
-        const root = up.data && typeof up.data === "object" ? (up.data.data || up.data.media || up.data.file || up.data) : {};
-        const mediaId = getNumericMediaId(root.id ?? root.mediaId);
-        if (mediaId === null) throw new Error("Uploaded audio media ID missing");
-        uploadedMediaId = mediaId;
-        const title = String(file.name || "ନୂଆ ଗୀତ").replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").trim();
-        const create = await api.createMusicSong({
-          titleOr: title || "ନୂଆ ଗୀତ",
-          artistOr: artist || null,
-          audioMediaId: mediaId,
-          sortOrder: i
-        });
-        if (!create || !create.ok) throw new Error((create && create.error) || "Song record save failed");
-        saved += 1;
-      } catch (fileError) {
-        failed += 1;
-        if (uploadedMediaId !== null && api && typeof api.deleteMedia === "function") {
-          try {
-            await api.deleteMedia(uploadedMediaId);
-          } catch (cleanupError) {
-            console.warn("Could not clean up unlinked Sangeet audio:", uploadedMediaId, cleanupError);
-          }
-        }
-        console.error("Sangeet audio upload failed:", file.name, fileError);
+    if (statusEl) statusEl.textContent = "ଗୀତ ଅପଲୋଡ୍ ହେଉଛି...";
+    if (!validateUploadMime(file, "audio")) throw new Error("Unsupported audio format");
+    const up = await api.uploadMedia(file);
+    if (!up || !up.ok) throw new Error((up && up.error) || "Audio upload failed");
+    const root = up.data && typeof up.data === "object" ? (up.data.data || up.data.media || up.data.file || up.data) : {};
+    const mediaId = getNumericMediaId(root.id ?? root.mediaId);
+    if (mediaId === null) throw new Error("Uploaded audio media ID missing");
+    uploadedMediaId = mediaId;
+
+    if (thumbFile && validateUploadMime(thumbFile, "image")) {
+      const thumbUp = await api.uploadMedia(thumbFile);
+      if (thumbUp && thumbUp.ok) {
+        const tRoot = thumbUp.data && typeof thumbUp.data === "object" ? (thumbUp.data.data || thumbUp.data.media || thumbUp.data.file || thumbUp.data) : {};
+        const tId = getNumericMediaId(tRoot.id ?? tRoot.mediaId);
+        if (tId !== null) uploadedThumbId = tId;
       }
     }
+
+    const fallbackTitle = String(file.name || "ନୂଆ ଗୀତ").replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").trim();
+    const nextOrder = Array.isArray(sangeetBackendSongs) ? sangeetBackendSongs.length : 0;
+    const payload = {
+      titleOr: customTitle || fallbackTitle || "ନୂଆ ଗୀତ",
+      artistOr: albumOrArtist || null,
+      audioMediaId: mediaId,
+      sortOrder: nextOrder
+    };
+    if (uploadedThumbId !== null) {
+      payload.thumbnailMediaId = uploadedThumbId;
+    }
+    const create = await api.createMusicSong(payload);
+    if (!create || !create.ok) throw new Error((create && create.error) || "Song record save failed");
+    saved = true;
+  } catch (fileError) {
+    if (uploadedMediaId !== null && api && typeof api.deleteMedia === "function") {
+      try {
+        await api.deleteMedia(uploadedMediaId);
+      } catch (cleanupError) {
+        console.warn("Could not clean up unlinked Sangeet audio:", uploadedMediaId, cleanupError);
+      }
+    }
+    if (uploadedThumbId !== null && api && typeof api.deleteMedia === "function") {
+      try {
+        await api.deleteMedia(uploadedThumbId);
+      } catch (_) {}
+    }
+    console.error("Sangeet audio upload failed:", file.name, fileError);
   } finally {
     galleryBusyKeys.delete("sangeet-audio-batch");
     inputEl.value = "";
+    if (thumbEl) thumbEl.value = "";
   }
-  if (statusEl) statusEl.textContent = `${toOdiaNum(saved)}ଟି ଗୀତ Draft ଭାବେ ସେଭ୍; ${toOdiaNum(failed)}ଟି ବିଫଳ। ${toOdiaNum(uploaded)}ଟି audio upload ହୋଇଛି।`;
   if (saved) {
+    if (titleEl) titleEl.value = "";
+    if (statusEl) statusEl.textContent = "ଗୀତଟି Draft ଭାବେ ସେଭ୍ ହୋଇଛି।";
     markSectionClean("sangeet");
     await refreshSangeetBackendSongs();
-    notify("ଗୀତଗୁଡ଼ିକ Draft ଭାବେ ସେଭ୍ ହୋଇଛି। ପ୍ରକାଶ ପୂର୍ବରୁ ତଥ୍ୟ ଯାଞ୍ଚ କରନ୍ତୁ।");
+    notify("ଗୀତଟି Draft ଭାବେ ସେଭ୍ ହୋଇଛି। ପ୍ରକାଶ ପୂର୍ବରୁ ତଥ୍ୟ ଯାଞ୍ଚ କରନ୍ତୁ।");
+  } else if (statusEl) {
+    statusEl.textContent = "ଗୀତ ଅପଲୋଡ୍ ବିଫଳ ହେଲା। ପୁନଃ ଚେଷ୍ଟା କରନ୍ତୁ।";
   }
 }
 
@@ -4450,27 +4623,62 @@ document.addEventListener("keydown", function (e) {
 });
 
 async function bootAdmin() {
+  const declaredPage = getDeclaredAdminPage();
+  if (declaredPage) currentTab = declaredPage;
+  const isSubSectionPage = Boolean(declaredPage && declaredPage !== "home");
   renderAll();
-  setAuthUi(false, "ସେସନ୍ ଯାଞ୍ଚ ହେଉଛି...", "loading");
+  if (!isSubSectionPage) {
+    setAuthUi(false, "ପ୍ରଶାସନିକ ପରିଚାଳନା ପାଇଁ ଦୟାକରି ଲଗ୍‌ଇନ୍ କରନ୍ତୁ।", "info");
+  }
   const api = window.PortalAPI;
   if (!api) {
+    if (isSubSectionPage) {
+      notify("ସର୍ଭର ସହ ସଂଯୋଗ ହୋଇପାରିଲା ନାହିଁ।");
+      return;
+    }
     setAuthUi(false, "API କ୍ଲାଏଣ୍ଟ ଲୋଡ୍ ହୋଇନାହିଁ।", "error");
     return;
   }
   const session = await api.checkAdminSession();
   if (session.authenticated && session.authorized) {
+    markAdminSessionActive();
     setAuthUi(true, "");
-    await loadAllFromBackend();
+    await loadAllFromBackend(session.noticesRes);
+    return;
+  }
+  if (isSubSectionPage) {
+    if (session.unauthenticated) {
+      clearAdminSessionActive();
+      window.location.replace("admin.html");
+      return;
+    }
+    if (session.authenticated && !session.authorized) {
+      window.location.replace("admin.html");
+      return;
+    }
+    // Transient network/timeout error — don't falsely treat as logged out
+    setAuthUi(true, "");
+    notify("ସର୍ଭର ସହିତ ସଂଯୋଗ ବିଳମ୍ବ ହେଉଛି। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।");
     return;
   }
   if (session.authenticated && !session.authorized) {
     setAuthUi(false, "ଏହି ଖାତାରେ ADMIN ଅଧିକାର ନାହିଁ।", "error");
     return;
   }
+  if (session.unauthenticated) {
+    const hadSession = hadAdminSessionActive();
+    clearAdminSessionActive();
+    setAuthUi(
+      false,
+      hadSession ? "ସେସନ୍ ସମାପ୍ତ ହୋଇଛି। ଦୟାକରି ପୁଣି ଲଗ୍‌ଇନ୍ କରନ୍ତୁ।" : "ପ୍ରଶାସନିକ ପରିଚାଳନା ପାଇଁ ଦୟାକରି ଲଗ୍‌ଇନ୍ କରନ୍ତୁ।",
+      hadSession ? "error" : "info"
+    );
+    return;
+  }
   setAuthUi(
     false,
-    session.error ? `ସେସନ୍ ଯାଞ୍ଚ ତ୍ରୁଟି: ${session.error}` : "ପ୍ରଶାସନିକ ପରିଚାଳନା ପାଇଁ ଦୟାକରି ଲଗ୍‌ଇନ୍ କରନ୍ତୁ।",
-    session.error ? "error" : "info"
+    "ସର୍ଭର ସହ ସଂଯୋଗ ବିଳମ୍ବ ହେଉଛି। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+    "info"
   );
 }
 

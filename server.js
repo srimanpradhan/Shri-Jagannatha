@@ -16,6 +16,8 @@ const HOST = '0.0.0.0';
 const BACKEND_BASE_URL = (process.env.BACKEND_BASE_URL || 'https://shri-jagannatha-backend.onrender.com').replace(/\/+$/, '');
 const BACKEND_URL = new URL(BACKEND_BASE_URL);
 const PROXY_PREFIXES = ['/api/', '/login', '/logout'];
+const HTTPS_AGENT = new https.Agent({ keepAlive: true, maxSockets: 24, keepAliveMsecs: 30000 });
+const HTTP_AGENT = new http.Agent({ keepAlive: true, maxSockets: 24, keepAliveMsecs: 30000 });
 
 const BLOCKED_ROOT_FILES = new Set([
   '/server.js',
@@ -41,6 +43,17 @@ function rewriteSetCookie(cookieValue, stripSecure) {
   let updated = String(cookieValue || '').replace(/;\s*Domain=[^;]*/gi, '');
   if (stripSecure) {
     updated = updated.replace(/;\s*Secure/gi, '');
+    updated = updated.replace(/;\s*SameSite=None/gi, '; SameSite=Lax');
+  } else {
+    // Inside HTTPS iframes (preview / embedded browser), SameSite=Lax drops session cookies on fetches.
+    if (/;\s*SameSite=/i.test(updated)) {
+      updated = updated.replace(/;\s*SameSite=(Lax|Strict)/gi, '; SameSite=None');
+    } else {
+      updated += '; SameSite=None';
+    }
+    if (!/;\s*Secure\b/i.test(updated)) {
+      updated += '; Secure';
+    }
   }
   return updated;
 }
@@ -105,6 +118,7 @@ function proxyToBackend(req, res) {
       path: targetUrl.pathname + targetUrl.search,
       method: req.method,
       headers: forwardHeaders,
+      agent: isHttps ? HTTPS_AGENT : HTTP_AGENT,
       timeout: 65000
     },
     (proxyRes) => {

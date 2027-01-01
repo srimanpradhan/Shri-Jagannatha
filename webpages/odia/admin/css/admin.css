@@ -532,7 +532,9 @@ html, body {
   font-weight: bold;
   color: #FFFFFF;
   white-space: nowrap;
+  flex: 0 0 auto;
   flex-shrink: 0;
+  align-self: flex-start;
 }
 
 .pill-done {
@@ -1312,7 +1314,8 @@ html, body {
 
 @media (max-width: 420px) {
   .niti-item-top {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    align-items: flex-start;
   }
 
   .hm-picker {
@@ -1932,13 +1935,15 @@ main.page-shell {
    Professional Admin Login Experience (Matches Site Maroon & Gold System)
    ========================================================================== */
 body.admin-logged-out .golden-navbar {
-  height: auto;
-  min-height: 0;
+  height: 74px;
+  min-height: 74px;
+  padding: 0;
 }
 
 body.admin-logged-out .nav-brand-row {
-  min-height: 68px;
-  padding: 10px 20px;
+  height: 100%;
+  min-height: 0;
+  padding: 0 20px;
   justify-content: center;
 }
 
@@ -1952,8 +1957,8 @@ body.admin-logged-out .save-only-wrap {
 body.has-two-level-nav.admin-logged-out .page-shell,
 body.admin-logged-out .page-shell {
   max-width: 960px;
-  margin: 72px auto 0;
-  padding: 36px 20px 44px;
+  margin: 74px auto 0;
+  padding: 32px 20px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -2213,17 +2218,17 @@ body.admin-logged-out .page-shell {
 
 .auth-eye-btn:hover,
 .auth-eye-btn:focus-visible {
-  color: var(--maroon);
-  background: var(--surface-gold-light);
-  border-color: var(--gold-bright);
+  color: var(--ink-primary);
+  background: transparent;
+  border-color: transparent;
   outline: none;
 }
 
 .auth-eye-btn:active {
-  color: var(--gold-bright);
-  background: var(--maroon-deep);
-  border-color: var(--gold-bright);
-  transform: scale(0.94);
+  color: var(--ink-primary);
+  background: transparent;
+  border-color: transparent;
+  transform: scale(0.95);
 }
 
 .admin-auth-message {
@@ -2365,7 +2370,7 @@ body.admin-logged-out .page-shell {
   body.has-two-level-nav.admin-logged-out .page-shell,
   body.admin-logged-out .page-shell {
     max-width: 500px;
-    padding: 24px 16px 36px;
+    padding: 28px 16px;
   }
 
   .admin-login-card {
@@ -2405,15 +2410,22 @@ body.admin-logged-out .page-shell {
 }
 
 @media (max-width: 560px) {
+  body.admin-logged-out .golden-navbar {
+    height: 66px;
+    min-height: 66px;
+    padding: 0;
+  }
+
   body.admin-logged-out .nav-brand-row {
-    min-height: 60px;
-    padding: 8px 14px;
+    height: 100%;
+    min-height: 0;
+    padding: 0 14px;
   }
 
   body.has-two-level-nav.admin-logged-out .page-shell,
   body.admin-logged-out .page-shell {
-    margin-top: 60px;
-    padding: 18px 12px 28px;
+    margin-top: 66px;
+    padding: 24px 12px;
   }
 
   .admin-login-form-side {
@@ -2802,3 +2814,75 @@ body:not(.is-homepage) :is(#panel-niti, #panel-mahaprasada, #panel-sangeet) .nit
     max-height: calc(100dvh - 66px);
   }
 }
+
+/* Sub-section top header bar (matches subpages: < Section Name  |  Globe Language) */
+.admin-section-bar[hidden] {
+  display: none !important;
+}
+
+.admin-section-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 74px;
+  z-index: 1000;
+  background: linear-gradient(100deg, var(--nav-bg-start) 0%, var(--nav-bg-mid) 52%, var(--nav-bg-end) 100%);
+  border-bottom: 2px solid var(--gold-bright);
+  padding: 10px max(20px, env(safe-area-inset-right)) 10px max(20px, env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 6px 20px rgba(24, 3, 3, 0.24);
+}
+
+.admin-section-bar .header-back-btn {
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-display);
+  flex: 0 1 auto;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  padding: 4px 2px;
+  background: transparent;
+  color: var(--gold-bright);
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.admin-section-bar .header-back-btn:hover,
+.admin-section-bar .header-back-btn:active,
+.admin-section-bar .header-back-btn:focus-visible {
+  color: #FFFFFF;
+  background: transparent;
+  transform: translateX(-2px);
+  outline: none;
+}
+
+body.admin-in-section .golden-navbar {
+  display: none !important;
+}
+
+body.has-two-level-nav.admin-in-section .page-shell,
+body.admin-in-section .page-shell {
+  margin-top: 74px;
+}
+
+@media (max-width: 560px) {
+  .admin-section-bar {
+    height: 66px;
+    padding: 8px 14px;
+  }
+
+  body.has-two-level-nav.admin-in-section .page-shell,
+  body.admin-in-section .page-shell {
+    margin-top: 66px;
+  }
+}
+

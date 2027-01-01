@@ -198,34 +198,76 @@ function renderMahaTimeline(items) {
   currentItems = items;
   if (timelineListEl) timelineListEl.removeAttribute("aria-busy");
 
+  const rawStates = currentItems.map((item) => {
+    const s = String(item.state || item.status || "").toLowerCase();
+    if (s === "live" || s === "ଚାଲୁଅଛି") return "live";
+    if (s === "done" || s === "ସମ୍ପୂର୍ଣ୍ଣ") return "done";
+    if (s === "pending" || s === "ଅପେକ୍ଷାରତ") return "pending";
+    return "upcoming";
+  });
+
+  const lastLiveIdx = rawStates.lastIndexOf("live");
+  let designatedNextIdx = -1;
+  if (lastLiveIdx >= 0) {
+    for (let i = lastLiveIdx + 1; i < rawStates.length; i++) {
+      if (rawStates[i] !== "live" && rawStates[i] !== "done") {
+        designatedNextIdx = i;
+        break;
+      }
+    }
+  }
+  if (designatedNextIdx === -1) {
+    for (let i = 0; i < rawStates.length; i++) {
+      if (rawStates[i] === "upcoming") {
+        designatedNextIdx = i;
+        break;
+      }
+    }
+  }
+
   timelineListEl.innerHTML = currentItems.map((item, idx) => {
-    const meta = getStatusMeta(item.state || item.status);
+    const rawState = rawStates[idx];
+    let state = rawState;
+    if (rawState === "upcoming" || rawState === "pending") {
+      state = idx === designatedNextIdx ? "upcoming" : "pending";
+    }
+    const meta = getStatusMeta(state);
+    const pillClass = state === "live" ? "pill-live" : (state === "done" ? "pill-done" : (state === "pending" ? "pill-pending" : "pill-upcoming"));
+    const pillLabel = state === "live" ? "ଚାଲୁଅଛି" : (state === "done" ? "ସମ୍ପୂର୍ଣ୍ଣ" : (state === "pending" ? "ଅପେକ୍ଷାରତ" : "ଆଗାମୀ"));
     const displayNo = toOdiaNum(item.no ?? (idx + 1));
+    const badgeHtml = state === "done"
+      ? `<i class="fa-solid fa-check" aria-hidden="true"></i>`
+      : escapeHtml(displayNo);
     const rawTitle = (item.isCustom ? item.customTitle : item.title) || "ମହାପ୍ରସାଦ";
-    const endRaw = resolveDisplayEndTime(item);
+
+    // Two separate admin-editable times:
+    // endTime  -> ନୀତି ସମାପନ ସମୟ (ସମାପନ ହୋଇଥିଲା ...)
+    // startTime -> ଆନନ୍ଦ ବଜାରରେ ଉପଲବ୍ଧ ସମୟ (ଆନନ୍ଦ ବଜାରରେ ... ମଧ୍ୟରେ ମହାପ୍ରସାଦ ଉପଲବ୍ଧ ହେବ।)
+    const endRaw = String(item.endTime || "").trim();
+    const availRaw = String(item.startTime || "").trim();
     const endParts = parseClockParts(endRaw);
+    const availParts = parseClockParts(availRaw);
     const endFmt = endParts ? formatParts12h(endParts) : (endRaw && !/^[-—–:\s]+$/.test(endRaw) ? endRaw : "");
-    const availFmt = endParts ? formatParts12h(addMinutesToParts(endParts, 10)) : "";
+    const availFmt = availParts ? formatParts12h(availParts) : (availRaw && !/^[-—–:\s]+$/.test(availRaw) ? availRaw : "");
 
     let timeLinesHtml = "";
-    if (meta.state !== "upcoming" && endFmt) {
-      timeLinesHtml = `
-        <div class="niti-time-line">
-          <span>ସମାପନ ହୋଇଥିଲା ${escapeHtml(endFmt)}</span>
-          ${availFmt ? `<span>ଆନନ୍ଦ ବଜାରରେ ${escapeHtml(availFmt)} ମଧ୍ୟରେ ମହାପ୍ରସାଦ ଉପଲବ୍ଧ ହେବ।</span>` : ""}
-        </div>
-      `;
+    if (state !== "upcoming" && state !== "pending" && (endFmt || availFmt)) {
+      const lines = [];
+      if (endFmt) lines.push(`<span>ସମାପନ ହୋଇଥିଲା ${escapeHtml(endFmt)}</span>`);
+      if (availFmt) lines.push(`<span>ଆନନ୍ଦ ବଜାରରେ ${escapeHtml(availFmt)} ମଧ୍ୟରେ ମହାପ୍ରସାଦ ଉପଲବ୍ଧ ହେବ।</span>`);
+      timeLinesHtml = `<div class="niti-time-line">${lines.join("")}</div>`;
     }
 
     return `
       <div class="timeline-row ${meta.rowClass}">
         <div class="node-col">
-          <span class="step-badge">${escapeHtml(displayNo)}</span>
+          <span class="step-badge">${badgeHtml}</span>
         </div>
 
         <div class="niti-item-box">
           <div class="niti-item-top">
             <h3 class="niti-item-title">${escapeHtml(rawTitle)}</h3>
+            <span class="niti-pill ${pillClass}">${escapeHtml(pillLabel)}</span>
           </div>
           ${timeLinesHtml}
         </div>

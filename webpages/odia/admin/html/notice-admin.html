@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ସୂଚନା - ପ୍ରଶାସନିକ ପରିଚାଳନା</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/admin.css?v=23">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://shri-jagannatha-backend.onrender.com" crossorigin>
+  <script>document.documentElement.setAttribute("data-sj-dom-state","loading");</script>
+  <link rel="stylesheet" href="../../../../css/common.css?v=43">
+</head>
+<body class="has-two-level-nav admin-in-section" data-admin-page="notice">
+  <header class="top-header-bar admin-section-bar" id="adminSectionHeader">
+    <button type="button" id="adminHeaderBackBtn" class="header-back-btn" onclick="switchTab('home')" aria-label="ମୁଖ୍ୟ ପୃଷ୍ଠାକୁ ଫେରନ୍ତୁ">
+      <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+      <span class="header-page-title" id="adminHeaderTitle">ସୂଚନା</span>
+    </button>
+    <button type="button" class="nav-tab-btn header-lang-btn" id="admin-section-lang-btn" onclick="openLangModal()" aria-haspopup="dialog" aria-controls="langModal">
+      <i class="fa-solid fa-globe" aria-hidden="true"></i><span>ଭାଷା</span>
+    </button>
+  </header>
+
+  <main class="page-shell">
+    <section class="page-head-card">
+      <div class="page-title-group">
+        <h1 class="page-title" id="pageHeading">ସୂଚନା</h1>
+        <p class="list-sub-text" id="pageSubheading">ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ ସୂଚନାର ସଠିକ ଅପଡେଟ ଓ ପ୍ରଦର୍ଶନ ।</p>
+      </div>
+      <div class="page-head-actions">
+        <button type="button" class="action-btn soft" id="adminLogoutBtn" onclick="handleAdminLogout()" style="display:none;"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span>ଲଗ୍‌ଆଉଟ୍</span></button>
+      </div>
+    </section>
+
+    <section id="panel-notice" class="panel active">
+      <div class="timeline-card">
+        <div class="single-photo-stage">
+          <div class="photo-row">
+            <label class="upload-btn">
+              <i class="fa fa-upload"></i> ସୂଚନା ଫଟୋ ବାଛନ୍ତୁ
+              <input type="file" accept="image/*" id="noticePhotoInput" onchange="onNoticePhoto(this)">
+            </label>
+            <button type="button" class="action-btn soft btn-delete-hover" onclick="clearNoticePhoto()"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ହଟାନ୍ତୁ</span></button>
+            <button type="button" class="action-btn btn-unpublish-red" id="noticeUnpublishBtn" onclick="unpublishNotice()" style="display:none;"><i class="fa-regular fa-eye-slash" aria-hidden="true"></i><span>ଅପ୍ରକାଶ କରନ୍ତୁ</span></button>
+          </div>
+          <div id="noticePhotoPreviewWrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="save-only-wrap">
+      <button type="button" class="main-draft-btn" onclick="saveAll(false)">
+        <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+        <span>ଡ୍ରାଫ୍ଟ</span>
+      </button>
+      <button type="button" class="main-save-btn btn-save-green" onclick="saveAll(true)">
+        <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>
+        <span>ସେଭ୍</span>
+      </button>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="langModal" role="dialog" aria-modal="true" aria-labelledby="langModalTitle" onclick="closeLangModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="modal-title" id="langModalTitle">ଭାଷା ବାଛନ୍ତୁ</h3>
+        <button type="button" class="modal-close" aria-label="ବନ୍ଦ କରନ୍ତୁ" onclick="closeLangModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="langOptionsList">
+        <button type="button" class="lang-option-btn selected" lang="or" data-lang="or" data-url="notice-admin.html" onclick="pickLangOption(this)">
+          <span>ଓଡ଼ିଆ</span>
+          <span class="lang-check" aria-hidden="true">✓</span>
+        </button>
+        <button type="button" class="lang-option-btn" lang="hi" data-lang="hi" data-url="" disabled aria-disabled="true" title="ହିନ୍ଦୀ ପୃଷ୍ଠା ବର୍ତ୍ତମାନ ଉପଲବ୍ଧ ନାହିଁ">
+          <span>हिन्दी</span>
+          <span class="lang-unavailable-tag">ଉପଲବ୍ଧ ନାହିଁ</span>
+        </button>
+        <button type="button" class="lang-option-btn" lang="en" data-lang="en" data-url="" disabled aria-disabled="true" title="English page is not available yet">
+          <span>English</span>
+          <span class="lang-unavailable-tag">ଉପଲବ୍ଧ ନାହିଁ</span>
+        </button>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="action-btn" onclick="applyLangModal()">ଠିକ୍ ଅଛି</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <footer id="footer" class="temple-footer portal-footer">
+    <div class="footer-inner">
+      <div class="footer-grid footer-grid-single">
+        <div class="footer-col footer-col-contact">
+          <h3 class="footer-col-heading">ଅଫିସିଆଲ୍ ଯୋଗାଯୋଗ (ସନ୍ଦର୍ଭ)</h3>
+          <p class="footer-contact-note">ଶ୍ରୀଜଗନ୍ନାଥ ମନ୍ଦିର ପ୍ରଶାସନ, ପୁରୀ (ଅଫିସିଆଲ୍ କାର୍ଯ୍ୟାଳୟ):</p>
+          <ul class="footer-contact-list">
+            <li><i class="fa-solid fa-globe" aria-hidden="true"></i><a href="https://www.shreejagannatha.in" target="_blank" rel="noopener noreferrer">www.shreejagannatha.in</a></li>
+            <li><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:jagannatha.or@nic.in">jagannatha.or@nic.in</a></li>
+            <li><i class="fa-solid fa-phone" aria-hidden="true"></i><span>(୦୬୭୫୨) ୨୨୨୦୧</span></li>
+            <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>ଜରୁରୀକାଳୀନ ସହାୟତା: ୧୧୨</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <div class="footer-brand-title">ଜୟ ଜଗନ୍ନାଥ 🙏</div>
+        <p class="footer-copyright">ଶ୍ରୀଜଗନ୍ନାଥ ଧାମ — ଭକ୍ତି ଓ ତଥ୍ୟ ପୋର୍ଟାଲ୍</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/admin.js?v=34"></script>
+  <script src="../../../../js/portal-config.js?v=5" defer></script>
+  <script src="../../../../js/portal-api.js?v=13" defer></script>
+  <script src="../../../../js/portal-nav.js?v=2" defer></script>
+  <script src="../../../../js/portal-skeleton.js?v=4" defer></script>
+</body>
+</html>

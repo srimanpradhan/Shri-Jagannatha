@@ -150,7 +150,7 @@
       }
     }
 
-    var isAdminEndpoint = /Admin$/.test(endpointKey) || endpointKey === "mediaList" || endpointKey === "mediaUpload";
+    var isAdminEndpoint = /Admin$/.test(endpointKey) || endpointKey === "mediaList" || endpointKey === "mediaUpload" || endpointKey === "musicAdminSongs";
     var defaultTimeoutMs = (!isMutation && !isAdminEndpoint)
       ? 10000
       : ((PORTAL && PORTAL.timeoutMs) || 30000);
@@ -298,7 +298,7 @@
         }
       }
 
-      // Confirm session is actually authorized for ADMIN endpoints
+      // Confirm session is actually authorized for ADMIN endpoints and keep probe data for instant boot
       var probe = await request("noticesAdmin", { method: "GET" });
       if (probe.unauthenticated) {
         csrfTokenCache = "";
@@ -308,7 +308,7 @@
         return { ok: false, status: 403, forbidden: true, error: "This account does not have ADMIN access." };
       }
 
-      return { ok: true, status: 200 };
+      return { ok: true, status: 200, noticesRes: probe };
     } catch (err) {
       return { ok: false, error: (err && err.message) || "Unable to reach /login." };
     }
@@ -343,11 +343,15 @@
   }
 
   async function checkAdminSession() {
-    var probe = await request("noticesAdmin", { method: "GET" });
-    if (probe.ok) return { authenticated: true, authorized: true };
+    var probe = await request("noticesAdmin", { method: "GET", timeoutMs: 15000 });
+    if (!probe.ok && !probe.unauthenticated && !probe.forbidden && (probe.status === 502 || probe.status === 503 || probe.status === 504)) {
+      await new Promise(function (resolve) { window.setTimeout(resolve, 600); });
+      probe = await request("noticesAdmin", { method: "GET", timeoutMs: 15000 });
+    }
+    if (probe.ok) return { authenticated: true, authorized: true, noticesRes: probe };
     if (probe.forbidden) return { authenticated: true, authorized: false, error: "ADMIN role required." };
-    if (probe.unauthenticated) return { authenticated: false, authorized: false };
-    return { authenticated: false, authorized: false, error: probe.error };
+    if (probe.unauthenticated) return { authenticated: false, authorized: false, unauthenticated: true };
+    return { authenticated: false, authorized: false, transient: true, error: probe.error };
   }
 
   // Shared DTO mappers used across home.html, niti.html, mahaprasada.html, and admin.html
