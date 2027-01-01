@@ -3737,5 +3737,26 @@ body:not(.is-homepage) .top-header-bar .header-lang-btn:focus-visible {
     font-size: 16px;
   }
 }
+/* Balanced mobile soft-keyboard clearance across all input controls */
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="hidden"]):not([type="button"]):not([type="submit"]),
+textarea,
+select {
+  scroll-margin-top: 96px;
+  scroll-margin-bottom: 28px;
+}
 
+html.sj-keyboard-open body {
+  padding-bottom: calc(var(--kb-offset, 0px) + 28px);
+}
 
+html.sj-keyboard-open .modal-backdrop.show,
+html.sj-keyboard-open .sangeet-modal-backdrop:not([hidden]) {
+  align-items: flex-start;
+  padding-top: 16px;
+  padding-bottom: calc(var(--kb-offset, 0px) + 16px);
+}
+
+html.sj-keyboard-open .modal-box,
+html.sj-keyboard-open .sangeet-modal {
+  max-height: calc(var(--vv-height, 100dvh) - 32px);
+}

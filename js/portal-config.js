@@ -168,4 +168,154 @@
   };
 
   window.PORTAL_CONFIG = config;
+
+  // Keep focused inputs balanced right above the mobile soft keyboard (never hidden underneath, never shoved too high)
+  (function initKeyboardBalancer() {
+    if (typeof window === "undefined" || typeof document === "undefined") return;
+    if (!window.visualViewport) return;
+
+    var NON_TEXT_TYPES = /^(checkbox|radio|file|range|hidden|button|submit|reset|image|color)$/i;
+    var activeInput = null;
+    var adjustTimer = null;
+
+    function isEditableControl(el) {
+      if (!el || !el.tagName) return false;
+      var tag = el.tagName.toUpperCase();
+      if (tag === "TEXTAREA" || tag === "SELECT") return !el.disabled;
+      if (tag === "INPUT") {
+        if (el.disabled || el.readOnly) return false;
+        return !NON_TEXT_TYPES.test(String(el.type || "text"));
+      }
+      return Boolean(el.isContentEditable);
+    }
+
+    function getFixedTopOffset() {
+      var header = document.querySelector(".top-header-bar:not([hidden]), .golden-navbar");
+      if (!header) return 16;
+      var style = window.getComputedStyle(header);
+      if (style.display === "none" || style.visibility === "hidden") return 16;
+      var rect = header.getBoundingClientRect();
+      return (rect.height > 0 ? Math.min(rect.height, 140) : 0) + 14;
+    }
+
+    function findScrollableModalBody(el) {
+      var modal = el && el.closest ? el.closest(".modal-backdrop.show, .sangeet-modal-backdrop:not([hidden])") : null;
+      if (!modal) return null;
+      var node = el.parentElement;
+      while (node && node !== modal) {
+        var st = window.getComputedStyle(node);
+        if ((st.overflowY === "auto" || st.overflowY === "scroll") && node.scrollHeight > node.clientHeight + 2) {
+          return node;
+        }
+        node = node.parentElement;
+      }
+      return modal.querySelector(".modal-body, .sangeet-modal-body") || null;
+    }
+
+    function syncKeyboardStateAndPosition(shouldScroll) {
+      var vv = window.visualViewport;
+      if (!vv) return;
+      var kbHeight = Math.max(0, window.innerHeight - (vv.height + vv.offsetTop));
+      var keyboardOpen = kbHeight > 120;
+      var root = document.documentElement;
+
+      if (keyboardOpen) {
+        root.classList.add("sj-keyboard-open");
+        root.style.setProperty("--kb-offset", Math.round(kbHeight) + "px");
+        root.style.setProperty("--vv-height", Math.round(vv.height) + "px");
+      } else {
+        root.classList.remove("sj-keyboard-open");
+        root.style.removeProperty("--kb-offset");
+        root.style.removeProperty("--vv-height");
+        if (!shouldScroll) return;
+      }
+
+      if (!shouldScroll || !activeInput || !document.contains(activeInput)) return;
+
+      var rect = activeInput.getBoundingClientRect();
+      var modalBackdrop = activeInput.closest ? activeInput.closest(".modal-backdrop.show, .sangeet-modal-backdrop:not([hidden])") : null;
+
+      if (modalBackdrop) {
+        var scroller = findScrollableModalBody(activeInput);
+        if (!scroller) return;
+        var sRect = scroller.getBoundingClientRect();
+        var mTopSafe = sRect.top + 12;
+        var mBottomSafe = Math.min(sRect.bottom, vv.offsetTop + vv.height) - 16;
+        var mAvailH = Math.max(60, mBottomSafe - mTopSafe);
+        if (rect.top >= mTopSafe && rect.bottom <= mBottomSafe) return;
+
+        var mDelta = 0;
+        if (rect.bottom > mBottomSafe) {
+          var mCushion = Math.min(44, Math.max(18, Math.round(mAvailH * 0.2)));
+          mDelta = rect.bottom - (mBottomSafe - mCushion);
+          var mMaxUp = rect.top - mTopSafe;
+          if (mDelta > mMaxUp) mDelta = mMaxUp;
+        } else if (rect.top < mTopSafe) {
+          mDelta = rect.top - mTopSafe - 10;
+        }
+        if (Math.abs(mDelta) > 4) {
+          scroller.scrollBy({ top: mDelta, behavior: "smooth" });
+        }
+        return;
+      }
+
+      // Only run outer-page scroll when keyboard is open or viewport is mobile/tablet compact
+      if (!keyboardOpen && window.innerWidth > 1024) return;
+
+      var topSafe = getFixedTopOffset();
+      var visibleBottom = vv.offsetTop + vv.height;
+      var bottomSafe = visibleBottom - 20;
+      var availH = Math.max(80, bottomSafe - topSafe);
+
+      // Already comfortably visible above keyboard and below header — don't jump!
+      if (rect.top >= topSafe && rect.bottom <= bottomSafe) {
+        return;
+      }
+
+      var delta = 0;
+      if (rect.bottom > bottomSafe) {
+        // Place the input nicely ~22% above the keyboard top edge (balanced, not glued or too high)
+        var cushion = Math.min(54, Math.max(22, Math.round(availH * 0.22)));
+        delta = rect.bottom - (bottomSafe - cushion);
+        // Never push the input up behind the fixed top header
+        var maxUp = rect.top - topSafe;
+        if (delta > maxUp) delta = maxUp;
+      } else if (rect.top < topSafe) {
+        delta = rect.top - topSafe - 12;
+      }
+
+      if (Math.abs(delta) > 4) {
+        window.scrollBy({ top: delta, behavior: "smooth" });
+      }
+    }
+
+    function scheduleSync(delayMs, shouldScroll) {
+      if (adjustTimer !== null) window.clearTimeout(adjustTimer);
+      adjustTimer = window.setTimeout(function () {
+        adjustTimer = null;
+        syncKeyboardStateAndPosition(shouldScroll);
+      }, delayMs);
+    }
+
+    document.addEventListener("focusin", function (e) {
+      if (isEditableControl(e.target)) {
+        activeInput = e.target;
+        scheduleSync(180, true);
+      }
+    }, true);
+
+    document.addEventListener("focusout", function () {
+      window.setTimeout(function () {
+        if (!isEditableControl(document.activeElement)) {
+          activeInput = null;
+          syncKeyboardStateAndPosition(false);
+        }
+      }, 120);
+    }, true);
+
+    window.visualViewport.addEventListener("resize", function () {
+      scheduleSync(80, Boolean(activeInput));
+    });
+  })();
 })();
+
