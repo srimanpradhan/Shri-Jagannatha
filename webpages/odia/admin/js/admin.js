@@ -2364,7 +2364,7 @@ function renderHomeOverview() {
   }
   grid.removeAttribute("aria-busy");
 
-  const HOME_NO_DATA = "ତଥ୍ୟ ନାହିଁ";
+  const HOME_NO_DATA = MSG_EMPTY;
   const hasOdiaText = (v) => /[\u0B00-\u0B7F]/.test(String(v || ""));
   const cleanOdiaSummary = (v) => {
     const s = String(v || "").trim();
@@ -2950,7 +2950,7 @@ async function loadGalleryMetadataIfConfigured() {
       ? "ସେସନ୍ ସମାପ୍ତ ହୋଇଛି। ଦୟାକରି ପୁନଃ ଲଗ୍‌ଇନ୍ କରନ୍ତୁ।"
       : ((res && res.forbidden)
         ? "ଏହି ଖାତାରେ ADMIN ଅଧିକାର ନାହିଁ।"
-        : "ଗ୍ୟାଲେରୀ ତାଲିକା ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ।");
+        : MSG_EMPTY);
     if (res && (res.unauthenticated || res.forbidden)) {
       handleApiFailure(res, "ଗ୍ୟାଲେରୀ ଲୋଡ୍");
     }
@@ -4091,7 +4091,7 @@ function renderGalleryAdminPanel() {
     } else if (galleryLoadState === "error") {
       noticeEl.hidden = false;
       noticeEl.classList.add("is-error");
-      noticeEl.innerHTML = `<span>${esc(galleryLoadError || "ଗ୍ୟାଲେରୀ ତାଲିକା ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ।")}</span><button type="button" class="admin-mini-btn" onclick="loadGalleryMetadataIfConfigured()">ପୁନଃ ଚେଷ୍ଟା କରନ୍ତୁ</button>`;
+      noticeEl.innerHTML = `<span>${esc(galleryLoadError || MSG_EMPTY)}</span><button type="button" class="admin-mini-btn" onclick="loadGalleryMetadataIfConfigured()">ପୁନଃ ଚେଷ୍ଟା କରନ୍ତୁ</button>`;
     } else if (galleryStatusMessage) {
       noticeEl.hidden = false;
       if (galleryStatusTone === "error") noticeEl.classList.add("is-error");
@@ -4350,7 +4350,7 @@ async function refreshSangeetBackendSongs() {
     sangeetBackendLoading = false;
   }
   if (!result || !result.ok || !Array.isArray(result.data)) {
-    listEl.innerHTML = `<div class="file-label" style="max-width:none;text-align:center;padding:16px;">ସଙ୍ଗୀତ ତାଲିକା ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ।</div>`;
+    listEl.innerHTML = `<div class="file-label" style="max-width:none;text-align:center;padding:16px;">${MSG_EMPTY}</div>`;
     return;
   }
   sangeetBackendSongs = result.data;

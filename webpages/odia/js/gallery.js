@@ -12,12 +12,12 @@
    * ========================================================================== */
   const FALLBACK_IMAGE = "../../../images/srimandir.jpg";
 
-  const EMPTY_PHOTOS_TEXT = "ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ଫଟୋ ଉପଲବ୍ଧ ନାହିଁ।";
-  const EMPTY_VIDEOS_TEXT = "ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ଭିଡିଓ ଉପଲବ୍ଧ ନାହିଁ।";
+  const EMPTY_PHOTOS_TEXT = "ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।";
+  const EMPTY_VIDEOS_TEXT = "ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।";
   const LOADING_PHOTOS_TEXT = "ଫଟୋ ଲୋଡ୍ ହେଉଛି...";
   const LOADING_VIDEOS_TEXT = "ଭିଡିଓ ଲୋଡ୍ ହେଉଛି...";
-  const ERROR_PHOTOS_TEXT = "ଫଟୋ ଲୋଡ୍ କରିବାରେ ଅସୁବିଧା ହେଲା। ଦୟାକରି ପୁନଃ ଚେଷ୍ଟା କରନ୍ତୁ।";
-  const ERROR_VIDEOS_TEXT = "ଭିଡିଓ ଲୋଡ୍ କରିବାରେ ଅସୁବିଧା ହେଲା। ଦୟାକରି ପୁନଃ ଚେଷ୍ଟା କରନ୍ତୁ।";
+  const ERROR_PHOTOS_TEXT = "ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।";
+  const ERROR_VIDEOS_TEXT = "ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।";
 
   /* ଦୈନିକ ଭିଡିଓ ବିଭାଗ — ନିର୍ଦ୍ଦିଷ୍ଟ କ୍ରମ */
   const DAILY_VIDEO_CATEGORIES = Object.freeze([
