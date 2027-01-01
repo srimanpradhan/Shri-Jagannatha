@@ -212,11 +212,15 @@ html, body {
   border-radius: 18px;
   padding: 18px 20px;
   box-shadow: var(--shadow-soft);
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: nowrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "title logout"
+    "sub sub"
+    "add add";
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 8px;
 }
 
 .back-home-btn {
@@ -255,9 +259,7 @@ html, body {
 }
 
 .page-title-group {
-  text-align: left;
-  flex: 1 1 auto;
-  min-width: 0;
+  display: contents;
 }
 
 .page-title {
@@ -279,8 +281,16 @@ html, body {
   border-radius: 999px;
 }
 
+.page-head-card .page-title {
+  grid-area: title;
+  min-width: 0;
+}
+
 .list-sub-text {
-  margin: 8px 0 0;
+  grid-area: sub;
+  margin: 0;
+  width: 100%;
+  min-width: 0;
   color: var(--ink-secondary);
   font-size: 15.5px;
   line-height: 1.62;
@@ -1236,19 +1246,20 @@ html, body {
   }
 
   .page-head-card {
-    flex-direction: row;
-    align-items: flex-start;
-    justify-content: space-between;
-    flex-wrap: nowrap;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "title logout"
+      "sub sub"
+      "add add";
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 8px;
     padding: 15px 14px;
   }
 
   .page-title-group {
-    text-align: left;
-    flex: 1 1 auto;
-    width: auto;
-    min-width: 0;
+    display: contents;
   }
 
   .page-title::after {
@@ -2460,13 +2471,22 @@ body:not(.is-homepage) .page-head-card .page-title::after {
 }
 
 .page-head-actions {
-  display: inline-flex;
-  flex-direction: row-reverse;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 8px;
-  flex-wrap: nowrap;
-  flex-shrink: 0;
+  display: contents;
+}
+
+.page-head-card #adminLogoutBtn {
+  grid-area: logout;
+  justify-self: end;
+  align-self: center;
+  white-space: nowrap;
+}
+
+.page-head-card #topAddBtn {
+  grid-area: add;
+  justify-self: end;
+  align-self: center;
+  white-space: nowrap;
+  margin-top: 2px;
 }
 
 .action-btn,
@@ -2732,19 +2752,14 @@ body:not(.is-homepage) :is(#panel-niti, #panel-mahaprasada, #panel-sangeet) .nit
   }
 
   .page-head-actions {
-    width: auto;
-    max-width: 58%;
-    justify-content: flex-start;
-    align-items: center;
-    flex-wrap: nowrap;
-    gap: 6px;
+    display: contents;
   }
 
-  .page-head-actions .add-niti-btn,
-  .page-head-actions .action-btn {
+  .page-head-card #adminLogoutBtn,
+  .page-head-card #topAddBtn {
     white-space: nowrap;
-    padding: 7px 10px;
-    font-size: 13px;
+    padding: 7px 12px;
+    font-size: 13.5px;
   }
 
   .nav-drawer-backdrop {
@@ -2758,18 +2773,12 @@ body:not(.is-homepage) :is(#panel-niti, #panel-mahaprasada, #panel-sangeet) .nit
 }
 
 @media (max-width: 440px) {
-  .page-head-actions {
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 6px;
-    width: auto;
-    max-width: 52%;
-  }
-
-  .page-head-actions .add-niti-btn,
-  .page-head-actions .action-btn {
+  .page-head-card #adminLogoutBtn,
+  .page-head-card #topAddBtn {
     width: auto;
     justify-content: center;
+    padding: 7px 11px;
+    font-size: 13px;
   }
 }
 

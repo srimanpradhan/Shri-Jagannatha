@@ -2364,24 +2364,49 @@ function renderHomeOverview() {
   }
   grid.removeAttribute("aria-busy");
 
+  const HOME_NO_DATA = "ତଥ୍ୟ ନାହିଁ";
+  const hasOdiaText = (v) => /[\u0B00-\u0B7F]/.test(String(v || ""));
+  const cleanOdiaSummary = (v) => {
+    const s = String(v || "").trim();
+    if (!s || isRawFilenameLike(s)) return "";
+    return s;
+  };
+
   const liveNiti = state.niti.find((n) => n.status === "ଚାଲୁଅଛି") || state.niti[0];
+  const liveNitiTitle = cleanOdiaSummary(liveNiti && (liveNiti.isCustom ? liveNiti.customTitle : liveNiti.title));
   const liveMaha = state.mahaprasada.find((m) => m.status === "ଚାଲୁଅଛି") || state.mahaprasada[0];
+  const liveMahaTitle = cleanOdiaSummary(liveMaha && (liveMaha.isCustom ? liveMaha.customTitle : liveMaha.title));
   const dsLabel = (window.PortalAPI && window.PortalAPI.mapDarshanLabel)
     ? window.PortalAPI.mapDarshanLabel(state.darshana.type)
     : state.darshana.type;
-  const dsText = state.darshana.status === "closed"
-    ? "ବନ୍ଦ ଅଛି"
-    : `ଚାଲୁଅଛି • ${dsLabel}`;
+  const dsText = !backendSynced
+    ? HOME_NO_DATA
+    : (state.darshana.status === "closed"
+      ? "ବନ୍ଦ ଅଛି"
+      : (dsLabel ? `ଚାଲୁଅଛି • ${dsLabel}` : "ଚାଲୁଅଛି"));
 
   const nitiPublished = state.niti.some((n) => n.isPublished !== false && n.backendId !== null);
   const mahaPublished = state.mahaprasada.some((m) => m.isPublished !== false && m.backendId !== null);
   const dsPublished = state.darshana.isPublished !== false && backendSynced;
-  const noticePublished = Boolean(state.notice.id !== null && state.notice.id !== undefined) && state.notice.isPublished !== false;
+  const hasNoticeRecord = Boolean(state.notice && state.notice.id !== null && state.notice.id !== undefined);
+  const noticePublished = hasNoticeRecord && state.notice.isPublished !== false;
+  const rawNoticeTitle = cleanOdiaSummary(state.notice && state.notice.title);
+  const rawNoticeContent = cleanOdiaSummary(state.notice && state.notice.content);
+  const noticeSubText = !hasNoticeRecord
+    ? HOME_NO_DATA
+    : (hasOdiaText(rawNoticeTitle)
+      ? rawNoticeTitle
+      : (hasOdiaText(rawNoticeContent)
+        ? rawNoticeContent
+        : (state.notice && state.notice.photo
+          ? "ସୂଚନା ଫଟୋ ଉପଲବ୍ଧ ଅଛି"
+          : (noticePublished ? "ସୂଚନା ଉପଲବ୍ଧ ଅଛି" : HOME_NO_DATA))));
+
   const h = state.hundi || DEFAULT_STATE.hundi;
   const hundiPublished = Boolean(h.id !== null && h.id !== undefined) && h.isPublished !== false;
   const hundiSubText = hasPositiveHundiData(h)
     ? `${h.cash !== null ? formatOdiaCash(h.cash) : "—"} • ସୁନା ${formatOdiaWeight(h.gold)} • ରୂପା ${formatOdiaWeight(h.silver)}`
-    : (h.date ? `ତାରିଖ: ${formatHundiDateDDMMYYYY(h.date)} • ${MSG_EMPTY}` : MSG_EMPTY);
+    : HOME_NO_DATA;
 
   const totalGalleryItems = galleryPhotos.length + Object.keys(galleryDailyVideos).filter((k) => galleryDailyVideos[k]?.url).length + gallerySpecialVideos.length;
   const galleryPublishedCount =
@@ -2389,6 +2414,9 @@ function renderHomeOverview() {
     Object.values(galleryDailyVideos).filter((v) => v && v.isPublished === true).length +
     gallerySpecialVideos.filter((v) => v.isPublished === true).length;
   const galleryPublished = galleryPublishedCount > 0;
+  const gallerySubText = totalGalleryItems > 0
+    ? `ମୋଟ: ${toOdiaNum(totalGalleryItems)} • ପ୍ରକାଶିତ: ${toOdiaNum(galleryPublishedCount)}`
+    : HOME_NO_DATA;
 
   const sangeetSavedCount = sangeetBackendLoaded
     ? sangeetBackendSongs.length
@@ -2397,6 +2425,9 @@ function renderHomeOverview() {
     ? sangeetBackendSongs.filter((s) => String(s && s.status || "").toUpperCase() === "PUBLISHED").length
     : sangeetSongs.filter((s) => s && s.isSaved === true && s.isPublished === true).length;
   const sangeetPublished = sangeetPublishedCount > 0;
+  const sangeetSubText = sangeetSavedCount > 0
+    ? `ମୋଟ ଗୀତ: ${toOdiaNum(sangeetSavedCount)} • ପ୍ରକାଶିତ: ${toOdiaNum(sangeetPublishedCount)}`
+    : HOME_NO_DATA;
 
   const pubBadge = (flag) => `<span class="niti-pill ${flag ? "pill-live" : "pill-upcoming"}">${flag ? "ପ୍ରକାଶିତ" : "ଅପ୍ରକାଶିତ"}</span>`;
 
@@ -2406,7 +2437,7 @@ function renderHomeOverview() {
         <span class="home-card-title">ଆଜିର ନୀତି</span>
         ${pubBadge(nitiPublished)}
       </div>
-      <div class="home-card-sub">${esc((liveNiti && (liveNiti.isCustom ? liveNiti.customTitle : liveNiti.title)) || MSG_EMPTY)}</div>
+      <div class="home-card-sub">${esc(liveNitiTitle || HOME_NO_DATA)}</div>
     </button>
 
     <button type="button" class="home-summary-card" onclick="switchTab('mahaprasada')">
@@ -2414,7 +2445,7 @@ function renderHomeOverview() {
         <span class="home-card-title">ମହାପ୍ରସାଦ</span>
         ${pubBadge(mahaPublished)}
       </div>
-      <div class="home-card-sub">${esc((liveMaha && (liveMaha.isCustom ? liveMaha.customTitle : liveMaha.title)) || MSG_EMPTY)}</div>
+      <div class="home-card-sub">${esc(liveMahaTitle || HOME_NO_DATA)}</div>
     </button>
 
     <button type="button" class="home-summary-card" onclick="switchTab('darshana')">
@@ -2430,7 +2461,7 @@ function renderHomeOverview() {
         <span class="home-card-title">ସୂଚନା</span>
         ${pubBadge(noticePublished)}
       </div>
-      <div class="home-card-sub">${esc(state.notice.title || state.notice.photoName || "ସୂଚନା")}</div>
+      <div class="home-card-sub">${esc(noticeSubText)}</div>
     </button>
 
     <button type="button" class="home-summary-card" onclick="switchTab('hundi')">
@@ -2446,7 +2477,7 @@ function renderHomeOverview() {
         <span class="home-card-title">ଗ୍ୟାଲେରୀ</span>
         ${pubBadge(galleryPublished)}
       </div>
-      <div class="home-card-sub">ମୋଟ: ${esc(toOdiaNum(totalGalleryItems))} • ପ୍ରକାଶିତ: ${esc(toOdiaNum(galleryPublishedCount))}</div>
+      <div class="home-card-sub">${esc(gallerySubText)}</div>
     </button>
 
     <button type="button" class="home-summary-card" onclick="switchTab('sangeet')">
@@ -2454,7 +2485,7 @@ function renderHomeOverview() {
         <span class="home-card-title">ସଙ୍ଗୀତ</span>
         ${pubBadge(sangeetPublished)}
       </div>
-      <div class="home-card-sub">ମୋଟ ଗୀତ: ${esc(toOdiaNum(sangeetSavedCount))} • ପ୍ରକାଶିତ: ${esc(toOdiaNum(sangeetPublishedCount))}</div>
+      <div class="home-card-sub">${esc(sangeetSubText)}</div>
     </button>
   `;
 }

@@ -2798,11 +2798,15 @@ body:not(.is-homepage) .toast {
   }
 
   body:not(.is-homepage) .page-head-card:has(.page-head-actions) {
-    flex-direction: row;
-    align-items: flex-start;
-    justify-content: space-between;
-    flex-wrap: nowrap;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "title logout"
+      "sub sub"
+      "add add";
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 8px;
     padding: 15px 14px;
   }
 
@@ -2812,11 +2816,9 @@ body:not(.is-homepage) .toast {
     min-width: 0;
   }
 
-  body:not(.is-homepage) .page-head-card:has(.page-head-actions) .page-title-group {
-    text-align: left;
-    flex: 1 1 auto;
-    width: auto;
-    min-width: 0;
+  body:not(.is-homepage) .page-head-card:has(.page-head-actions) .page-title-group,
+  body:not(.is-homepage) .page-head-card:has(.page-head-actions) .page-head-actions {
+    display: contents;
   }
 
   body:not(.is-homepage) .page-head-card .page-title::after {
