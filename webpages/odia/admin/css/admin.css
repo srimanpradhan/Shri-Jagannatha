@@ -1798,6 +1798,180 @@ html, body {
   font-weight: bold;
 }
 
+/* Compact responsive square button boxes for Daily & Special Videos */
+.admin-video-square-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.admin-video-square-btn {
+  appearance: none;
+  background: var(--surface-tint);
+  border: 1px solid var(--border-hairline);
+  border-radius: 14px;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 7px;
+  min-width: 0;
+  aspect-ratio: 1 / 0.92;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.16s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.admin-video-square-btn:hover,
+.admin-video-square-btn:focus-visible {
+  border-color: var(--gold);
+  background: var(--surface-gold-light);
+  box-shadow: 0 4px 12px rgba(122, 21, 21, 0.08);
+  outline: none;
+}
+
+.admin-video-square-btn:active {
+  transform: scale(0.97);
+}
+
+.admin-video-square-btn.is-active {
+  border: 2px solid var(--maroon);
+  background: var(--surface-gold-light);
+  box-shadow: 0 6px 16px rgba(122, 21, 21, 0.14);
+}
+
+.admin-video-square-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 11px;
+  overflow: hidden;
+  border: 1px solid var(--border-gold-soft);
+  background: #F4EFE7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.admin-video-square-thumb img,
+.admin-video-square-thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.admin-video-square-name {
+  color: var(--maroon);
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+  max-width: 100%;
+}
+
+.admin-video-editor-panel {
+  margin-top: 12px;
+  background: var(--surface-white);
+  border: 1.5px solid var(--maroon);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 8px 20px rgba(122, 21, 21, 0.10);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-video-editor-grid {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.admin-video-editor-grid .admin-video-slot-thumb {
+  width: 92px;
+}
+
+@media (max-width: 680px) {
+  .admin-video-square-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .admin-video-square-btn {
+    aspect-ratio: 1 / 0.84;
+    padding: 11px 8px;
+  }
+
+  .admin-video-editor-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-video-editor-grid .admin-video-slot-thumb {
+    width: 84px;
+  }
+}
+
+/* Compact expandable sangeet cards (matching Niti collapse/expand UX) */
+.sangeet-song-card.is-compact {
+  padding: 10px 12px;
+  gap: 0;
+  cursor: pointer;
+}
+
+.sangeet-song-card.is-compact.is-open {
+  border-color: var(--maroon);
+  background: var(--surface-white);
+  box-shadow: 0 8px 20px rgba(122, 21, 21, 0.10);
+  gap: 10px;
+  cursor: default;
+}
+
+.sangeet-song-card-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  min-width: 0;
+}
+
+.sangeet-song-card-toggle:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.sangeet-song-expand-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-hairline);
+}
+
+.sangeet-song-icon {
+  width: 40px;
+  height: 40px;
+  font-size: 16px;
+}
+
 .admin-special-actions-field {
   display: flex;
   align-items: flex-end;

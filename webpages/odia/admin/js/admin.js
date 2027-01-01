@@ -90,6 +90,9 @@ let editingSpecialIndex = -1;
 let sangeetBackendSongs = [];
 let sangeetBackendLoaded = false;
 let sangeetDraftBoxes = [];
+let activeDailyVideoKey = null;
+let activeSpecialVideoIdx = null;
+let activeSangeetSongId = null;
 
 function isRawFilenameLike(text) {
   const s = String(text || "").trim();
@@ -2372,10 +2375,61 @@ function renderHomeOverview() {
     return s;
   };
 
-  const liveNiti = state.niti.find((n) => n.status === "ଚାଲୁଅଛି") || state.niti[0];
-  const liveNitiTitle = cleanOdiaSummary(liveNiti && (liveNiti.isCustom ? liveNiti.customTitle : liveNiti.title));
-  const liveMaha = state.mahaprasada.find((m) => m.status === "ଚାଲୁଅଛି") || state.mahaprasada[0];
-  const liveMahaTitle = cleanOdiaSummary(liveMaha && (liveMaha.isCustom ? liveMaha.customTitle : liveMaha.title));
+  const pickNitiSummary = (items) => {
+    const arr = Array.isArray(items) ? items : [];
+    const live = arr.find((n) => n && n.status === "ଚାଲୁଅଛି");
+    if (live) {
+      const t = cleanOdiaSummary(live.isCustom ? live.customTitle : live.title);
+      if (t) return `ଚାଲୁଅଛି • ${t}`;
+    }
+    const upcoming = arr.find((n) => n && n.status === "ଆଗାମୀ");
+    if (upcoming) {
+      const t = cleanOdiaSummary(upcoming.isCustom ? upcoming.customTitle : upcoming.title);
+      if (t) return `ଆଗାମୀ • ${t}`;
+    }
+    const pending = arr.find((n) => n && n.status === "ଅପେକ୍ଷାରତ");
+    if (pending) {
+      const t = cleanOdiaSummary(pending.isCustom ? pending.customTitle : pending.title);
+      if (t) return `ଅପେକ୍ଷାରତ • ${t}`;
+    }
+    const completed = arr.filter((n) => n && n.status === "ସମ୍ପୂର୍ଣ୍ଣ");
+    if (completed.length) {
+      const last = completed[completed.length - 1];
+      const t = cleanOdiaSummary(last.isCustom ? last.customTitle : last.title);
+      if (t) return `ସମ୍ପୂର୍ଣ୍ଣ • ${t}`;
+    }
+    return "";
+  };
+
+  const pickMahaSummary = (items) => {
+    const arr = Array.isArray(items) ? items : [];
+    const live = arr.find((m) => m && m.status === "ଚାଲୁଅଛି");
+    if (live) {
+      const t = cleanOdiaSummary(live.isCustom ? live.customTitle : live.title);
+      if (t) return `ଚାଲୁଅଛି • ${t}`;
+    }
+    // Show the most recently completed Mahaprasada when nothing is currently live
+    const completed = arr.filter((m) => m && m.status === "ସମ୍ପୂର୍ଣ୍ଣ");
+    if (completed.length) {
+      const last = completed[completed.length - 1];
+      const t = cleanOdiaSummary(last.isCustom ? last.customTitle : last.title);
+      if (t) return `ସମ୍ପୂର୍ଣ୍ଣ • ${t}`;
+    }
+    const upcoming = arr.find((m) => m && m.status === "ଆଗାମୀ");
+    if (upcoming) {
+      const t = cleanOdiaSummary(upcoming.isCustom ? upcoming.customTitle : upcoming.title);
+      if (t) return `ଆଗାମୀ • ${t}`;
+    }
+    const pending = arr.find((m) => m && m.status === "ଅପେକ୍ଷାରତ");
+    if (pending) {
+      const t = cleanOdiaSummary(pending.isCustom ? pending.customTitle : pending.title);
+      if (t) return `ଅପେକ୍ଷାରତ • ${t}`;
+    }
+    return "";
+  };
+
+  const liveNitiTitle = pickNitiSummary(state.niti);
+  const liveMahaTitle = pickMahaSummary(state.mahaprasada);
   const dsLabel = (window.PortalAPI && window.PortalAPI.mapDarshanLabel)
     ? window.PortalAPI.mapDarshanLabel(state.darshana.type)
     : state.darshana.type;
@@ -3888,17 +3942,49 @@ async function deleteMediaLibraryAsset(mediaId, fileName) {
   notify("ମିଡିଆ ଫାଇଲ୍ ଡିଲିଟ୍ ହୋଇଛି।");
 }
 
+function toggleDailyVideoEditor(catKey) {
+  activeSpecialVideoIdx = null;
+  activeDailyVideoKey = activeDailyVideoKey === catKey ? null : catKey;
+  renderGalleryAdminPanel();
+  if (activeDailyVideoKey) {
+    const panel = document.getElementById("dailyVideoEditorPanel");
+    if (panel && typeof panel.scrollIntoView === "function") {
+      try { panel.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
+    }
+  }
+}
+
+function toggleSpecialVideoEditor(idx) {
+  activeDailyVideoKey = null;
+  activeSpecialVideoIdx = activeSpecialVideoIdx === idx ? null : idx;
+  renderGalleryAdminPanel();
+  if (activeSpecialVideoIdx !== null) {
+    const panel = document.getElementById("specialVideoEditorPanel");
+    if (panel && typeof panel.scrollIntoView === "function") {
+      try { panel.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
+    }
+  }
+}
+
+function closeVideoEditors() {
+  activeDailyVideoKey = null;
+  activeSpecialVideoIdx = null;
+  renderGalleryAdminPanel();
+}
+
 function addNewSpecialVideoCard() {
   const newCard = createEmptySpecialDraft();
   gallerySpecialVideos.unshift(newCard);
   gallerySpecialVisibleCount = Math.max(gallerySpecialVisibleCount, 8);
+  activeDailyVideoKey = null;
+  activeSpecialVideoIdx = 0;
   switchGallerySubTab("videos");
   markSectionDirty("gallery");
   saveAdminDraft();
   renderGalleryAdminPanel();
-  const listEl = document.getElementById("adminSpecialVideosList");
-  if (listEl && listEl.firstElementChild && typeof listEl.firstElementChild.scrollIntoView === "function") {
-    listEl.firstElementChild.scrollIntoView({ behavior: "smooth", block: "center" });
+  const panel = document.getElementById("specialVideoEditorPanel");
+  if (panel && typeof panel.scrollIntoView === "function") {
+    try { panel.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (_) {}
   }
 }
 
@@ -3907,12 +3993,11 @@ function onSpecialCardFieldChange(idx, field, value) {
   if (!item) return;
   item[field] = value;
   if (field === "title") {
-    const listEl = document.getElementById("adminSpecialVideosList");
-    const card = listEl && listEl.children[idx];
-    const headingEl = card && card.querySelector(".admin-video-slot-title");
-    if (headingEl) {
-      headingEl.textContent = String(value || "").trim() || `ବିଶେଷ ଭିଡିଓ ${toOdiaNum(idx + 1)}`;
-    }
+    const tileName = document.getElementById(`specialTileTitle-${idx}`);
+    const headingEl = document.getElementById("specialVideoEditorTitle");
+    const nextTitle = String(value || "").trim() || `ବିଶେଷ ଭିଡିଓ ${toOdiaNum(idx + 1)}`;
+    if (tileName) tileName.textContent = nextTitle;
+    if (headingEl && activeSpecialVideoIdx === idx) headingEl.textContent = nextTitle;
   }
   markSectionDirty("gallery");
   saveAdminDraft();
@@ -4153,52 +4238,73 @@ function renderGalleryAdminPanel() {
 
   const dailyList = document.getElementById("adminDailyVideosList");
   if (dailyList) {
-    dailyList.innerHTML = GALLERY_DAILY_CATEGORIES.map((cat) => {
+    const gridHtml = `<div class="admin-video-square-grid">${GALLERY_DAILY_CATEGORIES.map((cat) => {
       const slot = getDailySlotModel(cat);
       const hasSavedId = hasBackendGalleryId(slot);
       const isPub = hasSavedId && slot.isPublished === true;
       const pubText = isPub ? "ପ୍ରକାଶିତ" : (slot.url ? "ଡ୍ରାଫ୍ଟ" : "ଖାଲି");
+      const isOpen = activeDailyVideoKey === cat.key;
       return `
-        <div class="admin-video-slot-card">
-          <div class="admin-video-slot-thumb">
-            ${renderVideoThumbMarkup(slot.url, slot.thumbnailUrl)}
+        <button type="button" class="admin-video-square-btn${isOpen ? " is-active" : ""}" onclick="toggleDailyVideoEditor('${cat.key}')" aria-expanded="${isOpen}">
+          <span class="admin-video-square-thumb">${renderVideoThumbMarkup(slot.url, slot.thumbnailUrl)}</span>
+          <span class="admin-video-square-name">${esc(cat.label)}</span>
+          <span class="niti-pill ${slot.url ? (isPub ? "pill-live" : "pill-upcoming") : "pill-pending"}">${pubText}</span>
+        </button>
+      `;
+    }).join("")}</div>`;
+
+    let editorHtml = "";
+    const activeCat = GALLERY_DAILY_CATEGORIES.find((c) => c.key === activeDailyVideoKey);
+    if (activeCat) {
+      const slot = getDailySlotModel(activeCat);
+      const hasSavedId = hasBackendGalleryId(slot);
+      const isPub = hasSavedId && slot.isPublished === true;
+      const pubText = isPub ? "ପ୍ରକାଶିତ" : (slot.url ? "ଡ୍ରାଫ୍ଟ" : "ଖାଲି");
+      editorHtml = `
+        <div class="admin-video-editor-panel" id="dailyVideoEditorPanel">
+          <div class="admin-video-slot-head">
+            <h4 class="admin-video-slot-title">${esc(activeCat.label)}</h4>
+            <span class="niti-pill ${slot.url ? (isPub ? "pill-live" : "pill-upcoming") : "pill-pending"}">${pubText}</span>
           </div>
-          <div class="admin-video-slot-body">
-            <div class="admin-video-slot-head">
-              <h4 class="admin-video-slot-title">${esc(cat.label)}</h4>
-              <span class="niti-pill ${slot.url ? (isPub ? "pill-live" : "pill-upcoming") : "pill-pending"}">${pubText}</span>
+          <div class="admin-video-editor-grid">
+            <div class="admin-video-slot-thumb">
+              ${renderVideoThumbMarkup(slot.url, slot.thumbnailUrl)}
             </div>
-            <div class="grid-2">
-              <div class="field">
-                <label>ଭିଡିଓ ନାମ</label>
-                <input type="text" value="${esc(slot.title)}" oninput="onDailyVideoFieldChange('${cat.key}', 'title', this.value)">
+            <div class="admin-video-slot-body">
+              <div class="grid-2">
+                <div class="field">
+                  <label>ଭିଡିଓ ନାମ</label>
+                  <input type="text" value="${esc(slot.title)}" oninput="onDailyVideoFieldChange('${activeCat.key}', 'title', this.value)">
+                </div>
+                <div class="field">
+                  <label>ରେକର୍ଡିଂ / ଘଟଣା ତାରିଖ</label>
+                  <input type="date" value="${esc(slot.eventDate)}" oninput="onDailyVideoFieldChange('${activeCat.key}', 'eventDate', this.value)">
+                </div>
               </div>
-              <div class="field">
-                <label>ରେକର୍ଡିଂ / ଘଟଣା ତାରିଖ</label>
-                <input type="date" value="${esc(slot.eventDate)}" oninput="onDailyVideoFieldChange('${cat.key}', 'eventDate', this.value)">
+              <div class="photo-row">
+                <label class="upload-btn">
+                  <i class="fa fa-upload" aria-hidden="true"></i> ଭିଡିଓ ଅପଲୋଡ୍
+                  <input type="file" accept="video/*" onchange="onDailyVideoUpload('${activeCat.key}', this)">
+                </label>
+                <label class="upload-btn">
+                  <i class="fa-regular fa-image" aria-hidden="true"></i> ଥମ୍ବନେଲ୍ ବଦଳାନ୍ତୁ
+                  <input type="file" accept="image/*" onchange="onDailyThumbUpload('${activeCat.key}', this)">
+                </label>
+                ${slot.thumbnailUrl ? `<button type="button" class="admin-mini-btn" onclick="clearDailyThumb('${activeCat.key}')"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span>ସ୍ୱୟଂଚାଳିତ ଥମ୍ବନେଲ୍</span></button>` : ""}
               </div>
-            </div>
-            <div class="photo-row">
-              <label class="upload-btn">
-                <i class="fa fa-upload" aria-hidden="true"></i> ଭିଡିଓ ଅପଲୋଡ୍
-                <input type="file" accept="video/*" onchange="onDailyVideoUpload('${cat.key}', this)">
-              </label>
-              <label class="upload-btn">
-                <i class="fa-regular fa-image" aria-hidden="true"></i> ଥମ୍ବନେଲ୍ ବଦଳାନ୍ତୁ
-                <input type="file" accept="image/*" onchange="onDailyThumbUpload('${cat.key}', this)">
-              </label>
-              ${slot.thumbnailUrl ? `<button type="button" class="admin-mini-btn" onclick="clearDailyThumb('${cat.key}')"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span>ସ୍ୱୟଂଚାଳିତ ଥମ୍ବନେଲ୍</span></button>` : ""}
-            </div>
-            <div class="editor-actions">
-              ${isPub ? `<button type="button" class="action-btn btn-unpublish-red" onclick="toggleDailyVideoPublish('${cat.key}')"><i class="fa-regular fa-eye-slash" aria-hidden="true"></i><span>ଅପ୍ରକାଶ କରନ୍ତୁ</span></button>` : ""}
-              <button type="button" class="action-btn soft btn-delete-hover" onclick="deleteDailyVideo('${cat.key}')"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ଡିଲିଟ୍</span></button>
-              <button type="button" class="action-btn soft" onclick="saveDailyVideo('${cat.key}', false)"><i class="fa-regular fa-file-lines" aria-hidden="true"></i><span>ଡ୍ରାଫ୍ଟ</span></button>
-              <button type="button" class="action-btn btn-save-green" onclick="saveDailyVideo('${cat.key}', true)"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span>ସେଭ୍</span></button>
+              <div class="editor-actions">
+                <button type="button" class="action-btn soft btn-delete-hover" onclick="closeVideoEditors()"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ବନ୍ଦ</span></button>
+                ${isPub ? `<button type="button" class="action-btn btn-unpublish-red" onclick="toggleDailyVideoPublish('${activeCat.key}')"><i class="fa-regular fa-eye-slash" aria-hidden="true"></i><span>ଅପ୍ରକାଶ କରନ୍ତୁ</span></button>` : ""}
+                <button type="button" class="action-btn soft btn-delete-hover" onclick="deleteDailyVideo('${activeCat.key}')"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ଡିଲିଟ୍</span></button>
+                <button type="button" class="action-btn soft" onclick="saveDailyVideo('${activeCat.key}', false)"><i class="fa-regular fa-file-lines" aria-hidden="true"></i><span>ଡ୍ରାଫ୍ଟ</span></button>
+                <button type="button" class="action-btn btn-save-green" onclick="saveDailyVideo('${activeCat.key}', true)"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span>ସେଭ୍</span></button>
+              </div>
             </div>
           </div>
         </div>
       `;
-    }).join("");
+    }
+    dailyList.innerHTML = gridHtml + editorHtml;
   }
 
   const specialList = document.getElementById("adminSpecialVideosList");
@@ -4211,53 +4317,78 @@ function renderGalleryAdminPanel() {
       specialList.innerHTML = `<div class="file-label" style="max-width:none;">${MSG_EMPTY}</div>`;
       if (specialMoreWrap) specialMoreWrap.hidden = true;
     } else {
+      if (activeSpecialVideoIdx !== null && (activeSpecialVideoIdx < 0 || activeSpecialVideoIdx >= gallerySpecialVideos.length)) {
+        activeSpecialVideoIdx = null;
+      }
       const visibleSpecials = gallerySpecialVideos.slice(0, gallerySpecialVisibleCount);
-      specialList.innerHTML = visibleSpecials.map((item, idx) => {
+      const sGridHtml = `<div class="admin-video-square-grid">${visibleSpecials.map((item, idx) => {
         const hasSavedId = hasBackendGalleryId(item);
         const isPub = hasSavedId && item.isPublished === true;
         const pubText = isPub ? "ପ୍ରକାଶିତ" : (item.url ? "ଡ୍ରାଫ୍ଟ" : "ଖାଲି");
         const headingTitle = String(item.title || "").trim() || `ବିଶେଷ ଭିଡିଓ ${toOdiaNum(idx + 1)}`;
+        const isOpen = activeSpecialVideoIdx === idx;
         return `
-          <div class="admin-video-slot-card">
-            <div class="admin-video-slot-thumb">
-              ${renderVideoThumbMarkup(item.url, item.thumbnailUrl)}
+          <button type="button" class="admin-video-square-btn${isOpen ? " is-active" : ""}" onclick="toggleSpecialVideoEditor(${idx})" aria-expanded="${isOpen}">
+            <span class="admin-video-square-thumb">${renderVideoThumbMarkup(item.url, item.thumbnailUrl)}</span>
+            <span class="admin-video-square-name" id="specialTileTitle-${idx}">${esc(headingTitle)}</span>
+            <span class="niti-pill ${item.url ? (isPub ? "pill-live" : "pill-upcoming") : "pill-pending"}">${pubText}</span>
+          </button>
+        `;
+      }).join("")}</div>`;
+
+      let sEditorHtml = "";
+      if (activeSpecialVideoIdx !== null && gallerySpecialVideos[activeSpecialVideoIdx]) {
+        const idx = activeSpecialVideoIdx;
+        const item = gallerySpecialVideos[idx];
+        const hasSavedId = hasBackendGalleryId(item);
+        const isPub = hasSavedId && item.isPublished === true;
+        const pubText = isPub ? "ପ୍ରକାଶିତ" : (item.url ? "ଡ୍ରାଫ୍ଟ" : "ଖାଲି");
+        const headingTitle = String(item.title || "").trim() || `ବିଶେଷ ଭିଡିଓ ${toOdiaNum(idx + 1)}`;
+        sEditorHtml = `
+          <div class="admin-video-editor-panel" id="specialVideoEditorPanel">
+            <div class="admin-video-slot-head">
+              <h4 class="admin-video-slot-title" id="specialVideoEditorTitle">${esc(headingTitle)}</h4>
+              <span class="niti-pill ${item.url ? (isPub ? "pill-live" : "pill-upcoming") : "pill-pending"}">${pubText}</span>
             </div>
-            <div class="admin-video-slot-body">
-              <div class="admin-video-slot-head">
-                <h4 class="admin-video-slot-title">${esc(headingTitle)}</h4>
-                <span class="niti-pill ${item.url ? (isPub ? "pill-live" : "pill-upcoming") : "pill-pending"}">${pubText}</span>
+            <div class="admin-video-editor-grid">
+              <div class="admin-video-slot-thumb">
+                ${renderVideoThumbMarkup(item.url, item.thumbnailUrl)}
               </div>
-              <div class="grid-2">
-                <div class="field">
-                  <label>ଭିଡିଓ ନାମ</label>
-                  <input type="text" value="${esc(item.title || "")}" placeholder="ଭିଡିଓର ଶୀର୍ଷକ ଲେଖନ୍ତୁ" oninput="onSpecialCardFieldChange(${idx}, 'title', this.value)">
+              <div class="admin-video-slot-body">
+                <div class="grid-2">
+                  <div class="field">
+                    <label>ଭିଡିଓ ନାମ</label>
+                    <input type="text" value="${esc(item.title || "")}" placeholder="ଭିଡିଓର ଶୀର୍ଷକ ଲେଖନ୍ତୁ" oninput="onSpecialCardFieldChange(${idx}, 'title', this.value)">
+                  </div>
+                  <div class="field">
+                    <label>ରେକର୍ଡିଂ / ଘଟଣା ତାରିଖ</label>
+                    <input type="date" value="${esc(item.eventDate || "")}" oninput="onSpecialCardFieldChange(${idx}, 'eventDate', this.value)">
+                  </div>
                 </div>
-                <div class="field">
-                  <label>ରେକର୍ଡିଂ / ଘଟଣା ତାରିଖ</label>
-                  <input type="date" value="${esc(item.eventDate || "")}" oninput="onSpecialCardFieldChange(${idx}, 'eventDate', this.value)">
+                <div class="photo-row">
+                  <label class="upload-btn">
+                    <i class="fa fa-upload" aria-hidden="true"></i> ଭିଡିଓ ଅପଲୋଡ୍
+                    <input type="file" accept="video/*" onchange="onSpecialCardVideoUpload(${idx}, this)">
+                  </label>
+                  <label class="upload-btn">
+                    <i class="fa-regular fa-image" aria-hidden="true"></i> ଥମ୍ବନେଲ୍ ବଦଳାନ୍ତୁ
+                    <input type="file" accept="image/*" onchange="onSpecialCardThumbUpload(${idx}, this)">
+                  </label>
+                  ${item.thumbnailUrl ? `<button type="button" class="admin-mini-btn" onclick="clearSpecialCardThumb(${idx})"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span>ସ୍ୱୟଂଚାଳିତ ଥମ୍ବନେଲ୍</span></button>` : ""}
                 </div>
-              </div>
-              <div class="photo-row">
-                <label class="upload-btn">
-                  <i class="fa fa-upload" aria-hidden="true"></i> ଭିଡିଓ ଅପଲୋଡ୍
-                  <input type="file" accept="video/*" onchange="onSpecialCardVideoUpload(${idx}, this)">
-                </label>
-                <label class="upload-btn">
-                  <i class="fa-regular fa-image" aria-hidden="true"></i> ଥମ୍ବନେଲ୍ ବଦଳାନ୍ତୁ
-                  <input type="file" accept="image/*" onchange="onSpecialCardThumbUpload(${idx}, this)">
-                </label>
-                ${item.thumbnailUrl ? `<button type="button" class="admin-mini-btn" onclick="clearSpecialCardThumb(${idx})"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span>ସ୍ୱୟଂଚାଳିତ ଥମ୍ବନେଲ୍</span></button>` : ""}
-              </div>
-              <div class="editor-actions">
-                ${isPub ? `<button type="button" class="action-btn btn-unpublish-red" onclick="toggleSpecialVideoPublish(${idx})"><i class="fa-regular fa-eye-slash" aria-hidden="true"></i><span>ଅପ୍ରକାଶ କରନ୍ତୁ</span></button>` : ""}
-                <button type="button" class="action-btn soft btn-delete-hover" onclick="deleteSpecialVideo(${idx})"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ଡିଲିଟ୍</span></button>
-                <button type="button" class="action-btn soft" onclick="saveSpecialVideoCard(${idx}, false)"><i class="fa-regular fa-file-lines" aria-hidden="true"></i><span>ଡ୍ରାଫ୍ଟ</span></button>
-                <button type="button" class="action-btn btn-save-green" onclick="saveSpecialVideoCard(${idx}, true)"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span>ସେଭ୍</span></button>
+                <div class="editor-actions">
+                  <button type="button" class="action-btn soft btn-delete-hover" onclick="closeVideoEditors()"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ବନ୍ଦ</span></button>
+                  ${isPub ? `<button type="button" class="action-btn btn-unpublish-red" onclick="toggleSpecialVideoPublish(${idx})"><i class="fa-regular fa-eye-slash" aria-hidden="true"></i><span>ଅପ୍ରକାଶ କରନ୍ତୁ</span></button>` : ""}
+                  <button type="button" class="action-btn soft btn-delete-hover" onclick="deleteSpecialVideo(${idx})"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ଡିଲିଟ୍</span></button>
+                  <button type="button" class="action-btn soft" onclick="saveSpecialVideoCard(${idx}, false)"><i class="fa-regular fa-file-lines" aria-hidden="true"></i><span>ଡ୍ରାଫ୍ଟ</span></button>
+                  <button type="button" class="action-btn btn-save-green" onclick="saveSpecialVideoCard(${idx}, true)"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span>ସେଭ୍</span></button>
+                </div>
               </div>
             </div>
           </div>
         `;
-      }).join("");
+      }
+      specialList.innerHTML = sGridHtml + sEditorHtml;
       if (specialMoreWrap) {
         if (gallerySpecialVideos.length > 8) {
           const isExpanded = gallerySpecialVisibleCount >= gallerySpecialVideos.length;
@@ -4337,6 +4468,61 @@ function showMoreMediaLibraryAssets() {
  * - ଅଡିଓ / ଥମ୍ବନେଲ୍ ଅପଲୋଡ୍: ବିଦ୍ୟମାନ POST /api/media/upload
  * - ସେଭ୍ ହୋଇଥିବା ଗୀତ ତାଲିକା localStorage (sri_mandira_sangeet_v1) ରେ ସୁରକ୍ଷିତ ରହେ।
  * ========================================================================== */
+function toggleSangeetSongExpand(songId) {
+  activeSangeetSongId = activeSangeetSongId === songId ? null : songId;
+  renderSangeetBackendSongsList();
+}
+
+function renderSangeetBackendSongsList() {
+  const listEl = document.getElementById("sangeetBackendSongsList");
+  const api = window.PortalAPI;
+  if (!listEl) return;
+  if (!sangeetBackendSongs.length) {
+    listEl.innerHTML = `<div class="file-label" style="max-width:none;text-align:center;padding:16px;">${MSG_EMPTY}</div>`;
+    return;
+  }
+  listEl.innerHTML = sangeetBackendSongs.map(function (song) {
+    const rawTitle = String(song.titleOr || song.titleEn || song.title || "").trim();
+    const safeTitle = isRawFilenameLike(rawTitle) ? "ଶୀର୍ଷକ ନାହିଁ" : rawTitle;
+    const rawArtist = String(song.artistOr || song.artistEn || song.artist || "").trim();
+    const safeArtist = rawArtist && !isRawFilenameLike(rawArtist) ? rawArtist : "କଳାକାର ଉଲ୍ଲେଖ ନାହିଁ";
+    const status = String(song.status || "DRAFT").toUpperCase();
+    const isPub = status === "PUBLISHED";
+    const audioUrl = safeAdminMediaUrl(song.audioUrl || song.url || "");
+    const songId = Number(song.id);
+    const isOpen = activeSangeetSongId === songId;
+    const pillHtml = `<span class="niti-pill ${isPub ? "pill-live" : "pill-upcoming"}">${isPub ? "ପ୍ରକାଶିତ" : "ଡ୍ରାଫ୍ଟ"}</span>`;
+    const primaryBtn = isPub
+      ? `<button type="button" class="action-btn btn-unpublish-red" onclick="toggleSangeetSongPublish(${songId}, false)"><i class="fa-regular fa-eye-slash" aria-hidden="true"></i><span>ଅପ୍ରକାଶ କରନ୍ତୁ</span></button>`
+      : `<button type="button" class="action-btn btn-save-green" onclick="toggleSangeetSongPublish(${songId}, true)"><i class="fa-solid fa-check" aria-hidden="true"></i><span>ପ୍ରକାଶ କରନ୍ତୁ</span></button>`;
+    const deleteBtn = api && typeof api.deleteMusicSong === "function"
+      ? `<button type="button" class="action-btn soft btn-delete-hover" onclick="deleteSangeetBackendSong(${songId})"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ଡିଲିଟ୍</span></button>`
+      : "";
+    return `
+      <div class="sangeet-song-card is-compact${isOpen ? " is-open" : ""}">
+        <button type="button" class="sangeet-song-card-toggle" onclick="toggleSangeetSongExpand(${songId})" aria-expanded="${isOpen}">
+          <span class="sangeet-song-icon" aria-hidden="true"><i class="fa-solid fa-music"></i></span>
+          <div class="sangeet-song-meta">
+            <h4 class="sangeet-song-title">${esc(safeTitle)}</h4>
+            <span class="sangeet-song-artist">${esc(safeArtist)}</span>
+          </div>
+          ${pillHtml}
+        </button>
+        ${isOpen ? `
+          <div class="sangeet-song-expand-body">
+            ${audioUrl ? `<audio class="sangeet-row-audio" controls preload="none" src="${esc(audioUrl)}"></audio>` : ""}
+            <div class="sangeet-song-actions">
+              <button type="button" class="action-btn soft btn-delete-hover" onclick="toggleSangeetSongExpand(${songId})"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ବନ୍ଦ</span></button>
+              ${primaryBtn}
+              ${deleteBtn}
+            </div>
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }).join("");
+}
+
 async function refreshSangeetBackendSongs() {
   const listEl = document.getElementById("sangeetBackendSongsList");
   const api = window.PortalAPI;
@@ -4356,44 +4542,7 @@ async function refreshSangeetBackendSongs() {
   sangeetBackendSongs = result.data;
   sangeetBackendLoaded = true;
   renderHomeOverview();
-  if (!sangeetBackendSongs.length) {
-    listEl.innerHTML = `<div class="file-label" style="max-width:none;text-align:center;padding:16px;">${MSG_EMPTY}</div>`;
-    return;
-  }
-  listEl.innerHTML = sangeetBackendSongs.map(function (song) {
-    const rawTitle = String(song.titleOr || song.titleEn || song.title || "").trim();
-    const safeTitle = isRawFilenameLike(rawTitle) ? "ଶୀର୍ଷକ ନାହିଁ" : rawTitle;
-    const rawArtist = String(song.artistOr || song.artistEn || song.artist || "").trim();
-    const safeArtist = rawArtist && !isRawFilenameLike(rawArtist) ? rawArtist : "କଳାକାର ଉଲ୍ଲେଖ ନାହିଁ";
-    const status = String(song.status || "DRAFT").toUpperCase();
-    const isPub = status === "PUBLISHED";
-    const audioUrl = safeAdminMediaUrl(song.audioUrl || song.url || "");
-    const songId = Number(song.id);
-    const pillHtml = `<span class="niti-pill ${isPub ? "pill-live" : "pill-upcoming"}">${isPub ? "ପ୍ରକାଶିତ" : "ଡ୍ରାଫ୍ଟ"}</span>`;
-    const primaryBtn = isPub
-      ? `<button type="button" class="action-btn btn-unpublish-red" onclick="toggleSangeetSongPublish(${songId}, false)"><i class="fa-regular fa-eye-slash" aria-hidden="true"></i><span>ଅପ୍ରକାଶ କରନ୍ତୁ</span></button>`
-      : `<button type="button" class="action-btn btn-save-green" onclick="toggleSangeetSongPublish(${songId}, true)"><i class="fa-solid fa-check" aria-hidden="true"></i><span>ପ୍ରକାଶ କରନ୍ତୁ</span></button>`;
-    const deleteBtn = typeof api.deleteMusicSong === "function"
-      ? `<button type="button" class="action-btn soft btn-delete-hover" onclick="deleteSangeetBackendSong(${songId})"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ଡିଲିଟ୍</span></button>`
-      : "";
-    return `
-      <div class="sangeet-song-card">
-        <div class="sangeet-song-card-top">
-          <span class="sangeet-song-icon" aria-hidden="true"><i class="fa-solid fa-music"></i></span>
-          <div class="sangeet-song-meta">
-            <h4 class="sangeet-song-title">${esc(safeTitle)}</h4>
-            <span class="sangeet-song-artist">${esc(safeArtist)}</span>
-          </div>
-          ${pillHtml}
-        </div>
-        ${audioUrl ? `<audio class="sangeet-row-audio" controls preload="none" src="${esc(audioUrl)}"></audio>` : ""}
-        <div class="sangeet-song-actions">
-          ${primaryBtn}
-          ${deleteBtn}
-        </div>
-      </div>
-    `;
-  }).join("");
+  renderSangeetBackendSongsList();
 }
 
 async function toggleSangeetSongPublish(songId, publish) {
@@ -4752,10 +4901,7 @@ function onSangeetDraftFileChange(draftId, field, inputEl) {
   }
   draft[field] = file;
   draft.statusText = "";
-  const labelEl = document.getElementById(`sangeetDraftFileLabel-${field}-${draftId}`);
-  if (labelEl) {
-    labelEl.textContent = file ? file.name : (field === "audioFile" ? "କୌଣସି ଫାଇଲ୍ ବଛାଯାଇନାହିଁ" : "ଇଚ୍ଛାଧୀନ");
-  }
+  renderSangeetDraftBoxes();
 }
 
 async function submitSangeetDraftBox(draftId, shouldPublish, options) {
@@ -4860,16 +5006,12 @@ function renderSangeetDraftBoxes() {
     return;
   }
   wrap.hidden = false;
-  wrap.innerHTML = sangeetDraftBoxes.map((draft, i) => {
-    const audioName = draft.audioFile ? draft.audioFile.name : "କୌଣସି ଫାଇଲ୍ ବଛାଯାଇନାହିଁ";
-    const thumbName = draft.thumbFile ? draft.thumbFile.name : "ଇଚ୍ଛାଧୀନ";
+  wrap.innerHTML = sangeetDraftBoxes.map((draft) => {
+    const audioName = draft.audioFile ? draft.audioFile.name : "";
+    const thumbName = draft.thumbFile ? draft.thumbFile.name : "";
     const disabledAttr = draft.busy ? " disabled" : "";
     return `
       <div class="hundi-item-card sangeet-draft-card">
-        <div class="sangeet-song-card-top" style="justify-content:space-between;margin-bottom:8px;">
-          <div class="hundi-item-title" style="margin:0;"><i class="fa-solid fa-music" aria-hidden="true"></i><span>ନୂଆ ଗୀତ #${toOdiaNum(i + 1)}</span></div>
-          <span class="niti-pill pill-upcoming">ନୂଆ</span>
-        </div>
         <div class="grid-2">
           <div class="field">
             <label for="sangeetDraftTitle-${esc(draft.id)}">ଗୀତର ନାମ</label>
@@ -4879,18 +5021,19 @@ function renderSangeetDraftBoxes() {
             <label for="sangeetDraftArtist-${esc(draft.id)}">ଆଲବମ୍ / ଗାୟକ</label>
             <input type="text" id="sangeetDraftArtist-${esc(draft.id)}" maxlength="255" placeholder="ଆଲବମ୍ କିମ୍ବା ଗାୟକଙ୍କ ନାମ" value="${esc(draft.artist)}" oninput="onSangeetDraftFieldChange('${esc(draft.id)}', 'artist', this.value)"${disabledAttr}>
           </div>
-          <div class="field">
-            <label for="sangeetDraftThumb-${esc(draft.id)}">ଗୀତ ଥମ୍ବନେଲ୍ (ଇଚ୍ଛାଧୀନ)</label>
-            <input type="file" id="sangeetDraftThumb-${esc(draft.id)}" accept=".jpg,.jpeg,.png,image/jpeg,image/png" onchange="onSangeetDraftFileChange('${esc(draft.id)}', 'thumbFile', this)"${disabledAttr}>
-            <span class="file-label" id="sangeetDraftFileLabel-thumbFile-${esc(draft.id)}" style="max-width:none;">${esc(thumbName)}</span>
-          </div>
-          <div class="field">
-            <label for="sangeetDraftAudio-${esc(draft.id)}">ଗୀତ ଫାଇଲ୍</label>
-            <input type="file" id="sangeetDraftAudio-${esc(draft.id)}" accept=".mp3,.wav,.ogg,.m4a,.aac,.flac,audio/*" onchange="onSangeetDraftFileChange('${esc(draft.id)}', 'audioFile', this)"${disabledAttr}>
-            <span class="file-label" id="sangeetDraftFileLabel-audioFile-${esc(draft.id)}" style="max-width:none;">${esc(audioName)}</span>
-          </div>
         </div>
-        ${draft.statusText ? `<p class="file-label" style="max-width:none;margin:6px 0 0;" aria-live="polite">${esc(draft.statusText)}</p>` : ""}
+        <div class="photo-row" style="margin-top:8px;">
+          <label class="upload-btn">
+            <i class="fa fa-upload" aria-hidden="true"></i> ଗୀତ ଅପଲୋଡ୍
+            <input type="file" id="sangeetDraftAudio-${esc(draft.id)}" accept=".mp3,.wav,.ogg,.m4a,.aac,.flac,audio/*" onchange="onSangeetDraftFileChange('${esc(draft.id)}', 'audioFile', this)"${disabledAttr}>
+          </label>
+          <label class="upload-btn">
+            <i class="fa-regular fa-image" aria-hidden="true"></i> ଥମ୍ବନେଲ୍ ଅପଲୋଡ୍
+            <input type="file" id="sangeetDraftThumb-${esc(draft.id)}" accept=".jpg,.jpeg,.png,image/jpeg,image/png" onchange="onSangeetDraftFileChange('${esc(draft.id)}', 'thumbFile', this)"${disabledAttr}>
+          </label>
+        </div>
+        ${(audioName || thumbName) ? `<p class="file-label" style="max-width:none;margin:4px 0 0;"><span id="sangeetDraftFileLabel-audioFile-${esc(draft.id)}">${esc(audioName)}</span>${audioName && thumbName ? " • " : ""}<span id="sangeetDraftFileLabel-thumbFile-${esc(draft.id)}">${esc(thumbName)}</span></p>` : `<span id="sangeetDraftFileLabel-audioFile-${esc(draft.id)}" hidden></span><span id="sangeetDraftFileLabel-thumbFile-${esc(draft.id)}" hidden></span>`}
+        ${draft.statusText ? `<p class="file-label" style="max-width:none;margin:4px 0 0;" aria-live="polite">${esc(draft.statusText)}</p>` : ""}
         <div class="editor-actions" style="margin-top:10px;">
           <button type="button" class="action-btn soft btn-delete-hover" onclick="closeSangeetDraftBox('${esc(draft.id)}')"${disabledAttr}><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ବନ୍ଦ</span></button>
           <button type="button" class="action-btn soft" onclick="submitSangeetDraftBox('${esc(draft.id)}', false)"${disabledAttr}><i class="fa-regular fa-file-lines" aria-hidden="true"></i><span>ଡ୍ରାଫ୍ଟ</span></button>
