@@ -1,22 +1,15 @@
 <!DOCTYPE html>
-<html lang="or">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>କୁଇଜ୍ ପରିଚାଳନା</title>
-<link rel="stylesheet" href="../css/admin.css?v=64">
-<link rel="stylesheet" href="../../../../css/common.css?v=54">
-<link rel="stylesheet" href="../css/quiz-admin.css?v=1">
-</head>
+<html lang="or"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>କୁଇଜ୍ ପରିଚାଳନା</title>
+<link rel="stylesheet" href="../css/admin.css?v=64"><link rel="stylesheet" href="../../../../css/common.css?v=54"><link rel="stylesheet" href="../css/quiz-admin.css?v=2"></head>
 <body class="has-two-level-nav admin-in-section">
 <header class="top-header-bar admin-section-bar"><a class="header-back-btn" href="admin.html"><span>‹</span><span>ପ୍ରଶାସନିକ ଫଳକ</span></a><button id="logout" type="button">ଲଗ୍‌ଆଉଟ୍</button></header>
-<main class="qa-shell">
-<header class="qa-heading"><h1>କୁଇଜ୍ ପରିଚାଳନା</h1><p>ବିଷୟ, ପ୍ରଶ୍ନ, ପ୍ରକାଶନ ଓ ପ୍ରତିଯୋଗିତାର ପରିଚାଳନା</p></header>
-<div id="message" role="status" aria-live="polite"></div>
+<main class="qa-shell"><header class="qa-heading"><h1>କୁଇଜ୍ ପରିଚାଳନା</h1><p>ବିଷୟ, ପ୍ରଶ୍ନ, ପ୍ରକାଶନ ଓ ପ୍ରତିଯୋଗିତାର ପରିଚାଳନା</p></header><div id="message" role="status" aria-live="polite"></div>
 <section class="qa-stats" id="stats"><article><b id="users">—</b><span>ଭକ୍ତ ଆକାଉଣ୍ଟ</span></article><article><b id="topicsCount">—</b><span>ବିଷୟ</span></article><article><b id="questionsCount">—</b><span>ପ୍ରକାଶିତ ପ୍ରଶ୍ନ</span></article><article><b id="attempts">—</b><span>କୁଇଜ୍ ପ୍ରୟାସ</span></article></section>
-<section class="qa-card"><h2>ନୂଆ ବିଷୟ ଯୋଡ଼ନ୍ତୁ</h2><form id="topicForm"><label>Slug (English)<input name="slug" pattern="[a-z0-9-]+" required placeholder="spiritual-knowledge"></label><label>କ୍ରମ<input name="sortOrder" type="number" value="0"></label><div id="topicTranslations"></div><button type="submit">ବିଷୟ ସେଭ୍ କରନ୍ତୁ</button></form></section>
+<section class="qa-card"><h2>ବିଷୟ ଯୋଡ଼ନ୍ତୁ / ସମ୍ପାଦନା</h2><form id="topicForm"><div class="qa-form-grid"><label>Slug (English)<input name="slug" pattern="[a-z0-9-]+" required placeholder="spiritual-knowledge"></label><label>କ୍ରମ<input name="sortOrder" type="number" value="0"></label></div><div id="topicTranslations" class="qa-lang-fields"></div><div class="qa-actions"><button type="submit">ବିଷୟ ସେଭ୍</button><button type="button" id="topicCancel" hidden>ବାତିଲ୍</button></div></form></section>
 <section class="qa-card"><div class="qa-title-row"><h2>ବିଷୟ ତାଲିକା</h2><button type="button" id="refresh">ରିଫ୍ରେସ୍</button></div><div id="topics" class="qa-table-wrap">ଲୋଡ୍ ହେଉଛି…</div></section>
-<section class="qa-card"><div class="qa-title-row"><h2>ପ୍ରଶ୍ନ ପରିଚାଳନା</h2><span class="qa-note">ପ୍ରକାଶନ ପାଇଁ ୪ଟି ବିକଳ୍ପ, ଗୋଟିଏ ସଠିକ୍ ଉତ୍ତର ଓ ସମସ୍ତ ସକ୍ରିୟ ଭାଷାର ଅନୁବାଦ ଆବଶ୍ୟକ।</span></div><div id="questions" class="qa-table-wrap">ଲୋଡ୍ ହେଉଛି…</div></section>
-<section class="qa-card"><h2>ପ୍ରତିଯୋଗିତା</h2><div id="competitions" class="qa-table-wrap">ଲୋଡ୍ ହେଉଛି…</div></section>
-</main>
-<script src="../../../../js/portal-config.js?v=6"></script><script src="../../../../js/portal-api.js?v=13"></script><script src="../js/quiz-admin.js?v=1"></script>
-</body></html>
+<section class="qa-card"><h2>ପ୍ରଶ୍ନ ଯୋଡ଼ନ୍ତୁ / ସମ୍ପାଦନା</h2><p class="qa-note">ପ୍ରଶ୍ନ ସମସ୍ତ ସକ୍ରିୟ ଭାଷାରେ ଲେଖନ୍ତୁ। ଠିକ୍ ୪ଟି ବିକଳ୍ପ ଓ ଗୋଟିଏ ସଠିକ୍ ଉତ୍ତର ଆବଶ୍ୟକ। ସେଭ୍ ପରେ Draft ରହିବ; ଯାଞ୍ଚ କରି ପ୍ରକାଶ କରନ୍ତୁ।</p>
+<form id="questionForm"><div class="qa-form-grid"><label>ବିଷୟ<select id="topicId" name="topicId" required></select></label><label>କଠିନତା<select name="difficulty"><option>EASY</option><option selected>MEDIUM</option><option>HARD</option></select></label></div><div id="questionTranslations" class="qa-lang-fields"></div><div id="optionFields" class="qa-option-list"></div><div class="qa-actions"><button type="submit">ପ୍ରଶ୍ନ ସେଭ୍ (Draft)</button><button type="button" id="questionCancel" hidden>ବାତିଲ୍</button></div></form></section>
+<section class="qa-card"><h2>ପ୍ରଶ୍ନ ତାଲିକା</h2><div id="questions" class="qa-table-wrap">ଲୋଡ୍ ହେଉଛି…</div></section>
+<section class="qa-card"><h2>ନୂଆ ପ୍ରତିଯୋଗିତା</h2><form id="competitionForm"><div class="qa-form-grid"><label>Slug<input name="slug" pattern="[a-z0-9-]+" required></label><label>ଆରମ୍ଭ<input name="startsAt" type="datetime-local" required></label><label>ଶେଷ<input name="endsAt" type="datetime-local" required></label><label>ସମୟ ସୀମା (ସେକେଣ୍ଡ)<input name="timeLimitSeconds" type="number" min="1"></label><label>ପ୍ରତି ଭକ୍ତଙ୍କ ସର୍ବାଧିକ ପ୍ରୟାସ<input name="maxAttemptsPerUser" type="number" min="1" value="1" required></label><label>ଭୁଲ୍ ଉତ୍ତରର ନେଗେଟିଭ୍ ମାର୍କ<input name="negativeMarkPerWrong" type="number" min="0" step="0.01" value="0" required></label><label>ପ୍ରଶ୍ନ ସଂଖ୍ୟା<input name="questionCount" type="number" min="1" max="50" value="10" required></label></div><div id="competitionTranslations" class="qa-lang-fields"></div><button type="submit">ପ୍ରତିଯୋଗିତା Draft ସେଭ୍</button></form></section>
+<section class="qa-card"><h2>ପ୍ରତିଯୋଗିତା ପରିଚାଳନା</h2><div id="competitions" class="qa-table-wrap">ଲୋଡ୍ ହେଉଛି…</div></section>
+</main><script src="../../../../js/portal-config.js?v=6"></script><script src="../../../../js/portal-api.js?v=13"></script><script src="../js/quiz-admin.js?v=2"></script></body></html>
