@@ -254,7 +254,7 @@ textarea:focus-visible {
  */
 
 @media (prefers-reduced-motion: reduce) {
-  *:not(.modal-close):not(.card-popup-close):not(.action-btn):not(.card-popup-btn):not(.dir-btn):not(.upload-btn):not(.admin-mini-btn):not(.main-draft-btn):not(.main-save-btn):not(.add-niti-btn):not(.btn-close-hover):not(.btn-close-spin-icon),
+  *:not(.modal-close):not(.card-popup-close):not(.action-btn):not(.card-popup-btn):not(.dir-btn):not(.upload-btn):not(.admin-mini-btn):not(.main-draft-btn):not(.main-save-btn):not(.add-niti-btn):not(.btn-close-hover):not(.btn-close-spin-icon):not(.sj-cal-nav):not(.sj-cal-day):not(.sj-cal-foot-btn),
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
@@ -4004,7 +4004,7 @@ html.sj-keyboard-open .sangeet-modal {
   background: #FCE6A2;
   color: var(--maroon-deep, #4C0909);
   box-shadow: 0 2px 8px rgba(229, 169, 16, 0.26);
-  transform: translateY(-1px);
+  transform: scale(0.97);
   outline: none;
 }
 
@@ -4012,7 +4012,7 @@ html.sj-keyboard-open .sangeet-modal {
   background: #F5D270;
   color: var(--maroon-deep, #4C0909);
   border-color: #C98C08;
-  transform: translateY(0);
+  transform: scale(0.97);
 }
 
 .sj-cal-weekdays,
@@ -4049,11 +4049,13 @@ html.sj-keyboard-open .sangeet-modal {
 
 /* Normal hover: crisp warm stone tint (clearly different from Today gold & Selected maroon) */
 .sj-cal-day:not(.is-selected):not(.is-today):hover:not(:disabled),
-.sj-cal-day:not(.is-selected):not(.is-today):focus-visible:not(:disabled) {
+.sj-cal-day:not(.is-selected):not(.is-today):focus-visible:not(:disabled),
+.sj-cal-day:not(.is-selected):not(.is-today):active:not(:disabled) {
   background: #E8DFD1;
   border-color: #C4B49C;
   color: #1F1A1C;
   box-shadow: 0 1px 4px rgba(31, 26, 28, 0.08);
+  transform: scale(0.95);
   outline: none;
 }
 
@@ -4066,11 +4068,13 @@ html.sj-keyboard-open .sangeet-modal {
 }
 
 .sj-cal-day.is-today:not(.is-selected):hover:not(:disabled),
-.sj-cal-day.is-today:not(.is-selected):focus-visible:not(:disabled) {
+.sj-cal-day.is-today:not(.is-selected):focus-visible:not(:disabled),
+.sj-cal-day.is-today:not(.is-selected):active:not(:disabled) {
   background: #F9DA7E;
   border-color: #C98C08;
   color: var(--maroon, #7A1515);
   box-shadow: 0 2px 6px rgba(229, 169, 16, 0.25);
+  transform: scale(0.95);
   outline: none;
 }
 
@@ -4115,20 +4119,14 @@ html.sj-keyboard-open .sangeet-modal {
 }
 
 .sj-cal-foot-btn:not(.is-primary):hover,
-.sj-cal-foot-btn:not(.is-primary):focus-visible {
-  background: #FCE6A2;
-  border-color: var(--gold, #E5A910);
-  color: var(--maroon-deep, #4C0909);
-  box-shadow: 0 2px 8px rgba(229, 169, 16, 0.26);
-  transform: translateY(-1px);
-  outline: none;
-}
-
+.sj-cal-foot-btn:not(.is-primary):focus-visible,
 .sj-cal-foot-btn:not(.is-primary):active {
-  background: #F5D270;
-  color: var(--maroon-deep, #4C0909);
-  border-color: #C98C08;
-  transform: translateY(0);
+  background: var(--gold-bright, #FFD43B);
+  border-color: var(--gold-bright, #FFD43B);
+  color: #FFFFFF;
+  box-shadow: none;
+  transform: scale(0.97);
+  outline: none;
 }
 
 .sj-cal-foot-btn.is-primary {
@@ -4143,12 +4141,12 @@ html.sj-keyboard-open .sangeet-modal {
   border-color: var(--gold-bright, #FFD43B);
   color: var(--gold-bright, #FFD43B);
   box-shadow: 0 4px 12px rgba(122, 21, 21, 0.28);
-  transform: translateY(-1px);
+  transform: scale(0.97);
   outline: none;
 }
 
 .sj-cal-foot-btn:active {
-  transform: translateY(0);
+  transform: scale(0.97);
 }
 
 /* Custom time picker popover */

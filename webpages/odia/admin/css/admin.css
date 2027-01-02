@@ -735,7 +735,7 @@ html, body {
 .upload-btn:focus-within,
 .upload-btn:active {
   background: var(--gold-bright);
-  color: var(--maroon-deep);
+  color: #FFFFFF;
   border-style: solid;
   border-color: var(--gold-bright);
   box-shadow: none;
@@ -1776,7 +1776,7 @@ html, body {
 .admin-mini-btn.btn-close-hover:active {
   background: var(--gold-bright);
   border-color: var(--gold-bright);
-  color: var(--maroon-deep);
+  color: #FFFFFF;
   box-shadow: none;
   transform: scale(0.97);
   outline: none;
