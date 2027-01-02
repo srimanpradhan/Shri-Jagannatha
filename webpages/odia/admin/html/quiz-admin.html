@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>କୁଇଜ୍ ପରିଚାଳନା</title>
+<link rel="stylesheet" href="../css/admin.css?v=64">
+<link rel="stylesheet" href="../../../../css/common.css?v=54">
+<link rel="stylesheet" href="../css/quiz-admin.css?v=1">
+</head>
+<body class="has-two-level-nav admin-in-section">
+<header class="top-header-bar admin-section-bar"><a class="header-back-btn" href="admin.html"><span>‹</span><span>ପ୍ରଶାସନିକ ଫଳକ</span></a><button id="logout" type="button">ଲଗ୍‌ଆଉଟ୍</button></header>
+<main class="qa-shell">
+<header class="qa-heading"><h1>କୁଇଜ୍ ପରିଚାଳନା</h1><p>ବିଷୟ, ପ୍ରଶ୍ନ, ପ୍ରକାଶନ ଓ ପ୍ରତିଯୋଗିତାର ପରିଚାଳନା</p></header>
+<div id="message" role="status" aria-live="polite"></div>
+<section class="qa-stats" id="stats"><article><b id="users">—</b><span>ଭକ୍ତ ଆକାଉଣ୍ଟ</span></article><article><b id="topicsCount">—</b><span>ବିଷୟ</span></article><article><b id="questionsCount">—</b><span>ପ୍ରକାଶିତ ପ୍ରଶ୍ନ</span></article><article><b id="attempts">—</b><span>କୁଇଜ୍ ପ୍ରୟାସ</span></article></section>
+<section class="qa-card"><h2>ନୂଆ ବିଷୟ ଯୋଡ଼ନ୍ତୁ</h2><form id="topicForm"><label>Slug (English)<input name="slug" pattern="[a-z0-9-]+" required placeholder="spiritual-knowledge"></label><label>କ୍ରମ<input name="sortOrder" type="number" value="0"></label><div id="topicTranslations"></div><button type="submit">ବିଷୟ ସେଭ୍ କରନ୍ତୁ</button></form></section>
+<section class="qa-card"><div class="qa-title-row"><h2>ବିଷୟ ତାଲିକା</h2><button type="button" id="refresh">ରିଫ୍ରେସ୍</button></div><div id="topics" class="qa-table-wrap">ଲୋଡ୍ ହେଉଛି…</div></section>
+<section class="qa-card"><div class="qa-title-row"><h2>ପ୍ରଶ୍ନ ପରିଚାଳନା</h2><span class="qa-note">ପ୍ରକାଶନ ପାଇଁ ୪ଟି ବିକଳ୍ପ, ଗୋଟିଏ ସଠିକ୍ ଉତ୍ତର ଓ ସମସ୍ତ ସକ୍ରିୟ ଭାଷାର ଅନୁବାଦ ଆବଶ୍ୟକ।</span></div><div id="questions" class="qa-table-wrap">ଲୋଡ୍ ହେଉଛି…</div></section>
+<section class="qa-card"><h2>ପ୍ରତିଯୋଗିତା</h2><div id="competitions" class="qa-table-wrap">ଲୋଡ୍ ହେଉଛି…</div></section>
+</main>
+<script src="../../../../js/portal-config.js?v=6"></script><script src="../../../../js/portal-api.js?v=13"></script><script src="../js/quiz-admin.js?v=1"></script>
+</body></html>
