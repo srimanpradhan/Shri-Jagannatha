@@ -4123,7 +4123,7 @@ html.sj-keyboard-open .sangeet-modal {
 .sj-cal-foot-btn:not(.is-primary):active {
   background: var(--gold-bright, #FFD43B);
   border-color: var(--gold-bright, #FFD43B);
-  color: #FFFFFF;
+  color: var(--maroon-deep, #4C0909);
   box-shadow: none;
   transform: scale(0.97);
   outline: none;
