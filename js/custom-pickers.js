@@ -113,21 +113,11 @@
     var spaceAbove = Math.max(0, rect.top - vTop - gap - edgePad);
     var top;
 
-    if (isCompactDialog || spaceBelow >= popH || spaceBelow >= spaceAbove) {
-      // Keep calendar/time picker strictly BELOW the trigger input (never jump above or overlap)
-      top = rect.bottom + gap;
-      if (popH > spaceBelow && spaceBelow >= 120) {
-        popEl.style.maxHeight = Math.floor(spaceBelow) + "px";
-        popEl.style.overflowY = "auto";
-      }
-    } else {
-      // Select dropdown fallback only when viewport space below is smaller than above
-      var usableH = Math.min(popH, Math.max(140, Math.floor(spaceAbove)));
-      if (popH > usableH) {
-        popEl.style.maxHeight = usableH + "px";
-        popEl.style.overflowY = "auto";
-      }
-      top = Math.max(vTop + edgePad, rect.top - usableH - gap);
+    // Keep ALL dropdowns, calendars, and time pickers strictly BELOW the trigger (never open upward)
+    top = rect.bottom + gap;
+    if (popH > spaceBelow) {
+      popEl.style.maxHeight = Math.max(120, Math.floor(spaceBelow)) + "px";
+      popEl.style.overflowY = "auto";
     }
 
     popEl.style.left = Math.round(left) + "px";

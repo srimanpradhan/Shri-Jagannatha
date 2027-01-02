@@ -738,7 +738,7 @@ html, body {
   border-style: solid;
   border-color: var(--gold-bright);
   box-shadow: 0 4px 12px rgba(122, 21, 21, 0.24);
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .upload-btn:active {
@@ -1756,57 +1756,57 @@ html, body {
   outline: none;
 }
 
+@keyframes portalCloseSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Exact ditto popup cross (.modal-close / .card-popup-close) color on hover/active/focus-visible */
 .action-btn.soft.btn-close-hover i,
-.admin-mini-btn.btn-close-hover i {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.admin-mini-btn.btn-close-hover i,
+.btn-close-spin-icon {
+  display: inline-block;
+  line-height: 1;
   transform: rotate(0deg);
   transform-origin: center center;
+  will-change: transform;
+}
+
+.admin-mini-btn.btn-gold-hover {
+  background: var(--surface-gold-light);
+  color: var(--maroon);
+  border-color: var(--gold-bright);
+  box-shadow: none;
 }
 
 .action-btn.soft.btn-close-hover:hover,
 .action-btn.soft.btn-close-hover:focus-visible,
+.action-btn.soft.btn-close-hover:active,
 .admin-mini-btn.btn-close-hover:hover,
-.admin-mini-btn.btn-close-hover:focus-visible {
+.admin-mini-btn.btn-close-hover:focus-visible,
+.admin-mini-btn.btn-close-hover:active,
+.admin-mini-btn.btn-gold-hover:hover,
+.admin-mini-btn.btn-gold-hover:focus-visible,
+.admin-mini-btn.btn-gold-hover:active {
   background: var(--gold-bright);
   border-color: var(--gold-bright);
   color: var(--maroon-deep);
-  box-shadow: 0 3px 10px rgba(229, 169, 16, 0.3);
+  box-shadow: none;
   transform: scale(0.97);
   outline: none;
 }
 
 .action-btn.soft.btn-close-hover:hover i,
 .action-btn.soft.btn-close-hover:focus-visible i,
-.admin-mini-btn.btn-close-hover:hover i,
-.admin-mini-btn.btn-close-hover:focus-visible i {
-  animation: portalCloseSpin 0.45s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
-}
-
-.action-btn.soft.btn-close-hover:active,
-.admin-mini-btn.btn-close-hover:active {
-  background: #F5C426;
-  border-color: var(--gold);
-  color: var(--maroon-deep);
-  transform: scale(0.97);
-  outline: none;
-}
-
 .action-btn.soft.btn-close-hover:active i,
+.admin-mini-btn.btn-close-hover:hover i,
+.admin-mini-btn.btn-close-hover:focus-visible i,
 .admin-mini-btn.btn-close-hover:active i {
-  animation: portalCloseSpin 0.45s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .action-btn.soft.btn-close-hover:hover i,
-  .action-btn.soft.btn-close-hover:focus-visible i,
-  .action-btn.soft.btn-close-hover:active i,
-  .admin-mini-btn.btn-close-hover:hover i,
-  .admin-mini-btn.btn-close-hover:focus-visible i,
-  .admin-mini-btn.btn-close-hover:active i {
-    animation: none;
-  }
+  animation: portalCloseSpin 0.45s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards !important;
 }
 
 .admin-video-slot-list {

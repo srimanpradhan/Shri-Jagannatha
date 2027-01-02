@@ -2766,7 +2766,7 @@ function renderTimeline(listKey) {
               ${timeEditorHtml}
 
               <div class="editor-actions">
-                <button type="button" class="action-btn soft btn-close-hover" onclick="closeBoxEdit(event, '${listKey}', ${idx})"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ବନ୍ଦ</span></button>
+                <button type="button" class="action-btn soft btn-close-hover" onclick="closeBoxEdit(event, '${listKey}', ${idx})"><i class="fa-solid fa-xmark btn-close-spin-icon" aria-hidden="true"></i><span>ବନ୍ଦ</span></button>
                 ${item.isPublished !== false && !isUnsaved ? `<button type="button" class="action-btn btn-unpublish-red" onclick="toggleTimelinePublish(event, '${listKey}', ${idx})"><i class="fa-regular fa-eye-slash" aria-hidden="true"></i><span>ଅପ୍ରକାଶ କରନ୍ତୁ</span></button>` : ""}
                 <button type="button" class="action-btn soft btn-delete-hover" onclick="deleteTimelineItem(event, '${listKey}', ${idx})"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ଡିଲିଟ୍</span></button>
                 <button type="button" class="action-btn soft" onclick="saveTimelineItemToBackend('${listKey}', ${idx}, false)"><i class="fa-regular fa-file-lines" aria-hidden="true"></i><span>ଡ୍ରାଫ୍ଟ</span></button>
@@ -4340,7 +4340,7 @@ function renderGalleryAdminPanel() {
                 ${slot.thumbnailUrl ? `<button type="button" class="admin-mini-btn" onclick="clearDailyThumb('${activeCat.key}')"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span>ସ୍ୱୟଂଚାଳିତ ଥମ୍ବନେଲ୍</span></button>` : ""}
               </div>
               <div class="editor-actions">
-                <button type="button" class="action-btn soft btn-close-hover" onclick="closeVideoEditors()"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ବନ୍ଦ</span></button>
+                <button type="button" class="action-btn soft btn-close-hover" onclick="closeVideoEditors()"><i class="fa-solid fa-xmark btn-close-spin-icon" aria-hidden="true"></i><span>ବନ୍ଦ</span></button>
                 ${isPub ? `<button type="button" class="action-btn btn-unpublish-red" onclick="toggleDailyVideoPublish('${activeCat.key}')"><i class="fa-regular fa-eye-slash" aria-hidden="true"></i><span>ଅପ୍ରକାଶ କରନ୍ତୁ</span></button>` : ""}
                 <button type="button" class="action-btn soft btn-delete-hover" onclick="deleteDailyVideo('${activeCat.key}')"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ଡିଲିଟ୍</span></button>
                 <button type="button" class="action-btn soft" onclick="saveDailyVideo('${activeCat.key}', false)"><i class="fa-regular fa-file-lines" aria-hidden="true"></i><span>ଡ୍ରାଫ୍ଟ</span></button>
@@ -4424,7 +4424,7 @@ function renderGalleryAdminPanel() {
                   ${item.thumbnailUrl ? `<button type="button" class="admin-mini-btn" onclick="clearSpecialCardThumb(${idx})"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span>ସ୍ୱୟଂଚାଳିତ ଥମ୍ବନେଲ୍</span></button>` : ""}
                 </div>
                 <div class="editor-actions">
-                  <button type="button" class="action-btn soft btn-close-hover" onclick="closeVideoEditors()"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ବନ୍ଦ</span></button>
+                  <button type="button" class="action-btn soft btn-close-hover" onclick="closeVideoEditors()"><i class="fa-solid fa-xmark btn-close-spin-icon" aria-hidden="true"></i><span>ବନ୍ଦ</span></button>
                   ${isPub ? `<button type="button" class="action-btn btn-unpublish-red" onclick="toggleSpecialVideoPublish(${idx})"><i class="fa-regular fa-eye-slash" aria-hidden="true"></i><span>ଅପ୍ରକାଶ କରନ୍ତୁ</span></button>` : ""}
                   <button type="button" class="action-btn soft btn-delete-hover" onclick="deleteSpecialVideo(${idx})"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ଡିଲିଟ୍</span></button>
                   <button type="button" class="action-btn soft" onclick="saveSpecialVideoCard(${idx}, false)"><i class="fa-regular fa-file-lines" aria-hidden="true"></i><span>ଡ୍ରାଫ୍ଟ</span></button>
@@ -4591,7 +4591,7 @@ function renderSangeetBackendSongsList() {
           <div class="sangeet-song-expand-body">
             ${audioUrl ? `<audio class="sangeet-row-audio" controls preload="none" src="${esc(audioUrl)}"></audio>` : ""}
             <div class="sangeet-song-actions">
-              <button type="button" class="action-btn soft btn-close-hover" onclick="toggleSangeetSongExpand(${songId})"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ବନ୍ଦ</span></button>
+              <button type="button" class="action-btn soft btn-close-hover" onclick="toggleSangeetSongExpand(${songId})"><i class="fa-solid fa-xmark btn-close-spin-icon" aria-hidden="true"></i><span>ବନ୍ଦ</span></button>
               ${primaryBtn}
               ${deleteBtn}
             </div>
@@ -5229,7 +5229,7 @@ function renderSangeetDraftBoxes() {
             ${(audioName || thumbName) ? `<p class="file-label" style="max-width:none;margin:0;"><span id="sangeetDraftFileLabel-audioFile-${esc(draft.id)}">${esc(audioName)}</span>${audioName && thumbName ? " • " : ""}<span id="sangeetDraftFileLabel-thumbFile-${esc(draft.id)}">${esc(thumbName)}</span></p>` : ""}
             ${draft.statusText ? `<p class="file-label" style="max-width:none;margin:0;" aria-live="polite">${esc(draft.statusText)}</p>` : ""}
             <div class="editor-actions">
-              <button type="button" class="action-btn soft btn-close-hover" onclick="closeSangeetDraftBox('${esc(draft.id)}')"${disabledAttr}><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ବନ୍ଦ</span></button>
+              <button type="button" class="action-btn soft btn-close-hover" onclick="closeSangeetDraftBox('${esc(draft.id)}')"${disabledAttr}><i class="fa-solid fa-xmark btn-close-spin-icon" aria-hidden="true"></i><span>ବନ୍ଦ</span></button>
               <button type="button" class="action-btn soft btn-delete-hover" onclick="deleteSangeetDraftBox('${esc(draft.id)}')"${disabledAttr}><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ଡିଲିଟ୍</span></button>
               <button type="button" class="action-btn soft" onclick="submitSangeetDraftBox('${esc(draft.id)}', false)"${disabledAttr}><i class="fa-regular fa-file-lines" aria-hidden="true"></i><span>ଡ୍ରାଫ୍ଟ</span></button>
               <button type="button" class="action-btn btn-save-green" onclick="submitSangeetDraftBox('${esc(draft.id)}', true)"${disabledAttr}><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span>ସେଭ୍</span></button>
@@ -5565,13 +5565,13 @@ function renderSangeetAlbumDraftBoxes() {
                 <input type="file" id="sangeetAlbumDraftCover-${esc(draft.id)}" accept=".jpg,.jpeg,.png,image/jpeg,image/png" onchange="onSangeetAlbumDraftCoverChange('${esc(draft.id)}', this)"${disabledAttr}>
               </label>
               ${draft.coverPreviewUrl ? `<button type="button" class="admin-mini-btn" onclick="clearSangeetAlbumDraftCover('${esc(draft.id)}')"${disabledAttr}><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ହଟାନ୍ତୁ</span></button>` : ""}
-              <button type="button" class="admin-mini-btn" onclick="toggleSangeetAlbumDraftSongsPicker('${esc(draft.id)}')"${disabledAttr}><i class="fa-solid fa-list-check" aria-hidden="true"></i><span>ଗୀତ ବାଛନ୍ତୁ (${esc(toOdiaNum(songCount))})</span></button>
+              <button type="button" class="admin-mini-btn btn-gold-hover" onclick="toggleSangeetAlbumDraftSongsPicker('${esc(draft.id)}')"${disabledAttr}><i class="fa-solid fa-list-check" aria-hidden="true"></i><span>ଗୀତ ବାଛନ୍ତୁ (${esc(toOdiaNum(songCount))})</span></button>
             </div>
             ${coverName ? `<p class="file-label" style="max-width:none;margin:0;">${esc(coverName)}</p>` : ""}
             ${draft.songsPickerOpen ? `<div class="sangeet-album-songs-checklist">${renderAlbumSongChecklistMarkup(draft.songKeys, "onSangeetAlbumDraftSongToggle", draft.id)}</div>` : ""}
             ${draft.statusText ? `<p class="file-label" style="max-width:none;margin:0;" aria-live="polite">${esc(draft.statusText)}</p>` : ""}
             <div class="editor-actions">
-              <button type="button" class="action-btn soft btn-close-hover" onclick="closeSangeetAlbumDraftBox('${esc(draft.id)}')"${disabledAttr}><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ବନ୍ଦ</span></button>
+              <button type="button" class="action-btn soft btn-close-hover" onclick="closeSangeetAlbumDraftBox('${esc(draft.id)}')"${disabledAttr}><i class="fa-solid fa-xmark btn-close-spin-icon" aria-hidden="true"></i><span>ବନ୍ଦ</span></button>
               <button type="button" class="action-btn soft btn-delete-hover" onclick="deleteSangeetAlbumDraftBox('${esc(draft.id)}')"${disabledAttr}><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ଡିଲିଟ୍</span></button>
               <button type="button" class="action-btn soft" onclick="submitSangeetAlbumDraftBox('${esc(draft.id)}', false)"${disabledAttr}><i class="fa-regular fa-file-lines" aria-hidden="true"></i><span>ଡ୍ରାଫ୍ଟ</span></button>
               <button type="button" class="action-btn btn-save-green" onclick="submitSangeetAlbumDraftBox('${esc(draft.id)}', true)"${disabledAttr}><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span>ସେଭ୍</span></button>
@@ -5780,13 +5780,13 @@ function renderSangeetAlbumsAdminList() {
                 <input type="file" id="sangeetAlbumCover-${esc(alb.id)}" accept=".jpg,.jpeg,.png,image/jpeg,image/png" onchange="onSavedSangeetAlbumCoverChange('${esc(alb.id)}', this)"${disabledAttr}>
               </label>
               ${ed.coverPreviewUrl ? `<button type="button" class="admin-mini-btn" onclick="clearSavedSangeetAlbumCover('${esc(alb.id)}')"${disabledAttr}><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ହଟାନ୍ତୁ</span></button>` : ""}
-              <button type="button" class="admin-mini-btn" onclick="toggleSavedSangeetAlbumSongsPicker('${esc(alb.id)}')"${disabledAttr}><i class="fa-solid fa-list-check" aria-hidden="true"></i><span>ଗୀତ ବାଛନ୍ତୁ (${esc(toOdiaNum(songCount))})</span></button>
+              <button type="button" class="admin-mini-btn btn-gold-hover" onclick="toggleSavedSangeetAlbumSongsPicker('${esc(alb.id)}')"${disabledAttr}><i class="fa-solid fa-list-check" aria-hidden="true"></i><span>ଗୀତ ବାଛନ୍ତୁ (${esc(toOdiaNum(songCount))})</span></button>
             </div>
             ${coverName ? `<p class="file-label" style="max-width:none;margin:0;">${esc(coverName)}</p>` : ""}
             ${ed.songsPickerOpen ? `<div class="sangeet-album-songs-checklist">${renderAlbumSongChecklistMarkup(ed.songKeys, "onSavedSangeetAlbumSongToggle", alb.id)}</div>` : ""}
             ${ed.statusText ? `<p class="file-label" style="max-width:none;margin:0;" aria-live="polite">${esc(ed.statusText)}</p>` : ""}
             <div class="editor-actions">
-              <button type="button" class="action-btn soft btn-close-hover" onclick="closeSavedSangeetAlbum('${esc(alb.id)}')"${disabledAttr}><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ବନ୍ଦ</span></button>
+              <button type="button" class="action-btn soft btn-close-hover" onclick="closeSavedSangeetAlbum('${esc(alb.id)}')"${disabledAttr}><i class="fa-solid fa-xmark btn-close-spin-icon" aria-hidden="true"></i><span>ବନ୍ଦ</span></button>
               <button type="button" class="action-btn soft btn-delete-hover" onclick="deleteSavedSangeetAlbum('${esc(alb.id)}')"${disabledAttr}><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ଡିଲିଟ୍</span></button>
               <button type="button" class="action-btn soft" onclick="saveSavedSangeetAlbum('${esc(alb.id)}', false)"${disabledAttr}><i class="fa-regular fa-file-lines" aria-hidden="true"></i><span>ଡ୍ରାଫ୍ଟ</span></button>
               <button type="button" class="action-btn btn-save-green" onclick="saveSavedSangeetAlbum('${esc(alb.id)}', true)"${disabledAttr}><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span>ସେଭ୍</span></button>

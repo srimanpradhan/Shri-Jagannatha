@@ -254,7 +254,7 @@ textarea:focus-visible {
  */
 
 @media (prefers-reduced-motion: reduce) {
-  *:not(.modal-close):not(.card-popup-close):not(.action-btn):not(.card-popup-btn):not(.dir-btn),
+  *:not(.modal-close):not(.card-popup-close):not(.action-btn):not(.card-popup-btn):not(.dir-btn):not(.upload-btn):not(.admin-mini-btn):not(.main-draft-btn):not(.main-save-btn):not(.add-niti-btn):not(.btn-close-hover):not(.btn-close-spin-icon),
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
