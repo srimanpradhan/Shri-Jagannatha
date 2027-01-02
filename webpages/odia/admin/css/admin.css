@@ -732,21 +732,13 @@ html, body {
 }
 
 .upload-btn:hover,
-.upload-btn:focus-within {
-  background: var(--maroon);
-  color: #FFFFFF;
-  border-style: solid;
-  border-color: var(--gold-bright);
-  box-shadow: 0 4px 12px rgba(122, 21, 21, 0.24);
-  transform: scale(0.97);
-}
-
+.upload-btn:focus-within,
 .upload-btn:active {
-  background: var(--maroon-deep);
-  color: var(--gold-bright);
+  background: var(--gold-bright);
+  color: var(--maroon-deep);
   border-style: solid;
   border-color: var(--gold-bright);
-  box-shadow: 0 2px 6px rgba(122, 21, 21, 0.30);
+  box-shadow: none;
   transform: scale(0.97);
 }
 
@@ -1776,22 +1768,12 @@ html, body {
   will-change: transform;
 }
 
-.admin-mini-btn.btn-gold-hover {
-  background: var(--surface-gold-light);
-  color: var(--maroon);
-  border-color: var(--gold-bright);
-  box-shadow: none;
-}
-
 .action-btn.soft.btn-close-hover:hover,
 .action-btn.soft.btn-close-hover:focus-visible,
 .action-btn.soft.btn-close-hover:active,
 .admin-mini-btn.btn-close-hover:hover,
 .admin-mini-btn.btn-close-hover:focus-visible,
-.admin-mini-btn.btn-close-hover:active,
-.admin-mini-btn.btn-gold-hover:hover,
-.admin-mini-btn.btn-gold-hover:focus-visible,
-.admin-mini-btn.btn-gold-hover:active {
+.admin-mini-btn.btn-close-hover:active {
   background: var(--gold-bright);
   border-color: var(--gold-bright);
   color: var(--maroon-deep);

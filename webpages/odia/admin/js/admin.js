@@ -5565,7 +5565,7 @@ function renderSangeetAlbumDraftBoxes() {
                 <input type="file" id="sangeetAlbumDraftCover-${esc(draft.id)}" accept=".jpg,.jpeg,.png,image/jpeg,image/png" onchange="onSangeetAlbumDraftCoverChange('${esc(draft.id)}', this)"${disabledAttr}>
               </label>
               ${draft.coverPreviewUrl ? `<button type="button" class="admin-mini-btn" onclick="clearSangeetAlbumDraftCover('${esc(draft.id)}')"${disabledAttr}><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ହଟାନ୍ତୁ</span></button>` : ""}
-              <button type="button" class="admin-mini-btn btn-gold-hover" onclick="toggleSangeetAlbumDraftSongsPicker('${esc(draft.id)}')"${disabledAttr}><i class="fa-solid fa-list-check" aria-hidden="true"></i><span>ଗୀତ ବାଛନ୍ତୁ (${esc(toOdiaNum(songCount))})</span></button>
+              <button type="button" class="admin-mini-btn" onclick="toggleSangeetAlbumDraftSongsPicker('${esc(draft.id)}')"${disabledAttr}><i class="fa-solid fa-list-check" aria-hidden="true"></i><span>ଗୀତ ବାଛନ୍ତୁ (${esc(toOdiaNum(songCount))})</span></button>
             </div>
             ${coverName ? `<p class="file-label" style="max-width:none;margin:0;">${esc(coverName)}</p>` : ""}
             ${draft.songsPickerOpen ? `<div class="sangeet-album-songs-checklist">${renderAlbumSongChecklistMarkup(draft.songKeys, "onSangeetAlbumDraftSongToggle", draft.id)}</div>` : ""}
@@ -5780,7 +5780,7 @@ function renderSangeetAlbumsAdminList() {
                 <input type="file" id="sangeetAlbumCover-${esc(alb.id)}" accept=".jpg,.jpeg,.png,image/jpeg,image/png" onchange="onSavedSangeetAlbumCoverChange('${esc(alb.id)}', this)"${disabledAttr}>
               </label>
               ${ed.coverPreviewUrl ? `<button type="button" class="admin-mini-btn" onclick="clearSavedSangeetAlbumCover('${esc(alb.id)}')"${disabledAttr}><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ହଟାନ୍ତୁ</span></button>` : ""}
-              <button type="button" class="admin-mini-btn btn-gold-hover" onclick="toggleSavedSangeetAlbumSongsPicker('${esc(alb.id)}')"${disabledAttr}><i class="fa-solid fa-list-check" aria-hidden="true"></i><span>ଗୀତ ବାଛନ୍ତୁ (${esc(toOdiaNum(songCount))})</span></button>
+              <button type="button" class="admin-mini-btn" onclick="toggleSavedSangeetAlbumSongsPicker('${esc(alb.id)}')"${disabledAttr}><i class="fa-solid fa-list-check" aria-hidden="true"></i><span>ଗୀତ ବାଛନ୍ତୁ (${esc(toOdiaNum(songCount))})</span></button>
             </div>
             ${coverName ? `<p class="file-label" style="max-width:none;margin:0;">${esc(coverName)}</p>` : ""}
             ${ed.songsPickerOpen ? `<div class="sangeet-album-songs-checklist">${renderAlbumSongChecklistMarkup(ed.songKeys, "onSavedSangeetAlbumSongToggle", alb.id)}</div>` : ""}
