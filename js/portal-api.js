@@ -497,15 +497,6 @@
     getPublishedMahaprasadaItems: function () { return request("mahaprasadaItemsPublished"); },
     getPublishedGallery: function () { return request("galleryPublished"); },
 
-    // Bhakta account and Quiz endpoints
-    getBhaktaProfile: function () { return request("bhaktaAuth", { suffix: "me" }); },
-    registerBhakta: function (payload) { return request("bhaktaAuth", { suffix: "register", method: "POST", json: payload }); },
-    loginBhakta: function (payload) { return request("bhaktaAuth", { suffix: "login", method: "POST", json: payload }); },
-    logoutBhakta: function () { return request("bhaktaAuth", { suffix: "logout", method: "POST" }); },
-    getQuizTopics: function (language) { return request("quiz", { suffix: "topics", query: { language: language || "or" } }); },
-    getQuizCompetitions: function (language) { return request("quiz", { suffix: "competitions", query: { language: language || "or" } }); },
-    getQuizLeaderboard: function () { return request("quiz", { suffix: "leaderboard/daily" }); },
-
     // Admin endpoints (require Spring Security session + ADMIN role + CSRF)
     updateDarshanStatus: function (payload) { return request("darshanStatus", { method: "PUT", json: payload }); },
     listNotices: function () { return request("noticesAdmin"); },
