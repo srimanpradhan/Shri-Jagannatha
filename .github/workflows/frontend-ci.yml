@@ -26,6 +26,7 @@ jobs:
       - name: Validate shared portal scripts
         run: |
           node --check js/portal-api.js
+          node --check webpages/odia/js/quiz.js
           node --check js/portal-config.js
           node --check js/garuda.js
       - name: Validate admin script
