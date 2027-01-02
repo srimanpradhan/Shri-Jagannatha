@@ -581,13 +581,17 @@ body.gallery-page .page-wrapper {
   cursor: pointer;
   touch-action: manipulation;
   z-index: 2003;
-  transition: background-color 0.16s ease, color 0.16s ease;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
 }
 
 .lightbox-nav:hover,
-.lightbox-nav:focus-visible {
-  background: var(--maroon);
-  color: #FFFFFF;
+.lightbox-nav:focus-visible,
+.lightbox-nav:active {
+  background: var(--gold-bright, #FFD43B);
+  border-color: var(--gold-bright, #FFD43B);
+  color: var(--maroon-deep, #4C0909);
+  box-shadow: none;
+  transform: translateY(-50%) scale(0.95);
   outline: none;
 }
 
@@ -790,6 +794,12 @@ body.gallery-page .page-wrapper {
     transform: none;
   }
 
+  .lightbox-nav:hover,
+  .lightbox-nav:focus-visible,
+  .lightbox-nav:active {
+    transform: scale(0.95);
+  }
+
   .lightbox-stage {
     padding-bottom: 62px;
   }
@@ -849,6 +859,12 @@ body.gallery-page .page-wrapper {
     transform: translateY(-50%);
     width: 44px;
     height: 44px;
+  }
+
+  .lightbox-nav:hover,
+  .lightbox-nav:focus-visible,
+  .lightbox-nav:active {
+    transform: translateY(-50%) scale(0.95);
   }
 
   .lightbox-media-wrap,

@@ -254,7 +254,7 @@ textarea:focus-visible {
  */
 
 @media (prefers-reduced-motion: reduce) {
-  *:not(.modal-close):not(.card-popup-close):not(.action-btn):not(.card-popup-btn):not(.dir-btn):not(.upload-btn):not(.admin-mini-btn):not(.main-draft-btn):not(.main-save-btn):not(.add-niti-btn):not(.btn-close-hover):not(.btn-close-spin-icon):not(.sj-cal-nav):not(.sj-cal-day):not(.sj-cal-foot-btn),
+  *:not(.modal-close):not(.card-popup-close):not(.action-btn):not(.card-popup-btn):not(.dir-btn):not(.upload-btn):not(.admin-mini-btn):not(.main-draft-btn):not(.main-save-btn):not(.add-niti-btn):not(.btn-close-hover):not(.btn-close-spin-icon):not(.sj-cal-nav):not(.sj-cal-day):not(.sj-cal-foot-btn):not(.lightbox-nav),
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
@@ -3999,20 +3999,14 @@ html.sj-keyboard-open .sangeet-modal {
 }
 
 .sj-cal-nav:hover,
-.sj-cal-nav:focus-visible {
-  border-color: var(--gold, #E5A910);
-  background: #FCE6A2;
+.sj-cal-nav:focus-visible,
+.sj-cal-nav:active {
+  border-color: var(--gold-bright, #FFD43B);
+  background: var(--gold-bright, #FFD43B);
   color: var(--maroon-deep, #4C0909);
-  box-shadow: 0 2px 8px rgba(229, 169, 16, 0.26);
+  box-shadow: none;
   transform: scale(0.97);
   outline: none;
-}
-
-.sj-cal-nav:active {
-  background: #F5D270;
-  color: var(--maroon-deep, #4C0909);
-  border-color: #C98C08;
-  transform: scale(0.97);
 }
 
 .sj-cal-weekdays,

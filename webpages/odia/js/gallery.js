@@ -637,9 +637,9 @@
           }
         };
       }
-      const hasPhotoCaption = Boolean(item.title || item.description || item.eventDate);
+      const hasPhotoCaption = Boolean(item.description || item.eventDate);
       if (lightboxCaptionText) lightboxCaptionText.hidden = !hasPhotoCaption;
-      if (lightboxTitle) lightboxTitle.textContent = item.title || "";
+      if (lightboxTitle) lightboxTitle.textContent = "";
       if (lightboxMeta) {
         lightboxMeta.textContent = [item.eventDate, item.description].filter(Boolean).join(" • ");
       }
