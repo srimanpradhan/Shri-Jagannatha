@@ -1043,6 +1043,7 @@ body::-webkit-scrollbar,
 .action-btn:focus-visible {
   background: var(--maroon-deep);
   color: var(--gold-bright);
+  border-color: var(--gold-bright);
   transform: scale(0.97);
   outline: none;
 }
@@ -1051,6 +1052,23 @@ body::-webkit-scrollbar,
   background: var(--surface-gold-light);
   color: var(--maroon);
   border-color: var(--border-gold-soft);
+}
+
+.action-btn.soft:hover,
+.action-btn.soft:focus-visible {
+  background: var(--maroon);
+  color: #FFFFFF;
+  border-color: var(--gold-bright);
+  transform: scale(0.97);
+  outline: none;
+}
+
+.action-btn.soft:active {
+  background: var(--maroon-deep);
+  color: var(--gold-bright);
+  border-color: var(--gold-bright);
+  transform: scale(0.97);
+  outline: none;
 }
 
 .card-popup-box {

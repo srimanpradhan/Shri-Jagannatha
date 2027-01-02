@@ -3716,6 +3716,7 @@ body:not(.is-homepage) .top-header-bar .header-lang-btn:focus-visible {
 #langModal .action-btn:focus-visible {
   background: var(--maroon-deep, #4C0909);
   color: var(--gold-bright, #FFD43B);
+  border-color: var(--gold-bright, #FFD43B);
   transform: scale(0.97);
   outline: none;
 }
@@ -3962,7 +3963,9 @@ html.sj-keyboard-open .sangeet-modal {
 /* Custom calendar popover */
 .sj-calendar-popover {
   padding: 10px;
-  width: min(296px, calc(100vw - 20px));
+  width: min(304px, calc(100vw - 20px));
+  max-width: calc(100vw - 20px);
+  box-sizing: border-box;
 }
 
 .sj-cal-head {
@@ -3992,14 +3995,24 @@ html.sj-keyboard-open .sangeet-modal {
   align-items: center;
   justify-content: center;
   font-size: 12px;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease, transform 0.14s ease;
 }
 
 .sj-cal-nav:hover,
 .sj-cal-nav:focus-visible {
-  border-color: var(--gold-bright, #FFD43B);
-  background: rgba(255, 212, 59, 0.25);
+  border-color: var(--gold, #E5A910);
+  background: #FCE6A2;
+  color: var(--maroon-deep, #4C0909);
+  box-shadow: 0 2px 8px rgba(229, 169, 16, 0.26);
+  transform: translateY(-1px);
   outline: none;
+}
+
+.sj-cal-nav:active {
+  background: #F5D270;
+  color: var(--maroon-deep, #4C0909);
+  border-color: #C98C08;
+  transform: translateY(0);
 }
 
 .sj-cal-weekdays,
@@ -4031,27 +4044,46 @@ html.sj-keyboard-open .sangeet-modal {
   font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease, transform 0.12s ease;
 }
 
-.sj-cal-day:hover:not(:disabled),
-.sj-cal-day:focus-visible:not(:disabled) {
-  background: rgba(255, 212, 59, 0.18);
-  border-color: var(--gold-bright, #FFD43B);
-  color: var(--maroon, #7A1515);
+/* Normal hover: crisp warm stone tint (clearly different from Today gold & Selected maroon) */
+.sj-cal-day:not(.is-selected):not(.is-today):hover:not(:disabled),
+.sj-cal-day:not(.is-selected):not(.is-today):focus-visible:not(:disabled) {
+  background: #E8DFD1;
+  border-color: #C4B49C;
+  color: #1F1A1C;
+  box-shadow: 0 1px 4px rgba(31, 26, 28, 0.08);
   outline: none;
 }
 
-.sj-cal-day.is-today {
-  border-color: var(--gold, #E5A910);
-  background: var(--surface-gold-light, #FFF6DC);
+/* Today / current date: warm golden tint */
+.sj-cal-day.is-today:not(.is-selected) {
+  border: 1.5px solid var(--gold, #E5A910);
+  background: #FFF0C2;
   color: var(--maroon, #7A1515);
+  font-weight: bold;
 }
 
-.sj-cal-day.is-selected {
+.sj-cal-day.is-today:not(.is-selected):hover:not(:disabled),
+.sj-cal-day.is-today:not(.is-selected):focus-visible:not(:disabled) {
+  background: #F9DA7E;
+  border-color: #C98C08;
+  color: var(--maroon, #7A1515);
+  box-shadow: 0 2px 6px rgba(229, 169, 16, 0.25);
+  outline: none;
+}
+
+/* Selected date: ALWAYS solid maroon — zero color change on hover or focus */
+.sj-cal-day.is-selected,
+.sj-cal-day.is-selected:hover,
+.sj-cal-day.is-selected:focus-visible,
+.sj-cal-day.is-selected:active {
   background: var(--maroon, #7A1515);
-  border-color: var(--gold-bright, #FFD43B);
+  border: 1.5px solid var(--gold-bright, #FFD43B);
   color: #FFFFFF;
+  font-weight: bold;
+  outline: none;
 }
 
 .sj-cal-day:disabled {
@@ -4079,19 +4111,44 @@ html.sj-keyboard-open .sangeet-modal {
   font-size: 13.5px;
   font-weight: bold;
   cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.14s ease;
 }
 
-.sj-cal-foot-btn:hover,
-.sj-cal-foot-btn:focus-visible {
-  border-color: var(--gold-bright, #FFD43B);
+.sj-cal-foot-btn:not(.is-primary):hover,
+.sj-cal-foot-btn:not(.is-primary):focus-visible {
+  background: #FCE6A2;
+  border-color: var(--gold, #E5A910);
+  color: var(--maroon-deep, #4C0909);
+  box-shadow: 0 2px 8px rgba(229, 169, 16, 0.26);
+  transform: translateY(-1px);
   outline: none;
+}
+
+.sj-cal-foot-btn:not(.is-primary):active {
+  background: #F5D270;
+  color: var(--maroon-deep, #4C0909);
+  border-color: #C98C08;
+  transform: translateY(0);
 }
 
 .sj-cal-foot-btn.is-primary {
   background: var(--maroon, #7A1515);
   border-color: var(--gold-bright, #FFD43B);
   color: #FFFFFF;
+}
+
+.sj-cal-foot-btn.is-primary:hover,
+.sj-cal-foot-btn.is-primary:focus-visible {
+  background: var(--maroon-deep, #4C0909);
+  border-color: var(--gold-bright, #FFD43B);
+  color: var(--gold-bright, #FFD43B);
+  box-shadow: 0 4px 12px rgba(122, 21, 21, 0.28);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.sj-cal-foot-btn:active {
+  transform: translateY(0);
 }
 
 /* Custom time picker popover */

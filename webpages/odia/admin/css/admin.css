@@ -243,17 +243,18 @@ html, body {
 
 .back-home-btn:hover,
 .back-home-btn:focus-visible {
-  background: #F8E3A3;
-  color: var(--maroon-deep);
-  border-color: #D4980A;
+  background: var(--maroon);
+  color: #FFFFFF;
+  border-color: var(--gold-bright);
+  box-shadow: 0 3px 10px rgba(122, 21, 21, 0.22);
   transform: scale(0.97);
   outline: none;
 }
 
 .back-home-btn:active {
-  background: #F1D37A;
-  color: var(--maroon-deep);
-  border-color: #C78E08;
+  background: var(--maroon-deep);
+  color: var(--gold-bright);
+  border-color: var(--gold-bright);
   transform: scale(0.97);
   outline: none;
 }
@@ -732,20 +733,20 @@ html, body {
 
 .upload-btn:hover,
 .upload-btn:focus-within {
-  background: #15616D;
+  background: var(--maroon);
   color: #FFFFFF;
   border-style: solid;
-  border-color: #0F4C56;
-  box-shadow: 0 6px 14px rgba(21, 97, 109, 0.22);
-  transform: scale(0.97);
+  border-color: var(--gold-bright);
+  box-shadow: 0 4px 12px rgba(122, 21, 21, 0.24);
+  transform: scale(0.98);
 }
 
 .upload-btn:active {
-  background: #0F4C56;
-  color: #E6F6F8;
+  background: var(--maroon-deep);
+  color: var(--gold-bright);
   border-style: solid;
-  border-color: #0B3A42;
-  box-shadow: 0 2px 6px rgba(15, 76, 86, 0.24);
+  border-color: var(--gold-bright);
+  box-shadow: 0 2px 6px rgba(122, 21, 21, 0.30);
   transform: scale(0.97);
 }
 
@@ -858,17 +859,18 @@ html, body {
 
 .action-btn.soft:hover,
 .action-btn.soft:focus-visible {
-  background: #F8E3A3;
+  background: #FCE6A2;
   color: var(--maroon-deep);
-  border-color: #D4980A;
+  border-color: var(--gold);
+  box-shadow: 0 2px 8px rgba(229, 169, 16, 0.26);
   transform: scale(0.97);
   outline: none;
 }
 
 .action-btn.soft:active {
-  background: #F1D37A;
+  background: #F5D270;
   color: var(--maroon-deep);
-  border-color: #C78E08;
+  border-color: #C98C08;
   transform: scale(0.97);
   outline: none;
 }
@@ -1444,8 +1446,9 @@ html, body {
   display: none !important;
 }
 
-/* Gallery 2-tab switch — exact match to bus-railway.css (scoped ONLY to #panel-gallery) */
-#panel-gallery .tab-switch-card {
+/* Gallery & Sangeet 2-tab switch — exact match to sangeet.html / bus-railway.css */
+#panel-gallery .tab-switch-card,
+#panel-sangeet .tab-switch-card {
   background: var(--surface-white);
   border: 1px solid var(--border-hairline);
   border-radius: 16px;
@@ -1457,7 +1460,8 @@ html, body {
   box-shadow: var(--shadow-soft);
 }
 
-#panel-gallery .tab-btn {
+#panel-gallery .tab-btn,
+#panel-sangeet .tab-btn {
   border: 1.5px solid transparent;
   border-radius: 12px;
   padding: 10px 14px;
@@ -1475,7 +1479,9 @@ html, body {
 }
 
 #panel-gallery .tab-btn:hover,
-#panel-gallery .tab-btn:focus-visible {
+#panel-gallery .tab-btn:focus-visible,
+#panel-sangeet .tab-btn:hover,
+#panel-sangeet .tab-btn:focus-visible {
   background: transparent;
   color: var(--ink-primary);
   outline: none;
@@ -1483,14 +1489,18 @@ html, body {
 
 #panel-gallery .tab-btn.active,
 #panel-gallery .tab-btn.active:hover,
-#panel-gallery .tab-btn.active:focus-visible {
+#panel-gallery .tab-btn.active:focus-visible,
+#panel-sangeet .tab-btn.active,
+#panel-sangeet .tab-btn.active:hover,
+#panel-sangeet .tab-btn.active:focus-visible {
   background: var(--maroon);
   color: #FFFFFF;
-  border-color: var(--gold);
+  border-color: var(--gold-bright);
   box-shadow: 0 3px 10px rgba(122, 21, 21, 0.22);
 }
 
-#panel-gallery .tab-btn:active {
+#panel-gallery .tab-btn:active,
+#panel-sangeet .tab-btn:active {
   transform: none;
 }
 
@@ -1630,17 +1640,18 @@ html, body {
 
 .admin-mini-btn:hover,
 .admin-mini-btn:focus-visible {
-  background: #F8E3A3;
+  background: #FCE6A2;
   color: var(--maroon-deep);
-  border-color: #D4980A;
+  border-color: var(--gold);
+  box-shadow: 0 2px 8px rgba(229, 169, 16, 0.26);
   transform: scale(0.97);
   outline: none;
 }
 
 .admin-mini-btn:active {
-  background: #F1D37A;
+  background: #F5D270;
   color: var(--maroon-deep);
-  border-color: #C78E08;
+  border-color: #C98C08;
   transform: scale(0.97);
   outline: none;
 }
@@ -1680,9 +1691,9 @@ html, body {
 .action-btn.btn-unpublish-red:focus-visible,
 .btn-unpublish-red:hover,
 .btn-unpublish-red:focus-visible {
-  background: #B42318;
-  border-color: #912018;
-  color: #FFFFFF;
+  background: #912018;
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
   transform: scale(0.97);
   outline: none;
 }
@@ -1690,9 +1701,9 @@ html, body {
 .admin-mini-btn.is-unpub:active,
 .action-btn.btn-unpublish-red:active,
 .btn-unpublish-red:active {
-  background: #912018;
-  border-color: #7A1A13;
-  color: #FFFFFF;
+  background: #7A1A13;
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
   transform: scale(0.97);
   outline: none;
 }
@@ -1722,19 +1733,80 @@ html, body {
 }
 
 .action-btn.soft.btn-delete-hover:hover,
-.action-btn.soft.btn-delete-hover:active,
 .action-btn.soft.btn-delete-hover:focus-visible,
 .admin-mini-btn.btn-delete-hover:hover,
-.admin-mini-btn.btn-delete-hover:active,
 .admin-mini-btn.btn-delete-hover:focus-visible,
 #adminLogoutBtn:hover,
-#adminLogoutBtn:active,
 #adminLogoutBtn:focus-visible {
+  background: var(--maroon);
+  border-color: var(--gold-bright);
+  color: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(122, 21, 21, 0.22);
+  transform: scale(0.97);
+  outline: none;
+}
+
+.action-btn.soft.btn-delete-hover:active,
+.admin-mini-btn.btn-delete-hover:active,
+#adminLogoutBtn:active {
   background: var(--maroon-deep);
   border-color: var(--gold-bright);
   color: var(--gold-bright);
   transform: scale(0.97);
   outline: none;
+}
+
+.action-btn.soft.btn-close-hover i,
+.admin-mini-btn.btn-close-hover i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(0deg);
+  transform-origin: center center;
+}
+
+.action-btn.soft.btn-close-hover:hover,
+.action-btn.soft.btn-close-hover:focus-visible,
+.admin-mini-btn.btn-close-hover:hover,
+.admin-mini-btn.btn-close-hover:focus-visible {
+  background: var(--gold-bright);
+  border-color: var(--gold-bright);
+  color: var(--maroon-deep);
+  box-shadow: 0 3px 10px rgba(229, 169, 16, 0.3);
+  transform: scale(0.97);
+  outline: none;
+}
+
+.action-btn.soft.btn-close-hover:hover i,
+.action-btn.soft.btn-close-hover:focus-visible i,
+.admin-mini-btn.btn-close-hover:hover i,
+.admin-mini-btn.btn-close-hover:focus-visible i {
+  animation: portalCloseSpin 0.45s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+}
+
+.action-btn.soft.btn-close-hover:active,
+.admin-mini-btn.btn-close-hover:active {
+  background: #F5C426;
+  border-color: var(--gold);
+  color: var(--maroon-deep);
+  transform: scale(0.97);
+  outline: none;
+}
+
+.action-btn.soft.btn-close-hover:active i,
+.admin-mini-btn.btn-close-hover:active i {
+  animation: portalCloseSpin 0.45s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action-btn.soft.btn-close-hover:hover i,
+  .action-btn.soft.btn-close-hover:focus-visible i,
+  .action-btn.soft.btn-close-hover:active i,
+  .admin-mini-btn.btn-close-hover:hover i,
+  .admin-mini-btn.btn-close-hover:focus-visible i,
+  .admin-mini-btn.btn-close-hover:active i {
+    animation: none;
+  }
 }
 
 .admin-video-slot-list {
@@ -1982,6 +2054,81 @@ html, body {
   }
 }
 
+/* Inline Odia serial badge (#୧, #୨...) inside Sangeet Admin cards, aligned to top edge with status pill */
+.sangeet-serial-badge {
+  flex-shrink: 0;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  background: var(--maroon);
+  color: #FFFFFF;
+  border: 1px solid var(--gold-bright);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12.5px;
+  font-weight: bold;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* Hundi field & card clear button headers */
+.hundi-field-head,
+.hundi-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.hundi-field-head label {
+  margin-bottom: 0;
+}
+
+.hundi-item-head .hundi-item-title {
+  margin-bottom: 0;
+}
+
+/* Sangeet inline album song checklist (shared by inline draft & saved album cards) */
+.sangeet-album-songs-checklist {
+  margin-top: 4px;
+  border: 1px solid var(--border-hairline);
+  border-radius: 12px;
+  background: var(--surface-tint);
+  padding: 8px;
+  max-height: 210px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sangeet-album-song-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: var(--surface-white);
+  border: 1px solid var(--border-hairline);
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--ink-primary);
+}
+
+.sangeet-album-song-check:hover {
+  border-color: var(--gold-bright);
+}
+
+.sangeet-album-song-check input[type="checkbox"] {
+  accent-color: var(--maroon);
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
 .sangeet-song-thumb {
   position: relative;
   width: 48px;
@@ -2013,6 +2160,8 @@ html, body {
 
 .sangeet-song-card-toggle .niti-pill {
   flex-shrink: 0;
+  align-self: flex-start;
+  line-height: 1.3;
 }
 
 .admin-special-actions-field {
@@ -2094,13 +2243,15 @@ html, body {
 }
 
 @media (max-width: 560px) {
-  #panel-gallery .tab-switch-card {
+  #panel-gallery .tab-switch-card,
+  #panel-sangeet .tab-switch-card {
     padding: 6px;
     gap: 6px;
     border-radius: 14px;
   }
 
-  #panel-gallery .tab-btn {
+  #panel-gallery .tab-btn,
+  #panel-sangeet .tab-btn {
     font-size: 16px;
     padding: 9px 10px;
     border-radius: 10px;
@@ -2127,7 +2278,8 @@ html, body {
 }
 
 @media (max-width: 380px) {
-  #panel-gallery .tab-btn {
+  #panel-gallery .tab-btn,
+  #panel-sangeet .tab-btn {
     font-size: 14px;
     padding: 8px 6px;
     line-height: 1.25;
@@ -2589,8 +2741,16 @@ body.admin-logged-out .page-shell {
 }
 
 .admin-login-back-link:hover,
-.admin-login-back-link:active,
 .admin-login-back-link:focus-visible {
+  background: var(--maroon);
+  color: #FFFFFF;
+  border-color: var(--gold-bright);
+  box-shadow: 0 3px 10px rgba(122, 21, 21, 0.22);
+  transform: scale(0.97);
+  outline: none;
+}
+
+.admin-login-back-link:active {
   background: var(--maroon-deep);
   color: var(--gold-bright);
   border-color: var(--gold-bright);
@@ -2751,17 +2911,18 @@ body:not(.is-homepage) .page-head-card .page-title::after {
 
 .main-draft-btn:hover,
 .main-draft-btn:focus-visible {
-  background: #F8E3A3;
+  background: #FCE6A2;
   color: var(--maroon-deep);
-  border-color: #D4980A;
+  border-color: var(--gold);
+  box-shadow: 0 2px 8px rgba(229, 169, 16, 0.26);
   transform: scale(0.97);
   outline: none;
 }
 
 .main-draft-btn:active {
-  background: #F1D37A;
+  background: #F5D270;
   color: var(--maroon-deep);
-  border-color: #C78E08;
+  border-color: #C98C08;
   transform: scale(0.97);
   outline: none;
 }

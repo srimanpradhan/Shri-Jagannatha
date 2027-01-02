@@ -634,26 +634,28 @@ function buildHundiPopupHtml() {
     `;
   }
   const emptyMsg = "ବର୍ତ୍ତମାନ ଏଠାରେ କୌଣସି ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ।";
-  const hasCashPos = hundiState.cash !== null && hundiState.cash > 0;
-  const hasGoldPos = Boolean(hundiState.gold && (hundiState.gold.grams > 0 || hundiState.gold.mg > 0));
-  const hasSilverPos = Boolean(hundiState.silver && (hundiState.silver.grams > 0 || hundiState.silver.mg > 0));
-  const hasAnyPositive = hasCashPos || hasGoldPos || hasSilverPos;
-  const dateText = formatIsoDateForOdia(hundiState.date);
-
-  if (!hasAnyPositive) {
+  const hasAnyRecord = Boolean(
+    hundiState.hasData ||
+    hundiState.date ||
+    hundiState.cash !== null ||
+    hundiState.gold !== null ||
+    hundiState.silver !== null
+  );
+  if (!hasAnyRecord) {
     return `
       <div class="hundi-hybrid-list">
-        <div class="hundi-hybrid-box hundi-hybrid-box--date">ତାରିଖ: ${escapeHtml(dateText)}</div>
         <div class="hundi-hybrid-box hundi-hybrid-box--empty">${escapeHtml(emptyMsg)}</div>
       </div>
     `;
   }
-  const cashText = hundiState.cash === null ? emptyMsg : formatOdiaCash(hundiState.cash);
-  const goldText = hundiState.gold === null ? emptyMsg : formatOdiaWeight(hundiState.gold);
-  const silverText = hundiState.silver === null ? emptyMsg : formatOdiaWeight(hundiState.silver);
+  const hasDate = Boolean(hundiState.date && String(hundiState.date).trim());
+  const dateText = hasDate ? formatIsoDateForOdia(hundiState.date) : "—";
+  const cashText = hundiState.cash === null || hundiState.cash === undefined ? "—" : formatOdiaCash(hundiState.cash);
+  const goldText = hundiState.gold === null || hundiState.gold === undefined ? "—" : formatOdiaWeight(hundiState.gold);
+  const silverText = hundiState.silver === null || hundiState.silver === undefined ? "—" : formatOdiaWeight(hundiState.silver);
   return `
     <div class="hundi-hybrid-list">
-      <div class="hundi-hybrid-box hundi-hybrid-box--date">ତାରିଖ: ${escapeHtml(dateText)}</div>
+      <div class="hundi-hybrid-box hundi-hybrid-box--date"><strong>ତାରିଖ:</strong> ${escapeHtml(dateText)}</div>
       <div class="hundi-hybrid-box"><strong>ଟଙ୍କା:</strong> ${escapeHtml(cashText)}</div>
       <div class="hundi-hybrid-box"><strong>ସୁନା:</strong> ${escapeHtml(goldText)}</div>
       <div class="hundi-hybrid-box"><strong>ରୂପା:</strong> ${escapeHtml(silverText)}</div>

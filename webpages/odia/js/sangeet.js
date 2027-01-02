@@ -292,6 +292,195 @@
     return norm ? norm.split(" ").filter(Boolean) : [];
   }
 
+  /* Cross-script Indic-to-Latin transliteration (Odia, Hindi/Devanagari, Bengali, Gujarati, Gurmukhi, Tamil, Telugu, Kannada, Malayalam) */
+  const INDIC_BLOCK_BASES = [0x0900, 0x0980, 0x0A00, 0x0A80, 0x0B00, 0x0B80, 0x0C00, 0x0C80, 0x0D00];
+  const INDIC_VOWELS = {
+    0x05: "a", 0x06: "aa", 0x07: "i", 0x08: "ii", 0x09: "u", 0x0A: "uu",
+    0x0B: "ri", 0x0C: "lri", 0x0D: "e", 0x0E: "e", 0x0F: "e", 0x10: "ai",
+    0x11: "o", 0x12: "o", 0x13: "o", 0x14: "au", 0x60: "ri", 0x61: "lri"
+  };
+  const INDIC_MATRAS = {
+    0x3E: "aa", 0x3F: "i", 0x40: "ii", 0x41: "u", 0x42: "uu",
+    0x43: "ri", 0x44: "ri", 0x45: "e", 0x46: "e", 0x47: "e", 0x48: "ai",
+    0x49: "o", 0x4A: "o", 0x4B: "o", 0x4C: "au"
+  };
+  const INDIC_CONSONANTS = {
+    0x15: "k", 0x16: "kh", 0x17: "g", 0x18: "gh", 0x19: "ng",
+    0x1A: "ch", 0x1B: "chh", 0x1C: "j", 0x1D: "jh", 0x1E: "ny",
+    0x1F: "t", 0x20: "th", 0x21: "d", 0x22: "dh", 0x23: "n",
+    0x24: "t", 0x25: "th", 0x26: "d", 0x27: "dh", 0x28: "n", 0x29: "n",
+    0x2A: "p", 0x2B: "ph", 0x2C: "b", 0x2D: "bh", 0x2E: "m",
+    0x2F: "y", 0x30: "r", 0x31: "r", 0x32: "l", 0x33: "l", 0x34: "l",
+    0x35: "v", 0x36: "sh", 0x37: "sh", 0x38: "s", 0x39: "h",
+    0x58: "q", 0x59: "kh", 0x5A: "g", 0x5B: "z", 0x5C: "d", 0x5D: "dh",
+    0x5E: "f", 0x5F: "y", 0x71: "w"
+  };
+
+  function getIndicBlockOffset(code) {
+    for (let i = 0; i < INDIC_BLOCK_BASES.length; i++) {
+      const base = INDIC_BLOCK_BASES[i];
+      if (code >= base && code <= base + 0x7F) {
+        return code - base;
+      }
+    }
+    return -1;
+  }
+
+  function transliterateToLatin(raw) {
+    const str = String(raw || "").normalize("NFC");
+    if (!str) return "";
+    let out = "";
+    let prevWasConsonant = false;
+    for (let i = 0; i < str.length; i++) {
+      const code = str.charCodeAt(i);
+      const off = getIndicBlockOffset(code);
+      if (off === -1) {
+        if (prevWasConsonant) {
+          if (!/\s/.test(str[i])) out += "a";
+          prevWasConsonant = false;
+        }
+        out += str[i];
+        continue;
+      }
+      // Indic digits (0x66..0x6F)
+      if (off >= 0x66 && off <= 0x6F) {
+        if (prevWasConsonant) {
+          out += "a";
+          prevWasConsonant = false;
+        }
+        out += String(off - 0x66);
+        continue;
+      }
+      // Nukta / ZWNJ / avagraha
+      if (off === 0x3C || off === 0x3D) continue;
+      // Chandrabindu / anusvara
+      if (off === 0x01 || off === 0x02) {
+        if (prevWasConsonant) {
+          out += "a";
+          prevWasConsonant = false;
+        }
+        out += "n";
+        continue;
+      }
+      // Visarga
+      if (off === 0x03) {
+        if (prevWasConsonant) {
+          out += "a";
+          prevWasConsonant = false;
+        }
+        out += "h";
+        continue;
+      }
+      // Virama / Halant suppresses inherent 'a'
+      if (off === 0x4D) {
+        prevWasConsonant = false;
+        continue;
+      }
+      // Vowel sign (matra)
+      if (INDIC_MATRAS[off]) {
+        out += INDIC_MATRAS[off];
+        prevWasConsonant = false;
+        continue;
+      }
+      // Independent vowel
+      if (INDIC_VOWELS[off]) {
+        if (prevWasConsonant) {
+          out += "a";
+          prevWasConsonant = false;
+        }
+        out += INDIC_VOWELS[off];
+        continue;
+      }
+      // Consonant
+      if (INDIC_CONSONANTS[off]) {
+        if (prevWasConsonant) out += "a";
+        let cons = INDIC_CONSONANTS[off];
+        // Handle Bengali/Odia special overrides when clear
+        if (code === 0x09DC) cons = "r";
+        else if (code === 0x09DD) cons = "rh";
+        else if (code === 0x09DF) cons = "y";
+        out += cons;
+        prevWasConsonant = true;
+        continue;
+      }
+      if (prevWasConsonant) {
+        out += "a";
+        prevWasConsonant = false;
+      }
+    }
+    if (prevWasConsonant) out += "a";
+    return normalizeSearchText(out);
+  }
+
+  function foldPhoneticWord(word) {
+    let w = String(word || "").toLowerCase().trim();
+    if (!w) return "";
+    // Drop trailing inherent 'a' on longer words first so "akshaya" -> "akshay" aligns with "ଅକ୍ଷୟ"
+    if (w.length >= 5 && w.endsWith("a")) {
+      w = w.slice(0, -1);
+    }
+    // Common English/Roman Indic vowel & glide variants (e.g., hey->he, jaga->jaga, saurav->sorob, mohanty->mohanti)
+    w = w
+      .replace(/ey$/g, "e")
+      .replace(/ay$/g, "e")
+      .replace(/([bcdfghjklmnpqrstvwxz])y$/g, "$1i")
+      .replace(/ee/g, "i")
+      .replace(/oo/g, "u")
+      .replace(/aa/g, "a")
+      .replace(/ou|ow/g, "o")
+      .replace(/au/g, "o")
+      .replace(/ai/g, "e")
+      .replace(/c(?=[ei])/g, "s")
+      .replace(/chh/g, "ch")
+      .replace(/ch/g, "c")
+      .replace(/kh/g, "k")
+      .replace(/gh/g, "g")
+      .replace(/jh/g, "j")
+      .replace(/th/g, "t")
+      .replace(/dh/g, "d")
+      .replace(/ph|f/g, "p")
+      .replace(/bh/g, "b")
+      .replace(/sh/g, "s")
+      .replace(/[vw]/g, "b")
+      .replace(/q/g, "k")
+      .replace(/z/g, "j")
+      .replace(/(.)\1+/g, "$1");
+    if (w.length >= 5 && w.endsWith("a")) {
+      w = w.slice(0, -1);
+    }
+    return w;
+  }
+
+  function foldPhoneticText(latinText) {
+    const clean = normalizeSearchText(latinText);
+    if (!clean) return "";
+    return clean.split(" ").filter(Boolean).map(foldPhoneticWord).join(" ");
+  }
+
+  function buildSearchEntry(rawText) {
+    const native = normalizeSearchText(rawText);
+    if (!native) return null;
+    const latin = transliterateToLatin(native);
+    const phonetic = foldPhoneticText(latin || native);
+    const compact = phonetic.replace(/\s+/g, "");
+    const nativeTokens = native.split(" ").filter(Boolean);
+    const latinTokens = latin && latin !== native ? latin.split(" ").filter(Boolean) : [];
+    const phoneticTokens = phonetic ? phonetic.split(" ").filter(Boolean) : [];
+    return { native, latin, phonetic, compact, nativeTokens, latinTokens, phoneticTokens };
+  }
+
+  function prepareQueryBundle(rawQuery) {
+    const native = normalizeSearchText(rawQuery);
+    if (!native) return null;
+    const latin = transliterateToLatin(native);
+    const phonetic = foldPhoneticText(latin || native);
+    const compact = phonetic.replace(/\s+/g, "");
+    const nativeTokens = native.split(" ").filter(Boolean);
+    const latinTokens = latin ? latin.split(" ").filter(Boolean) : [];
+    const phoneticTokens = phonetic ? phonetic.split(" ").filter(Boolean) : [];
+    return { native, latin, phonetic, compact, nativeTokens, latinTokens, phoneticTokens };
+  }
+
   /* Bounded Damerau-Levenshtein distance for practical typo tolerance */
   function damerauLevenshtein(a, b, maxDist) {
     if (a === b) return 0;
@@ -331,17 +520,8 @@
     return 0;
   }
 
-  function scoreField(queryNorm, queryTokens, candidateRaw, weights) {
-    const candNorm = normalizeSearchText(candidateRaw);
-    if (!candNorm || !queryNorm) return 0;
-
-    if (candNorm === queryNorm) return weights.exact;
-    if (candNorm.startsWith(queryNorm)) return weights.prefix;
-    if (candNorm.includes(queryNorm)) return weights.partial;
-
-    const candTokens = candNorm.split(" ").filter(Boolean);
+  function scoreTokenSet(queryTokens, candTokens, weights) {
     if (!candTokens.length || !queryTokens.length) return 0;
-
     let matchedAll = true;
     let fuzzyScore = 0;
 
@@ -351,21 +531,22 @@
 
       for (const ct of candTokens) {
         if (ct === qt) {
-          bestForToken = Math.max(bestForToken, 1.0);
+          bestForToken = 1.0;
           break;
         }
         if (ct.startsWith(qt)) {
-          bestForToken = Math.max(bestForToken, 0.85);
+          if (0.85 > bestForToken) bestForToken = 0.85;
           continue;
         }
         if (qt.length >= 3 && ct.includes(qt)) {
-          bestForToken = Math.max(bestForToken, 0.7);
+          if (0.7 > bestForToken) bestForToken = 0.7;
           continue;
         }
-        if (allowed > 0) {
+        if (allowed > 0 && Math.abs(qt.length - ct.length) <= allowed) {
           const dist = damerauLevenshtein(qt, ct, allowed);
           if (dist <= allowed) {
-            bestForToken = Math.max(bestForToken, dist === 1 ? 0.58 : 0.42);
+            const score = dist === 1 ? 0.58 : 0.42;
+            if (score > bestForToken) bestForToken = score;
           }
         }
       }
@@ -378,16 +559,63 @@
     }
 
     if (matchedAll) {
-      const ratio = fuzzyScore / queryTokens.length;
-      return Math.round(weights.fuzzy * ratio);
+      return Math.round(weights.fuzzy * (fuzzyScore / queryTokens.length));
     }
-
-    // Partial multi-word fuzzy fallback when most tokens match
     if (queryTokens.length > 1 && fuzzyScore >= Math.ceil(queryTokens.length * 0.6)) {
       return Math.round(weights.fuzzy * 0.55 * (fuzzyScore / queryTokens.length));
     }
-
     return 0;
+  }
+
+  function scoreEntry(qBundle, entry, weights) {
+    if (!entry || !qBundle) return 0;
+    let best = 0;
+
+    // Native exact/prefix/partial
+    if (entry.native === qBundle.native) return weights.exact;
+    if (entry.native.startsWith(qBundle.native)) best = Math.max(best, weights.prefix);
+    else if (entry.native.includes(qBundle.native)) best = Math.max(best, weights.partial);
+
+    // Cross-script transliterated & phonetic match (e.g. English "he jaga" / Hindi "हे जगा" -> Odia "ହେ ଜଗା")
+    if (qBundle.latin && entry.latin) {
+      if (entry.latin === qBundle.latin) best = Math.max(best, Math.round(weights.exact * 0.96));
+      else if (entry.latin.startsWith(qBundle.latin)) best = Math.max(best, Math.round(weights.prefix * 0.95));
+      else if (entry.latin.includes(qBundle.latin)) best = Math.max(best, Math.round(weights.partial * 0.95));
+    }
+
+    if (qBundle.phonetic && entry.phonetic) {
+      if (entry.phonetic === qBundle.phonetic) best = Math.max(best, Math.round(weights.exact * 0.94));
+      else if (entry.phonetic.startsWith(qBundle.phonetic)) best = Math.max(best, Math.round(weights.prefix * 0.93));
+      else if (entry.phonetic.includes(qBundle.phonetic)) best = Math.max(best, Math.round(weights.partial * 0.92));
+    }
+
+    // Space-agnostic compact match (e.g. "hejaga" -> "he jaga")
+    if (qBundle.compact.length >= 3 && entry.compact) {
+      if (entry.compact === qBundle.compact) best = Math.max(best, Math.round(weights.exact * 0.92));
+      else if (entry.compact.startsWith(qBundle.compact)) best = Math.max(best, Math.round(weights.prefix * 0.9));
+      else if (entry.compact.includes(qBundle.compact)) best = Math.max(best, Math.round(weights.partial * 0.88));
+    }
+
+    // Fast exit when we already have a strong direct match (keeps 100+ song typing instant)
+    if (best >= weights.partial) return best;
+
+    // Fuzzy token fallback (native, latin, phonetic)
+    best = Math.max(best, scoreTokenSet(qBundle.nativeTokens, entry.nativeTokens, weights));
+    if (qBundle.latinTokens.length && entry.latinTokens.length) {
+      best = Math.max(best, Math.round(scoreTokenSet(qBundle.latinTokens, entry.latinTokens, weights) * 0.96));
+    }
+    if (qBundle.phoneticTokens.length && entry.phoneticTokens.length) {
+      best = Math.max(best, Math.round(scoreTokenSet(qBundle.phoneticTokens, entry.phoneticTokens, weights) * 0.94));
+    }
+    return best;
+  }
+
+  function scoreField(queryNorm, queryTokens, candidateRaw, weights) {
+    const qBundle = prepareQueryBundle(queryNorm);
+    const entry = buildSearchEntry(candidateRaw);
+    if (!qBundle || !entry) return 0;
+    if (queryTokens && queryTokens.length) qBundle.nativeTokens = queryTokens;
+    return scoreEntry(qBundle, entry, weights);
   }
 
   function toStringArray(raw) {
@@ -481,14 +709,28 @@
         ...toStringArray(raw.aliases),
         ...toStringArray(raw.searchAliases),
         ...toStringArray(raw.romanOdia),
-        ...toStringArray(raw.transliterations)
-      ]));
+        ...toStringArray(raw.transliterations),
+        ...toStringArray(raw.keywords),
+        ...toStringArray(raw.tags),
+        String(raw.artistOr || "").trim(),
+        String(raw.artistHi || "").trim(),
+        String(raw.artistEn || "").trim(),
+        String(raw.album || raw.albumName || "").trim()
+      ].filter(Boolean)));
 
       // Backend MusicSongResponse exposes language-specific artist fields.
       const localizedArtist = lang === "hi"
         ? (raw.artistHi || raw.artistOr || raw.artistEn)
         : (lang === "en" ? (raw.artistEn || raw.artistOr || raw.artistHi) : (raw.artistOr || raw.artistHi || raw.artistEn));
       const artist = String(raw.artist || raw.singer || raw.performer || localizedArtist || "").trim();
+      const artistVariants = Array.from(new Set([
+        artist,
+        String(raw.artistOr || "").trim(),
+        String(raw.artistHi || "").trim(),
+        String(raw.artistEn || "").trim(),
+        String(raw.singer || "").trim(),
+        String(raw.performer || "").trim()
+      ].filter(Boolean)));
       const albumIds = Array.from(new Set([
         ...toStringArray(raw.albumIds),
         ...(raw.albumId ? [String(raw.albumId).trim()] : [])
@@ -508,13 +750,15 @@
         altTitles: altTitles,
         aliases: aliases,
         artist: artist,
+        artistVariants: artistVariants,
         albumIds: albumIds,
         albumNames: [],
         audioUrl: audioUrl,
         coverUrl: sanitizeMediaUrl(raw.coverUrl || raw.thumbnailUrl || raw.poster || raw.imageUrl || ""),
         durationSeconds: parseDurationSeconds(raw.durationSeconds ?? raw.duration),
         addedTimestamp: addedTs,
-        playCount: playCount
+        playCount: playCount,
+        _searchIndex: null
       };
 
       songsById.set(id, song);
@@ -632,6 +876,24 @@
     const albums = Array.from(albumsById.values());
     const hasPlayCounts = songs.some((s) => s.playCount !== null) || albums.some((a) => a.playCount !== null);
 
+    // Precompute cross-script search indices once per catalog build for fast O(N) lookup across 100+ songs
+    songs.forEach((song) => {
+      song._searchIndex = {
+        title: buildSearchEntry(song.title),
+        altTitles: song.altTitles.map(buildSearchEntry).filter(Boolean),
+        aliases: song.aliases.map(buildSearchEntry).filter(Boolean),
+        artists: (song.artistVariants && song.artistVariants.length ? song.artistVariants : (song.artist ? [song.artist] : []))
+          .map(buildSearchEntry).filter(Boolean),
+        albums: song.albumNames.map(buildSearchEntry).filter(Boolean)
+      };
+    });
+    albums.forEach((album) => {
+      album._searchIndex = {
+        name: buildSearchEntry(album.name),
+        aliases: album.aliases.map(buildSearchEntry).filter(Boolean)
+      };
+    });
+
     return {
       songs: songs,
       albums: albums,
@@ -704,60 +966,46 @@
   }
 
   function searchCatalog(catalog, rawQuery, lang) {
-    const queryNorm = normalizeSearchText(rawQuery);
-    if (!queryNorm) {
+    const qBundle = prepareQueryBundle(rawQuery);
+    if (!qBundle) {
       return { songs: [], albums: [], query: "" };
     }
-    const queryTokens = queryNorm.split(" ").filter(Boolean);
+
+    const W_TITLE = { exact: 1000, prefix: 820, partial: 680, fuzzy: 430 };
+    const W_ALT = { exact: 920, prefix: 740, partial: 610, fuzzy: 390 };
+    const W_ALIAS = { exact: 900, prefix: 720, partial: 590, fuzzy: 380 };
+    const W_ARTIST = { exact: 660, prefix: 560, partial: 490, fuzzy: 320 };
+    const W_ALBUM = { exact: 520, prefix: 460, partial: 400, fuzzy: 260 };
+    const W_ALB_NAME = { exact: 960, prefix: 780, partial: 640, fuzzy: 400 };
+    const W_ALB_ALIAS = { exact: 860, prefix: 700, partial: 560, fuzzy: 360 };
 
     const scoredSongs = [];
     catalog.songs.forEach((song) => {
+      const idx = song._searchIndex;
       let best = 0;
 
-      // Priority 1: Song primary title (exact > prefix > partial > typo)
-      best = Math.max(best, scoreField(queryNorm, queryTokens, song.title, {
-        exact: 1000,
-        prefix: 820,
-        partial: 680,
-        fuzzy: 430
-      }));
-
-      // Priority 2: Alternative-language titles & aliases / Roman Odia transliterations
-      for (const alt of song.altTitles) {
-        best = Math.max(best, scoreField(queryNorm, queryTokens, alt, {
-          exact: 920,
-          prefix: 740,
-          partial: 610,
-          fuzzy: 390
-        }));
-      }
-      for (const alias of song.aliases) {
-        best = Math.max(best, scoreField(queryNorm, queryTokens, alias, {
-          exact: 900,
-          prefix: 720,
-          partial: 590,
-          fuzzy: 380
-        }));
-      }
-
-      // Priority 3: Artist / Singer (unified single field)
-      if (song.artist) {
-        best = Math.max(best, scoreField(queryNorm, queryTokens, song.artist, {
-          exact: 660,
-          prefix: 560,
-          partial: 490,
-          fuzzy: 320
-        }));
-      }
-
-      // Priority 4: Linked Album names
-      for (const aName of song.albumNames) {
-        best = Math.max(best, scoreField(queryNorm, queryTokens, aName, {
-          exact: 520,
-          prefix: 460,
-          partial: 400,
-          fuzzy: 260
-        }));
+      if (idx) {
+        best = Math.max(best, scoreEntry(qBundle, idx.title, W_TITLE));
+        if (best < W_TITLE.exact) {
+          for (const e of idx.altTitles) {
+            best = Math.max(best, scoreEntry(qBundle, e, W_ALT));
+          }
+          for (const e of idx.aliases) {
+            best = Math.max(best, scoreEntry(qBundle, e, W_ALIAS));
+          }
+          for (const e of idx.artists) {
+            best = Math.max(best, scoreEntry(qBundle, e, W_ARTIST));
+          }
+          for (const e of idx.albums) {
+            best = Math.max(best, scoreEntry(qBundle, e, W_ALBUM));
+          }
+        }
+      } else {
+        best = Math.max(best, scoreEntry(qBundle, buildSearchEntry(song.title), W_TITLE));
+        for (const alt of song.altTitles) best = Math.max(best, scoreEntry(qBundle, buildSearchEntry(alt), W_ALT));
+        for (const alias of song.aliases) best = Math.max(best, scoreEntry(qBundle, buildSearchEntry(alias), W_ALIAS));
+        if (song.artist) best = Math.max(best, scoreEntry(qBundle, buildSearchEntry(song.artist), W_ARTIST));
+        for (const aName of song.albumNames) best = Math.max(best, scoreEntry(qBundle, buildSearchEntry(aName), W_ALBUM));
       }
 
       if (best > 0) {
@@ -767,19 +1015,18 @@
 
     const scoredAlbums = [];
     catalog.albums.forEach((album) => {
-      let best = scoreField(queryNorm, queryTokens, album.name, {
-        exact: 960,
-        prefix: 780,
-        partial: 640,
-        fuzzy: 400
-      });
-      for (const alias of album.aliases) {
-        best = Math.max(best, scoreField(queryNorm, queryTokens, alias, {
-          exact: 860,
-          prefix: 700,
-          partial: 560,
-          fuzzy: 360
-        }));
+      const idx = album._searchIndex;
+      let best = 0;
+      if (idx) {
+        best = Math.max(best, scoreEntry(qBundle, idx.name, W_ALB_NAME));
+        if (best < W_ALB_NAME.exact) {
+          for (const e of idx.aliases) {
+            best = Math.max(best, scoreEntry(qBundle, e, W_ALB_ALIAS));
+          }
+        }
+      } else {
+        best = Math.max(best, scoreEntry(qBundle, buildSearchEntry(album.name), W_ALB_NAME));
+        for (const alias of album.aliases) best = Math.max(best, scoreEntry(qBundle, buildSearchEntry(alias), W_ALB_ALIAS));
       }
       if (best > 0) {
         scoredAlbums.push({ item: album, score: best });
@@ -793,7 +1040,7 @@
     return {
       songs: scoredSongs.map((s) => s.item),
       albums: scoredAlbums.map((a) => a.item),
-      query: queryNorm
+      query: qBundle.native
     };
   }
 
@@ -1747,10 +1994,19 @@
     }
 
     if (searchInput) {
+      let searchDebounceTimer = null;
       searchInput.addEventListener("input", () => {
         searchQuery = searchInput.value || "";
         if (searchClear) searchClear.hidden = !searchQuery;
-        renderSearchDropdown();
+        if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+        if (!searchQuery.trim()) {
+          closeSearchDropdown();
+          return;
+        }
+        searchDebounceTimer = setTimeout(() => {
+          searchDebounceTimer = null;
+          renderSearchDropdown();
+        }, 80);
       });
 
       searchInput.addEventListener("focus", () => {
@@ -2087,6 +2343,8 @@
       sortAlbumsList: sortAlbumsList,
       searchCatalog: searchCatalog,
       normalizeSearchText: normalizeSearchText,
+      transliterateToLatin: transliterateToLatin,
+      foldPhoneticText: foldPhoneticText,
       damerauLevenshtein: damerauLevenshtein,
       sanitizeMediaUrl: sanitizeMediaUrl,
       formatSeconds: formatSeconds

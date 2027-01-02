@@ -74,7 +74,7 @@
     }
   }
 
-  function positionPopover(triggerEl, popEl, minWidthPx) {
+  function positionPopover(triggerEl, popEl, minWidthPx, isCompactDialog) {
     var rect = triggerEl.getBoundingClientRect();
     var vw = window.innerWidth || document.documentElement.clientWidth || 360;
     var vh = window.innerHeight || document.documentElement.clientHeight || 640;
@@ -82,9 +82,19 @@
     var vTop = vv ? vv.offsetTop : 0;
     var vBottom = vv ? vv.offsetTop + vv.height : vh;
 
-    var targetMinW = Math.max(Math.round(rect.width), minWidthPx || 0);
-    popEl.style.minWidth = Math.min(targetMinW, vw - 20) + "px";
-    popEl.style.maxWidth = Math.min(340, vw - 20) + "px";
+    popEl.style.maxHeight = "";
+    popEl.style.overflowY = "";
+
+    var maxAllowedW = isCompactDialog ? Math.min(306, vw - 20) : Math.min(340, vw - 20);
+    var targetMinW = isCompactDialog
+      ? Math.min(minWidthPx || 276, maxAllowedW)
+      : Math.min(Math.max(Math.round(rect.width), minWidthPx || 0), maxAllowedW);
+
+    popEl.style.minWidth = targetMinW + "px";
+    popEl.style.maxWidth = maxAllowedW + "px";
+    if (isCompactDialog) {
+      popEl.style.width = Math.min(304, vw - 20) + "px";
+    }
     popEl.style.left = "0px";
     popEl.style.top = "0px";
 
@@ -97,18 +107,47 @@
     }
     if (left < 10) left = 10;
 
-    var spaceBelow = vBottom - rect.bottom - 10;
-    var spaceAbove = rect.top - vTop - 10;
+    var gap = 6;
+    var edgePad = 10;
+    var spaceBelow = Math.max(0, vBottom - rect.bottom - gap - edgePad);
+    var spaceAbove = Math.max(0, rect.top - vTop - gap - edgePad);
     var top;
-    if (spaceBelow >= popH || spaceBelow >= spaceAbove) {
-      top = Math.min(vBottom - popH - 8, rect.bottom + 6);
-      if (top < vTop + 8) top = vTop + 8;
+
+    if (isCompactDialog || spaceBelow >= popH || spaceBelow >= spaceAbove) {
+      // Keep calendar/time picker strictly BELOW the trigger input (never jump above or overlap)
+      top = rect.bottom + gap;
+      if (popH > spaceBelow && spaceBelow >= 120) {
+        popEl.style.maxHeight = Math.floor(spaceBelow) + "px";
+        popEl.style.overflowY = "auto";
+      }
     } else {
-      top = Math.max(vTop + 8, rect.top - popH - 6);
+      // Select dropdown fallback only when viewport space below is smaller than above
+      var usableH = Math.min(popH, Math.max(140, Math.floor(spaceAbove)));
+      if (popH > usableH) {
+        popEl.style.maxHeight = usableH + "px";
+        popEl.style.overflowY = "auto";
+      }
+      top = Math.max(vTop + edgePad, rect.top - usableH - gap);
     }
 
     popEl.style.left = Math.round(left) + "px";
     popEl.style.top = Math.round(top) + "px";
+  }
+
+  function wireLabelRedirect(controlEl, openFn) {
+    if (!controlEl || !controlEl.id) return;
+    var labels = document.querySelectorAll('label[for="' + controlEl.id + '"]');
+    for (var i = 0; i < labels.length; i++) {
+      (function (lbl) {
+        if (lbl.__sjLabelWired) return;
+        lbl.__sjLabelWired = true;
+        lbl.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          openFn();
+        });
+      })(labels[i]);
+    }
   }
 
   function attachValueSyncObserver(el, syncFn) {
@@ -254,8 +293,10 @@
         try { selectedBtn.scrollIntoView({ block: "nearest" }); } catch (_) {}
       }
 
-      activePopover = { kind: "select", wrapper: wrap, trigger: trigger, popover: menu };
+      activePopover = { kind: "select", wrapper: wrap, trigger: trigger, popover: menu, minWidth: wrap.classList.contains("is-compact") ? 88 : 160, isCompactDialog: false };
     }
+
+    wireLabelRedirect(selectEl, openMenu);
 
     trigger.addEventListener("click", function (ev) {
       ev.stopPropagation();
@@ -304,7 +345,13 @@
     wrap.appendChild(inputEl);
     wrap.appendChild(trigger);
 
-    inputEl.classList.add("sj-native-hidden");
+    // Convert native date input to hidden so mobile OS browsers (Android/iOS) can NEVER pop up the native calendar
+    var savedMin = inputEl.getAttribute("min") || "";
+    var savedMax = inputEl.getAttribute("max") || "";
+    inputEl.setAttribute("data-sj-picker-kind", "date");
+    if (savedMin) inputEl.setAttribute("data-sj-min", savedMin);
+    if (savedMax) inputEl.setAttribute("data-sj-max", savedMax);
+    try { inputEl.type = "hidden"; } catch (_) {}
     inputEl.setAttribute("aria-hidden", "true");
     inputEl.tabIndex = -1;
 
@@ -351,7 +398,7 @@
           viewMonth -= 1;
           if (viewMonth < 0) { viewMonth = 11; viewYear -= 1; }
           renderCal();
-          positionPopover(trigger, pop, 268);
+          positionPopover(trigger, pop, 276, true);
         });
 
         var title = document.createElement("div");
@@ -368,7 +415,7 @@
           viewMonth += 1;
           if (viewMonth > 11) { viewMonth = 0; viewYear += 1; }
           renderCal();
-          positionPopover(trigger, pop, 268);
+          positionPopover(trigger, pop, 276, true);
         });
 
         header.appendChild(prevBtn);
@@ -389,8 +436,8 @@
         grid.className = "sj-cal-grid";
         var firstDay = new Date(viewYear, viewMonth, 1).getDay();
         var daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
-        var minAttr = String(inputEl.getAttribute("min") || "").trim();
-        var maxAttr = String(inputEl.getAttribute("max") || "").trim();
+        var minAttr = String(inputEl.getAttribute("data-sj-min") || inputEl.getAttribute("min") || "").trim();
+        var maxAttr = String(inputEl.getAttribute("data-sj-max") || inputEl.getAttribute("max") || "").trim();
 
         for (var b = 0; b < firstDay; b++) {
           var empty = document.createElement("span");
@@ -460,10 +507,12 @@
       document.body.appendChild(pop);
       wrap.classList.add("is-open");
       trigger.setAttribute("aria-expanded", "true");
-      positionPopover(trigger, pop, 268);
+      positionPopover(trigger, pop, 276, true);
 
-      activePopover = { kind: "date", wrapper: wrap, trigger: trigger, popover: pop };
+      activePopover = { kind: "date", wrapper: wrap, trigger: trigger, popover: pop, minWidth: 276, isCompactDialog: true };
     }
+
+    wireLabelRedirect(inputEl, openCalendar);
 
     trigger.addEventListener("click", function (ev) {
       ev.stopPropagation();
@@ -509,7 +558,9 @@
     wrap.appendChild(inputEl);
     wrap.appendChild(trigger);
 
-    inputEl.classList.add("sj-native-hidden");
+    // Convert native time input to hidden so mobile OS browsers can NEVER pop up the native clock
+    inputEl.setAttribute("data-sj-picker-kind", "time");
+    try { inputEl.type = "hidden"; } catch (_) {}
     inputEl.setAttribute("aria-hidden", "true");
     inputEl.tabIndex = -1;
 
@@ -618,14 +669,16 @@
       document.body.appendChild(pop);
       wrap.classList.add("is-open");
       trigger.setAttribute("aria-expanded", "true");
-      positionPopover(trigger, pop, 240);
+      positionPopover(trigger, pop, 240, true);
 
       Array.from(pop.querySelectorAll(".sj-time-opt.is-selected")).forEach(function (el) {
         try { el.scrollIntoView({ block: "center" }); } catch (_) {}
       });
 
-      activePopover = { kind: "time", wrapper: wrap, trigger: trigger, popover: pop };
+      activePopover = { kind: "time", wrapper: wrap, trigger: trigger, popover: pop, minWidth: 240, isCompactDialog: true };
     }
+
+    wireLabelRedirect(inputEl, openTimePopover);
 
     trigger.addEventListener("click", function (ev) {
       ev.stopPropagation();
@@ -694,11 +747,22 @@
       }
     });
 
-    window.addEventListener("resize", closeActivePopover);
+    function repositionActive() {
+      if (!activePopover || !activePopover.trigger || !activePopover.popover) return;
+      var rect = activePopover.trigger.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight || 640;
+      if (rect.bottom < 0 || rect.top > vh) {
+        closeActivePopover();
+        return;
+      }
+      positionPopover(activePopover.trigger, activePopover.popover, activePopover.minWidth || 0, Boolean(activePopover.isCompactDialog));
+    }
+
+    window.addEventListener("resize", repositionActive);
     window.addEventListener("scroll", function (ev) {
       if (!activePopover) return;
       if (activePopover.popover && activePopover.popover.contains(ev.target)) return;
-      closeActivePopover();
+      repositionActive();
     }, true);
   }
 

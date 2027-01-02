@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>ହୁଣ୍ଡି ସଂଗ୍ରହ - ପ୍ରଶାସନିକ ପରିଚାଳନା</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="../css/admin.css?v=50">
+  <link rel="stylesheet" href="../css/admin.css?v=60">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="preconnect" href="https://shri-jagannatha-backend.onrender.com" crossorigin>
   <script>document.documentElement.setAttribute("data-sj-dom-state","loading");</script>
-  <link rel="stylesheet" href="../../../../css/common.css?v=47">
+  <link rel="stylesheet" href="../../../../css/common.css?v=51">
 </head>
 <body class="has-two-level-nav admin-in-section" data-admin-page="hundi">
   <header class="top-header-bar admin-section-bar" id="adminSectionHeader">
@@ -33,41 +33,53 @@
     <section id="panel-hundi" class="panel active">
       <div class="timeline-card">
         <div class="field">
-          <label>ତାରିଖ</label>
+          <div class="hundi-field-head">
+            <label for="hundiDate">ତାରିଖ</label>
+            <button type="button" class="admin-mini-btn" onclick="clearHundiField('date')"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ଖାଲି</span></button>
+          </div>
           <input type="date" id="hundiDate" onchange="onHundiDateChange(this.value)">
         </div>
 
         <div class="hundi-item-card">
-          <div class="hundi-item-title"><i class="fa-solid fa-indian-rupee-sign"></i><span>ଟଙ୍କା</span></div>
+          <div class="hundi-item-head">
+            <div class="hundi-item-title"><i class="fa-solid fa-indian-rupee-sign"></i><span>ଟଙ୍କା</span></div>
+            <button type="button" class="admin-mini-btn" onclick="clearHundiField('cash')"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ଖାଲି</span></button>
+          </div>
           <div class="field">
-            <label>ପରିମାଣ (₹)</label>
+            <label for="hundiCash">ପରିମାଣ (₹)</label>
             <input type="number" min="0" step="1" id="hundiCash" placeholder="ଟଙ୍କା ଲେଖନ୍ତୁ" oninput="onHundiCashInput(this.value)">
           </div>
         </div>
 
         <div class="hundi-item-card">
-          <div class="hundi-item-title"><i class="fa-solid fa-coins"></i><span>ସୁନା</span></div>
+          <div class="hundi-item-head">
+            <div class="hundi-item-title"><i class="fa-solid fa-coins"></i><span>ସୁନା</span></div>
+            <button type="button" class="admin-mini-btn" onclick="clearHundiField('gold')"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ଖାଲି</span></button>
+          </div>
           <div class="hundi-weight-grid">
             <div class="field">
-              <label>ଗ୍ରାମ</label>
+              <label for="goldGrams">ଗ୍ରାମ</label>
               <input type="number" min="0" step="1" id="goldGrams" placeholder="ଗ୍ରାମ" oninput="onHundiWeightInput('gold', 'grams', this.value)">
             </div>
             <div class="field">
-              <label>ମିଲିଗ୍ରାମ</label>
+              <label for="goldMg">ମିଲିଗ୍ରାମ</label>
               <input type="number" min="0" max="999" step="1" id="goldMg" placeholder="ମିଲିଗ୍ରାମ" oninput="onHundiWeightInput('gold', 'mg', this.value)">
             </div>
           </div>
         </div>
 
         <div class="hundi-item-card">
-          <div class="hundi-item-title"><i class="fa-solid fa-ring"></i><span>ରୂପା</span></div>
+          <div class="hundi-item-head">
+            <div class="hundi-item-title"><i class="fa-solid fa-ring"></i><span>ରୂପା</span></div>
+            <button type="button" class="admin-mini-btn" onclick="clearHundiField('silver')"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>ଖାଲି</span></button>
+          </div>
           <div class="hundi-weight-grid">
             <div class="field">
-              <label>ଗ୍ରାମ</label>
+              <label for="silverGrams">ଗ୍ରାମ</label>
               <input type="number" min="0" step="1" id="silverGrams" placeholder="ଗ୍ରାମ" oninput="onHundiWeightInput('silver', 'grams', this.value)">
             </div>
             <div class="field">
-              <label>ମିଲିଗ୍ରାମ</label>
+              <label for="silverMg">ମିଲିଗ୍ରାମ</label>
               <input type="number" min="0" max="999" step="1" id="silverMg" placeholder="ମିଲିଗ୍ରାମ" oninput="onHundiWeightInput('silver', 'mg', this.value)">
             </div>
           </div>
@@ -141,11 +153,11 @@
     </div>
   </footer>
 
-  <script src="../js/admin.js?v=41"></script>
+  <script src="../js/admin.js?v=47"></script>
   <script src="../../../../js/portal-config.js?v=6" defer></script>
   <script src="../../../../js/portal-api.js?v=13" defer></script>
   <script src="../../../../js/portal-nav.js?v=2" defer></script>
-  <script src="../../../../js/custom-pickers.js?v=1" defer></script>
+  <script src="../../../../js/custom-pickers.js?v=3" defer></script>
   <script src="../../../../js/portal-skeleton.js?v=4" defer></script>
 </body>
 </html>
