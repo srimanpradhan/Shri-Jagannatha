@@ -48,8 +48,6 @@
     galleryPublished: "/api/gallery/published",
     galleryAdmin: "/api/gallery/admin",
     csrf: "/api/csrf",
-    bhaktaAuth: "/api/bhakta/auth",
-    quiz: "/api/quiz",
     mediaList: "/api/media",
     mediaUpload: "/api/media/upload",
     sangeetPublished: "/api/music/songs",
